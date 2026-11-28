@@ -1,0 +1,2124 @@
+wet_ath_council = {
+  wet_ath_retry_grand = {
+    icon = generic_diplomacy
+    visible = {
+      tag = B01
+      has_completed_focus = WET_ATH_D02
+    }
+    available = {
+      tag = B01
+      exists = yes
+      NOT = {
+        has_country_flag = wet_ath_offer_grand
+      }
+      check_variable = {
+        wet_ath_offer_grand_cooldown
+        <
+        1
+      }
+      any_country = {
+        wet_ath_grand_leader = yes
+        wet_ath_grand_leader = yes
+        is_subject = no
+        has_government = democratic
+        NOT = {
+          has_war_with = B01
+        }
+        B01 = {
+          exists = yes
+          is_subject = no
+          is_in_faction = no
+          has_government = democratic
+          wet_can_join_faction = yes
+          NOT = {
+            any_enemy_country = {
+              is_in_faction_with = PREV.PREV
+            }
+          }
+        }
+      }
+      OR = {
+        is_ai = no
+        NOT = {
+          OR = {
+            threat
+            <
+            1
+          }
+        }
+      }
+      OR = {
+        is_ai = no
+        NOT = {
+          threat
+          <
+          1.0
+        }
+      }
+    }
+    cost = 0
+    days_re_enable = 1
+    complete_effect = {
+      custom_effect_tooltip = wet_ath_retry_grand_tt
+      hidden_effect = {
+        if = {
+          limit = {
+            tag = B01
+            exists = yes
+            NOT = {
+              has_country_flag = wet_ath_offer_grand
+            }
+            check_variable = {
+              wet_ath_offer_grand_cooldown
+              <
+              1
+            }
+            any_country = {
+              wet_ath_grand_leader = yes
+              wet_ath_grand_leader = yes
+              is_subject = no
+              has_government = democratic
+              NOT = {
+                has_war_with = B01
+              }
+              B01 = {
+                exists = yes
+                is_subject = no
+                is_in_faction = no
+                has_government = democratic
+                wet_can_join_faction = yes
+                NOT = {
+                  any_enemy_country = {
+                    is_in_faction_with = PREV.PREV
+                  }
+                }
+              }
+            }
+            OR = {
+              is_ai = no
+              NOT = {
+                OR = {
+                  threat
+                  <
+                  1
+                }
+              }
+            }
+          }
+          wet_ath_send_grand = yes
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 1
+      modifier = {
+        factor = 0
+        threat
+        <
+        1.0
+      }
+    }
+  }
+  wet_ath_retry_phoenix = {
+    icon = generic_diplomacy
+    visible = {
+      tag = B01
+      has_completed_focus = WET_ATH_D03
+    }
+    available = {
+      tag = B01
+      exists = yes
+      NOT = {
+        has_country_flag = wet_ath_offer_phoenix
+      }
+      check_variable = {
+        wet_ath_offer_phoenix_cooldown
+        <
+        1
+      }
+      any_country = {
+        wet_ath_phoenix_leader = yes
+        wet_ath_phoenix_leader = yes
+        is_subject = no
+        has_government = democratic
+        NOT = {
+          has_war_with = B01
+        }
+        B01 = {
+          exists = yes
+          is_subject = no
+          is_in_faction = no
+          has_government = democratic
+          wet_can_join_faction = yes
+          NOT = {
+            any_enemy_country = {
+              is_in_faction_with = PREV.PREV
+            }
+          }
+        }
+      }
+      OR = {
+        is_ai = no
+        NOT = {
+          OR = {
+            threat
+            <
+            1
+          }
+        }
+      }
+      OR = {
+        is_ai = no
+        NOT = {
+          threat
+          <
+          1.0
+        }
+      }
+    }
+    cost = 0
+    days_re_enable = 1
+    complete_effect = {
+      custom_effect_tooltip = wet_ath_retry_phoenix_tt
+      hidden_effect = {
+        if = {
+          limit = {
+            tag = B01
+            exists = yes
+            NOT = {
+              has_country_flag = wet_ath_offer_phoenix
+            }
+            check_variable = {
+              wet_ath_offer_phoenix_cooldown
+              <
+              1
+            }
+            any_country = {
+              wet_ath_phoenix_leader = yes
+              wet_ath_phoenix_leader = yes
+              is_subject = no
+              has_government = democratic
+              NOT = {
+                has_war_with = B01
+              }
+              B01 = {
+                exists = yes
+                is_subject = no
+                is_in_faction = no
+                has_government = democratic
+                wet_can_join_faction = yes
+                NOT = {
+                  any_enemy_country = {
+                    is_in_faction_with = PREV.PREV
+                  }
+                }
+              }
+            }
+            OR = {
+              is_ai = no
+              NOT = {
+                OR = {
+                  threat
+                  <
+                  1
+                }
+              }
+            }
+          }
+          wet_ath_send_phoenix = yes
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 1
+      modifier = {
+        factor = 0
+        threat
+        <
+        1.0
+      }
+    }
+  }
+  wet_ath_renew_order = {
+    icon = generic_diplomacy
+    visible = {
+      tag = B01
+      OR = {
+        has_completed_focus = WET_ATH_D02
+        has_completed_focus = WET_ATH_D03
+      }
+    }
+    available = {
+      NOT = {
+        has_idea = wet_ath_order
+      }
+    }
+    cost = 50
+    days_re_enable = 365
+    complete_effect = {
+      add_timed_idea = {
+        idea = wet_ath_order
+        days = 365
+      }
+      hidden_effect = {
+        if = {
+          limit = {
+            NOT = {
+              has_idea = wet_ath_order
+            }
+          }
+          add_timed_idea = {
+            idea = wet_ath_order
+            days = 365
+          }
+        }
+        else = {
+          add_political_power = 50
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 1
+    }
+  }
+  wet_ath_recognise_order = {
+    icon = generic_diplomacy
+    visible = {
+      tag = B01
+      OR = {
+        has_completed_focus = WET_ATH_D02
+        has_completed_focus = WET_ATH_D03
+      }
+    }
+    available = {
+      has_government = neutrality
+      democratic
+      >
+      0.5
+      OR = {
+        has_country_leader = {
+          character = WET_H08_leader
+          ruling_only = yes
+        }
+        has_country_leader = {
+          character = WET_VTX_Orion
+          ruling_only = yes
+        }
+      }
+    }
+    cost = 0
+    days_re_enable = 1
+    complete_effect = {
+      custom_effect_tooltip = wet_ath_recognise_order_tt
+      hidden_effect = {
+        if = {
+          limit = {
+            has_government = neutrality
+            democratic
+            >
+            0.5
+            OR = {
+              has_country_leader = {
+                character = WET_H08_leader
+                ruling_only = yes
+              }
+              has_country_leader = {
+                character = WET_VTX_Orion
+                ruling_only = yes
+              }
+            }
+          }
+          wet_ath_recognise_order = yes
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 1
+    }
+  }
+  wet_ath_annual_council = {
+    icon = generic_diplomacy
+    visible = {
+      tag = B01
+      has_completed_focus = WET_ATH_R11
+    }
+    available = {
+      NOT = {
+        has_country_flag = wet_ath_civil_started
+      }
+      NOT = {
+        has_country_flag = wet_ath_civil_settled
+      }
+      check_variable = {
+        wet_ath_unrest
+        >
+        0
+      }
+    }
+    cost = 50
+    days_re_enable = 365
+    complete_effect = {
+      custom_effect_tooltip = wet_ath_annual_council_tt
+      hidden_effect = {
+        if = {
+          limit = {
+            NOT = {
+              has_country_flag = wet_ath_civil_started
+            }
+            NOT = {
+              has_country_flag = wet_ath_civil_settled
+            }
+            check_variable = {
+              wet_ath_unrest
+              >
+              0
+            }
+          }
+          subtract_from_variable = {
+            wet_ath_unrest = 15
+          }
+          wet_ath_clamp_unrest = yes
+        }
+        else = {
+          add_political_power = 50
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 1
+    }
+  }
+  wet_ath_recall_hosts = {
+    icon = generic_diplomacy
+    visible = {
+      tag = B01
+      has_completed_focus = WET_ATH_H11
+    }
+    available = {
+      NOT = {
+        wet_ath_returned_hosts = yes
+      }
+    }
+    cost = 0
+    days_re_enable = 1
+    complete_effect = {
+      custom_effect_tooltip = wet_ath_recall_tt
+      hidden_effect = {
+        if = {
+          limit = {
+            NOT = {
+              wet_ath_returned_hosts = yes
+            }
+          }
+          wet_ath_recall_volunteers = yes
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 1
+    }
+  }
+  wet_ath_reopen_gate = {
+    icon = generic_diplomacy
+    visible = {
+      tag = B01
+      has_completed_focus = WET_ATH_H13
+    }
+    available = {
+      tag = B01
+      exists = yes
+      is_subject = no
+      is_in_faction = no
+      has_capitulated = no
+      has_country_flag = wet_ath_haven_committed
+      NOT = {
+        has_global_flag = wet_ath_lileath_dead
+      }
+      NOT = {
+        wet_ath_civil_active = yes
+      }
+      752 = {
+        is_owned_by = B01
+        is_fully_controlled_by = B01
+      }
+      7 = {
+        is_owned_by = B01
+        is_fully_controlled_by = B01
+      }
+      216 = {
+        is_owned_by = B01
+        is_fully_controlled_by = B01
+      }
+      544 = {
+        is_owned_by = B01
+        is_fully_controlled_by = B01
+      }
+      752 = {
+        is_owned_by = B01
+        is_fully_controlled_by = B01
+      }
+      772 = {
+        is_owned_by = B01
+        is_fully_controlled_by = B01
+      }
+      887 = {
+        is_owned_by = B01
+        is_fully_controlled_by = B01
+      }
+      check_variable = {
+        wet_ath_haven_days
+        >
+        1824
+      }
+      has_country_flag = wet_ath_haven_ready
+      wet_ath_returned_hosts = yes
+      NOT = {
+        has_global_flag = wet_ath_escaped
+      }
+      NOT = {
+        has_country_flag = wet_ath_departure_event
+      }
+    }
+    cost = 0
+    days_re_enable = 1
+    complete_effect = {
+      custom_effect_tooltip = wet_ath_reopen_gate_tt
+      hidden_effect = {
+        if = {
+          limit = {
+            tag = B01
+            exists = yes
+            is_subject = no
+            is_in_faction = no
+            has_capitulated = no
+            has_country_flag = wet_ath_haven_committed
+            NOT = {
+              has_global_flag = wet_ath_lileath_dead
+            }
+            NOT = {
+              wet_ath_civil_active = yes
+            }
+            752 = {
+              is_owned_by = B01
+              is_fully_controlled_by = B01
+            }
+            7 = {
+              is_owned_by = B01
+              is_fully_controlled_by = B01
+            }
+            216 = {
+              is_owned_by = B01
+              is_fully_controlled_by = B01
+            }
+            544 = {
+              is_owned_by = B01
+              is_fully_controlled_by = B01
+            }
+            752 = {
+              is_owned_by = B01
+              is_fully_controlled_by = B01
+            }
+            772 = {
+              is_owned_by = B01
+              is_fully_controlled_by = B01
+            }
+            887 = {
+              is_owned_by = B01
+              is_fully_controlled_by = B01
+            }
+            check_variable = {
+              wet_ath_haven_days
+              >
+              1824
+            }
+            has_country_flag = wet_ath_haven_ready
+            wet_ath_returned_hosts = yes
+            NOT = {
+              has_global_flag = wet_ath_escaped
+            }
+            NOT = {
+              has_country_flag = wet_ath_departure_event
+            }
+          }
+          set_country_flag = wet_ath_departure_event
+          country_event = {
+            id = wet_athel_loren.15
+          }
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 1
+    }
+  }
+}
+wet_ath_loyalty = {
+  wet_ath_secure_7 = {
+    icon = generic_political_discourse
+    cost = 25
+    visible = {
+      NOT = {
+        has_country_flag = wet_ath_civil_started
+      }
+      NOT = {
+        has_country_flag = wet_ath_civil_settled
+      }
+      NOT = {
+        has_country_flag = wet_ath_loyal_7
+      }
+    }
+    available = {
+      OR = {
+        has_completed_focus = WET_ATH_R02
+      }
+      NOT = {
+        has_country_flag = wet_ath_civil_started
+      }
+      NOT = {
+        has_country_flag = wet_ath_civil_settled
+      }
+      NOT = {
+        has_country_flag = wet_ath_loyal_7
+      }
+      7 = {
+        is_owned_by = B01
+        is_fully_controlled_by = B01
+      }
+    }
+    complete_effect = {
+      custom_effect_tooltip = wet_ath_wet_ath_secure_7_tt
+      hidden_effect = {
+        if = {
+          limit = {
+            OR = {
+              has_completed_focus = WET_ATH_R02
+            }
+            NOT = {
+              has_country_flag = wet_ath_civil_started
+            }
+            NOT = {
+              has_country_flag = wet_ath_civil_settled
+            }
+            NOT = {
+              has_country_flag = wet_ath_loyal_7
+            }
+            7 = {
+              is_owned_by = B01
+              is_fully_controlled_by = B01
+            }
+          }
+          set_country_flag = wet_ath_loyal_7
+        }
+        else = {
+          add_political_power = 25
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 100
+    }
+  }
+  wet_ath_secure_7_safe = {
+    icon = generic_political_discourse
+    cost = 0
+    visible = {
+      has_country_flag = wet_ath_loyal_7
+    }
+    available = {
+      always = no
+    }
+    complete_effect = {
+
+    }
+    ai_will_do = {
+      factor = 0
+    }
+  }
+  wet_ath_secure_544 = {
+    icon = generic_political_discourse
+    cost = 25
+    visible = {
+      NOT = {
+        has_country_flag = wet_ath_civil_started
+      }
+      NOT = {
+        has_country_flag = wet_ath_civil_settled
+      }
+      NOT = {
+        has_country_flag = wet_ath_loyal_544
+      }
+    }
+    available = {
+      OR = {
+        has_completed_focus = WET_ATH_R03
+      }
+      NOT = {
+        has_country_flag = wet_ath_civil_started
+      }
+      NOT = {
+        has_country_flag = wet_ath_civil_settled
+      }
+      NOT = {
+        has_country_flag = wet_ath_loyal_544
+      }
+      544 = {
+        is_owned_by = B01
+        is_fully_controlled_by = B01
+      }
+    }
+    complete_effect = {
+      custom_effect_tooltip = wet_ath_wet_ath_secure_544_tt
+      hidden_effect = {
+        if = {
+          limit = {
+            OR = {
+              has_completed_focus = WET_ATH_R03
+            }
+            NOT = {
+              has_country_flag = wet_ath_civil_started
+            }
+            NOT = {
+              has_country_flag = wet_ath_civil_settled
+            }
+            NOT = {
+              has_country_flag = wet_ath_loyal_544
+            }
+            544 = {
+              is_owned_by = B01
+              is_fully_controlled_by = B01
+            }
+          }
+          set_country_flag = wet_ath_loyal_544
+        }
+        else = {
+          add_political_power = 25
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 100
+    }
+  }
+  wet_ath_secure_544_safe = {
+    icon = generic_political_discourse
+    cost = 0
+    visible = {
+      has_country_flag = wet_ath_loyal_544
+    }
+    available = {
+      always = no
+    }
+    complete_effect = {
+
+    }
+    ai_will_do = {
+      factor = 0
+    }
+  }
+  wet_ath_secure_887 = {
+    icon = generic_political_discourse
+    cost = 25
+    visible = {
+      NOT = {
+        has_country_flag = wet_ath_civil_started
+      }
+      NOT = {
+        has_country_flag = wet_ath_civil_settled
+      }
+      NOT = {
+        has_country_flag = wet_ath_loyal_887
+      }
+    }
+    available = {
+      OR = {
+        has_completed_focus = WET_ATH_R04
+      }
+      NOT = {
+        has_country_flag = wet_ath_civil_started
+      }
+      NOT = {
+        has_country_flag = wet_ath_civil_settled
+      }
+      NOT = {
+        has_country_flag = wet_ath_loyal_887
+      }
+      887 = {
+        is_owned_by = B01
+        is_fully_controlled_by = B01
+      }
+    }
+    complete_effect = {
+      custom_effect_tooltip = wet_ath_wet_ath_secure_887_tt
+      hidden_effect = {
+        if = {
+          limit = {
+            OR = {
+              has_completed_focus = WET_ATH_R04
+            }
+            NOT = {
+              has_country_flag = wet_ath_civil_started
+            }
+            NOT = {
+              has_country_flag = wet_ath_civil_settled
+            }
+            NOT = {
+              has_country_flag = wet_ath_loyal_887
+            }
+            887 = {
+              is_owned_by = B01
+              is_fully_controlled_by = B01
+            }
+          }
+          set_country_flag = wet_ath_loyal_887
+        }
+        else = {
+          add_political_power = 25
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 100
+    }
+  }
+  wet_ath_secure_887_safe = {
+    icon = generic_political_discourse
+    cost = 0
+    visible = {
+      has_country_flag = wet_ath_loyal_887
+    }
+    available = {
+      always = no
+    }
+    complete_effect = {
+
+    }
+    ai_will_do = {
+      factor = 0
+    }
+  }
+  wet_ath_secure_772 = {
+    icon = generic_political_discourse
+    cost = 25
+    visible = {
+      NOT = {
+        has_country_flag = wet_ath_civil_started
+      }
+      NOT = {
+        has_country_flag = wet_ath_civil_settled
+      }
+      NOT = {
+        has_country_flag = wet_ath_loyal_772
+      }
+    }
+    available = {
+      OR = {
+        has_completed_focus = WET_ATH_R05
+      }
+      NOT = {
+        has_country_flag = wet_ath_civil_started
+      }
+      NOT = {
+        has_country_flag = wet_ath_civil_settled
+      }
+      NOT = {
+        has_country_flag = wet_ath_loyal_772
+      }
+      772 = {
+        is_owned_by = B01
+        is_fully_controlled_by = B01
+      }
+    }
+    complete_effect = {
+      custom_effect_tooltip = wet_ath_wet_ath_secure_772_tt
+      hidden_effect = {
+        if = {
+          limit = {
+            OR = {
+              has_completed_focus = WET_ATH_R05
+            }
+            NOT = {
+              has_country_flag = wet_ath_civil_started
+            }
+            NOT = {
+              has_country_flag = wet_ath_civil_settled
+            }
+            NOT = {
+              has_country_flag = wet_ath_loyal_772
+            }
+            772 = {
+              is_owned_by = B01
+              is_fully_controlled_by = B01
+            }
+          }
+          set_country_flag = wet_ath_loyal_772
+        }
+        else = {
+          add_political_power = 25
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 100
+    }
+  }
+  wet_ath_secure_772_safe = {
+    icon = generic_political_discourse
+    cost = 0
+    visible = {
+      has_country_flag = wet_ath_loyal_772
+    }
+    available = {
+      always = no
+    }
+    complete_effect = {
+
+    }
+    ai_will_do = {
+      factor = 0
+    }
+  }
+  wet_ath_secure_216 = {
+    icon = generic_political_discourse
+    cost = 25
+    visible = {
+      NOT = {
+        has_country_flag = wet_ath_civil_started
+      }
+      NOT = {
+        has_country_flag = wet_ath_civil_settled
+      }
+      NOT = {
+        has_country_flag = wet_ath_loyal_216
+      }
+    }
+    available = {
+      OR = {
+        has_completed_focus = WET_ATH_R09
+        has_completed_focus = WET_ATH_R10
+      }
+      NOT = {
+        has_country_flag = wet_ath_civil_started
+      }
+      NOT = {
+        has_country_flag = wet_ath_civil_settled
+      }
+      NOT = {
+        has_country_flag = wet_ath_loyal_216
+      }
+      216 = {
+        is_owned_by = B01
+        is_fully_controlled_by = B01
+      }
+    }
+    complete_effect = {
+      custom_effect_tooltip = wet_ath_wet_ath_secure_216_tt
+      hidden_effect = {
+        if = {
+          limit = {
+            OR = {
+              has_completed_focus = WET_ATH_R09
+              has_completed_focus = WET_ATH_R10
+            }
+            NOT = {
+              has_country_flag = wet_ath_civil_started
+            }
+            NOT = {
+              has_country_flag = wet_ath_civil_settled
+            }
+            NOT = {
+              has_country_flag = wet_ath_loyal_216
+            }
+            216 = {
+              is_owned_by = B01
+              is_fully_controlled_by = B01
+            }
+          }
+          set_country_flag = wet_ath_loyal_216
+        }
+        else = {
+          add_political_power = 25
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 100
+    }
+  }
+  wet_ath_secure_216_safe = {
+    icon = generic_political_discourse
+    cost = 0
+    visible = {
+      has_country_flag = wet_ath_loyal_216
+    }
+    available = {
+      always = no
+    }
+    complete_effect = {
+
+    }
+    ai_will_do = {
+      factor = 0
+    }
+  }
+}
+wet_ath_haven = {
+  wet_ath_haven_report = {
+    icon = generic_political_discourse
+    cost = 0
+    available = {
+      tag = B01
+      exists = yes
+      is_subject = no
+      is_in_faction = no
+      has_capitulated = no
+      has_country_flag = wet_ath_haven_committed
+      NOT = {
+        has_global_flag = wet_ath_lileath_dead
+      }
+      NOT = {
+        wet_ath_civil_active = yes
+      }
+      752 = {
+        is_owned_by = B01
+        is_fully_controlled_by = B01
+      }
+      always = no
+    }
+    complete_effect = {
+
+    }
+    ai_will_do = {
+      factor = 0
+    }
+  }
+}
+wet_ath_winds = {
+  wet_ath_absorb_aqshy = {
+    icon = generic_political_discourse
+    cost = 1000
+    days_re_enable = 1
+    visible = {
+      has_completed_focus = WET_ATH_W02
+      NOT = {
+        has_global_flag = wet_ath_forest_aqshy
+      }
+    }
+    available = {
+      tag = B01
+      has_completed_focus = WET_ATH_W02
+      has_global_flag = wet_story_vortex_unbound
+      wet_ath_forest_awake = yes
+      NOT = {
+        has_global_flag = wet_ath_forest_aqshy
+      }
+      NOT = {
+        has_country_flag = wet_ath_wind_pending_aqshy
+      }
+      check_variable = {
+        wet_ath_wind_pending_aqshy_cooldown
+        <
+        1
+      }
+      OR = {
+        NOT = {
+          has_global_flag = wet_vortex_aqshy_claimed
+        }
+        AND = {
+          has_global_flag = wet_vortex_aqshy_claimed
+          any_country = {
+            exists = yes
+            has_capitulated = no
+            NOT = {
+              has_war_with = B01
+            }
+            any_army_leader = {
+              has_character_flag = wet_incarnate_aqshy
+              NOT = {
+                has_character_flag = wet_ruler_command_suspended
+              }
+            }
+          }
+        }
+      }
+    }
+    complete_effect = {
+      show_ideas_tooltip = wet_ath_wind_aqshy
+      hidden_effect = {
+        if = {
+          limit = {
+            tag = B01
+            has_completed_focus = WET_ATH_W02
+            has_global_flag = wet_story_vortex_unbound
+            wet_ath_forest_awake = yes
+            NOT = {
+              has_global_flag = wet_ath_forest_aqshy
+            }
+            NOT = {
+              has_country_flag = wet_ath_wind_pending_aqshy
+            }
+            check_variable = {
+              wet_ath_wind_pending_aqshy_cooldown
+              <
+              1
+            }
+            OR = {
+              NOT = {
+                has_global_flag = wet_vortex_aqshy_claimed
+              }
+              AND = {
+                has_global_flag = wet_vortex_aqshy_claimed
+                any_country = {
+                  exists = yes
+                  has_capitulated = no
+                  NOT = {
+                    has_war_with = B01
+                  }
+                  any_army_leader = {
+                    has_character_flag = wet_incarnate_aqshy
+                    NOT = {
+                      has_character_flag = wet_ruler_command_suspended
+                    }
+                  }
+                }
+              }
+            }
+          }
+          set_country_flag = wet_ath_wind_pending_aqshy
+          set_variable = {
+            wet_ath_wind_pending_aqshy_cooldown = 180
+          }
+          if = {
+            limit = {
+              NOT = {
+                has_global_flag = wet_vortex_aqshy_claimed
+              }
+            }
+            wet_ath_bind_free_aqshy = yes
+          }
+          else = {
+            clear_array = wet_ath_wind_pending_aqshy_donor
+            random_country = {
+              limit = {
+                exists = yes
+                has_capitulated = no
+                NOT = {
+                  has_war_with = B01
+                }
+                any_army_leader = {
+                  has_character_flag = wet_incarnate_aqshy
+                  NOT = {
+                    has_character_flag = wet_ruler_command_suspended
+                  }
+                }
+              }
+              B01 = {
+                set_variable = {
+                  wet_ath_wind_pending_aqshy_days = 30
+                }
+                add_to_array = {
+                  wet_ath_wind_pending_aqshy_donor = PREV
+                }
+              }
+              country_event = {
+                id = wet_athel_loren.17
+              }
+            }
+          }
+        }
+        else = {
+          add_political_power = 1000
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 1
+    }
+  }
+  wet_ath_absorb_azyr = {
+    icon = generic_political_discourse
+    cost = 1000
+    days_re_enable = 1
+    visible = {
+      has_completed_focus = WET_ATH_W03
+      NOT = {
+        has_global_flag = wet_ath_forest_azyr
+      }
+    }
+    available = {
+      tag = B01
+      has_completed_focus = WET_ATH_W03
+      has_global_flag = wet_story_vortex_unbound
+      wet_ath_forest_awake = yes
+      NOT = {
+        has_global_flag = wet_ath_forest_azyr
+      }
+      NOT = {
+        has_country_flag = wet_ath_wind_pending_azyr
+      }
+      check_variable = {
+        wet_ath_wind_pending_azyr_cooldown
+        <
+        1
+      }
+      OR = {
+        NOT = {
+          has_global_flag = wet_vortex_azyr_claimed
+        }
+        AND = {
+          has_global_flag = wet_vortex_azyr_claimed
+          any_country = {
+            exists = yes
+            has_capitulated = no
+            NOT = {
+              has_war_with = B01
+            }
+            any_army_leader = {
+              has_character_flag = wet_incarnate_azyr
+              NOT = {
+                has_character_flag = wet_ruler_command_suspended
+              }
+            }
+          }
+        }
+      }
+    }
+    complete_effect = {
+      show_ideas_tooltip = wet_ath_wind_azyr
+      hidden_effect = {
+        if = {
+          limit = {
+            tag = B01
+            has_completed_focus = WET_ATH_W03
+            has_global_flag = wet_story_vortex_unbound
+            wet_ath_forest_awake = yes
+            NOT = {
+              has_global_flag = wet_ath_forest_azyr
+            }
+            NOT = {
+              has_country_flag = wet_ath_wind_pending_azyr
+            }
+            check_variable = {
+              wet_ath_wind_pending_azyr_cooldown
+              <
+              1
+            }
+            OR = {
+              NOT = {
+                has_global_flag = wet_vortex_azyr_claimed
+              }
+              AND = {
+                has_global_flag = wet_vortex_azyr_claimed
+                any_country = {
+                  exists = yes
+                  has_capitulated = no
+                  NOT = {
+                    has_war_with = B01
+                  }
+                  any_army_leader = {
+                    has_character_flag = wet_incarnate_azyr
+                    NOT = {
+                      has_character_flag = wet_ruler_command_suspended
+                    }
+                  }
+                }
+              }
+            }
+          }
+          set_country_flag = wet_ath_wind_pending_azyr
+          set_variable = {
+            wet_ath_wind_pending_azyr_cooldown = 180
+          }
+          if = {
+            limit = {
+              NOT = {
+                has_global_flag = wet_vortex_azyr_claimed
+              }
+            }
+            wet_ath_bind_free_azyr = yes
+          }
+          else = {
+            clear_array = wet_ath_wind_pending_azyr_donor
+            random_country = {
+              limit = {
+                exists = yes
+                has_capitulated = no
+                NOT = {
+                  has_war_with = B01
+                }
+                any_army_leader = {
+                  has_character_flag = wet_incarnate_azyr
+                  NOT = {
+                    has_character_flag = wet_ruler_command_suspended
+                  }
+                }
+              }
+              B01 = {
+                set_variable = {
+                  wet_ath_wind_pending_azyr_days = 30
+                }
+                add_to_array = {
+                  wet_ath_wind_pending_azyr_donor = PREV
+                }
+              }
+              country_event = {
+                id = wet_athel_loren.19
+              }
+            }
+          }
+        }
+        else = {
+          add_political_power = 1000
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 1
+    }
+  }
+  wet_ath_absorb_chamon = {
+    icon = generic_political_discourse
+    cost = 1000
+    days_re_enable = 1
+    visible = {
+      has_completed_focus = WET_ATH_W04
+      NOT = {
+        has_global_flag = wet_ath_forest_chamon
+      }
+    }
+    available = {
+      tag = B01
+      has_completed_focus = WET_ATH_W04
+      has_global_flag = wet_story_vortex_unbound
+      wet_ath_forest_awake = yes
+      NOT = {
+        has_global_flag = wet_ath_forest_chamon
+      }
+      NOT = {
+        has_country_flag = wet_ath_wind_pending_chamon
+      }
+      check_variable = {
+        wet_ath_wind_pending_chamon_cooldown
+        <
+        1
+      }
+      OR = {
+        NOT = {
+          has_global_flag = wet_vortex_chamon_claimed
+        }
+        AND = {
+          has_global_flag = wet_vortex_chamon_claimed
+          any_country = {
+            exists = yes
+            has_capitulated = no
+            NOT = {
+              has_war_with = B01
+            }
+            any_army_leader = {
+              has_character_flag = wet_incarnate_chamon
+              NOT = {
+                has_character_flag = wet_ruler_command_suspended
+              }
+            }
+          }
+        }
+      }
+    }
+    complete_effect = {
+      show_ideas_tooltip = wet_ath_wind_chamon
+      hidden_effect = {
+        if = {
+          limit = {
+            tag = B01
+            has_completed_focus = WET_ATH_W04
+            has_global_flag = wet_story_vortex_unbound
+            wet_ath_forest_awake = yes
+            NOT = {
+              has_global_flag = wet_ath_forest_chamon
+            }
+            NOT = {
+              has_country_flag = wet_ath_wind_pending_chamon
+            }
+            check_variable = {
+              wet_ath_wind_pending_chamon_cooldown
+              <
+              1
+            }
+            OR = {
+              NOT = {
+                has_global_flag = wet_vortex_chamon_claimed
+              }
+              AND = {
+                has_global_flag = wet_vortex_chamon_claimed
+                any_country = {
+                  exists = yes
+                  has_capitulated = no
+                  NOT = {
+                    has_war_with = B01
+                  }
+                  any_army_leader = {
+                    has_character_flag = wet_incarnate_chamon
+                    NOT = {
+                      has_character_flag = wet_ruler_command_suspended
+                    }
+                  }
+                }
+              }
+            }
+          }
+          set_country_flag = wet_ath_wind_pending_chamon
+          set_variable = {
+            wet_ath_wind_pending_chamon_cooldown = 180
+          }
+          if = {
+            limit = {
+              NOT = {
+                has_global_flag = wet_vortex_chamon_claimed
+              }
+            }
+            wet_ath_bind_free_chamon = yes
+          }
+          else = {
+            clear_array = wet_ath_wind_pending_chamon_donor
+            random_country = {
+              limit = {
+                exists = yes
+                has_capitulated = no
+                NOT = {
+                  has_war_with = B01
+                }
+                any_army_leader = {
+                  has_character_flag = wet_incarnate_chamon
+                  NOT = {
+                    has_character_flag = wet_ruler_command_suspended
+                  }
+                }
+              }
+              B01 = {
+                set_variable = {
+                  wet_ath_wind_pending_chamon_days = 30
+                }
+                add_to_array = {
+                  wet_ath_wind_pending_chamon_donor = PREV
+                }
+              }
+              country_event = {
+                id = wet_athel_loren.21
+              }
+            }
+          }
+        }
+        else = {
+          add_political_power = 1000
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 1
+    }
+  }
+  wet_ath_absorb_ghur = {
+    icon = generic_political_discourse
+    cost = 1000
+    days_re_enable = 1
+    visible = {
+      has_completed_focus = WET_ATH_W05
+      NOT = {
+        has_global_flag = wet_ath_forest_ghur
+      }
+    }
+    available = {
+      tag = B01
+      has_completed_focus = WET_ATH_W05
+      has_global_flag = wet_story_vortex_unbound
+      wet_ath_forest_awake = yes
+      NOT = {
+        has_global_flag = wet_ath_forest_ghur
+      }
+      NOT = {
+        has_country_flag = wet_ath_wind_pending_ghur
+      }
+      check_variable = {
+        wet_ath_wind_pending_ghur_cooldown
+        <
+        1
+      }
+      OR = {
+        NOT = {
+          has_global_flag = wet_vortex_ghur_claimed
+        }
+        AND = {
+          has_global_flag = wet_vortex_ghur_claimed
+          any_country = {
+            exists = yes
+            has_capitulated = no
+            NOT = {
+              has_war_with = B01
+            }
+            any_army_leader = {
+              has_character_flag = wet_incarnate_ghur
+              NOT = {
+                has_character_flag = wet_ruler_command_suspended
+              }
+            }
+          }
+        }
+      }
+    }
+    complete_effect = {
+      show_ideas_tooltip = wet_ath_wind_ghur
+      hidden_effect = {
+        if = {
+          limit = {
+            tag = B01
+            has_completed_focus = WET_ATH_W05
+            has_global_flag = wet_story_vortex_unbound
+            wet_ath_forest_awake = yes
+            NOT = {
+              has_global_flag = wet_ath_forest_ghur
+            }
+            NOT = {
+              has_country_flag = wet_ath_wind_pending_ghur
+            }
+            check_variable = {
+              wet_ath_wind_pending_ghur_cooldown
+              <
+              1
+            }
+            OR = {
+              NOT = {
+                has_global_flag = wet_vortex_ghur_claimed
+              }
+              AND = {
+                has_global_flag = wet_vortex_ghur_claimed
+                any_country = {
+                  exists = yes
+                  has_capitulated = no
+                  NOT = {
+                    has_war_with = B01
+                  }
+                  any_army_leader = {
+                    has_character_flag = wet_incarnate_ghur
+                    NOT = {
+                      has_character_flag = wet_ruler_command_suspended
+                    }
+                  }
+                }
+              }
+            }
+          }
+          set_country_flag = wet_ath_wind_pending_ghur
+          set_variable = {
+            wet_ath_wind_pending_ghur_cooldown = 180
+          }
+          if = {
+            limit = {
+              NOT = {
+                has_global_flag = wet_vortex_ghur_claimed
+              }
+            }
+            wet_ath_bind_free_ghur = yes
+          }
+          else = {
+            clear_array = wet_ath_wind_pending_ghur_donor
+            random_country = {
+              limit = {
+                exists = yes
+                has_capitulated = no
+                NOT = {
+                  has_war_with = B01
+                }
+                any_army_leader = {
+                  has_character_flag = wet_incarnate_ghur
+                  NOT = {
+                    has_character_flag = wet_ruler_command_suspended
+                  }
+                }
+              }
+              B01 = {
+                set_variable = {
+                  wet_ath_wind_pending_ghur_days = 30
+                }
+                add_to_array = {
+                  wet_ath_wind_pending_ghur_donor = PREV
+                }
+              }
+              country_event = {
+                id = wet_athel_loren.23
+              }
+            }
+          }
+        }
+        else = {
+          add_political_power = 1000
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 1
+    }
+  }
+  wet_ath_absorb_ghyran = {
+    icon = generic_political_discourse
+    cost = 1000
+    days_re_enable = 1
+    visible = {
+      has_completed_focus = WET_ATH_W06
+      NOT = {
+        has_global_flag = wet_ath_forest_ghyran
+      }
+    }
+    available = {
+      tag = B01
+      has_completed_focus = WET_ATH_W06
+      has_global_flag = wet_story_vortex_unbound
+      wet_ath_forest_awake = yes
+      NOT = {
+        has_global_flag = wet_ath_forest_ghyran
+      }
+      NOT = {
+        has_country_flag = wet_ath_wind_pending_ghyran
+      }
+      check_variable = {
+        wet_ath_wind_pending_ghyran_cooldown
+        <
+        1
+      }
+      OR = {
+        NOT = {
+          has_global_flag = wet_vortex_ghyran_claimed
+        }
+        AND = {
+          has_global_flag = wet_vortex_ghyran_claimed
+          any_country = {
+            exists = yes
+            has_capitulated = no
+            NOT = {
+              has_war_with = B01
+            }
+            any_army_leader = {
+              has_character_flag = wet_incarnate_ghyran
+              NOT = {
+                has_character_flag = wet_ruler_command_suspended
+              }
+            }
+          }
+        }
+      }
+    }
+    complete_effect = {
+      show_ideas_tooltip = wet_ath_wind_ghyran
+      hidden_effect = {
+        if = {
+          limit = {
+            tag = B01
+            has_completed_focus = WET_ATH_W06
+            has_global_flag = wet_story_vortex_unbound
+            wet_ath_forest_awake = yes
+            NOT = {
+              has_global_flag = wet_ath_forest_ghyran
+            }
+            NOT = {
+              has_country_flag = wet_ath_wind_pending_ghyran
+            }
+            check_variable = {
+              wet_ath_wind_pending_ghyran_cooldown
+              <
+              1
+            }
+            OR = {
+              NOT = {
+                has_global_flag = wet_vortex_ghyran_claimed
+              }
+              AND = {
+                has_global_flag = wet_vortex_ghyran_claimed
+                any_country = {
+                  exists = yes
+                  has_capitulated = no
+                  NOT = {
+                    has_war_with = B01
+                  }
+                  any_army_leader = {
+                    has_character_flag = wet_incarnate_ghyran
+                    NOT = {
+                      has_character_flag = wet_ruler_command_suspended
+                    }
+                  }
+                }
+              }
+            }
+          }
+          set_country_flag = wet_ath_wind_pending_ghyran
+          set_variable = {
+            wet_ath_wind_pending_ghyran_cooldown = 180
+          }
+          if = {
+            limit = {
+              NOT = {
+                has_global_flag = wet_vortex_ghyran_claimed
+              }
+            }
+            wet_ath_bind_free_ghyran = yes
+          }
+          else = {
+            clear_array = wet_ath_wind_pending_ghyran_donor
+            random_country = {
+              limit = {
+                exists = yes
+                has_capitulated = no
+                NOT = {
+                  has_war_with = B01
+                }
+                any_army_leader = {
+                  has_character_flag = wet_incarnate_ghyran
+                  NOT = {
+                    has_character_flag = wet_ruler_command_suspended
+                  }
+                }
+              }
+              B01 = {
+                set_variable = {
+                  wet_ath_wind_pending_ghyran_days = 30
+                }
+                add_to_array = {
+                  wet_ath_wind_pending_ghyran_donor = PREV
+                }
+              }
+              country_event = {
+                id = wet_athel_loren.25
+              }
+            }
+          }
+        }
+        else = {
+          add_political_power = 1000
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 1
+    }
+  }
+  wet_ath_absorb_hysh = {
+    icon = generic_political_discourse
+    cost = 1000
+    days_re_enable = 1
+    visible = {
+      has_completed_focus = WET_ATH_W07
+      NOT = {
+        has_global_flag = wet_ath_forest_hysh
+      }
+    }
+    available = {
+      tag = B01
+      has_completed_focus = WET_ATH_W07
+      has_global_flag = wet_story_vortex_unbound
+      wet_ath_forest_awake = yes
+      NOT = {
+        has_global_flag = wet_ath_forest_hysh
+      }
+      NOT = {
+        has_country_flag = wet_ath_wind_pending_hysh
+      }
+      check_variable = {
+        wet_ath_wind_pending_hysh_cooldown
+        <
+        1
+      }
+      OR = {
+        NOT = {
+          has_global_flag = wet_vortex_hysh_claimed
+        }
+        AND = {
+          has_global_flag = wet_vortex_hysh_claimed
+          any_country = {
+            exists = yes
+            has_capitulated = no
+            NOT = {
+              has_war_with = B01
+            }
+            any_army_leader = {
+              has_character_flag = wet_incarnate_hysh
+              NOT = {
+                has_character_flag = wet_ruler_command_suspended
+              }
+            }
+          }
+        }
+      }
+    }
+    complete_effect = {
+      show_ideas_tooltip = wet_ath_wind_hysh
+      hidden_effect = {
+        if = {
+          limit = {
+            tag = B01
+            has_completed_focus = WET_ATH_W07
+            has_global_flag = wet_story_vortex_unbound
+            wet_ath_forest_awake = yes
+            NOT = {
+              has_global_flag = wet_ath_forest_hysh
+            }
+            NOT = {
+              has_country_flag = wet_ath_wind_pending_hysh
+            }
+            check_variable = {
+              wet_ath_wind_pending_hysh_cooldown
+              <
+              1
+            }
+            OR = {
+              NOT = {
+                has_global_flag = wet_vortex_hysh_claimed
+              }
+              AND = {
+                has_global_flag = wet_vortex_hysh_claimed
+                any_country = {
+                  exists = yes
+                  has_capitulated = no
+                  NOT = {
+                    has_war_with = B01
+                  }
+                  any_army_leader = {
+                    has_character_flag = wet_incarnate_hysh
+                    NOT = {
+                      has_character_flag = wet_ruler_command_suspended
+                    }
+                  }
+                }
+              }
+            }
+          }
+          set_country_flag = wet_ath_wind_pending_hysh
+          set_variable = {
+            wet_ath_wind_pending_hysh_cooldown = 180
+          }
+          if = {
+            limit = {
+              NOT = {
+                has_global_flag = wet_vortex_hysh_claimed
+              }
+            }
+            wet_ath_bind_free_hysh = yes
+          }
+          else = {
+            clear_array = wet_ath_wind_pending_hysh_donor
+            random_country = {
+              limit = {
+                exists = yes
+                has_capitulated = no
+                NOT = {
+                  has_war_with = B01
+                }
+                any_army_leader = {
+                  has_character_flag = wet_incarnate_hysh
+                  NOT = {
+                    has_character_flag = wet_ruler_command_suspended
+                  }
+                }
+              }
+              B01 = {
+                set_variable = {
+                  wet_ath_wind_pending_hysh_days = 30
+                }
+                add_to_array = {
+                  wet_ath_wind_pending_hysh_donor = PREV
+                }
+              }
+              country_event = {
+                id = wet_athel_loren.27
+              }
+            }
+          }
+        }
+        else = {
+          add_political_power = 1000
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 1
+    }
+  }
+  wet_ath_absorb_shyish = {
+    icon = generic_political_discourse
+    cost = 1000
+    days_re_enable = 1
+    visible = {
+      has_completed_focus = WET_ATH_W08
+      NOT = {
+        has_global_flag = wet_ath_forest_shyish
+      }
+    }
+    available = {
+      tag = B01
+      has_completed_focus = WET_ATH_W08
+      has_global_flag = wet_story_vortex_unbound
+      wet_ath_forest_awake = yes
+      NOT = {
+        has_global_flag = wet_ath_forest_shyish
+      }
+      NOT = {
+        has_country_flag = wet_ath_wind_pending_shyish
+      }
+      check_variable = {
+        wet_ath_wind_pending_shyish_cooldown
+        <
+        1
+      }
+      OR = {
+        NOT = {
+          has_global_flag = wet_vortex_shyish_claimed
+        }
+        AND = {
+          has_global_flag = wet_vortex_shyish_claimed
+          any_country = {
+            exists = yes
+            has_capitulated = no
+            NOT = {
+              has_war_with = B01
+            }
+            any_army_leader = {
+              has_character_flag = wet_incarnate_shyish
+              NOT = {
+                has_character_flag = wet_ruler_command_suspended
+              }
+            }
+          }
+        }
+      }
+    }
+    complete_effect = {
+      show_ideas_tooltip = wet_ath_wind_shyish
+      hidden_effect = {
+        if = {
+          limit = {
+            tag = B01
+            has_completed_focus = WET_ATH_W08
+            has_global_flag = wet_story_vortex_unbound
+            wet_ath_forest_awake = yes
+            NOT = {
+              has_global_flag = wet_ath_forest_shyish
+            }
+            NOT = {
+              has_country_flag = wet_ath_wind_pending_shyish
+            }
+            check_variable = {
+              wet_ath_wind_pending_shyish_cooldown
+              <
+              1
+            }
+            OR = {
+              NOT = {
+                has_global_flag = wet_vortex_shyish_claimed
+              }
+              AND = {
+                has_global_flag = wet_vortex_shyish_claimed
+                any_country = {
+                  exists = yes
+                  has_capitulated = no
+                  NOT = {
+                    has_war_with = B01
+                  }
+                  any_army_leader = {
+                    has_character_flag = wet_incarnate_shyish
+                    NOT = {
+                      has_character_flag = wet_ruler_command_suspended
+                    }
+                  }
+                }
+              }
+            }
+          }
+          set_country_flag = wet_ath_wind_pending_shyish
+          set_variable = {
+            wet_ath_wind_pending_shyish_cooldown = 180
+          }
+          if = {
+            limit = {
+              NOT = {
+                has_global_flag = wet_vortex_shyish_claimed
+              }
+            }
+            wet_ath_bind_free_shyish = yes
+          }
+          else = {
+            clear_array = wet_ath_wind_pending_shyish_donor
+            random_country = {
+              limit = {
+                exists = yes
+                has_capitulated = no
+                NOT = {
+                  has_war_with = B01
+                }
+                any_army_leader = {
+                  has_character_flag = wet_incarnate_shyish
+                  NOT = {
+                    has_character_flag = wet_ruler_command_suspended
+                  }
+                }
+              }
+              B01 = {
+                set_variable = {
+                  wet_ath_wind_pending_shyish_days = 30
+                }
+                add_to_array = {
+                  wet_ath_wind_pending_shyish_donor = PREV
+                }
+              }
+              country_event = {
+                id = wet_athel_loren.29
+              }
+            }
+          }
+        }
+        else = {
+          add_political_power = 1000
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 1
+    }
+  }
+  wet_ath_absorb_ulgu = {
+    icon = generic_political_discourse
+    cost = 1000
+    days_re_enable = 1
+    visible = {
+      has_completed_focus = WET_ATH_W09
+      NOT = {
+        has_global_flag = wet_ath_forest_ulgu
+      }
+    }
+    available = {
+      tag = B01
+      has_completed_focus = WET_ATH_W09
+      has_global_flag = wet_story_vortex_unbound
+      wet_ath_forest_awake = yes
+      NOT = {
+        has_global_flag = wet_ath_forest_ulgu
+      }
+      NOT = {
+        has_country_flag = wet_ath_wind_pending_ulgu
+      }
+      check_variable = {
+        wet_ath_wind_pending_ulgu_cooldown
+        <
+        1
+      }
+      OR = {
+        NOT = {
+          has_global_flag = wet_vortex_ulgu_claimed
+        }
+        AND = {
+          has_global_flag = wet_vortex_ulgu_claimed
+          any_country = {
+            exists = yes
+            has_capitulated = no
+            NOT = {
+              has_war_with = B01
+            }
+            any_army_leader = {
+              has_character_flag = wet_incarnate_ulgu
+              NOT = {
+                has_character_flag = wet_ruler_command_suspended
+              }
+            }
+          }
+        }
+      }
+    }
+    complete_effect = {
+      show_ideas_tooltip = wet_ath_wind_ulgu
+      hidden_effect = {
+        if = {
+          limit = {
+            tag = B01
+            has_completed_focus = WET_ATH_W09
+            has_global_flag = wet_story_vortex_unbound
+            wet_ath_forest_awake = yes
+            NOT = {
+              has_global_flag = wet_ath_forest_ulgu
+            }
+            NOT = {
+              has_country_flag = wet_ath_wind_pending_ulgu
+            }
+            check_variable = {
+              wet_ath_wind_pending_ulgu_cooldown
+              <
+              1
+            }
+            OR = {
+              NOT = {
+                has_global_flag = wet_vortex_ulgu_claimed
+              }
+              AND = {
+                has_global_flag = wet_vortex_ulgu_claimed
+                any_country = {
+                  exists = yes
+                  has_capitulated = no
+                  NOT = {
+                    has_war_with = B01
+                  }
+                  any_army_leader = {
+                    has_character_flag = wet_incarnate_ulgu
+                    NOT = {
+                      has_character_flag = wet_ruler_command_suspended
+                    }
+                  }
+                }
+              }
+            }
+          }
+          set_country_flag = wet_ath_wind_pending_ulgu
+          set_variable = {
+            wet_ath_wind_pending_ulgu_cooldown = 180
+          }
+          if = {
+            limit = {
+              NOT = {
+                has_global_flag = wet_vortex_ulgu_claimed
+              }
+            }
+            wet_ath_bind_free_ulgu = yes
+          }
+          else = {
+            clear_array = wet_ath_wind_pending_ulgu_donor
+            random_country = {
+              limit = {
+                exists = yes
+                has_capitulated = no
+                NOT = {
+                  has_war_with = B01
+                }
+                any_army_leader = {
+                  has_character_flag = wet_incarnate_ulgu
+                  NOT = {
+                    has_character_flag = wet_ruler_command_suspended
+                  }
+                }
+              }
+              B01 = {
+                set_variable = {
+                  wet_ath_wind_pending_ulgu_days = 30
+                }
+                add_to_array = {
+                  wet_ath_wind_pending_ulgu_donor = PREV
+                }
+              }
+              country_event = {
+                id = wet_athel_loren.31
+              }
+            }
+          }
+        }
+        else = {
+          add_political_power = 1000
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 1
+    }
+  }
+}

@@ -1,0 +1,807 @@
+wet_ath_grand_leader = {
+  exists = yes
+  is_faction_leader = yes
+  OR = {
+    has_country_flag = wet_faction_grand_alliance
+    has_faction_template = wet_named_faction_order_1
+  }
+}
+wet_ath_phoenix_leader = {
+  exists = yes
+  is_faction_leader = yes
+  has_faction_template = wet_ult_phoenix_concord
+}
+wet_ath_grand_member = {
+  is_in_faction = yes
+  faction_leader = {
+    wet_ath_grand_leader = yes
+  }
+}
+wet_ath_phoenix_member = {
+  is_in_faction = yes
+  faction_leader = {
+    wet_ath_phoenix_leader = yes
+  }
+}
+wet_ath_civil_active = {
+  any_country = {
+    has_country_flag = wet_ath_wildwood_rebels
+    has_war_with = B01
+  }
+}
+wet_ath_civil_victory = {
+  has_country_flag = wet_ath_civil_started
+  NOT = {
+    any_country = {
+      exists = yes
+      has_country_flag = wet_ath_wildwood_rebels
+    }
+  }
+  216 = {
+    is_owned_by = B01
+    is_fully_controlled_by = B01
+  }
+}
+wet_ath_all_realms_loyal = {
+  has_country_flag = wet_ath_loyal_7
+  has_country_flag = wet_ath_loyal_544
+  has_country_flag = wet_ath_loyal_887
+  has_country_flag = wet_ath_loyal_772
+  has_country_flag = wet_ath_loyal_216
+}
+wet_ath_has_secession_site = {
+  OR = {
+    AND = {
+      7 = {
+        is_owned_by = B01
+        is_fully_controlled_by = B01
+      }
+      NOT = {
+        has_country_flag = wet_ath_loyal_7
+      }
+    }
+    AND = {
+      544 = {
+        is_owned_by = B01
+        is_fully_controlled_by = B01
+      }
+      NOT = {
+        has_country_flag = wet_ath_loyal_544
+      }
+    }
+    AND = {
+      887 = {
+        is_owned_by = B01
+        is_fully_controlled_by = B01
+      }
+      NOT = {
+        has_country_flag = wet_ath_loyal_887
+      }
+    }
+    AND = {
+      772 = {
+        is_owned_by = B01
+        is_fully_controlled_by = B01
+      }
+      NOT = {
+        has_country_flag = wet_ath_loyal_772
+      }
+    }
+    AND = {
+      216 = {
+        is_owned_by = B01
+        is_fully_controlled_by = B01
+      }
+      NOT = {
+        has_country_flag = wet_ath_loyal_216
+      }
+    }
+  }
+}
+wet_ath_haven_eligible = {
+  tag = B01
+  exists = yes
+  is_subject = no
+  is_in_faction = no
+  has_capitulated = no
+  has_country_flag = wet_ath_haven_committed
+  NOT = {
+    has_global_flag = wet_ath_lileath_dead
+  }
+  NOT = {
+    wet_ath_civil_active = yes
+  }
+  752 = {
+    is_owned_by = B01
+    is_fully_controlled_by = B01
+  }
+}
+wet_ath_returned_hosts = {
+  NOT = {
+    any_country = {
+      OR = {
+        B01 = {
+          has_volunteers = PREV
+        }
+        received_expeditionary_forces = {
+          sender = B01
+          value
+          >
+          0
+        }
+        B01 = {
+          received_expeditionary_forces = {
+            sender = PREV
+            value
+            >
+            0
+          }
+        }
+      }
+    }
+  }
+}
+wet_ath_can_depart = {
+  tag = B01
+  exists = yes
+  is_subject = no
+  is_in_faction = no
+  has_capitulated = no
+  has_country_flag = wet_ath_haven_committed
+  NOT = {
+    has_global_flag = wet_ath_lileath_dead
+  }
+  NOT = {
+    wet_ath_civil_active = yes
+  }
+  752 = {
+    is_owned_by = B01
+    is_fully_controlled_by = B01
+  }
+  7 = {
+    is_owned_by = B01
+    is_fully_controlled_by = B01
+  }
+  216 = {
+    is_owned_by = B01
+    is_fully_controlled_by = B01
+  }
+  544 = {
+    is_owned_by = B01
+    is_fully_controlled_by = B01
+  }
+  752 = {
+    is_owned_by = B01
+    is_fully_controlled_by = B01
+  }
+  772 = {
+    is_owned_by = B01
+    is_fully_controlled_by = B01
+  }
+  887 = {
+    is_owned_by = B01
+    is_fully_controlled_by = B01
+  }
+  check_variable = {
+    wet_ath_haven_days
+    >
+    1824
+  }
+  has_country_flag = wet_ath_haven_ready
+  wet_ath_returned_hosts = yes
+  NOT = {
+    has_global_flag = wet_ath_escaped
+  }
+}
+wet_ath_forest_awake = {
+  tag = B01
+  exists = yes
+  has_capitulated = no
+  752 = {
+    is_owned_by = B01
+    is_fully_controlled_by = B01
+  }
+}
+wet_ath_bind_ready_aqshy = {
+  tag = B01
+  has_completed_focus = WET_ATH_W02
+  has_global_flag = wet_story_vortex_unbound
+  wet_ath_forest_awake = yes
+  NOT = {
+    has_global_flag = wet_ath_forest_aqshy
+  }
+}
+wet_ath_bind_ready_azyr = {
+  tag = B01
+  has_completed_focus = WET_ATH_W03
+  has_global_flag = wet_story_vortex_unbound
+  wet_ath_forest_awake = yes
+  NOT = {
+    has_global_flag = wet_ath_forest_azyr
+  }
+}
+wet_ath_bind_ready_chamon = {
+  tag = B01
+  has_completed_focus = WET_ATH_W04
+  has_global_flag = wet_story_vortex_unbound
+  wet_ath_forest_awake = yes
+  NOT = {
+    has_global_flag = wet_ath_forest_chamon
+  }
+}
+wet_ath_bind_ready_ghur = {
+  tag = B01
+  has_completed_focus = WET_ATH_W05
+  has_global_flag = wet_story_vortex_unbound
+  wet_ath_forest_awake = yes
+  NOT = {
+    has_global_flag = wet_ath_forest_ghur
+  }
+}
+wet_ath_bind_ready_ghyran = {
+  tag = B01
+  has_completed_focus = WET_ATH_W06
+  has_global_flag = wet_story_vortex_unbound
+  wet_ath_forest_awake = yes
+  NOT = {
+    has_global_flag = wet_ath_forest_ghyran
+  }
+}
+wet_ath_bind_ready_hysh = {
+  tag = B01
+  has_completed_focus = WET_ATH_W07
+  has_global_flag = wet_story_vortex_unbound
+  wet_ath_forest_awake = yes
+  NOT = {
+    has_global_flag = wet_ath_forest_hysh
+  }
+}
+wet_ath_bind_ready_shyish = {
+  tag = B01
+  has_completed_focus = WET_ATH_W08
+  has_global_flag = wet_story_vortex_unbound
+  wet_ath_forest_awake = yes
+  NOT = {
+    has_global_flag = wet_ath_forest_shyish
+  }
+}
+wet_ath_bind_ready_ulgu = {
+  tag = B01
+  has_completed_focus = WET_ATH_W09
+  has_global_flag = wet_story_vortex_unbound
+  wet_ath_forest_awake = yes
+  NOT = {
+    has_global_flag = wet_ath_forest_ulgu
+  }
+}
+wet_ath_programme_court_active = {
+  tag = B01
+  OR = {
+    check_variable = {
+      wet_ath_court_army_core_attack_factor
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_court_army_core_attack_factor
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_court_army_core_defence_factor
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_court_army_core_defence_factor
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_court_army_intel_factor
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_court_army_intel_factor
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_court_army_morale_factor
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_court_army_morale_factor
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_court_army_org_factor
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_court_army_org_factor
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_court_army_speed_factor
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_court_army_speed_factor
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_court_attrition
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_court_attrition
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_court_civilian_intel_factor
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_court_civilian_intel_factor
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_court_conscription
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_court_conscription
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_court_consumer_goods_factor
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_court_consumer_goods_factor
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_court_experience_gain_army_factor
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_court_experience_gain_army_factor
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_court_line_change_production_efficiency_factor
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_court_line_change_production_efficiency_factor
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_court_max_dig_in
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_court_max_dig_in
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_court_modifier_army_sub_unit_infantry_suppression_factor
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_court_modifier_army_sub_unit_infantry_suppression_factor
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_court_monthly_population
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_court_monthly_population
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_court_political_power_gain
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_court_political_power_gain
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_court_production_factory_efficiency_gain_factor
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_court_production_factory_efficiency_gain_factor
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_court_production_speed_buildings_factor
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_court_production_speed_buildings_factor
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_court_research_speed_factor
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_court_research_speed_factor
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_court_send_volunteer_factor
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_court_send_volunteer_factor
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_court_send_volunteer_size
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_court_send_volunteer_size
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_court_send_volunteers_tension
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_court_send_volunteers_tension
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_court_supply_consumption_factor
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_court_supply_consumption_factor
+      <
+      0
+    }
+  }
+}
+wet_ath_programme_military_active = {
+  tag = B01
+  OR = {
+    check_variable = {
+      wet_ath_military_army_core_defence_factor
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_military_army_core_defence_factor
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_military_army_morale_factor
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_military_army_morale_factor
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_military_army_org_factor
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_military_army_org_factor
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_military_army_speed_factor
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_military_army_speed_factor
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_military_land_reinforce_rate
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_military_land_reinforce_rate
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_military_max_dig_in
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_military_max_dig_in
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_military_modifier_army_sub_unit_cavalry_attack_factor
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_military_modifier_army_sub_unit_cavalry_attack_factor
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_military_modifier_army_sub_unit_infantry_attack_factor
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_military_modifier_army_sub_unit_infantry_attack_factor
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_military_recon_factor
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_military_recon_factor
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_military_supply_consumption_factor
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_military_supply_consumption_factor
+      <
+      0
+    }
+  }
+}
+wet_ath_programme_economy_active = {
+  tag = B01
+  OR = {
+    check_variable = {
+      wet_ath_economy_attrition
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_economy_attrition
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_economy_consumer_goods_factor
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_economy_consumer_goods_factor
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_economy_industrial_capacity_factory
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_economy_industrial_capacity_factory
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_economy_line_change_production_efficiency_factor
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_economy_line_change_production_efficiency_factor
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_economy_monthly_population
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_economy_monthly_population
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_economy_political_power_gain
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_economy_political_power_gain
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_economy_production_speed_buildings_factor
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_economy_production_speed_buildings_factor
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_economy_research_speed_factor
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_economy_research_speed_factor
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_economy_supply_consumption_factor
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_economy_supply_consumption_factor
+      <
+      0
+    }
+  }
+}
+wet_ath_programme_science_active = {
+  tag = B01
+  OR = {
+    check_variable = {
+      wet_ath_science_army_attack_factor
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_science_army_attack_factor
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_science_army_core_defence_factor
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_science_army_core_defence_factor
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_science_army_defence_factor
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_science_army_defence_factor
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_science_army_morale_factor
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_science_army_morale_factor
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_science_army_org_factor
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_science_army_org_factor
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_science_industrial_capacity_factory
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_science_industrial_capacity_factory
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_science_political_power_gain
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_science_political_power_gain
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_science_research_speed_factor
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_science_research_speed_factor
+      <
+      0
+    }
+    check_variable = {
+      wet_ath_science_supply_consumption_factor
+      >
+      0
+    }
+    check_variable = {
+      wet_ath_science_supply_consumption_factor
+      <
+      0
+    }
+  }
+  wet_ath_forest_awake = yes
+}

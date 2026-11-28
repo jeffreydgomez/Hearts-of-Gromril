@@ -7839,6 +7839,7 @@ wet_brt_start_crisis = {
     }
     set_country_flag = wet_brt_crisis_started
     set_global_flag = wet_story_bretonnian_civil_war
+    wet_review_announce_bretonnian_war = yes
     set_variable = {
       wet_brt_disorder_days = 180
     }
@@ -14091,14 +14092,17 @@ wet_brt_award_C12 = {
         }
       }
     }
-# WET ruler command: appointment
-hidden_effect = { WET_BRT_GreenKnight = { wet_ruler_enable_field_marshal = yes } }
-
+    hidden_effect = {
+      WET_BRT_GreenKnight = {
+        wet_ruler_enable_field_marshal = yes
+      }
+    }
     set_character_name = {
       character = WET_BRT_GreenKnight
       name = WET_BRT_Gilles
     }
     set_global_flag = wet_story_gilles_restored
+    wet_review_announce_gilles = yes
     set_country_flag = wet_brt_gilles_crowned
     if = {
       limit = {
@@ -14107,14 +14111,29 @@ hidden_effect = { WET_BRT_GreenKnight = { wet_ruler_enable_field_marshal = yes }
           is_unit_leader = no
         }
       }
-      WET_A15_leader = { if = { limit = { NOT = { is_army_leader = yes } NOT = { has_character_flag = wet_ruler_command_suspended } } add_field_marshal_role = { skill = 4
-        attack_skill = 4
-        defense_skill = 4
-        planning_skill = 3
-        logistics_skill = 3
-        traits = {
+      WET_A15_leader = {
+        if = {
+          limit = {
+            NOT = {
+              is_army_leader = yes
+            }
+            NOT = {
+              has_character_flag = wet_ruler_command_suspended
+            }
+          }
+          add_field_marshal_role = {
+            skill = 4
+            attack_skill = 4
+            defense_skill = 4
+            planning_skill = 3
+            logistics_skill = 3
+            traits = {
 
-        } } } wet_ruler_enable_field_marshal = yes  }
+            }
+          }
+        }
+        wet_ruler_enable_field_marshal = yes
+      }
       set_portraits = {
         character = WET_A15_leader
         army = {

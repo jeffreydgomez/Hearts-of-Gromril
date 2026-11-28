@@ -1,0 +1,1845 @@
+add_namespace = wet_athel_loren
+country_event = {
+  id = wet_athel_loren.1
+  title = wet_athel_loren.1.t
+  desc = wet_athel_loren.1.d
+  picture = GFX_report_event_generic_sign_treaty2
+  is_triggered_only = yes
+  timeout_days = 35
+  option = {
+    name = wet_athel_loren.1.0
+    ai_chance = {
+      factor = 1
+    }
+  }
+}
+country_event = {
+  id = wet_athel_loren.2
+  title = wet_athel_loren.2.t
+  desc = wet_athel_loren.2.d
+  picture = GFX_report_event_generic_sign_treaty2
+  is_triggered_only = yes
+  timeout_days = 35
+  option = {
+    name = wet_athel_loren.2.0
+    ai_chance = {
+      factor = 1
+    }
+  }
+}
+country_event = {
+  id = wet_athel_loren.3
+  title = wet_athel_loren.3.t
+  desc = wet_athel_loren.3.d
+  picture = GFX_report_event_generic_sign_treaty2
+  is_triggered_only = yes
+  timeout_days = 35
+  option = {
+    name = wet_athel_loren.3.0
+    ai_chance = {
+      factor = 1
+    }
+  }
+}
+country_event = {
+  id = wet_athel_loren.4
+  title = wet_athel_loren.4.t
+  desc = wet_athel_loren.4.d
+  picture = GFX_report_event_generic_sign_treaty2
+  is_triggered_only = yes
+  timeout_days = 35
+  option = {
+    name = wet_athel_loren.4.0
+    ai_chance = {
+      factor = 100
+    }
+    trigger = {
+      B01 = {
+        has_country_flag = wet_ath_offer_merger
+        check_variable = {
+          wet_ath_offer_merger_days
+          >
+          0
+        }
+        is_in_array = {
+          wet_ath_offer_merger_target = PREV
+        }
+      }
+      exists = yes
+      has_character = WET_H08_leader
+      NOT = {
+        has_country_leader = {
+          character = WET_H08_leader
+          ruling_only = yes
+        }
+      }
+      NOT = {
+        has_war_with = B01
+      }
+      WET_H08_leader = {
+        NOT = {
+          has_character_flag = wet_ruler_command_suspended
+        }
+      }
+      B01 = {
+        exists = yes
+        NOT = {
+          has_country_flag = wet_ath_succession_settled
+        }
+      }
+    }
+    effect_tooltip = {
+      custom_effect_tooltip = wet_ath_merger_tt
+    }
+    hidden_effect = {
+      if = {
+        limit = {
+          B01 = {
+            has_country_flag = wet_ath_offer_merger
+            check_variable = {
+              wet_ath_offer_merger_days
+              >
+              0
+            }
+            is_in_array = {
+              wet_ath_offer_merger_target = PREV
+            }
+          }
+          exists = yes
+          has_character = WET_H08_leader
+          NOT = {
+            has_country_leader = {
+              character = WET_H08_leader
+              ruling_only = yes
+            }
+          }
+          NOT = {
+            has_war_with = B01
+          }
+          WET_H08_leader = {
+            NOT = {
+              has_character_flag = wet_ruler_command_suspended
+            }
+          }
+          B01 = {
+            exists = yes
+            NOT = {
+              has_country_flag = wet_ath_succession_settled
+            }
+          }
+        }
+        WET_H08_leader = {
+          set_nationality = B01
+        }
+        B01 = {
+          wet_ath_release_ariel_wind = yes
+          WET_B01_leader = {
+            set_character_flag = wet_ruler_command_suspended
+            remove_unit_leader_role = yes
+          }
+          retire_character = WET_B01_leader
+          if = {
+            limit = {
+              has_government = neutrality
+              has_character = WET_H08_leader
+            }
+            add_country_leader_role = {
+              character = WET_H08_leader
+              promote_leader = yes
+              country_leader = {
+                ideology = wet_unaligned_asrai_cadai
+                expire = "2902.1.31.1"
+                traits = {
+                  
+                 wet_ruler_h08_leader }
+              }
+            }
+# WET ruler command: appointment
+hidden_effect = { WET_H08_leader = { wet_ruler_enable_field_marshal = yes } }
+
+          }
+          if = {
+            limit = {
+              has_government = democratic
+              has_character = WET_H08_leader
+            }
+            add_country_leader_role = {
+              character = WET_H08_leader
+              promote_leader = yes
+              country_leader = {
+                ideology = wet_order_cadai
+                expire = "2902.1.31.1"
+                traits = {
+                  
+                 wet_ruler_h08_leader }
+              }
+            }
+# WET ruler command: appointment
+hidden_effect = { WET_H08_leader = { wet_ruler_enable_field_marshal = yes } }
+
+          }
+          if = {
+            limit = {
+              has_government = fascism
+              has_character = WET_H08_leader
+            }
+            add_country_leader_role = {
+              character = WET_H08_leader
+              promote_leader = yes
+              country_leader = {
+                ideology = wet_chaos_generic
+                expire = "2902.1.31.1"
+                traits = {
+                  
+                 wet_ruler_h08_leader }
+              }
+            }
+# WET ruler command: appointment
+hidden_effect = { WET_H08_leader = { wet_ruler_enable_field_marshal = yes } }
+
+          }
+          if = {
+            limit = {
+              has_government = communism
+              has_character = WET_H08_leader
+            }
+            add_country_leader_role = {
+              character = WET_H08_leader
+              promote_leader = yes
+              country_leader = {
+                ideology = wet_undead_generic
+                expire = "2902.1.31.1"
+                traits = {
+                  
+                 wet_ruler_h08_leader }
+              }
+            }
+# WET ruler command: appointment
+hidden_effect = { WET_H08_leader = { wet_ruler_enable_field_marshal = yes } }
+
+          }
+          if = {
+            limit = {
+              has_government = waaagh
+              has_character = WET_H08_leader
+            }
+            add_country_leader_role = {
+              character = WET_H08_leader
+              promote_leader = yes
+              country_leader = {
+                ideology = wet_waaagh_generic
+                expire = "2902.1.31.1"
+                traits = {
+                  
+                 wet_ruler_h08_leader }
+              }
+            }
+# WET ruler command: appointment
+hidden_effect = { WET_H08_leader = { wet_ruler_enable_field_marshal = yes } }
+
+          }
+          if = {
+            limit = {
+              has_government = horned_rat
+              has_character = WET_H08_leader
+            }
+            add_country_leader_role = {
+              character = WET_H08_leader
+              promote_leader = yes
+              country_leader = {
+                ideology = wet_horned_rat_generic
+                expire = "2902.1.31.1"
+                traits = {
+                  
+                 wet_ruler_h08_leader }
+              }
+            }
+# WET ruler command: appointment
+hidden_effect = { WET_H08_leader = { wet_ruler_enable_field_marshal = yes } }
+
+          }
+          remove_ideas = wet_ath_withering
+          set_country_flag = wet_ath_succession_settled
+          set_country_flag = wet_ath_merger_accepted
+          add_stability = 0.05
+          wet_vortex_restore_incarnate_traits = yes
+        }
+        if = {
+          limit = {
+            B01 = {
+              has_character = WET_H08_leader
+              has_country_flag = wet_ath_merger_accepted
+            }
+          }
+          B01 = {
+            clr_country_flag = wet_ath_offer_merger
+            set_variable = {
+              wet_ath_offer_merger_days = 0
+            }
+            clear_array = wet_ath_offer_merger_target
+            country_event = {
+              id = wet_athel_loren.2
+            }
+          }
+        }
+        else = {
+          B01 = {
+            wet_ath_offer_merger_fail = yes
+          }
+        }
+      }
+      else = {
+        B01 = {
+          wet_ath_offer_merger_fail = yes
+        }
+      }
+    }
+  }
+  option = {
+    name = wet_athel_loren.4.1
+    ai_chance = {
+      factor = 0
+    }
+    hidden_effect = {
+      B01 = {
+        wet_ath_offer_merger_fail = yes
+      }
+    }
+  }
+}
+country_event = {
+  id = wet_athel_loren.5
+  title = wet_athel_loren.5.t
+  desc = wet_athel_loren.5.d
+  picture = GFX_report_event_generic_sign_treaty2
+  is_triggered_only = yes
+  timeout_days = 35
+  option = {
+    name = wet_athel_loren.5.0
+    ai_chance = {
+      factor = 1
+    }
+  }
+}
+country_event = {
+  id = wet_athel_loren.6
+  title = wet_athel_loren.6.t
+  desc = wet_athel_loren.6.d
+  picture = GFX_report_event_generic_sign_treaty2
+  is_triggered_only = yes
+  timeout_days = 35
+  option = {
+    name = wet_athel_loren.6.0
+    ai_chance = {
+      factor = 1
+    }
+  }
+}
+country_event = {
+  id = wet_athel_loren.7
+  title = wet_athel_loren.7.t
+  desc = wet_athel_loren.7.d
+  picture = GFX_report_event_generic_sign_treaty2
+  is_triggered_only = yes
+  timeout_days = 35
+  option = {
+    name = wet_athel_loren.7.0
+    ai_chance = {
+      factor = 100
+    }
+    trigger = {
+      B01 = {
+        has_country_flag = wet_ath_offer_grand
+        check_variable = {
+          wet_ath_offer_grand_days
+          >
+          0
+        }
+        is_in_array = {
+          wet_ath_offer_grand_target = PREV
+        }
+      }
+      wet_ath_grand_leader = yes
+      is_subject = no
+      has_government = democratic
+      NOT = {
+        has_war_with = B01
+      }
+      B01 = {
+        exists = yes
+        is_subject = no
+        is_in_faction = no
+        has_government = democratic
+        wet_can_join_faction = yes
+        NOT = {
+          any_enemy_country = {
+            is_in_faction_with = PREV.PREV
+          }
+        }
+      }
+    }
+    effect_tooltip = {
+      custom_effect_tooltip = wet_ath_grand_tt
+    }
+    hidden_effect = {
+      if = {
+        limit = {
+          B01 = {
+            has_country_flag = wet_ath_offer_grand
+            check_variable = {
+              wet_ath_offer_grand_days
+              >
+              0
+            }
+            is_in_array = {
+              wet_ath_offer_grand_target = PREV
+            }
+          }
+          wet_ath_grand_leader = yes
+          is_subject = no
+          has_government = democratic
+          NOT = {
+            has_war_with = B01
+          }
+          B01 = {
+            exists = yes
+            is_subject = no
+            is_in_faction = no
+            has_government = democratic
+            wet_can_join_faction = yes
+            NOT = {
+              any_enemy_country = {
+                is_in_faction_with = PREV.PREV
+              }
+            }
+          }
+        }
+        add_to_faction = B01
+        if = {
+          limit = {
+            is_in_faction_with = B01
+          }
+          B01 = {
+            clr_country_flag = wet_ath_offer_grand
+            set_variable = {
+              wet_ath_offer_grand_days = 0
+            }
+            clear_array = wet_ath_offer_grand_target
+            set_country_flag = wet_ath_sovereign_compact
+            if = {
+              limit = {
+                NOT = {
+                  has_country_flag = wet_ath_alliance_unrest
+                }
+              }
+              set_country_flag = wet_ath_alliance_unrest
+              add_to_variable = {
+                wet_ath_unrest = 10
+              }
+            }
+            country_event = {
+              id = wet_athel_loren.5
+            }
+          }
+        }
+        else = {
+          B01 = {
+            wet_ath_offer_grand_fail = yes
+          }
+        }
+      }
+      else = {
+        B01 = {
+          wet_ath_offer_grand_fail = yes
+        }
+      }
+    }
+  }
+  option = {
+    name = wet_athel_loren.7.1
+    ai_chance = {
+      factor = 0
+    }
+    hidden_effect = {
+      B01 = {
+        wet_ath_offer_grand_fail = yes
+      }
+    }
+  }
+}
+country_event = {
+  id = wet_athel_loren.8
+  title = wet_athel_loren.8.t
+  desc = wet_athel_loren.8.d
+  picture = GFX_report_event_generic_sign_treaty2
+  is_triggered_only = yes
+  timeout_days = 35
+  option = {
+    name = wet_athel_loren.8.0
+    ai_chance = {
+      factor = 1
+    }
+  }
+}
+country_event = {
+  id = wet_athel_loren.9
+  title = wet_athel_loren.9.t
+  desc = wet_athel_loren.9.d
+  picture = GFX_report_event_generic_sign_treaty2
+  is_triggered_only = yes
+  timeout_days = 35
+  option = {
+    name = wet_athel_loren.9.0
+    ai_chance = {
+      factor = 1
+    }
+  }
+}
+country_event = {
+  id = wet_athel_loren.10
+  title = wet_athel_loren.10.t
+  desc = wet_athel_loren.10.d
+  picture = GFX_report_event_generic_sign_treaty2
+  is_triggered_only = yes
+  timeout_days = 35
+  option = {
+    name = wet_athel_loren.10.0
+    ai_chance = {
+      factor = 100
+    }
+    trigger = {
+      B01 = {
+        has_country_flag = wet_ath_offer_phoenix
+        check_variable = {
+          wet_ath_offer_phoenix_days
+          >
+          0
+        }
+        is_in_array = {
+          wet_ath_offer_phoenix_target = PREV
+        }
+      }
+      wet_ath_phoenix_leader = yes
+      is_subject = no
+      has_government = democratic
+      NOT = {
+        has_war_with = B01
+      }
+      B01 = {
+        exists = yes
+        is_subject = no
+        is_in_faction = no
+        has_government = democratic
+        wet_can_join_faction = yes
+        NOT = {
+          any_enemy_country = {
+            is_in_faction_with = PREV.PREV
+          }
+        }
+      }
+    }
+    effect_tooltip = {
+      custom_effect_tooltip = wet_ath_phoenix_tt
+    }
+    hidden_effect = {
+      if = {
+        limit = {
+          B01 = {
+            has_country_flag = wet_ath_offer_phoenix
+            check_variable = {
+              wet_ath_offer_phoenix_days
+              >
+              0
+            }
+            is_in_array = {
+              wet_ath_offer_phoenix_target = PREV
+            }
+          }
+          wet_ath_phoenix_leader = yes
+          is_subject = no
+          has_government = democratic
+          NOT = {
+            has_war_with = B01
+          }
+          B01 = {
+            exists = yes
+            is_subject = no
+            is_in_faction = no
+            has_government = democratic
+            wet_can_join_faction = yes
+            NOT = {
+              any_enemy_country = {
+                is_in_faction_with = PREV.PREV
+              }
+            }
+          }
+        }
+        add_to_faction = B01
+        if = {
+          limit = {
+            is_in_faction_with = B01
+          }
+          B01 = {
+            clr_country_flag = wet_ath_offer_phoenix
+            set_variable = {
+              wet_ath_offer_phoenix_days = 0
+            }
+            clear_array = wet_ath_offer_phoenix_target
+            set_country_flag = wet_ath_sovereign_compact
+            if = {
+              limit = {
+                NOT = {
+                  has_country_flag = wet_ath_alliance_unrest
+                }
+              }
+              set_country_flag = wet_ath_alliance_unrest
+              add_to_variable = {
+                wet_ath_unrest = 10
+              }
+            }
+            country_event = {
+              id = wet_athel_loren.8
+            }
+          }
+        }
+        else = {
+          B01 = {
+            wet_ath_offer_phoenix_fail = yes
+          }
+        }
+      }
+      else = {
+        B01 = {
+          wet_ath_offer_phoenix_fail = yes
+        }
+      }
+    }
+  }
+  option = {
+    name = wet_athel_loren.10.1
+    ai_chance = {
+      factor = 0
+    }
+    hidden_effect = {
+      B01 = {
+        wet_ath_offer_phoenix_fail = yes
+      }
+    }
+  }
+}
+country_event = {
+  id = wet_athel_loren.11
+  title = wet_athel_loren.11.t
+  desc = wet_athel_loren.11.d
+  picture = GFX_report_event_generic_sign_treaty2
+  is_triggered_only = yes
+  timeout_days = 35
+  option = {
+    name = wet_athel_loren.11.0
+    ai_chance = {
+      factor = 1
+    }
+  }
+}
+country_event = {
+  id = wet_athel_loren.12
+  title = wet_athel_loren.12.t
+  desc = wet_athel_loren.12.d
+  picture = GFX_report_event_generic_sign_treaty2
+  is_triggered_only = yes
+  timeout_days = 35
+  option = {
+    name = wet_athel_loren.12.0
+    ai_chance = {
+      factor = 1
+    }
+  }
+}
+country_event = {
+  id = wet_athel_loren.13
+  title = wet_athel_loren.13.t
+  desc = wet_athel_loren.13.d
+  picture = GFX_report_event_generic_sign_treaty2
+  is_triggered_only = yes
+  timeout_days = 35
+  option = {
+    name = wet_athel_loren.13.0
+    ai_chance = {
+      factor = 1
+    }
+  }
+}
+country_event = {
+  id = wet_athel_loren.14
+  title = wet_athel_loren.14.t
+  desc = wet_athel_loren.14.d
+  picture = GFX_report_event_generic_sign_treaty2
+  is_triggered_only = yes
+  timeout_days = 35
+  option = {
+    name = wet_athel_loren.14.0
+    ai_chance = {
+      factor = 1
+    }
+  }
+}
+country_event = {
+  id = wet_athel_loren.15
+  title = wet_athel_loren.15.t
+  desc = wet_athel_loren.15.d
+  picture = GFX_report_event_generic_sign_treaty2
+  is_triggered_only = yes
+  timeout_days = 35
+  option = {
+    name = wet_athel_loren.15.0
+    ai_chance = {
+      factor = 100
+    }
+    hidden_effect = {
+      clr_country_flag = wet_ath_departure_event
+    }
+  }
+  option = {
+    name = wet_athel_loren.15.1
+    ai_chance = {
+      factor = 0
+    }
+    trigger = {
+      wet_ath_can_depart = yes
+    }
+    effect_tooltip = {
+      custom_effect_tooltip = wet_ath_depart_tt
+    }
+    hidden_effect = {
+      wet_ath_depart = yes
+    }
+  }
+}
+country_event = {
+  id = wet_athel_loren.16
+  title = wet_athel_loren.16.t
+  desc = wet_athel_loren.16.d
+  picture = GFX_report_event_generic_sign_treaty2
+  is_triggered_only = yes
+  timeout_days = 35
+  option = {
+    name = wet_athel_loren.16.0
+    ai_chance = {
+      factor = 1
+    }
+  }
+}
+country_event = {
+  id = wet_athel_loren.17
+  title = wet_athel_loren.17.t
+  desc = wet_athel_loren.17.d
+  picture = GFX_report_event_generic_sign_treaty2
+  is_triggered_only = yes
+  timeout_days = 35
+  option = {
+    name = wet_athel_loren.17.0
+    ai_chance = {
+      factor = 20
+    }
+    trigger = {
+      B01 = {
+        has_country_flag = wet_ath_wind_pending_aqshy
+        check_variable = {
+          wet_ath_wind_pending_aqshy_days
+          >
+          0
+        }
+        is_in_array = {
+          wet_ath_wind_pending_aqshy_donor = PREV
+        }
+        tag = B01
+        has_completed_focus = WET_ATH_W02
+        has_global_flag = wet_story_vortex_unbound
+        wet_ath_forest_awake = yes
+        NOT = {
+          has_global_flag = wet_ath_forest_aqshy
+        }
+      }
+      exists = yes
+      has_capitulated = no
+      NOT = {
+        has_war_with = B01
+      }
+      any_army_leader = {
+        has_character_flag = wet_incarnate_aqshy
+        NOT = {
+          has_character_flag = wet_ruler_command_suspended
+        }
+      }
+      has_global_flag = wet_vortex_aqshy_claimed
+    }
+    effect_tooltip = {
+      custom_effect_tooltip = wet_ath_aqshy_transfer_tt
+    }
+    hidden_effect = {
+      if = {
+        limit = {
+          B01 = {
+            has_country_flag = wet_ath_wind_pending_aqshy
+            check_variable = {
+              wet_ath_wind_pending_aqshy_days
+              >
+              0
+            }
+            is_in_array = {
+              wet_ath_wind_pending_aqshy_donor = PREV
+            }
+            tag = B01
+            has_completed_focus = WET_ATH_W02
+            has_global_flag = wet_story_vortex_unbound
+            wet_ath_forest_awake = yes
+            NOT = {
+              has_global_flag = wet_ath_forest_aqshy
+            }
+          }
+          exists = yes
+          has_capitulated = no
+          NOT = {
+            has_war_with = B01
+          }
+          any_army_leader = {
+            has_character_flag = wet_incarnate_aqshy
+            NOT = {
+              has_character_flag = wet_ruler_command_suspended
+            }
+          }
+          has_global_flag = wet_vortex_aqshy_claimed
+        }
+        every_character = {
+          limit = {
+            has_character_flag = wet_incarnate_aqshy
+          }
+          remove_unit_leader_trait = wet_incarnate_aqshy
+          clr_character_flag = wet_incarnate_aqshy
+          clr_character_flag = wet_vortex_incarnate
+        }
+        B01 = {
+          set_global_flag = wet_vortex_aqshy_claimed
+          set_global_flag = wet_ath_forest_aqshy
+          save_global_event_target_as = wet_incarnate_aqshy_country
+          clear_global_event_target = wet_incarnate_aqshy_character
+          clr_country_flag = wet_ath_wind_pending_aqshy
+          set_variable = {
+            wet_ath_wind_pending_aqshy_days = 0
+          }
+          clear_array = wet_ath_wind_pending_aqshy_donor
+          wet_ath_count_winds = yes
+          wet_ath_apply_programmes = yes
+          every_country = {
+            country_event = {
+              id = wet_athel_loren.16
+            }
+          }
+        }
+      }
+      else = {
+        B01 = {
+          wet_ath_refund_aqshy = yes
+        }
+      }
+    }
+  }
+  option = {
+    name = wet_athel_loren.17.1
+    ai_chance = {
+      factor = 80
+    }
+    hidden_effect = {
+      B01 = {
+        wet_ath_refund_aqshy = yes
+      }
+    }
+  }
+}
+country_event = {
+  id = wet_athel_loren.18
+  title = wet_athel_loren.18.t
+  desc = wet_athel_loren.18.d
+  picture = GFX_report_event_generic_sign_treaty2
+  is_triggered_only = yes
+  timeout_days = 35
+  option = {
+    name = wet_athel_loren.18.0
+    ai_chance = {
+      factor = 1
+    }
+  }
+}
+country_event = {
+  id = wet_athel_loren.19
+  title = wet_athel_loren.19.t
+  desc = wet_athel_loren.19.d
+  picture = GFX_report_event_generic_sign_treaty2
+  is_triggered_only = yes
+  timeout_days = 35
+  option = {
+    name = wet_athel_loren.19.0
+    ai_chance = {
+      factor = 20
+    }
+    trigger = {
+      B01 = {
+        has_country_flag = wet_ath_wind_pending_azyr
+        check_variable = {
+          wet_ath_wind_pending_azyr_days
+          >
+          0
+        }
+        is_in_array = {
+          wet_ath_wind_pending_azyr_donor = PREV
+        }
+        tag = B01
+        has_completed_focus = WET_ATH_W03
+        has_global_flag = wet_story_vortex_unbound
+        wet_ath_forest_awake = yes
+        NOT = {
+          has_global_flag = wet_ath_forest_azyr
+        }
+      }
+      exists = yes
+      has_capitulated = no
+      NOT = {
+        has_war_with = B01
+      }
+      any_army_leader = {
+        has_character_flag = wet_incarnate_azyr
+        NOT = {
+          has_character_flag = wet_ruler_command_suspended
+        }
+      }
+      has_global_flag = wet_vortex_azyr_claimed
+    }
+    effect_tooltip = {
+      custom_effect_tooltip = wet_ath_azyr_transfer_tt
+    }
+    hidden_effect = {
+      if = {
+        limit = {
+          B01 = {
+            has_country_flag = wet_ath_wind_pending_azyr
+            check_variable = {
+              wet_ath_wind_pending_azyr_days
+              >
+              0
+            }
+            is_in_array = {
+              wet_ath_wind_pending_azyr_donor = PREV
+            }
+            tag = B01
+            has_completed_focus = WET_ATH_W03
+            has_global_flag = wet_story_vortex_unbound
+            wet_ath_forest_awake = yes
+            NOT = {
+              has_global_flag = wet_ath_forest_azyr
+            }
+          }
+          exists = yes
+          has_capitulated = no
+          NOT = {
+            has_war_with = B01
+          }
+          any_army_leader = {
+            has_character_flag = wet_incarnate_azyr
+            NOT = {
+              has_character_flag = wet_ruler_command_suspended
+            }
+          }
+          has_global_flag = wet_vortex_azyr_claimed
+        }
+        every_character = {
+          limit = {
+            has_character_flag = wet_incarnate_azyr
+          }
+          remove_unit_leader_trait = wet_incarnate_azyr
+          clr_character_flag = wet_incarnate_azyr
+          clr_character_flag = wet_vortex_incarnate
+        }
+        B01 = {
+          set_global_flag = wet_vortex_azyr_claimed
+          set_global_flag = wet_ath_forest_azyr
+          save_global_event_target_as = wet_incarnate_azyr_country
+          clear_global_event_target = wet_incarnate_azyr_character
+          clr_country_flag = wet_ath_wind_pending_azyr
+          set_variable = {
+            wet_ath_wind_pending_azyr_days = 0
+          }
+          clear_array = wet_ath_wind_pending_azyr_donor
+          wet_ath_count_winds = yes
+          wet_ath_apply_programmes = yes
+          every_country = {
+            country_event = {
+              id = wet_athel_loren.18
+            }
+          }
+        }
+      }
+      else = {
+        B01 = {
+          wet_ath_refund_azyr = yes
+        }
+      }
+    }
+  }
+  option = {
+    name = wet_athel_loren.19.1
+    ai_chance = {
+      factor = 80
+    }
+    hidden_effect = {
+      B01 = {
+        wet_ath_refund_azyr = yes
+      }
+    }
+  }
+}
+country_event = {
+  id = wet_athel_loren.20
+  title = wet_athel_loren.20.t
+  desc = wet_athel_loren.20.d
+  picture = GFX_report_event_generic_sign_treaty2
+  is_triggered_only = yes
+  timeout_days = 35
+  option = {
+    name = wet_athel_loren.20.0
+    ai_chance = {
+      factor = 1
+    }
+  }
+}
+country_event = {
+  id = wet_athel_loren.21
+  title = wet_athel_loren.21.t
+  desc = wet_athel_loren.21.d
+  picture = GFX_report_event_generic_sign_treaty2
+  is_triggered_only = yes
+  timeout_days = 35
+  option = {
+    name = wet_athel_loren.21.0
+    ai_chance = {
+      factor = 20
+    }
+    trigger = {
+      B01 = {
+        has_country_flag = wet_ath_wind_pending_chamon
+        check_variable = {
+          wet_ath_wind_pending_chamon_days
+          >
+          0
+        }
+        is_in_array = {
+          wet_ath_wind_pending_chamon_donor = PREV
+        }
+        tag = B01
+        has_completed_focus = WET_ATH_W04
+        has_global_flag = wet_story_vortex_unbound
+        wet_ath_forest_awake = yes
+        NOT = {
+          has_global_flag = wet_ath_forest_chamon
+        }
+      }
+      exists = yes
+      has_capitulated = no
+      NOT = {
+        has_war_with = B01
+      }
+      any_army_leader = {
+        has_character_flag = wet_incarnate_chamon
+        NOT = {
+          has_character_flag = wet_ruler_command_suspended
+        }
+      }
+      has_global_flag = wet_vortex_chamon_claimed
+    }
+    effect_tooltip = {
+      custom_effect_tooltip = wet_ath_chamon_transfer_tt
+    }
+    hidden_effect = {
+      if = {
+        limit = {
+          B01 = {
+            has_country_flag = wet_ath_wind_pending_chamon
+            check_variable = {
+              wet_ath_wind_pending_chamon_days
+              >
+              0
+            }
+            is_in_array = {
+              wet_ath_wind_pending_chamon_donor = PREV
+            }
+            tag = B01
+            has_completed_focus = WET_ATH_W04
+            has_global_flag = wet_story_vortex_unbound
+            wet_ath_forest_awake = yes
+            NOT = {
+              has_global_flag = wet_ath_forest_chamon
+            }
+          }
+          exists = yes
+          has_capitulated = no
+          NOT = {
+            has_war_with = B01
+          }
+          any_army_leader = {
+            has_character_flag = wet_incarnate_chamon
+            NOT = {
+              has_character_flag = wet_ruler_command_suspended
+            }
+          }
+          has_global_flag = wet_vortex_chamon_claimed
+        }
+        every_character = {
+          limit = {
+            has_character_flag = wet_incarnate_chamon
+          }
+          remove_unit_leader_trait = wet_incarnate_chamon
+          clr_character_flag = wet_incarnate_chamon
+          clr_character_flag = wet_vortex_incarnate
+        }
+        B01 = {
+          set_global_flag = wet_vortex_chamon_claimed
+          set_global_flag = wet_ath_forest_chamon
+          save_global_event_target_as = wet_incarnate_chamon_country
+          clear_global_event_target = wet_incarnate_chamon_character
+          clr_country_flag = wet_ath_wind_pending_chamon
+          set_variable = {
+            wet_ath_wind_pending_chamon_days = 0
+          }
+          clear_array = wet_ath_wind_pending_chamon_donor
+          wet_ath_count_winds = yes
+          wet_ath_apply_programmes = yes
+          every_country = {
+            country_event = {
+              id = wet_athel_loren.20
+            }
+          }
+        }
+      }
+      else = {
+        B01 = {
+          wet_ath_refund_chamon = yes
+        }
+      }
+    }
+  }
+  option = {
+    name = wet_athel_loren.21.1
+    ai_chance = {
+      factor = 80
+    }
+    hidden_effect = {
+      B01 = {
+        wet_ath_refund_chamon = yes
+      }
+    }
+  }
+}
+country_event = {
+  id = wet_athel_loren.22
+  title = wet_athel_loren.22.t
+  desc = wet_athel_loren.22.d
+  picture = GFX_report_event_generic_sign_treaty2
+  is_triggered_only = yes
+  timeout_days = 35
+  option = {
+    name = wet_athel_loren.22.0
+    ai_chance = {
+      factor = 1
+    }
+  }
+}
+country_event = {
+  id = wet_athel_loren.23
+  title = wet_athel_loren.23.t
+  desc = wet_athel_loren.23.d
+  picture = GFX_report_event_generic_sign_treaty2
+  is_triggered_only = yes
+  timeout_days = 35
+  option = {
+    name = wet_athel_loren.23.0
+    ai_chance = {
+      factor = 20
+    }
+    trigger = {
+      B01 = {
+        has_country_flag = wet_ath_wind_pending_ghur
+        check_variable = {
+          wet_ath_wind_pending_ghur_days
+          >
+          0
+        }
+        is_in_array = {
+          wet_ath_wind_pending_ghur_donor = PREV
+        }
+        tag = B01
+        has_completed_focus = WET_ATH_W05
+        has_global_flag = wet_story_vortex_unbound
+        wet_ath_forest_awake = yes
+        NOT = {
+          has_global_flag = wet_ath_forest_ghur
+        }
+      }
+      exists = yes
+      has_capitulated = no
+      NOT = {
+        has_war_with = B01
+      }
+      any_army_leader = {
+        has_character_flag = wet_incarnate_ghur
+        NOT = {
+          has_character_flag = wet_ruler_command_suspended
+        }
+      }
+      has_global_flag = wet_vortex_ghur_claimed
+    }
+    effect_tooltip = {
+      custom_effect_tooltip = wet_ath_ghur_transfer_tt
+    }
+    hidden_effect = {
+      if = {
+        limit = {
+          B01 = {
+            has_country_flag = wet_ath_wind_pending_ghur
+            check_variable = {
+              wet_ath_wind_pending_ghur_days
+              >
+              0
+            }
+            is_in_array = {
+              wet_ath_wind_pending_ghur_donor = PREV
+            }
+            tag = B01
+            has_completed_focus = WET_ATH_W05
+            has_global_flag = wet_story_vortex_unbound
+            wet_ath_forest_awake = yes
+            NOT = {
+              has_global_flag = wet_ath_forest_ghur
+            }
+          }
+          exists = yes
+          has_capitulated = no
+          NOT = {
+            has_war_with = B01
+          }
+          any_army_leader = {
+            has_character_flag = wet_incarnate_ghur
+            NOT = {
+              has_character_flag = wet_ruler_command_suspended
+            }
+          }
+          has_global_flag = wet_vortex_ghur_claimed
+        }
+        every_character = {
+          limit = {
+            has_character_flag = wet_incarnate_ghur
+          }
+          remove_unit_leader_trait = wet_incarnate_ghur
+          clr_character_flag = wet_incarnate_ghur
+          clr_character_flag = wet_vortex_incarnate
+        }
+        B01 = {
+          set_global_flag = wet_vortex_ghur_claimed
+          set_global_flag = wet_ath_forest_ghur
+          save_global_event_target_as = wet_incarnate_ghur_country
+          clear_global_event_target = wet_incarnate_ghur_character
+          clr_country_flag = wet_ath_wind_pending_ghur
+          set_variable = {
+            wet_ath_wind_pending_ghur_days = 0
+          }
+          clear_array = wet_ath_wind_pending_ghur_donor
+          wet_ath_count_winds = yes
+          wet_ath_apply_programmes = yes
+          every_country = {
+            country_event = {
+              id = wet_athel_loren.22
+            }
+          }
+        }
+      }
+      else = {
+        B01 = {
+          wet_ath_refund_ghur = yes
+        }
+      }
+    }
+  }
+  option = {
+    name = wet_athel_loren.23.1
+    ai_chance = {
+      factor = 80
+    }
+    hidden_effect = {
+      B01 = {
+        wet_ath_refund_ghur = yes
+      }
+    }
+  }
+}
+country_event = {
+  id = wet_athel_loren.24
+  title = wet_athel_loren.24.t
+  desc = wet_athel_loren.24.d
+  picture = GFX_report_event_generic_sign_treaty2
+  is_triggered_only = yes
+  timeout_days = 35
+  option = {
+    name = wet_athel_loren.24.0
+    ai_chance = {
+      factor = 1
+    }
+  }
+}
+country_event = {
+  id = wet_athel_loren.25
+  title = wet_athel_loren.25.t
+  desc = wet_athel_loren.25.d
+  picture = GFX_report_event_generic_sign_treaty2
+  is_triggered_only = yes
+  timeout_days = 35
+  option = {
+    name = wet_athel_loren.25.0
+    ai_chance = {
+      factor = 20
+    }
+    trigger = {
+      B01 = {
+        has_country_flag = wet_ath_wind_pending_ghyran
+        check_variable = {
+          wet_ath_wind_pending_ghyran_days
+          >
+          0
+        }
+        is_in_array = {
+          wet_ath_wind_pending_ghyran_donor = PREV
+        }
+        tag = B01
+        has_completed_focus = WET_ATH_W06
+        has_global_flag = wet_story_vortex_unbound
+        wet_ath_forest_awake = yes
+        NOT = {
+          has_global_flag = wet_ath_forest_ghyran
+        }
+      }
+      exists = yes
+      has_capitulated = no
+      NOT = {
+        has_war_with = B01
+      }
+      any_army_leader = {
+        has_character_flag = wet_incarnate_ghyran
+        NOT = {
+          has_character_flag = wet_ruler_command_suspended
+        }
+      }
+      has_global_flag = wet_vortex_ghyran_claimed
+    }
+    effect_tooltip = {
+      custom_effect_tooltip = wet_ath_ghyran_transfer_tt
+    }
+    hidden_effect = {
+      if = {
+        limit = {
+          B01 = {
+            has_country_flag = wet_ath_wind_pending_ghyran
+            check_variable = {
+              wet_ath_wind_pending_ghyran_days
+              >
+              0
+            }
+            is_in_array = {
+              wet_ath_wind_pending_ghyran_donor = PREV
+            }
+            tag = B01
+            has_completed_focus = WET_ATH_W06
+            has_global_flag = wet_story_vortex_unbound
+            wet_ath_forest_awake = yes
+            NOT = {
+              has_global_flag = wet_ath_forest_ghyran
+            }
+          }
+          exists = yes
+          has_capitulated = no
+          NOT = {
+            has_war_with = B01
+          }
+          any_army_leader = {
+            has_character_flag = wet_incarnate_ghyran
+            NOT = {
+              has_character_flag = wet_ruler_command_suspended
+            }
+          }
+          has_global_flag = wet_vortex_ghyran_claimed
+        }
+        every_character = {
+          limit = {
+            has_character_flag = wet_incarnate_ghyran
+          }
+          remove_unit_leader_trait = wet_incarnate_ghyran
+          clr_character_flag = wet_incarnate_ghyran
+          clr_character_flag = wet_vortex_incarnate
+        }
+        B01 = {
+          set_global_flag = wet_vortex_ghyran_claimed
+          set_global_flag = wet_ath_forest_ghyran
+          save_global_event_target_as = wet_incarnate_ghyran_country
+          clear_global_event_target = wet_incarnate_ghyran_character
+          clr_country_flag = wet_ath_wind_pending_ghyran
+          set_variable = {
+            wet_ath_wind_pending_ghyran_days = 0
+          }
+          clear_array = wet_ath_wind_pending_ghyran_donor
+          wet_ath_count_winds = yes
+          wet_ath_apply_programmes = yes
+          every_country = {
+            country_event = {
+              id = wet_athel_loren.24
+            }
+          }
+        }
+      }
+      else = {
+        B01 = {
+          wet_ath_refund_ghyran = yes
+        }
+      }
+    }
+  }
+  option = {
+    name = wet_athel_loren.25.1
+    ai_chance = {
+      factor = 80
+    }
+    hidden_effect = {
+      B01 = {
+        wet_ath_refund_ghyran = yes
+      }
+    }
+  }
+}
+country_event = {
+  id = wet_athel_loren.26
+  title = wet_athel_loren.26.t
+  desc = wet_athel_loren.26.d
+  picture = GFX_report_event_generic_sign_treaty2
+  is_triggered_only = yes
+  timeout_days = 35
+  option = {
+    name = wet_athel_loren.26.0
+    ai_chance = {
+      factor = 1
+    }
+  }
+}
+country_event = {
+  id = wet_athel_loren.27
+  title = wet_athel_loren.27.t
+  desc = wet_athel_loren.27.d
+  picture = GFX_report_event_generic_sign_treaty2
+  is_triggered_only = yes
+  timeout_days = 35
+  option = {
+    name = wet_athel_loren.27.0
+    ai_chance = {
+      factor = 20
+    }
+    trigger = {
+      B01 = {
+        has_country_flag = wet_ath_wind_pending_hysh
+        check_variable = {
+          wet_ath_wind_pending_hysh_days
+          >
+          0
+        }
+        is_in_array = {
+          wet_ath_wind_pending_hysh_donor = PREV
+        }
+        tag = B01
+        has_completed_focus = WET_ATH_W07
+        has_global_flag = wet_story_vortex_unbound
+        wet_ath_forest_awake = yes
+        NOT = {
+          has_global_flag = wet_ath_forest_hysh
+        }
+      }
+      exists = yes
+      has_capitulated = no
+      NOT = {
+        has_war_with = B01
+      }
+      any_army_leader = {
+        has_character_flag = wet_incarnate_hysh
+        NOT = {
+          has_character_flag = wet_ruler_command_suspended
+        }
+      }
+      has_global_flag = wet_vortex_hysh_claimed
+    }
+    effect_tooltip = {
+      custom_effect_tooltip = wet_ath_hysh_transfer_tt
+    }
+    hidden_effect = {
+      if = {
+        limit = {
+          B01 = {
+            has_country_flag = wet_ath_wind_pending_hysh
+            check_variable = {
+              wet_ath_wind_pending_hysh_days
+              >
+              0
+            }
+            is_in_array = {
+              wet_ath_wind_pending_hysh_donor = PREV
+            }
+            tag = B01
+            has_completed_focus = WET_ATH_W07
+            has_global_flag = wet_story_vortex_unbound
+            wet_ath_forest_awake = yes
+            NOT = {
+              has_global_flag = wet_ath_forest_hysh
+            }
+          }
+          exists = yes
+          has_capitulated = no
+          NOT = {
+            has_war_with = B01
+          }
+          any_army_leader = {
+            has_character_flag = wet_incarnate_hysh
+            NOT = {
+              has_character_flag = wet_ruler_command_suspended
+            }
+          }
+          has_global_flag = wet_vortex_hysh_claimed
+        }
+        every_character = {
+          limit = {
+            has_character_flag = wet_incarnate_hysh
+          }
+          remove_unit_leader_trait = wet_incarnate_hysh
+          clr_character_flag = wet_incarnate_hysh
+          clr_character_flag = wet_vortex_incarnate
+        }
+        B01 = {
+          set_global_flag = wet_vortex_hysh_claimed
+          set_global_flag = wet_ath_forest_hysh
+          save_global_event_target_as = wet_incarnate_hysh_country
+          clear_global_event_target = wet_incarnate_hysh_character
+          clr_country_flag = wet_ath_wind_pending_hysh
+          set_variable = {
+            wet_ath_wind_pending_hysh_days = 0
+          }
+          clear_array = wet_ath_wind_pending_hysh_donor
+          wet_ath_count_winds = yes
+          wet_ath_apply_programmes = yes
+          every_country = {
+            country_event = {
+              id = wet_athel_loren.26
+            }
+          }
+        }
+      }
+      else = {
+        B01 = {
+          wet_ath_refund_hysh = yes
+        }
+      }
+    }
+  }
+  option = {
+    name = wet_athel_loren.27.1
+    ai_chance = {
+      factor = 80
+    }
+    hidden_effect = {
+      B01 = {
+        wet_ath_refund_hysh = yes
+      }
+    }
+  }
+}
+country_event = {
+  id = wet_athel_loren.28
+  title = wet_athel_loren.28.t
+  desc = wet_athel_loren.28.d
+  picture = GFX_report_event_generic_sign_treaty2
+  is_triggered_only = yes
+  timeout_days = 35
+  option = {
+    name = wet_athel_loren.28.0
+    ai_chance = {
+      factor = 1
+    }
+  }
+}
+country_event = {
+  id = wet_athel_loren.29
+  title = wet_athel_loren.29.t
+  desc = wet_athel_loren.29.d
+  picture = GFX_report_event_generic_sign_treaty2
+  is_triggered_only = yes
+  timeout_days = 35
+  option = {
+    name = wet_athel_loren.29.0
+    ai_chance = {
+      factor = 20
+    }
+    trigger = {
+      B01 = {
+        has_country_flag = wet_ath_wind_pending_shyish
+        check_variable = {
+          wet_ath_wind_pending_shyish_days
+          >
+          0
+        }
+        is_in_array = {
+          wet_ath_wind_pending_shyish_donor = PREV
+        }
+        tag = B01
+        has_completed_focus = WET_ATH_W08
+        has_global_flag = wet_story_vortex_unbound
+        wet_ath_forest_awake = yes
+        NOT = {
+          has_global_flag = wet_ath_forest_shyish
+        }
+      }
+      exists = yes
+      has_capitulated = no
+      NOT = {
+        has_war_with = B01
+      }
+      any_army_leader = {
+        has_character_flag = wet_incarnate_shyish
+        NOT = {
+          has_character_flag = wet_ruler_command_suspended
+        }
+      }
+      has_global_flag = wet_vortex_shyish_claimed
+    }
+    effect_tooltip = {
+      custom_effect_tooltip = wet_ath_shyish_transfer_tt
+    }
+    hidden_effect = {
+      if = {
+        limit = {
+          B01 = {
+            has_country_flag = wet_ath_wind_pending_shyish
+            check_variable = {
+              wet_ath_wind_pending_shyish_days
+              >
+              0
+            }
+            is_in_array = {
+              wet_ath_wind_pending_shyish_donor = PREV
+            }
+            tag = B01
+            has_completed_focus = WET_ATH_W08
+            has_global_flag = wet_story_vortex_unbound
+            wet_ath_forest_awake = yes
+            NOT = {
+              has_global_flag = wet_ath_forest_shyish
+            }
+          }
+          exists = yes
+          has_capitulated = no
+          NOT = {
+            has_war_with = B01
+          }
+          any_army_leader = {
+            has_character_flag = wet_incarnate_shyish
+            NOT = {
+              has_character_flag = wet_ruler_command_suspended
+            }
+          }
+          has_global_flag = wet_vortex_shyish_claimed
+        }
+        every_character = {
+          limit = {
+            has_character_flag = wet_incarnate_shyish
+          }
+          remove_unit_leader_trait = wet_incarnate_shyish
+          clr_character_flag = wet_incarnate_shyish
+          clr_character_flag = wet_vortex_incarnate
+        }
+        B01 = {
+          set_global_flag = wet_vortex_shyish_claimed
+          set_global_flag = wet_ath_forest_shyish
+          save_global_event_target_as = wet_incarnate_shyish_country
+          clear_global_event_target = wet_incarnate_shyish_character
+          clr_country_flag = wet_ath_wind_pending_shyish
+          set_variable = {
+            wet_ath_wind_pending_shyish_days = 0
+          }
+          clear_array = wet_ath_wind_pending_shyish_donor
+          wet_ath_count_winds = yes
+          wet_ath_apply_programmes = yes
+          every_country = {
+            country_event = {
+              id = wet_athel_loren.28
+            }
+          }
+        }
+      }
+      else = {
+        B01 = {
+          wet_ath_refund_shyish = yes
+        }
+      }
+    }
+  }
+  option = {
+    name = wet_athel_loren.29.1
+    ai_chance = {
+      factor = 80
+    }
+    hidden_effect = {
+      B01 = {
+        wet_ath_refund_shyish = yes
+      }
+    }
+  }
+}
+country_event = {
+  id = wet_athel_loren.30
+  title = wet_athel_loren.30.t
+  desc = wet_athel_loren.30.d
+  picture = GFX_report_event_generic_sign_treaty2
+  is_triggered_only = yes
+  timeout_days = 35
+  option = {
+    name = wet_athel_loren.30.0
+    ai_chance = {
+      factor = 1
+    }
+  }
+}
+country_event = {
+  id = wet_athel_loren.31
+  title = wet_athel_loren.31.t
+  desc = wet_athel_loren.31.d
+  picture = GFX_report_event_generic_sign_treaty2
+  is_triggered_only = yes
+  timeout_days = 35
+  option = {
+    name = wet_athel_loren.31.0
+    ai_chance = {
+      factor = 20
+    }
+    trigger = {
+      B01 = {
+        has_country_flag = wet_ath_wind_pending_ulgu
+        check_variable = {
+          wet_ath_wind_pending_ulgu_days
+          >
+          0
+        }
+        is_in_array = {
+          wet_ath_wind_pending_ulgu_donor = PREV
+        }
+        tag = B01
+        has_completed_focus = WET_ATH_W09
+        has_global_flag = wet_story_vortex_unbound
+        wet_ath_forest_awake = yes
+        NOT = {
+          has_global_flag = wet_ath_forest_ulgu
+        }
+      }
+      exists = yes
+      has_capitulated = no
+      NOT = {
+        has_war_with = B01
+      }
+      any_army_leader = {
+        has_character_flag = wet_incarnate_ulgu
+        NOT = {
+          has_character_flag = wet_ruler_command_suspended
+        }
+      }
+      has_global_flag = wet_vortex_ulgu_claimed
+    }
+    effect_tooltip = {
+      custom_effect_tooltip = wet_ath_ulgu_transfer_tt
+    }
+    hidden_effect = {
+      if = {
+        limit = {
+          B01 = {
+            has_country_flag = wet_ath_wind_pending_ulgu
+            check_variable = {
+              wet_ath_wind_pending_ulgu_days
+              >
+              0
+            }
+            is_in_array = {
+              wet_ath_wind_pending_ulgu_donor = PREV
+            }
+            tag = B01
+            has_completed_focus = WET_ATH_W09
+            has_global_flag = wet_story_vortex_unbound
+            wet_ath_forest_awake = yes
+            NOT = {
+              has_global_flag = wet_ath_forest_ulgu
+            }
+          }
+          exists = yes
+          has_capitulated = no
+          NOT = {
+            has_war_with = B01
+          }
+          any_army_leader = {
+            has_character_flag = wet_incarnate_ulgu
+            NOT = {
+              has_character_flag = wet_ruler_command_suspended
+            }
+          }
+          has_global_flag = wet_vortex_ulgu_claimed
+        }
+        every_character = {
+          limit = {
+            has_character_flag = wet_incarnate_ulgu
+          }
+          remove_unit_leader_trait = wet_incarnate_ulgu
+          clr_character_flag = wet_incarnate_ulgu
+          clr_character_flag = wet_vortex_incarnate
+        }
+        B01 = {
+          set_global_flag = wet_vortex_ulgu_claimed
+          set_global_flag = wet_ath_forest_ulgu
+          save_global_event_target_as = wet_incarnate_ulgu_country
+          clear_global_event_target = wet_incarnate_ulgu_character
+          clr_country_flag = wet_ath_wind_pending_ulgu
+          set_variable = {
+            wet_ath_wind_pending_ulgu_days = 0
+          }
+          clear_array = wet_ath_wind_pending_ulgu_donor
+          wet_ath_count_winds = yes
+          wet_ath_apply_programmes = yes
+          every_country = {
+            country_event = {
+              id = wet_athel_loren.30
+            }
+          }
+        }
+      }
+      else = {
+        B01 = {
+          wet_ath_refund_ulgu = yes
+        }
+      }
+    }
+  }
+  option = {
+    name = wet_athel_loren.31.1
+    ai_chance = {
+      factor = 80
+    }
+    hidden_effect = {
+      B01 = {
+        wet_ath_refund_ulgu = yes
+      }
+    }
+  }
+}

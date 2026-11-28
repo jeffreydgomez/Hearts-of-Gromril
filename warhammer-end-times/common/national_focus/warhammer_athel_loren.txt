@@ -1,0 +1,5729 @@
+focus_tree = {
+  id = WET_athel_loren_focus
+  country = {
+    factor = 0
+    modifier = {
+      add = 100
+      tag = B01
+    }
+  }
+  default = no
+  reset_on_civilwar = no
+  initial_show_position = {
+    focus = WET_ATH_A00
+  }
+  continuous_focus_position = {
+    x = 400
+    y = 3000
+  }
+  focus = {
+    id = WET_ATH_A00
+    icon = GFX_goal_generic_national_unity
+    x = 20
+    y = 0
+    cost = 2
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_political_power = 50
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_political_power = 50
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_A00
+        wet_ath_award_A00 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_ATH_A01
+    icon = GFX_focus_generic_monarchy_1
+    x = 18
+    y = 2
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_A00
+    }
+    mutually_exclusive = {
+      focus = WET_ATH_A02
+      focus = WET_ATH_A03
+    }
+    available = {
+      tag = B01
+      has_character = WET_VTX_Orion
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      remove_ideas = wet_ath_withering
+      add_ideas = wet_ath_slumber
+      custom_effect_tooltip = wet_ath_A01_tt
+    }
+    completion_reward = {
+      effect_tooltip = {
+        remove_ideas = wet_ath_withering
+        add_ideas = wet_ath_slumber
+        custom_effect_tooltip = wet_ath_A01_tt
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_A01
+        wet_ath_award_A01 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_STABILITY
+    }
+  }
+  focus = {
+    id = WET_ATH_A02
+    icon = GFX_focus_generic_monarchist_sentiment
+    x = 20
+    y = 2
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_A00
+    }
+    mutually_exclusive = {
+      focus = WET_ATH_A01
+      focus = WET_ATH_A03
+    }
+    available = {
+      tag = B01
+      has_character = WET_VTX_Orion
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      remove_ideas = wet_ath_withering
+      add_timed_idea = {
+        idea = wet_ath_mourning
+        days = 180
+      }
+      add_war_support = 0.1
+      custom_effect_tooltip = wet_ath_A02_tt
+    }
+    completion_reward = {
+      effect_tooltip = {
+        remove_ideas = wet_ath_withering
+        add_timed_idea = {
+          idea = wet_ath_mourning
+          days = 180
+        }
+        add_war_support = 0.1
+        custom_effect_tooltip = wet_ath_A02_tt
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_A02
+        wet_ath_award_A02 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_STABILITY
+      FOCUS_FILTER_WAR_SUPPORT
+    }
+  }
+  focus = {
+    id = WET_ATH_A03
+    icon = GFX_focus_generic_monarchy_2
+    x = 22
+    y = 2
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_A00
+    }
+    mutually_exclusive = {
+      focus = WET_ATH_A01
+      focus = WET_ATH_A02
+    }
+    available = {
+      tag = B01
+      custom_trigger_tooltip = {
+        tooltip = wet_ath_merger_available_tt
+        tag = B01
+        exists = yes
+        NOT = {
+          has_country_flag = wet_ath_offer_merger
+        }
+        check_variable = {
+          wet_ath_offer_merger_cooldown
+          <
+          1
+        }
+        any_country = {
+          has_character = WET_H08_leader
+          exists = yes
+          has_character = WET_H08_leader
+          NOT = {
+            has_country_leader = {
+              character = WET_H08_leader
+              ruling_only = yes
+            }
+          }
+          NOT = {
+            has_war_with = B01
+          }
+          WET_H08_leader = {
+            NOT = {
+              has_character_flag = wet_ruler_command_suspended
+            }
+          }
+          B01 = {
+            exists = yes
+            NOT = {
+              has_country_flag = wet_ath_succession_settled
+            }
+          }
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      custom_effect_tooltip = wet_ath_A03_tt
+    }
+    completion_reward = {
+      effect_tooltip = {
+        custom_effect_tooltip = wet_ath_A03_tt
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_A03
+        wet_ath_award_A03 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+      FOCUS_FILTER_STABILITY
+    }
+  }
+  focus = {
+    id = WET_ATH_A04
+    icon = GFX_focus_generic_full_social_mobilization
+    x = 18
+    y = 3
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_A01
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      remove_ideas = wet_ath_slumber
+      add_ideas = wet_ath_slumber_healed
+    }
+    completion_reward = {
+      effect_tooltip = {
+        remove_ideas = wet_ath_slumber
+        add_ideas = wet_ath_slumber_healed
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_A04
+        wet_ath_award_A04 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_STABILITY
+    }
+  }
+  focus = {
+    id = WET_ATH_A05
+    icon = GFX_goal_generic_neutrality_focus
+    x = 20
+    y = 3
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_A02
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      remove_ideas = wet_ath_mourning
+      add_stability = 0.03
+    }
+    completion_reward = {
+      effect_tooltip = {
+        remove_ideas = wet_ath_mourning
+        add_stability = 0.03
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_A05
+        wet_ath_award_A05 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_STABILITY
+    }
+  }
+  focus = {
+    id = WET_ATH_A06
+    icon = GFX_focus_generic_conference
+    x = 22
+    y = 3
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_A03
+    }
+    available = {
+      tag = B01
+      has_country_flag = wet_ath_merger_accepted
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_tech_bonus = {
+        name = wet_ath_studies
+        bonus = 0.5
+        uses = 2
+        category = wet_rr_wood_elves
+      }
+      show_ideas_tooltip = wet_ath_preview_a06
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_tech_bonus = {
+          name = wet_ath_studies
+          bonus = 0.5
+          uses = 2
+          category = wet_rr_wood_elves
+        }
+        show_ideas_tooltip = wet_ath_preview_a06
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_A06
+        wet_ath_award_A06 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_INDUSTRY
+      FOCUS_FILTER_RESEARCH
+    }
+  }
+  focus = {
+    id = WET_ATH_A07
+    icon = GFX_focus_generic_improve_the_administration_2
+    x = 18
+    y = 4
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_A04
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      custom_effect_tooltip = wet_ath_A07_tt
+      show_ideas_tooltip = wet_ath_preview_a07
+    }
+    completion_reward = {
+      effect_tooltip = {
+        custom_effect_tooltip = wet_ath_A07_tt
+        show_ideas_tooltip = wet_ath_preview_a07
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_A07
+        wet_ath_award_A07 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_ATH_A08
+    icon = GFX_focus_generic_court
+    x = 20
+    y = 4
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_A05
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_ath_preview_a08
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_ath_preview_a08
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_A08
+        wet_ath_award_A08 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_ATH_A09
+    icon = GFX_goal_generic_political_pressure
+    x = 22
+    y = 4
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_A06
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      custom_effect_tooltip = wet_ath_A09_tt
+      add_stability = 0.03
+    }
+    completion_reward = {
+      effect_tooltip = {
+        custom_effect_tooltip = wet_ath_A09_tt
+        add_stability = 0.03
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_A09
+        wet_ath_award_A09 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_STABILITY
+    }
+  }
+  focus = {
+    id = WET_ATH_A10
+    icon = GFX_focus_generic_limited_social_mobilization
+    x = 18
+    y = 5
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_A07
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_ath_preview_a10
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_ath_preview_a10
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_A10
+        wet_ath_award_A10 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_ATH_A11
+    icon = GFX_focus_generic_self_management
+    x = 20
+    y = 5
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_A08
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_ath_preview_a11
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_ath_preview_a11
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_A11
+        wet_ath_award_A11 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_INDUSTRY
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_ATH_A12
+    icon = GFX_focus_generic_sympathetic_judges
+    x = 22
+    y = 5
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_A09
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      H06 = {
+        add_opinion_modifier = {
+          target = B01
+          modifier = wet_ath_friendship
+        }
+      }
+      show_ideas_tooltip = wet_ath_preview_a12
+    }
+    completion_reward = {
+      effect_tooltip = {
+        H06 = {
+          add_opinion_modifier = {
+            target = B01
+            modifier = wet_ath_friendship
+          }
+        }
+        show_ideas_tooltip = wet_ath_preview_a12
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_A12
+        wet_ath_award_A12 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_ATH_A13
+    icon = GFX_focus_generic_happy_cheer
+    x = 18
+    y = 6
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_A10
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_ath_preview_a13
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_ath_preview_a13
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_A13
+        wet_ath_award_A13 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_ATH_A14
+    icon = GFX_focus_generic_national_security
+    x = 20
+    y = 6
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_A11
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      army_experience = 30
+      custom_effect_tooltip = wet_ath_A14_tt
+      show_ideas_tooltip = wet_ath_preview_a14
+    }
+    completion_reward = {
+      effect_tooltip = {
+        army_experience = 30
+        custom_effect_tooltip = wet_ath_A14_tt
+        show_ideas_tooltip = wet_ath_preview_a14
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_A14
+        wet_ath_award_A14 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_ATH_A15
+    icon = GFX_focus_generic_printing_press
+    x = 22
+    y = 6
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_A12
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_ath_preview_a15
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_ath_preview_a15
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_A15
+        wet_ath_award_A15 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_ATH_A16
+    icon = GFX_focus_generic_public_meetings
+    x = 20
+    y = 7
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_A13
+      focus = WET_ATH_A14
+      focus = WET_ATH_A15
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_stability = 0.05
+      custom_effect_tooltip = wet_ath_unrest_less_10_tt
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_stability = 0.05
+        custom_effect_tooltip = wet_ath_unrest_less_10_tt
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_A16
+        wet_ath_award_A16 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_STABILITY
+    }
+  }
+  focus = {
+    id = WET_ATH_A17
+    icon = GFX_focus_generic_advisors
+    x = 19
+    y = 8
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_A16
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_ath_preview_a17
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_ath_preview_a17
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_A17
+        wet_ath_award_A17 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_ATH_A18
+    icon = GFX_goal_generic_propaganda
+    x = 20
+    y = 9
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_A17
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_political_power = 100
+      show_ideas_tooltip = wet_ath_preview_a18
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_political_power = 100
+        show_ideas_tooltip = wet_ath_preview_a18
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_A18
+        wet_ath_award_A18 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_ATH_I00
+    icon = GFX_goal_generic_secret_weapon
+    x = 4
+    y = 1
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_A00
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_tech_bonus = {
+        name = wet_ath_studies
+        bonus = 0.5
+        uses = 1
+        category = wet_ath_groves
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_tech_bonus = {
+          name = wet_ath_studies
+          bonus = 0.5
+          uses = 1
+          category = wet_ath_groves
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_I00
+        wet_ath_award_I00 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_RESEARCH
+    }
+  }
+  focus = {
+    id = WET_ATH_I01
+    icon = GFX_focus_generic_secret_service_agency
+    x = 3
+    y = 2
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_I00
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_political_power = 40
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_political_power = 40
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_I01
+        wet_ath_award_I01 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_ATH_I02
+    icon = GFX_focus_generic_education
+    x = 5
+    y = 2
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_I00
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_tech_bonus = {
+        name = wet_ath_studies
+        bonus = 0.5
+        uses = 2
+        category = support_tech
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_tech_bonus = {
+          name = wet_ath_studies
+          bonus = 0.5
+          uses = 2
+          category = support_tech
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_I02
+        wet_ath_award_I02 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_RESEARCH
+    }
+  }
+  focus = {
+    id = WET_ATH_I03
+    icon = GFX_focus_generic_infiltration
+    x = 5
+    y = 3
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_I02
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_ath_preview_i03
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_ath_preview_i03
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_I03
+        wet_ath_award_I03 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+      FOCUS_FILTER_RESEARCH
+    }
+  }
+  focus = {
+    id = WET_ATH_I04
+    icon = GFX_focus_generic_phoenix
+    x = 3
+    y = 3
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_I01
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_ath_preview_i04
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_ath_preview_i04
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_I04
+        wet_ath_award_I04 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_ATH_I05
+    icon = GFX_focus_generic_whispers
+    x = 4
+    y = 4
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_I03
+    }
+    prerequisite = {
+      focus = WET_ATH_I04
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_political_power = 100
+      custom_effect_tooltip = wet_ath_I05_tt
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_political_power = 100
+        custom_effect_tooltip = wet_ath_I05_tt
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_I05
+        wet_ath_award_I05 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_ATH_I06
+    icon = GFX_focus_generic_smugglers
+    x = 3
+    y = 5
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_I05
+    }
+    mutually_exclusive = {
+      focus = WET_ATH_I10
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_political_power = 50
+      custom_effect_tooltip = wet_ath_I06_tt
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_political_power = 50
+        custom_effect_tooltip = wet_ath_I06_tt
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_I06
+        wet_ath_award_I06 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_ATH_I07
+    icon = GFX_focus_generic_conspiracy
+    x = 3
+    y = 6
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_I06
+      focus = WET_ATH_I10
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      custom_effect_tooltip = wet_ath_unrest_less_10_tt
+      show_ideas_tooltip = wet_ath_preview_i07
+    }
+    completion_reward = {
+      effect_tooltip = {
+        custom_effect_tooltip = wet_ath_unrest_less_10_tt
+        show_ideas_tooltip = wet_ath_preview_i07
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_I07
+        wet_ath_award_I07 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_ATH_I08
+    icon = GFX_focus_generic_improve_the_administration
+    x = 5
+    y = 6
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_I06
+      focus = WET_ATH_I10
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_stability = 0.05
+      show_ideas_tooltip = wet_ath_preview_i08
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_stability = 0.05
+        show_ideas_tooltip = wet_ath_preview_i08
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_I08
+        wet_ath_award_I08 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+      FOCUS_FILTER_STABILITY
+    }
+  }
+  focus = {
+    id = WET_ATH_I09
+    icon = GFX_focus_generic_university_3
+    x = 4
+    y = 7
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_I07
+    }
+    prerequisite = {
+      focus = WET_ATH_I08
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_political_power = 100
+      show_ideas_tooltip = wet_ath_preview_i09
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_political_power = 100
+        show_ideas_tooltip = wet_ath_preview_i09
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_I09
+        wet_ath_award_I09 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+      FOCUS_FILTER_POLITICAL
+      FOCUS_FILTER_RESEARCH
+    }
+  }
+  focus = {
+    id = WET_ATH_D00
+    icon = GFX_goal_generic_demand_territory
+    x = 38
+    y = 1
+    cost = 3
+    prerequisite = {
+      focus = WET_ATH_A00
+    }
+    available = {
+      tag = B01
+      has_country_flag = wet_ath_succession_settled
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_political_power = 50
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_political_power = 50
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_D00
+        wet_ath_award_D00 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_ATH_D01
+    icon = GFX_goal_generic_improve_relations
+    x = 30
+    y = 2
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_D00
+    }
+    mutually_exclusive = {
+      focus = WET_ATH_D02
+      focus = WET_ATH_D03
+      focus = WET_ATH_I10
+    }
+    available = {
+      tag = B01
+      is_subject = no
+      is_in_faction = no
+      NOT = {
+        has_global_flag = wet_ath_lileath_dead
+      }
+      has_war = no
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    select_effect = {
+      set_country_flag = wet_ath_haven_committed
+      wet_apply_political_permissions = yes
+    }
+    complete_tooltip = {
+      show_ideas_tooltip = wet_ath_preview_d01
+      custom_effect_tooltip = wet_ath_D01_tt
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_ath_preview_d01
+        custom_effect_tooltip = wet_ath_D01_tt
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_D01
+        wet_ath_award_D01 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_ATH_D02
+    icon = GFX_goal_generic_positive_trade_relations
+    x = 38
+    y = 2
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_D00
+    }
+    mutually_exclusive = {
+      focus = WET_ATH_D01
+      focus = WET_ATH_D03
+    }
+    available = {
+      tag = B01
+      NOT = {
+        has_country_flag = wet_ath_haven_committed
+      }
+      OR = {
+        is_ai = no
+        NOT = {
+          OR = {
+            threat
+            <
+            1
+          }
+        }
+      }
+      OR = {
+        is_ai = no
+        NOT = {
+          threat
+          <
+          1.0
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_timed_idea = {
+        idea = wet_ath_order
+        days = 365
+      }
+      custom_effect_tooltip = wet_ath_D02_tt
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_timed_idea = {
+          idea = wet_ath_order
+          days = 365
+        }
+        custom_effect_tooltip = wet_ath_D02_tt
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_D02
+        wet_ath_award_D02 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+      modifier = {
+        factor = 0
+        threat
+        <
+        1
+      }
+      modifier = {
+        factor = 0
+        threat
+        <
+        1.0
+      }
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_ATH_D03
+    icon = GFX_focus_generic_air_research_boost
+    x = 46
+    y = 2
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_D00
+    }
+    mutually_exclusive = {
+      focus = WET_ATH_D01
+      focus = WET_ATH_D02
+    }
+    available = {
+      tag = B01
+      NOT = {
+        has_country_flag = wet_ath_haven_committed
+      }
+      OR = {
+        is_ai = no
+        NOT = {
+          OR = {
+            threat
+            <
+            1
+          }
+        }
+      }
+      any_country = {
+        wet_ath_phoenix_leader = yes
+      }
+      OR = {
+        is_ai = no
+        NOT = {
+          threat
+          <
+          1.0
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_timed_idea = {
+        idea = wet_ath_order
+        days = 365
+      }
+      custom_effect_tooltip = wet_ath_D03_tt
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_timed_idea = {
+          idea = wet_ath_order
+          days = 365
+        }
+        custom_effect_tooltip = wet_ath_D03_tt
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_D03
+        wet_ath_award_D03 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+      modifier = {
+        factor = 0
+        threat
+        <
+        1
+      }
+      modifier = {
+        factor = 0
+        threat
+        <
+        1.0
+      }
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_ATH_D04
+    icon = GFX_goal_generic_military_deal
+    x = 38
+    y = 3
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_D02
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_political_power = 50
+      custom_effect_tooltip = wet_ath_D04_tt
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_political_power = 50
+        custom_effect_tooltip = wet_ath_D04_tt
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_D04
+        wet_ath_award_D04 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_ATH_D05
+    icon = GFX_focus_generic_world_peace
+    x = 37
+    y = 4
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_D04
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      random_owned_controlled_state = {
+        prioritize = {
+          752
+          887
+        }
+        limit = {
+          is_owned_by = B01
+          is_fully_controlled_by = B01
+          impassable = no
+          NOT = {
+            OR = {
+              infrastructure
+              >
+              4
+            }
+          }
+        }
+        add_building_construction = {
+          type = infrastructure
+          level = 1
+          instant_build = yes
+        }
+      }
+      random_owned_controlled_state = {
+        prioritize = {
+          752
+          887
+        }
+        limit = {
+          is_owned_by = B01
+          is_fully_controlled_by = B01
+          impassable = no
+          NOT = {
+            OR = {
+              infrastructure
+              >
+              4
+            }
+          }
+        }
+        add_building_construction = {
+          type = infrastructure
+          level = 1
+          instant_build = yes
+        }
+      }
+      show_ideas_tooltip = wet_ath_preview_d05
+    }
+    completion_reward = {
+      effect_tooltip = {
+        random_owned_controlled_state = {
+          prioritize = {
+            752
+            887
+          }
+          limit = {
+            is_owned_by = B01
+            is_fully_controlled_by = B01
+            impassable = no
+            NOT = {
+              OR = {
+                infrastructure
+                >
+                4
+              }
+            }
+          }
+          add_building_construction = {
+            type = infrastructure
+            level = 1
+            instant_build = yes
+          }
+        }
+        random_owned_controlled_state = {
+          prioritize = {
+            752
+            887
+          }
+          limit = {
+            is_owned_by = B01
+            is_fully_controlled_by = B01
+            impassable = no
+            NOT = {
+              OR = {
+                infrastructure
+                >
+                4
+              }
+            }
+          }
+          add_building_construction = {
+            type = infrastructure
+            level = 1
+            instant_build = yes
+          }
+        }
+        show_ideas_tooltip = wet_ath_preview_d05
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_D05
+        wet_ath_award_D05 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_ATH_D06
+    icon = GFX_goal_generic_forceful_treaty
+    x = 39
+    y = 4
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_D04
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      army_experience = 25
+      add_doctrine_cost_reduction = {
+        name = wet_ath_studies
+        cost_reduction = 0.5
+        uses = 1
+        category = land_doctrine
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        army_experience = 25
+        add_doctrine_cost_reduction = {
+          name = wet_ath_studies
+          cost_reduction = 0.5
+          uses = 1
+          category = land_doctrine
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_D06
+        wet_ath_award_D06 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_RESEARCH
+    }
+  }
+  focus = {
+    id = WET_ATH_D07
+    icon = GFX_focus_generic_hill_training
+    x = 37
+    y = 5
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_D05
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_stability = 0.05
+      show_ideas_tooltip = wet_ath_preview_d07
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_stability = 0.05
+        show_ideas_tooltip = wet_ath_preview_d07
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_D07
+        wet_ath_award_D07 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_STABILITY
+    }
+  }
+  focus = {
+    id = WET_ATH_D08
+    icon = GFX_goal_generic_construction
+    x = 39
+    y = 5
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_D06
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      random_owned_controlled_state = {
+        prioritize = {
+          752
+        }
+        limit = {
+          is_owned_by = B01
+          is_fully_controlled_by = B01
+          impassable = no
+          NOT = {
+            OR = {
+              arms_factory
+              >
+              4
+            }
+          }
+          free_building_slots = {
+            building = arms_factory
+            size
+            >
+            0
+            include_locked = no
+          }
+        }
+        add_building_construction = {
+          type = arms_factory
+          level = 1
+          instant_build = yes
+        }
+      }
+      show_ideas_tooltip = wet_ath_preview_d08
+    }
+    completion_reward = {
+      effect_tooltip = {
+        random_owned_controlled_state = {
+          prioritize = {
+            752
+          }
+          limit = {
+            is_owned_by = B01
+            is_fully_controlled_by = B01
+            impassable = no
+            NOT = {
+              OR = {
+                arms_factory
+                >
+                4
+              }
+            }
+            free_building_slots = {
+              building = arms_factory
+              size
+              >
+              0
+              include_locked = no
+            }
+          }
+          add_building_construction = {
+            type = arms_factory
+            level = 1
+            instant_build = yes
+          }
+        }
+        show_ideas_tooltip = wet_ath_preview_d08
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_D08
+        wet_ath_award_D08 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_ATH_D09
+    icon = GFX_focus_generic_royal_wedding
+    x = 38
+    y = 6
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_D07
+    }
+    prerequisite = {
+      focus = WET_ATH_D08
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_ath_d09
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_ath_d09
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_D09
+        wet_ath_award_D09 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_ATH_D10
+    icon = GFX_focus_generic_treaty
+    x = 38
+    y = 7
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_D09
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_ath_d10
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_ath_d10
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_D10
+        wet_ath_award_D10 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_ATH_D11
+    icon = GFX_focus_generic_diplomatic_treaty
+    x = 46
+    y = 3
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_D03
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_political_power = 50
+      custom_effect_tooltip = wet_ath_D11_tt
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_political_power = 50
+        custom_effect_tooltip = wet_ath_D11_tt
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_D11
+        wet_ath_award_D11 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_ATH_D12
+    icon = GFX_focus_generic_concessions
+    x = 45
+    y = 4
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_D11
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_ath_d12
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_ath_d12
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_D12
+        wet_ath_award_D12 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_ATH_D13
+    icon = GFX_focus_generic_commission
+    x = 47
+    y = 4
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_D11
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      army_experience = 25
+      add_tech_bonus = {
+        name = wet_ath_studies
+        bonus = 0.5
+        uses = 2
+        category = infantry_tech
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        army_experience = 25
+        add_tech_bonus = {
+          name = wet_ath_studies
+          bonus = 0.5
+          uses = 2
+          category = infantry_tech
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_D13
+        wet_ath_award_D13 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_RESEARCH
+    }
+  }
+  focus = {
+    id = WET_ATH_D14
+    icon = GFX_goal_generic_military_sphere
+    x = 45
+    y = 5
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_D12
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_stability = 0.05
+      show_ideas_tooltip = wet_ath_preview_d14
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_stability = 0.05
+        show_ideas_tooltip = wet_ath_preview_d14
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_D14
+        wet_ath_award_D14 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_STABILITY
+    }
+  }
+  focus = {
+    id = WET_ATH_D15
+    icon = GFX_focus_generic_modernize_industry
+    x = 47
+    y = 5
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_D13
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      random_owned_controlled_state = {
+        prioritize = {
+          752
+        }
+        limit = {
+          is_owned_by = B01
+          is_fully_controlled_by = B01
+          impassable = no
+          NOT = {
+            OR = {
+              arms_factory
+              >
+              4
+            }
+          }
+          free_building_slots = {
+            building = arms_factory
+            size
+            >
+            0
+            include_locked = no
+          }
+        }
+        add_building_construction = {
+          type = arms_factory
+          level = 1
+          instant_build = yes
+        }
+      }
+      show_ideas_tooltip = wet_ath_preview_d15
+    }
+    completion_reward = {
+      effect_tooltip = {
+        random_owned_controlled_state = {
+          prioritize = {
+            752
+          }
+          limit = {
+            is_owned_by = B01
+            is_fully_controlled_by = B01
+            impassable = no
+            NOT = {
+              OR = {
+                arms_factory
+                >
+                4
+              }
+            }
+            free_building_slots = {
+              building = arms_factory
+              size
+              >
+              0
+              include_locked = no
+            }
+          }
+          add_building_construction = {
+            type = arms_factory
+            level = 1
+            instant_build = yes
+          }
+        }
+        show_ideas_tooltip = wet_ath_preview_d15
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_D15
+        wet_ath_award_D15 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_ATH_D16
+    icon = GFX_goal_generic_improve_relations
+    x = 46
+    y = 6
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_D14
+    }
+    prerequisite = {
+      focus = WET_ATH_D15
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_ath_d16
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_ath_d16
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_D16
+        wet_ath_award_D16 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_ATH_D17
+    icon = GFX_goal_generic_dangerous_deal
+    x = 46
+    y = 7
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_D16
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_ath_d17
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_ath_d17
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_D17
+        wet_ath_award_D17 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_ATH_H00
+    icon = GFX_goal_generic_defence
+    x = 30
+    y = 3
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_D01
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_political_power = 50
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_political_power = 50
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_H00
+        wet_ath_award_H00 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_ATH_H01
+    icon = GFX_focus_generic_supply_line
+    x = 29
+    y = 4
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_H00
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_ath_preview_h01
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_ath_preview_h01
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_H01
+        wet_ath_award_H01 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_ATH_H02
+    icon = GFX_focus_generic_winter_warfare
+    x = 31
+    y = 4
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_H00
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      custom_effect_tooltip = wet_ath_H02_tt
+      show_ideas_tooltip = wet_ath_preview_h02
+    }
+    completion_reward = {
+      effect_tooltip = {
+        custom_effect_tooltip = wet_ath_H02_tt
+        show_ideas_tooltip = wet_ath_preview_h02
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_H02
+        wet_ath_award_H02 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_ATH_H03
+    icon = GFX_focus_generic_urban_training
+    x = 29
+    y = 5
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_H01
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_ath_preview_h03
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_ath_preview_h03
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_H03
+        wet_ath_award_H03 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_ATH_H04
+    icon = GFX_focus_generic_coastal_fort
+    x = 31
+    y = 5
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_H02
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_tech_bonus = {
+        name = wet_ath_studies
+        bonus = 0.5
+        uses = 2
+        category = wet_rr_wood_elves
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_tech_bonus = {
+          name = wet_ath_studies
+          bonus = 0.5
+          uses = 2
+          category = wet_rr_wood_elves
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_H04
+        wet_ath_award_H04 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_RESEARCH
+    }
+  }
+  focus = {
+    id = WET_ATH_H05
+    icon = GFX_goal_generic_special_forces
+    x = 30
+    y = 6
+    cost = 10
+    prerequisite = {
+      focus = WET_ATH_H03
+    }
+    prerequisite = {
+      focus = WET_ATH_H04
+    }
+    available = {
+      tag = B01
+      tag = B01
+      exists = yes
+      is_subject = no
+      is_in_faction = no
+      has_capitulated = no
+      has_country_flag = wet_ath_haven_committed
+      NOT = {
+        has_global_flag = wet_ath_lileath_dead
+      }
+      NOT = {
+        wet_ath_civil_active = yes
+      }
+      752 = {
+        is_owned_by = B01
+        is_fully_controlled_by = B01
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      custom_effect_tooltip = wet_ath_H05_tt
+    }
+    completion_reward = {
+      effect_tooltip = {
+        custom_effect_tooltip = wet_ath_H05_tt
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_H05
+        wet_ath_award_H05 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_ATH_H06
+    icon = GFX_goal_generic_fortify_city
+    x = 29
+    y = 7
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_H05
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_ath_preview_h06
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_ath_preview_h06
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_H06
+        wet_ath_award_H06 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_INDUSTRY
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_ATH_H07
+    icon = GFX_focus_generic_mountain_fortification
+    x = 31
+    y = 7
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_H05
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      custom_effect_tooltip = wet_ath_H07_tt
+      show_ideas_tooltip = wet_ath_preview_h07
+    }
+    completion_reward = {
+      effect_tooltip = {
+        custom_effect_tooltip = wet_ath_H07_tt
+        show_ideas_tooltip = wet_ath_preview_h07
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_H07
+        wet_ath_award_H07 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_ATH_H08
+    icon = GFX_focus_generic_field_hostpital
+    x = 29
+    y = 8
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_H06
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_ath_preview_h08
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_ath_preview_h08
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_H08
+        wet_ath_award_H08 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_INDUSTRY
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_ATH_H09
+    icon = GFX_goal_generic_position_armies
+    x = 31
+    y = 8
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_H07
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_stability = 0.03
+      show_ideas_tooltip = wet_ath_preview_h09
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_stability = 0.03
+        show_ideas_tooltip = wet_ath_preview_h09
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_H09
+        wet_ath_award_H09 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+      FOCUS_FILTER_STABILITY
+    }
+  }
+  focus = {
+    id = WET_ATH_H10
+    icon = GFX_focus_generic_mountain_troops
+    x = 30
+    y = 9
+    cost = 7
+    prerequisite = {
+      focus = WET_ATH_H08
+    }
+    prerequisite = {
+      focus = WET_ATH_H09
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_ath_preview_h10
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_ath_preview_h10
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_H10
+        wet_ath_award_H10 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_ATH_H11
+    icon = GFX_focus_generic_home_defense
+    x = 30
+    y = 10
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_H10
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      custom_effect_tooltip = wet_ath_H11_tt
+      show_ideas_tooltip = wet_ath_preview_h11
+    }
+    completion_reward = {
+      effect_tooltip = {
+        custom_effect_tooltip = wet_ath_H11_tt
+        show_ideas_tooltip = wet_ath_preview_h11
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_H11
+        wet_ath_award_H11 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_ATH_H12
+    icon = GFX_goal_generic_defence
+    x = 30
+    y = 11
+    cost = 10
+    prerequisite = {
+      focus = WET_ATH_H11
+    }
+    available = {
+      tag = B01
+      custom_trigger_tooltip = {
+        tooltip = wet_ath_haven_complete_tt
+        wet_ath_haven_eligible = yes
+        check_variable = {
+          wet_ath_haven_days
+          >
+          1824
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_political_power = 100
+      custom_effect_tooltip = wet_ath_H12_tt
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_political_power = 100
+        custom_effect_tooltip = wet_ath_H12_tt
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_H12
+        wet_ath_award_H12 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_ATH_H13
+    icon = GFX_goal_generic_fortify_city
+    x = 30
+    y = 12
+    cost = 10
+    prerequisite = {
+      focus = WET_ATH_H12
+    }
+    available = {
+      tag = B01
+      custom_trigger_tooltip = {
+        tooltip = wet_ath_departure_ready_tt
+        tag = B01
+        exists = yes
+        is_subject = no
+        is_in_faction = no
+        has_capitulated = no
+        has_country_flag = wet_ath_haven_committed
+        NOT = {
+          has_global_flag = wet_ath_lileath_dead
+        }
+        NOT = {
+          wet_ath_civil_active = yes
+        }
+        752 = {
+          is_owned_by = B01
+          is_fully_controlled_by = B01
+        }
+        7 = {
+          is_owned_by = B01
+          is_fully_controlled_by = B01
+        }
+        216 = {
+          is_owned_by = B01
+          is_fully_controlled_by = B01
+        }
+        544 = {
+          is_owned_by = B01
+          is_fully_controlled_by = B01
+        }
+        752 = {
+          is_owned_by = B01
+          is_fully_controlled_by = B01
+        }
+        772 = {
+          is_owned_by = B01
+          is_fully_controlled_by = B01
+        }
+        887 = {
+          is_owned_by = B01
+          is_fully_controlled_by = B01
+        }
+        check_variable = {
+          wet_ath_haven_days
+          >
+          1824
+        }
+        has_country_flag = wet_ath_haven_ready
+        wet_ath_returned_hosts = yes
+        NOT = {
+          has_global_flag = wet_ath_escaped
+        }
+      }
+      is_ai = no
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      custom_effect_tooltip = wet_ath_H13_tt
+    }
+    completion_reward = {
+      effect_tooltip = {
+        custom_effect_tooltip = wet_ath_H13_tt
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_H13
+        wet_ath_award_H13 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_ATH_R00
+    icon = GFX_goal_generic_political_pressure
+    x = 12
+    y = 1
+    cost = 3
+    prerequisite = {
+      focus = WET_ATH_A00
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_political_power = 25
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_political_power = 25
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_R00
+        wet_ath_award_R00 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_ATH_R01
+    icon = GFX_goal_generic_neutrality_focus
+    x = 12
+    y = 2
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_R00
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      custom_effect_tooltip = wet_ath_R01_calm_tt
+      custom_effect_tooltip = wet_ath_R01_growth_tt
+    }
+    completion_reward = {
+      effect_tooltip = {
+        custom_effect_tooltip = wet_ath_R01_calm_tt
+        custom_effect_tooltip = wet_ath_R01_growth_tt
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_R01
+        wet_ath_award_R01 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_ATH_R02
+    icon = GFX_focus_generic_self_management
+    x = 11
+    y = 3
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_R01
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_stability = 0.02
+      custom_effect_tooltip = wet_ath_R02_calm_tt
+      unlock_decision_tooltip = wet_ath_secure_7
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_stability = 0.02
+        custom_effect_tooltip = wet_ath_R02_calm_tt
+        unlock_decision_tooltip = wet_ath_secure_7
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_R02
+        wet_ath_award_R02 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_STABILITY
+    }
+  }
+  focus = {
+    id = WET_ATH_R03
+    icon = GFX_focus_generic_improve_the_administration_2
+    x = 13
+    y = 3
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_R01
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_ath_preview_r03
+      unlock_decision_tooltip = wet_ath_secure_544
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_ath_preview_r03
+        unlock_decision_tooltip = wet_ath_secure_544
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_R03
+        wet_ath_award_R03 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_ATH_R04
+    icon = GFX_focus_generic_improve_the_administration
+    x = 11
+    y = 4
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_R02
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      custom_effect_tooltip = wet_ath_R04_calm_tt
+      show_ideas_tooltip = wet_ath_preview_r04
+      unlock_decision_tooltip = wet_ath_secure_887
+    }
+    completion_reward = {
+      effect_tooltip = {
+        custom_effect_tooltip = wet_ath_R04_calm_tt
+        show_ideas_tooltip = wet_ath_preview_r04
+        unlock_decision_tooltip = wet_ath_secure_887
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_R04
+        wet_ath_award_R04 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_ATH_R05
+    icon = GFX_focus_generic_full_social_mobilization
+    x = 13
+    y = 4
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_R03
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      army_experience = 25
+      show_ideas_tooltip = wet_ath_preview_r05
+      unlock_decision_tooltip = wet_ath_secure_772
+    }
+    completion_reward = {
+      effect_tooltip = {
+        army_experience = 25
+        show_ideas_tooltip = wet_ath_preview_r05
+        unlock_decision_tooltip = wet_ath_secure_772
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_R05
+        wet_ath_award_R05 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_ATH_R06
+    icon = GFX_focus_generic_government_in_exile
+    x = 12
+    y = 5
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_R04
+    }
+    prerequisite = {
+      focus = WET_ATH_R05
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_stability = 0.03
+      custom_effect_tooltip = wet_ath_R06_growth_tt
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_stability = 0.03
+        custom_effect_tooltip = wet_ath_R06_growth_tt
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_R06
+        wet_ath_award_R06 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_STABILITY
+    }
+  }
+  focus = {
+    id = WET_ATH_R07
+    icon = GFX_focus_generic_conference
+    x = 11
+    y = 6
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_R06
+    }
+    mutually_exclusive = {
+      focus = WET_ATH_R08
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      custom_effect_tooltip = wet_ath_R07_calm_tt
+      custom_effect_tooltip = wet_ath_R07_growth_tt
+      show_ideas_tooltip = wet_ath_preview_r07
+    }
+    completion_reward = {
+      effect_tooltip = {
+        custom_effect_tooltip = wet_ath_R07_calm_tt
+        custom_effect_tooltip = wet_ath_R07_growth_tt
+        show_ideas_tooltip = wet_ath_preview_r07
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_R07
+        wet_ath_award_R07 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_ATH_R08
+    icon = GFX_focus_generic_court
+    x = 13
+    y = 6
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_R06
+    }
+    mutually_exclusive = {
+      focus = WET_ATH_R07
+    }
+    available = {
+      tag = B01
+      NOT = {
+        has_country_flag = wet_ath_civil_started
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      custom_effect_tooltip = wet_ath_R08_calm_tt
+      custom_effect_tooltip = wet_ath_R08_action_tt
+    }
+    completion_reward = {
+      effect_tooltip = {
+        custom_effect_tooltip = wet_ath_R08_calm_tt
+        custom_effect_tooltip = wet_ath_R08_action_tt
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_R08
+        wet_ath_award_R08 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_ATH_R09
+    icon = GFX_goal_generic_major_alliance
+    x = 11
+    y = 7
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_R07
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_stability = 0.03
+      custom_effect_tooltip = wet_ath_R09_calm_tt
+      unlock_decision_tooltip = wet_ath_secure_216
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_stability = 0.03
+        custom_effect_tooltip = wet_ath_R09_calm_tt
+        unlock_decision_tooltip = wet_ath_secure_216
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_R09
+        wet_ath_award_R09 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_STABILITY
+    }
+  }
+  focus = {
+    id = WET_ATH_R10
+    icon = GFX_focus_generic_happy_cheer
+    x = 13
+    y = 7
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_R08
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      custom_effect_tooltip = wet_ath_R10_calm_tt
+      show_ideas_tooltip = wet_ath_preview_r10
+      unlock_decision_tooltip = wet_ath_secure_216
+    }
+    completion_reward = {
+      effect_tooltip = {
+        custom_effect_tooltip = wet_ath_R10_calm_tt
+        show_ideas_tooltip = wet_ath_preview_r10
+        unlock_decision_tooltip = wet_ath_secure_216
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_R10
+        wet_ath_award_R10 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_ATH_R11
+    icon = GFX_focus_generic_monarchy_2
+    x = 12
+    y = 8
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_R09
+      focus = WET_ATH_R10
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_political_power = 25
+      custom_effect_tooltip = wet_ath_R11_action_tt
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_political_power = 25
+        custom_effect_tooltip = wet_ath_R11_action_tt
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_R11
+        wet_ath_award_R11 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_ATH_R12
+    icon = GFX_goal_generic_propaganda
+    x = 12
+    y = 9
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_R11
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      custom_effect_tooltip = wet_ath_R12_growth_tt
+      show_ideas_tooltip = wet_ath_preview_r12
+    }
+    completion_reward = {
+      effect_tooltip = {
+        custom_effect_tooltip = wet_ath_R12_growth_tt
+        show_ideas_tooltip = wet_ath_preview_r12
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_R12
+        wet_ath_award_R12 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+      FOCUS_FILTER_RESEARCH
+    }
+  }
+  focus = {
+    id = WET_ATH_R13
+    icon = GFX_focus_generic_turning_a_blind_eye
+    x = 12
+    y = 10
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_R12
+    }
+    available = {
+      tag = B01
+      custom_trigger_tooltip = {
+        tooltip = wet_ath_civil_settlement_tt
+        OR = {
+          wet_ath_civil_victory = yes
+          AND = {
+            NOT = {
+              has_country_flag = wet_ath_civil_started
+            }
+            check_variable = {
+              wet_ath_calm_days
+              >
+              179
+            }
+          }
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      custom_effect_tooltip = wet_ath_R13_action_tt
+    }
+    completion_reward = {
+      effect_tooltip = {
+        custom_effect_tooltip = wet_ath_R13_action_tt
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_R13
+        wet_ath_award_R13 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_ATH_R14
+    icon = GFX_goal_generic_occupy_states_coastal
+    x = 11
+    y = 11
+    cost = 3
+    prerequisite = {
+      focus = WET_ATH_R13
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      random_owned_controlled_state = {
+        prioritize = {
+          216
+        }
+        limit = {
+          is_owned_by = B01
+          is_fully_controlled_by = B01
+          impassable = no
+          NOT = {
+            OR = {
+              infrastructure
+              >
+              4
+            }
+          }
+        }
+        add_building_construction = {
+          type = infrastructure
+          level = 1
+          instant_build = yes
+        }
+      }
+      add_timed_idea = {
+        idea = wet_ath_repair
+        days = 180
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        random_owned_controlled_state = {
+          prioritize = {
+            216
+          }
+          limit = {
+            is_owned_by = B01
+            is_fully_controlled_by = B01
+            impassable = no
+            NOT = {
+              OR = {
+                infrastructure
+                >
+                4
+              }
+            }
+          }
+          add_building_construction = {
+            type = infrastructure
+            level = 1
+            instant_build = yes
+          }
+        }
+        add_timed_idea = {
+          idea = wet_ath_repair
+          days = 180
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_R14
+        wet_ath_award_R14 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_ATH_R15
+    icon = GFX_focus_generic_commission
+    x = 12
+    y = 12
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_R14
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_stability = 0.05
+      show_ideas_tooltip = wet_ath_preview_r15
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_stability = 0.05
+        show_ideas_tooltip = wet_ath_preview_r15
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_R15
+        wet_ath_award_R15 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_INDUSTRY
+      FOCUS_FILTER_STABILITY
+    }
+  }
+  focus = {
+    id = WET_ATH_B00
+    icon = GFX_goal_generic_army_doctrines
+    x = 54
+    y = 1
+    cost = 3
+    prerequisite = {
+      focus = WET_ATH_A00
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      army_experience = 25
+    }
+    completion_reward = {
+      effect_tooltip = {
+        army_experience = 25
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_B00
+        wet_ath_award_B00 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+    }
+  }
+  focus = {
+    id = WET_ATH_B01
+    icon = GFX_focus_generic_advanced_military_studies
+    x = 53
+    y = 2
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_B00
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      army_experience = 15
+      custom_effect_tooltip = wet_ath_B01_tt
+    }
+    completion_reward = {
+      effect_tooltip = {
+        army_experience = 15
+        custom_effect_tooltip = wet_ath_B01_tt
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_B01
+        wet_ath_award_B01 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+    }
+  }
+  focus = {
+    id = WET_ATH_B02
+    icon = GFX_focus_generic_soldier_salute
+    x = 53
+    y = 3
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_B01
+    }
+    available = {
+      tag = B01
+      NOT = {
+        has_global_flag = wet_inc_athel_beasts_spawned
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    bypass = {
+      has_global_flag = wet_inc_athel_beasts_spawned
+    }
+    complete_tooltip = {
+      custom_effect_tooltip = wet_ath_B02_tt
+    }
+    completion_reward = {
+      effect_tooltip = {
+        custom_effect_tooltip = wet_ath_B02_tt
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_B02
+        wet_ath_award_B02 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_ATH_B03
+    icon = GFX_goal_generic_axis_build_infantry
+    x = 53
+    y = 4
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_B02
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_ath_preview_b03
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_ath_preview_b03
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_B03
+        wet_ath_award_B03 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_ATH_B04
+    icon = GFX_focus_generic_diverse_army
+    x = 53
+    y = 5
+    cost = 3
+    prerequisite = {
+      focus = WET_ATH_B03
+    }
+    available = {
+      tag = B01
+      has_global_flag = wet_inc_athel_beasts_spawned
+      R12 = {
+        exists = no
+      }
+      any_owned_state = {
+        is_fully_controlled_by = B01
+        has_state_flag = wet_ath_athel_beasts_site
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      army_experience = 40
+      add_war_support = 0.05
+    }
+    completion_reward = {
+      effect_tooltip = {
+        army_experience = 40
+        add_war_support = 0.05
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_B04
+        wet_ath_award_B04 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_WAR_SUPPORT
+    }
+  }
+  focus = {
+    id = WET_ATH_B05
+    icon = GFX_goal_generic_allies_build_infantry
+    x = 53
+    y = 6
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_B04
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      custom_effect_tooltip = wet_ath_unrest_less_10_tt
+      random_owned_controlled_state = {
+        prioritize = {
+          7
+        }
+        limit = {
+          is_owned_by = B01
+          is_fully_controlled_by = B01
+          impassable = no
+          NOT = {
+            OR = {
+              infrastructure
+              >
+              4
+            }
+          }
+        }
+        add_building_construction = {
+          type = infrastructure
+          level = 1
+          instant_build = yes
+        }
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        custom_effect_tooltip = wet_ath_unrest_less_10_tt
+        random_owned_controlled_state = {
+          prioritize = {
+            7
+          }
+          limit = {
+            is_owned_by = B01
+            is_fully_controlled_by = B01
+            impassable = no
+            NOT = {
+              OR = {
+                infrastructure
+                >
+                4
+              }
+            }
+          }
+          add_building_construction = {
+            type = infrastructure
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_B05
+        wet_ath_award_B05 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_ATH_B06
+    icon = GFX_goal_generic_small_arms
+    x = 55
+    y = 2
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_B00
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_tech_bonus = {
+        name = wet_ath_studies
+        bonus = 0.5
+        uses = 2
+        category = support_tech
+      }
+      show_ideas_tooltip = wet_ath_preview_b06
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_tech_bonus = {
+          name = wet_ath_studies
+          bonus = 0.5
+          uses = 2
+          category = support_tech
+        }
+        show_ideas_tooltip = wet_ath_preview_b06
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_B06
+        wet_ath_award_B06 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_INDUSTRY
+      FOCUS_FILTER_RESEARCH
+    }
+  }
+  focus = {
+    id = WET_ATH_B07
+    icon = GFX_focus_generic_military_academy
+    x = 55
+    y = 3
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_B06
+    }
+    available = {
+      tag = B01
+      NOT = {
+        has_global_flag = wet_inc_athel_daemons_spawned
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    bypass = {
+      has_global_flag = wet_inc_athel_daemons_spawned
+    }
+    complete_tooltip = {
+      custom_effect_tooltip = wet_ath_B07_tt
+    }
+    completion_reward = {
+      effect_tooltip = {
+        custom_effect_tooltip = wet_ath_B07_tt
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_B07
+        wet_ath_award_B07 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_ATH_B08
+    icon = GFX_goal_generic_army_doctrines
+    x = 55
+    y = 4
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_B07
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_ath_preview_b08
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_ath_preview_b08
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_B08
+        wet_ath_award_B08 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_ATH_B09
+    icon = GFX_focus_generic_jungle_training
+    x = 55
+    y = 5
+    cost = 3
+    prerequisite = {
+      focus = WET_ATH_B08
+    }
+    available = {
+      tag = B01
+      has_global_flag = wet_inc_athel_daemons_spawned
+      R13 = {
+        exists = no
+      }
+      any_owned_state = {
+        is_fully_controlled_by = B01
+        has_state_flag = wet_ath_athel_daemons_site
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      army_experience = 40
+      add_stability = 0.05
+    }
+    completion_reward = {
+      effect_tooltip = {
+        army_experience = 40
+        add_stability = 0.05
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_B09
+        wet_ath_award_B09 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_STABILITY
+    }
+  }
+  focus = {
+    id = WET_ATH_B10
+    icon = GFX_focus_generic_manpower
+    x = 55
+    y = 6
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_B09
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      custom_effect_tooltip = wet_ath_unrest_less_10_tt
+      add_timed_idea = {
+        idea = wet_ath_repair
+        days = 180
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        custom_effect_tooltip = wet_ath_unrest_less_10_tt
+        add_timed_idea = {
+          idea = wet_ath_repair
+          days = 180
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_B10
+        wet_ath_award_B10 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_ATH_B11
+    icon = GFX_focus_generic_home_defense
+    x = 54
+    y = 7
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_B05
+    }
+    prerequisite = {
+      focus = WET_ATH_B10
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_political_power = 100
+      show_ideas_tooltip = wet_ath_preview_b11
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_political_power = 100
+        show_ideas_tooltip = wet_ath_preview_b11
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_B11
+        wet_ath_award_B11 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_INDUSTRY
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_ATH_W00
+    icon = GFX_goal_generic_scientific_exchange
+    x = 68
+    y = 1
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_A00
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_tech_bonus = {
+        name = wet_ath_studies
+        bonus = 0.5
+        uses = 2
+        category = wet_rr_wood_elves
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_tech_bonus = {
+          name = wet_ath_studies
+          bonus = 0.5
+          uses = 2
+          category = wet_rr_wood_elves
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_W00
+        wet_ath_award_W00 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 20
+    }
+    search_filters = {
+      FOCUS_FILTER_RESEARCH
+    }
+  }
+  focus = {
+    id = WET_ATH_W01
+    icon = GFX_focus_generic_university_1
+    x = 68
+    y = 2
+    cost = 7
+    prerequisite = {
+      focus = WET_ATH_W00
+    }
+    available = {
+      tag = B01
+      has_global_flag = wet_story_vortex_unbound
+      752 = {
+        is_owned_by = B01
+        is_fully_controlled_by = B01
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_political_power = 50
+      custom_effect_tooltip = wet_ath_W01_tt
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_political_power = 50
+        custom_effect_tooltip = wet_ath_W01_tt
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_W01
+        wet_ath_award_W01 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_ATH_W02
+    icon = GFX_focus_generic_industrial_experts
+    x = 61
+    y = 3
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_W01
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      unlock_decision_tooltip = wet_ath_absorb_aqshy
+      show_ideas_tooltip = wet_ath_wind_aqshy
+    }
+    completion_reward = {
+      effect_tooltip = {
+        unlock_decision_tooltip = wet_ath_absorb_aqshy
+        show_ideas_tooltip = wet_ath_wind_aqshy
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_W02
+        wet_ath_award_W02 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+    }
+  }
+  focus = {
+    id = WET_ATH_W03
+    icon = GFX_focus_generic_sympathetic_judges
+    x = 63
+    y = 3
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_W01
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      unlock_decision_tooltip = wet_ath_absorb_azyr
+      show_ideas_tooltip = wet_ath_wind_azyr
+    }
+    completion_reward = {
+      effect_tooltip = {
+        unlock_decision_tooltip = wet_ath_absorb_azyr
+        show_ideas_tooltip = wet_ath_wind_azyr
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_W03
+        wet_ath_award_W03 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+    }
+  }
+  focus = {
+    id = WET_ATH_W04
+    icon = GFX_focus_generic_reduce_unneccessary_expenditure
+    x = 65
+    y = 3
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_W01
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      unlock_decision_tooltip = wet_ath_absorb_chamon
+      show_ideas_tooltip = wet_ath_wind_chamon
+    }
+    completion_reward = {
+      effect_tooltip = {
+        unlock_decision_tooltip = wet_ath_absorb_chamon
+        show_ideas_tooltip = wet_ath_wind_chamon
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_W04
+        wet_ath_award_W04 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_ATH_W05
+    icon = GFX_goal_generic_intelligence_exchange
+    x = 67
+    y = 3
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_W01
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      unlock_decision_tooltip = wet_ath_absorb_ghur
+      show_ideas_tooltip = wet_ath_wind_ghur
+    }
+    completion_reward = {
+      effect_tooltip = {
+        unlock_decision_tooltip = wet_ath_absorb_ghur
+        show_ideas_tooltip = wet_ath_wind_ghur
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_W05
+        wet_ath_award_W05 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+    }
+  }
+  focus = {
+    id = WET_ATH_W06
+    icon = GFX_focus_generic_mineral_prospecting
+    x = 69
+    y = 3
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_W01
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      unlock_decision_tooltip = wet_ath_absorb_ghyran
+      show_ideas_tooltip = wet_ath_wind_ghyran
+    }
+    completion_reward = {
+      effect_tooltip = {
+        unlock_decision_tooltip = wet_ath_absorb_ghyran
+        show_ideas_tooltip = wet_ath_wind_ghyran
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_W06
+        wet_ath_award_W06 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+    }
+  }
+  focus = {
+    id = WET_ATH_W07
+    icon = GFX_focus_generic_university_2
+    x = 71
+    y = 3
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_W01
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      unlock_decision_tooltip = wet_ath_absorb_hysh
+      show_ideas_tooltip = wet_ath_wind_hysh
+    }
+    completion_reward = {
+      effect_tooltip = {
+        unlock_decision_tooltip = wet_ath_absorb_hysh
+        show_ideas_tooltip = wet_ath_wind_hysh
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_W07
+        wet_ath_award_W07 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+    }
+  }
+  focus = {
+    id = WET_ATH_W08
+    icon = GFX_goal_generic_scientific_exchange
+    x = 73
+    y = 3
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_W01
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      unlock_decision_tooltip = wet_ath_absorb_shyish
+      show_ideas_tooltip = wet_ath_wind_shyish
+    }
+    completion_reward = {
+      effect_tooltip = {
+        unlock_decision_tooltip = wet_ath_absorb_shyish
+        show_ideas_tooltip = wet_ath_wind_shyish
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_W08
+        wet_ath_award_W08 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+    }
+  }
+  focus = {
+    id = WET_ATH_W09
+    icon = GFX_focus_generic_printing_press
+    x = 75
+    y = 3
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_W01
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      unlock_decision_tooltip = wet_ath_absorb_ulgu
+      show_ideas_tooltip = wet_ath_wind_ulgu
+    }
+    completion_reward = {
+      effect_tooltip = {
+        unlock_decision_tooltip = wet_ath_absorb_ulgu
+        show_ideas_tooltip = wet_ath_wind_ulgu
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_W09
+        wet_ath_award_W09 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+    }
+  }
+  focus = {
+    id = WET_ATH_W10
+    icon = GFX_goal_generic_intelligence_exchange
+    x = 68
+    y = 4
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_W02
+      focus = WET_ATH_W03
+      focus = WET_ATH_W04
+      focus = WET_ATH_W05
+      focus = WET_ATH_W06
+      focus = WET_ATH_W07
+      focus = WET_ATH_W08
+      focus = WET_ATH_W09
+    }
+    available = {
+      tag = B01
+      custom_trigger_tooltip = {
+        tooltip = wet_ath_W10_winds_tt
+        check_variable = {
+          wet_ath_wind_count
+          >
+          0
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_political_power = 100
+      show_ideas_tooltip = wet_ath_preview_w10
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_political_power = 100
+        show_ideas_tooltip = wet_ath_preview_w10
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_W10
+        wet_ath_award_W10 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_INDUSTRY
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_ATH_W11
+    icon = GFX_focus_generic_industrial_experts
+    x = 67
+    y = 5
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_W10
+    }
+    available = {
+      tag = B01
+      custom_trigger_tooltip = {
+        tooltip = wet_ath_W11_winds_tt
+        check_variable = {
+          wet_ath_wind_count
+          >
+          1
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_ath_preview_w11
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_ath_preview_w11
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_W11
+        wet_ath_award_W11 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+      FOCUS_FILTER_POLITICAL
+      FOCUS_FILTER_RESEARCH
+    }
+  }
+  focus = {
+    id = WET_ATH_W12
+    icon = GFX_focus_generic_mineral_prospecting
+    x = 69
+    y = 5
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_W10
+    }
+    available = {
+      tag = B01
+      custom_trigger_tooltip = {
+        tooltip = wet_ath_W12_winds_tt
+        check_variable = {
+          wet_ath_wind_count
+          >
+          2
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_ath_preview_w12
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_ath_preview_w12
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_W12
+        wet_ath_award_W12 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_ATH_W13
+    icon = GFX_focus_generic_university_1
+    x = 68
+    y = 6
+    cost = 10
+    prerequisite = {
+      focus = WET_ATH_W11
+    }
+    prerequisite = {
+      focus = WET_ATH_W12
+    }
+    available = {
+      tag = B01
+      custom_trigger_tooltip = {
+        tooltip = wet_ath_W13_winds_tt
+        check_variable = {
+          wet_ath_wind_count
+          >
+          3
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_ath_preview_w13
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_ath_preview_w13
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_W13
+        wet_ath_award_W13 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_ATH_W14
+    icon = GFX_focus_generic_university_2
+    x = 68
+    y = 7
+    cost = 10
+    prerequisite = {
+      focus = WET_ATH_W13
+    }
+    available = {
+      tag = B01
+      custom_trigger_tooltip = {
+        tooltip = wet_ath_W14_winds_tt
+        check_variable = {
+          wet_ath_wind_count
+          >
+          5
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_ath_preview_w14
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_ath_preview_w14
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_W14
+        wet_ath_award_W14 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_ATH_W15
+    icon = GFX_focus_generic_military_academy
+    x = 68
+    y = 8
+    cost = 10
+    prerequisite = {
+      focus = WET_ATH_W14
+    }
+    available = {
+      tag = B01
+      custom_trigger_tooltip = {
+        tooltip = wet_ath_W15_winds_tt
+        check_variable = {
+          wet_ath_wind_count
+          >
+          7
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_ath_preview_w15
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_ath_preview_w15
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_W15
+        wet_ath_award_W15 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_INDUSTRY
+      FOCUS_FILTER_RESEARCH
+    }
+  }
+  focus = {
+    id = WET_ATH_E00
+    icon = GFX_goal_generic_construct_civ_factory
+    x = 82
+    y = 1
+    cost = 3
+    prerequisite = {
+      focus = WET_ATH_A00
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_political_power = 35
+      show_ideas_tooltip = wet_ath_preview_e00
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_political_power = 35
+        show_ideas_tooltip = wet_ath_preview_e00
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_E00
+        wet_ath_award_E00 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 20
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_ATH_E01
+    icon = GFX_goal_generic_production2
+    x = 81
+    y = 2
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_E00
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_ath_preview_e01
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_ath_preview_e01
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_E01
+        wet_ath_award_E01 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_ATH_E02
+    icon = GFX_goal_generic_production
+    x = 83
+    y = 2
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_E00
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      random_owned_controlled_state = {
+        prioritize = {
+          752
+        }
+        limit = {
+          is_owned_by = B01
+          is_fully_controlled_by = B01
+          impassable = no
+          NOT = {
+            OR = {
+              industrial_complex
+              >
+              4
+            }
+          }
+          free_building_slots = {
+            building = industrial_complex
+            size
+            >
+            0
+            include_locked = no
+          }
+        }
+        add_building_construction = {
+          type = industrial_complex
+          level = 1
+          instant_build = yes
+        }
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        random_owned_controlled_state = {
+          prioritize = {
+            752
+          }
+          limit = {
+            is_owned_by = B01
+            is_fully_controlled_by = B01
+            impassable = no
+            NOT = {
+              OR = {
+                industrial_complex
+                >
+                4
+              }
+            }
+            free_building_slots = {
+              building = industrial_complex
+              size
+              >
+              0
+              include_locked = no
+            }
+          }
+          add_building_construction = {
+            type = industrial_complex
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_E02
+        wet_ath_award_E02 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_ATH_E03
+    icon = GFX_focus_generic_industrialists
+    x = 81
+    y = 3
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_E01
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_ath_preview_e03
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_ath_preview_e03
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_E03
+        wet_ath_award_E03 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_ATH_E04
+    icon = GFX_goal_generic_construct_civilian
+    x = 83
+    y = 3
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_E02
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_ideas = wet_ath_e04
+      random_owned_controlled_state = {
+        prioritize = {
+          887
+        }
+        limit = {
+          is_owned_by = B01
+          is_fully_controlled_by = B01
+          impassable = no
+          NOT = {
+            OR = {
+              arms_factory
+              >
+              4
+            }
+          }
+          free_building_slots = {
+            building = arms_factory
+            size
+            >
+            0
+            include_locked = no
+          }
+        }
+        add_building_construction = {
+          type = arms_factory
+          level = 1
+          instant_build = yes
+        }
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_ideas = wet_ath_e04
+        random_owned_controlled_state = {
+          prioritize = {
+            887
+          }
+          limit = {
+            is_owned_by = B01
+            is_fully_controlled_by = B01
+            impassable = no
+            NOT = {
+              OR = {
+                arms_factory
+                >
+                4
+              }
+            }
+            free_building_slots = {
+              building = arms_factory
+              size
+              >
+              0
+              include_locked = no
+            }
+          }
+          add_building_construction = {
+            type = arms_factory
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_E04
+        wet_ath_award_E04 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_ATH_E05
+    icon = GFX_focus_generic_industry_1
+    x = 82
+    y = 4
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_E03
+    }
+    prerequisite = {
+      focus = WET_ATH_E04
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      random_owned_controlled_state = {
+        prioritize = {
+          752
+          7
+        }
+        limit = {
+          is_owned_by = B01
+          is_fully_controlled_by = B01
+          impassable = no
+          NOT = {
+            OR = {
+              infrastructure
+              >
+              4
+            }
+          }
+        }
+        add_building_construction = {
+          type = infrastructure
+          level = 1
+          instant_build = yes
+        }
+      }
+      random_owned_controlled_state = {
+        prioritize = {
+          752
+          7
+        }
+        limit = {
+          is_owned_by = B01
+          is_fully_controlled_by = B01
+          impassable = no
+          NOT = {
+            OR = {
+              infrastructure
+              >
+              4
+            }
+          }
+        }
+        add_building_construction = {
+          type = infrastructure
+          level = 1
+          instant_build = yes
+        }
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        random_owned_controlled_state = {
+          prioritize = {
+            752
+            7
+          }
+          limit = {
+            is_owned_by = B01
+            is_fully_controlled_by = B01
+            impassable = no
+            NOT = {
+              OR = {
+                infrastructure
+                >
+                4
+              }
+            }
+          }
+          add_building_construction = {
+            type = infrastructure
+            level = 1
+            instant_build = yes
+          }
+        }
+        random_owned_controlled_state = {
+          prioritize = {
+            752
+            7
+          }
+          limit = {
+            is_owned_by = B01
+            is_fully_controlled_by = B01
+            impassable = no
+            NOT = {
+              OR = {
+                infrastructure
+                >
+                4
+              }
+            }
+          }
+          add_building_construction = {
+            type = infrastructure
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_E05
+        wet_ath_award_E05 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_ATH_E06
+    icon = GFX_focus_generic_industry_investment
+    x = 81
+    y = 5
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_E05
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_tech_bonus = {
+        name = wet_ath_studies
+        bonus = 0.5
+        uses = 1
+        category = industry
+      }
+      show_ideas_tooltip = wet_ath_preview_e06
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_tech_bonus = {
+          name = wet_ath_studies
+          bonus = 0.5
+          uses = 1
+          category = industry
+        }
+        show_ideas_tooltip = wet_ath_preview_e06
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_E06
+        wet_ath_award_E06 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+      FOCUS_FILTER_RESEARCH
+    }
+  }
+  focus = {
+    id = WET_ATH_E07
+    icon = GFX_focus_generic_industry_2
+    x = 83
+    y = 5
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_E05
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_tech_bonus = {
+        name = wet_ath_studies
+        bonus = 0.5
+        uses = 2
+        category = wet_rr_wood_elves
+      }
+      show_ideas_tooltip = wet_ath_preview_e07
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_tech_bonus = {
+          name = wet_ath_studies
+          bonus = 0.5
+          uses = 2
+          category = wet_rr_wood_elves
+        }
+        show_ideas_tooltip = wet_ath_preview_e07
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_E07
+        wet_ath_award_E07 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+      FOCUS_FILTER_RESEARCH
+    }
+  }
+  focus = {
+    id = WET_ATH_E08
+    icon = GFX_focus_generic_full_employment
+    x = 81
+    y = 6
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_E06
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      random_owned_controlled_state = {
+        prioritize = {
+          887
+        }
+        limit = {
+          is_owned_by = B01
+          is_fully_controlled_by = B01
+          impassable = no
+          NOT = {
+            OR = {
+              arms_factory
+              >
+              4
+            }
+          }
+          free_building_slots = {
+            building = arms_factory
+            size
+            >
+            0
+            include_locked = no
+          }
+        }
+        add_building_construction = {
+          type = arms_factory
+          level = 1
+          instant_build = yes
+        }
+      }
+      show_ideas_tooltip = wet_ath_preview_e08
+    }
+    completion_reward = {
+      effect_tooltip = {
+        random_owned_controlled_state = {
+          prioritize = {
+            887
+          }
+          limit = {
+            is_owned_by = B01
+            is_fully_controlled_by = B01
+            impassable = no
+            NOT = {
+              OR = {
+                arms_factory
+                >
+                4
+              }
+            }
+            free_building_slots = {
+              building = arms_factory
+              size
+              >
+              0
+              include_locked = no
+            }
+          }
+          add_building_construction = {
+            type = arms_factory
+            level = 1
+            instant_build = yes
+          }
+        }
+        show_ideas_tooltip = wet_ath_preview_e08
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_E08
+        wet_ath_award_E08 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_ATH_E09
+    icon = GFX_focus_generic_public_works
+    x = 83
+    y = 6
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_E07
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_tech_bonus = {
+        name = wet_ath_studies
+        bonus = 0.5
+        uses = 2
+        category = industry
+      }
+      show_ideas_tooltip = wet_ath_preview_e09
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_tech_bonus = {
+          name = wet_ath_studies
+          bonus = 0.5
+          uses = 2
+          category = industry
+        }
+        show_ideas_tooltip = wet_ath_preview_e09
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_E09
+        wet_ath_award_E09 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+      FOCUS_FILTER_RESEARCH
+    }
+  }
+  focus = {
+    id = WET_ATH_E10
+    icon = GFX_focus_generic_industry_3
+    x = 82
+    y = 7
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_E08
+    }
+    prerequisite = {
+      focus = WET_ATH_E09
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      random_owned_controlled_state = {
+        prioritize = {
+          7
+        }
+        limit = {
+          is_owned_by = B01
+          is_fully_controlled_by = B01
+          impassable = no
+          NOT = {
+            OR = {
+              industrial_complex
+              >
+              4
+            }
+          }
+          free_building_slots = {
+            building = industrial_complex
+            size
+            >
+            0
+            include_locked = no
+          }
+        }
+        add_building_construction = {
+          type = industrial_complex
+          level = 1
+          instant_build = yes
+        }
+      }
+      show_ideas_tooltip = wet_ath_preview_e10
+    }
+    completion_reward = {
+      effect_tooltip = {
+        random_owned_controlled_state = {
+          prioritize = {
+            7
+          }
+          limit = {
+            is_owned_by = B01
+            is_fully_controlled_by = B01
+            impassable = no
+            NOT = {
+              OR = {
+                industrial_complex
+                >
+                4
+              }
+            }
+            free_building_slots = {
+              building = industrial_complex
+              size
+              >
+              0
+              include_locked = no
+            }
+          }
+          add_building_construction = {
+            type = industrial_complex
+            level = 1
+            instant_build = yes
+          }
+        }
+        show_ideas_tooltip = wet_ath_preview_e10
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_E10
+        wet_ath_award_E10 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_ATH_E11
+    icon = GFX_focus_generic_mass_production
+    x = 82
+    y = 8
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_E10
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_ath_preview_e11
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_ath_preview_e11
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_E11
+        wet_ath_award_E11 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_ATH_M00
+    icon = GFX_focus_generic_military_mission
+    x = 90
+    y = 1
+    cost = 3
+    prerequisite = {
+      focus = WET_ATH_A00
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      army_experience = 25
+    }
+    completion_reward = {
+      effect_tooltip = {
+        army_experience = 25
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_M00
+        wet_ath_award_M00 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+    }
+  }
+  focus = {
+    id = WET_ATH_M01
+    icon = GFX_focus_generic_national_security
+    x = 89
+    y = 2
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_M00
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_tech_bonus = {
+        name = wet_ath_studies
+        bonus = 0.5
+        uses = 1
+        category = infantry_tech
+      }
+      show_ideas_tooltip = wet_ath_preview_m01
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_tech_bonus = {
+          name = wet_ath_studies
+          bonus = 0.5
+          uses = 1
+          category = infantry_tech
+        }
+        show_ideas_tooltip = wet_ath_preview_m01
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_M01
+        wet_ath_award_M01 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_INDUSTRY
+      FOCUS_FILTER_RESEARCH
+    }
+  }
+  focus = {
+    id = WET_ATH_M02
+    icon = GFX_focus_generic_combined_arms
+    x = 91
+    y = 2
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_M00
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      army_experience = 15
+      add_tech_bonus = {
+        name = wet_ath_studies
+        bonus = 0.5
+        uses = 2
+        category = wet_ath_treemen
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        army_experience = 15
+        add_tech_bonus = {
+          name = wet_ath_studies
+          bonus = 0.5
+          uses = 2
+          category = wet_ath_treemen
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_M02
+        wet_ath_award_M02 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_RESEARCH
+    }
+  }
+  focus = {
+    id = WET_ATH_M03
+    icon = GFX_focus_generic_secret_agent_operative
+    x = 89
+    y = 3
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_M01
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_ath_preview_m03
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_ath_preview_m03
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_M03
+        wet_ath_award_M03 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_ATH_M04
+    icon = GFX_focus_generic_horse_studs
+    x = 91
+    y = 3
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_M02
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_ath_preview_m04
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_ath_preview_m04
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_M04
+        wet_ath_award_M04 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_ATH_M05
+    icon = GFX_focus_generic_desert_training
+    x = 90
+    y = 4
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_M03
+    }
+    prerequisite = {
+      focus = WET_ATH_M04
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      air_experience = 25
+      add_tech_bonus = {
+        name = wet_ath_studies
+        bonus = 0.5
+        uses = 2
+        category = tactical_bomber
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        air_experience = 25
+        add_tech_bonus = {
+          name = wet_ath_studies
+          bonus = 0.5
+          uses = 2
+          category = tactical_bomber
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_M05
+        wet_ath_award_M05 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_AIR
+      FOCUS_FILTER_RESEARCH
+    }
+  }
+  focus = {
+    id = WET_ATH_M06
+    icon = GFX_goal_generic_cavalry
+    x = 90
+    y = 5
+    cost = 5
+    prerequisite = {
+      focus = WET_ATH_M05
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_doctrine_cost_reduction = {
+        name = wet_ath_studies
+        cost_reduction = 0.5
+        uses = 1
+        category = land_doctrine
+      }
+      show_ideas_tooltip = wet_ath_preview_m06
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_doctrine_cost_reduction = {
+          name = wet_ath_studies
+          cost_reduction = 0.5
+          uses = 1
+          category = land_doctrine
+        }
+        show_ideas_tooltip = wet_ath_preview_m06
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_M06
+        wet_ath_award_M06 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_RESEARCH
+    }
+  }
+  focus = {
+    id = WET_ATH_M07
+    icon = GFX_focus_generic_army_doctrines_2
+    x = 90
+    y = 6
+    cost = 7
+    prerequisite = {
+      focus = WET_ATH_M06
+    }
+    available = {
+      tag = B01
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_ath_preview_m07
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_ath_preview_m07
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_M07
+        wet_ath_award_M07 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_ATH_I10
+    icon = GFX_focus_generic_swooping_falcon
+    x = 5
+    y = 5
+    cost = 4
+    prerequisite = {
+      focus = WET_ATH_I05
+    }
+    mutually_exclusive = {
+      focus = WET_ATH_D01
+      focus = WET_ATH_I06
+    }
+    available = {
+      tag = B01
+      NOT = {
+        has_country_flag = wet_ath_haven_committed
+      }
+      NOT = {
+        has_global_flag = wet_ath_lileath_dead
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_political_power = 50
+      add_stability = 0.05
+      custom_effect_tooltip = wet_ath_I10_tt
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_political_power = 50
+        add_stability = 0.05
+        custom_effect_tooltip = wet_ath_I10_tt
+      }
+      hidden_effect = {
+        set_country_flag = wet_ath_earned_I10
+        wet_ath_award_I10 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+      FOCUS_FILTER_STABILITY
+    }
+  }
+}

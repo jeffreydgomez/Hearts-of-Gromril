@@ -1,0 +1,1061 @@
+wet_cat_envoys = {
+  wet_cat_retry_sea = {
+    icon = generic_diplomacy
+    cost = 0
+    days_re_enable = 1
+    visible = {
+      tag = I25
+      has_completed_focus = WET_CAT_P17
+    }
+    available = {
+      tag = I25
+      NOT = {
+        has_country_flag = wet_cat_offer_sea
+      }
+      check_variable = {
+        wet_cat_offer_sea_cooldown
+        <
+        1
+      }
+      any_country = {
+        tag = H06
+        tag = H06
+        exists = yes
+        is_subject = no
+        NOT = {
+          has_war_with = I25
+        }
+        I25 = {
+          exists = yes
+          is_subject = no
+          NOT = {
+            has_country_flag = wet_cat_sea_signed
+          }
+        }
+      }
+    }
+    complete_effect = {
+      custom_effect_tooltip = wet_cat_sea_retry_cost_tt
+      hidden_effect = {
+        if = {
+          limit = {
+            tag = I25
+            NOT = {
+              has_country_flag = wet_cat_offer_sea
+            }
+            check_variable = {
+              wet_cat_offer_sea_cooldown
+              <
+              1
+            }
+            any_country = {
+              tag = H06
+              tag = H06
+              exists = yes
+              is_subject = no
+              NOT = {
+                has_war_with = I25
+              }
+              I25 = {
+                exists = yes
+                is_subject = no
+                NOT = {
+                  has_country_flag = wet_cat_sea_signed
+                }
+              }
+            }
+          }
+          wet_cat_send_sea = yes
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 1
+    }
+  }
+  wet_cat_retry_mountain = {
+    icon = generic_diplomacy
+    cost = 0
+    days_re_enable = 1
+    visible = {
+      tag = I25
+      has_completed_focus = WET_CAT_S13
+    }
+    available = {
+      tag = I25
+      NOT = {
+        has_country_flag = wet_cat_offer_mountain
+      }
+      check_variable = {
+        wet_cat_offer_mountain_cooldown
+        <
+        1
+      }
+      any_country = {
+        tag = I35
+        tag = I35
+        exists = yes
+        is_subject = no
+        NOT = {
+          has_war_with = I25
+        }
+        NOT = {
+          has_non_aggression_pact_with = I25
+        }
+        I25 = {
+          exists = yes
+          is_subject = no
+        }
+        I25 = {
+          OR = {
+            NOT = {
+              has_country_flag = wet_cat_offer_mountain_paid_retry
+            }
+            NOT = {
+              OR = {
+                has_political_power
+                <
+                50
+              }
+            }
+          }
+        }
+      }
+      NOT = {
+        OR = {
+          has_political_power
+          <
+          50
+        }
+      }
+    }
+    complete_effect = {
+      custom_effect_tooltip = wet_cat_mountain_retry_cost_tt
+      hidden_effect = {
+        if = {
+          limit = {
+            tag = I25
+            NOT = {
+              has_country_flag = wet_cat_offer_mountain
+            }
+            check_variable = {
+              wet_cat_offer_mountain_cooldown
+              <
+              1
+            }
+            any_country = {
+              tag = I35
+              tag = I35
+              exists = yes
+              is_subject = no
+              NOT = {
+                has_war_with = I25
+              }
+              NOT = {
+                has_non_aggression_pact_with = I25
+              }
+              I25 = {
+                exists = yes
+                is_subject = no
+              }
+              I25 = {
+                OR = {
+                  NOT = {
+                    has_country_flag = wet_cat_offer_mountain_paid_retry
+                  }
+                  NOT = {
+                    OR = {
+                      has_political_power
+                      <
+                      50
+                    }
+                  }
+                }
+              }
+            }
+            NOT = {
+              OR = {
+                has_political_power
+                <
+                50
+              }
+            }
+          }
+          set_country_flag = wet_cat_offer_mountain_paid_retry
+          wet_cat_send_mountain = yes
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 1
+    }
+  }
+  wet_cat_retry_order = {
+    icon = generic_diplomacy
+    cost = 0
+    days_re_enable = 1
+    visible = {
+      tag = I25
+      has_completed_focus = WET_CAT_P19
+    }
+    available = {
+      tag = I25
+      NOT = {
+        has_country_flag = wet_cat_offer_order
+      }
+      check_variable = {
+        wet_cat_offer_order_cooldown
+        <
+        1
+      }
+      any_country = {
+        is_faction_leader = yes
+        has_government = democratic
+        exists = yes
+        is_subject = no
+        is_faction_leader = yes
+        has_government = democratic
+        NOT = {
+          tag = I25
+        }
+        NOT = {
+          has_war_with = I25
+        }
+        I25 = {
+          exists = yes
+          is_subject = no
+          is_in_faction = no
+          has_government = democratic
+          wet_can_join_faction = yes
+          NOT = {
+            OR = {
+              has_war_support
+              <
+              0.60
+            }
+          }
+          NOT = {
+            any_enemy_country = {
+              is_in_faction_with = PREV.PREV
+            }
+          }
+        }
+        I25 = {
+          OR = {
+            NOT = {
+              has_country_flag = wet_cat_offer_order_paid_retry
+            }
+            NOT = {
+              OR = {
+                has_political_power
+                <
+                50
+              }
+            }
+          }
+        }
+      }
+      NOT = {
+        OR = {
+          has_political_power
+          <
+          50
+        }
+      }
+      OR = {
+        is_ai = no
+        NOT = {
+          OR = {
+            threat
+            <
+            1
+          }
+        }
+      }
+      OR = {
+        is_ai = no
+        NOT = {
+          threat
+          <
+          1.0
+        }
+      }
+    }
+    complete_effect = {
+      custom_effect_tooltip = wet_cat_order_retry_cost_tt
+      hidden_effect = {
+        if = {
+          limit = {
+            tag = I25
+            NOT = {
+              has_country_flag = wet_cat_offer_order
+            }
+            check_variable = {
+              wet_cat_offer_order_cooldown
+              <
+              1
+            }
+            any_country = {
+              is_faction_leader = yes
+              has_government = democratic
+              exists = yes
+              is_subject = no
+              is_faction_leader = yes
+              has_government = democratic
+              NOT = {
+                tag = I25
+              }
+              NOT = {
+                has_war_with = I25
+              }
+              I25 = {
+                exists = yes
+                is_subject = no
+                is_in_faction = no
+                has_government = democratic
+                wet_can_join_faction = yes
+                NOT = {
+                  OR = {
+                    has_war_support
+                    <
+                    0.60
+                  }
+                }
+                NOT = {
+                  any_enemy_country = {
+                    is_in_faction_with = PREV.PREV
+                  }
+                }
+              }
+              I25 = {
+                OR = {
+                  NOT = {
+                    has_country_flag = wet_cat_offer_order_paid_retry
+                  }
+                  NOT = {
+                    OR = {
+                      has_political_power
+                      <
+                      50
+                    }
+                  }
+                }
+              }
+            }
+            NOT = {
+              OR = {
+                has_political_power
+                <
+                50
+              }
+            }
+          }
+          set_country_flag = wet_cat_offer_order_paid_retry
+          wet_cat_send_order = yes
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 1
+      modifier = {
+        factor = 0
+        threat
+        <
+        1.0
+      }
+    }
+  }
+  wet_cat_relief_A01 = {
+    icon = generic_diplomacy
+    cost = 0
+    days_re_enable = 1
+    visible = {
+      tag = I25
+      has_completed_focus = WET_CAT_P18
+    }
+    available = {
+      tag = I25
+      NOT = {
+        has_country_flag = wet_cat_offer_aid_A01
+      }
+      NOT = {
+        has_country_flag = wet_cat_aid_pending
+      }
+      check_variable = {
+        wet_cat_aid_cooldown
+        <
+        1
+      }
+      any_country = {
+        tag = A01
+        tag = A01
+        exists = yes
+        NOT = {
+          has_war_with = I25
+        }
+        I25 = {
+          exists = yes
+          has_equipment = {
+            infantry_equipment
+            >
+            499
+          }
+          has_equipment = {
+            support_equipment
+            >
+            99
+          }
+        }
+      }
+    }
+    complete_effect = {
+      custom_effect_tooltip = wet_cat_aid_A01_tt
+      hidden_effect = {
+        wet_cat_send_aid_A01 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 1
+    }
+  }
+  wet_cat_relief_A29 = {
+    icon = generic_diplomacy
+    cost = 0
+    days_re_enable = 1
+    visible = {
+      tag = I25
+      has_completed_focus = WET_CAT_P18
+    }
+    available = {
+      tag = I25
+      NOT = {
+        has_country_flag = wet_cat_offer_aid_A29
+      }
+      NOT = {
+        has_country_flag = wet_cat_aid_pending
+      }
+      check_variable = {
+        wet_cat_aid_cooldown
+        <
+        1
+      }
+      any_country = {
+        tag = A29
+        tag = A29
+        exists = yes
+        NOT = {
+          has_war_with = I25
+        }
+        I25 = {
+          exists = yes
+          has_equipment = {
+            infantry_equipment
+            >
+            499
+          }
+          has_equipment = {
+            support_equipment
+            >
+            99
+          }
+        }
+      }
+    }
+    complete_effect = {
+      custom_effect_tooltip = wet_cat_aid_A29_tt
+      hidden_effect = {
+        wet_cat_send_aid_A29 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 1
+    }
+  }
+}
+wet_cat_court = {
+  wet_cat_budget_north = {
+    icon = generic_political_discourse
+    cost = 75
+    days_re_enable = 365
+    visible = {
+      tag = I25
+      has_completed_focus = WET_CAT_C07
+    }
+    available = {
+      tag = I25
+      has_completed_focus = WET_CAT_C07
+      check_variable = {
+        wet_cat_budget_cooldown
+        <
+        1
+      }
+    }
+    complete_effect = {
+      effect_tooltip = {
+        add_timed_idea = {
+          idea = wet_cat_budget_north_benefit
+          days = 180
+        }
+      }
+      hidden_effect = {
+        wet_cat_budget_north_execute = yes
+      }
+    }
+    ai_will_do = {
+      factor = 1
+      modifier = {
+        factor = 0
+        has_political_power
+        <
+        100
+      }
+    }
+  }
+  wet_cat_budget_west = {
+    icon = generic_political_discourse
+    cost = 75
+    days_re_enable = 365
+    visible = {
+      tag = I25
+      has_completed_focus = WET_CAT_C07
+    }
+    available = {
+      tag = I25
+      has_completed_focus = WET_CAT_C07
+      check_variable = {
+        wet_cat_budget_cooldown
+        <
+        1
+      }
+    }
+    complete_effect = {
+      effect_tooltip = {
+        add_timed_idea = {
+          idea = wet_cat_budget_west_benefit
+          days = 180
+        }
+      }
+      hidden_effect = {
+        wet_cat_budget_west_execute = yes
+      }
+    }
+    ai_will_do = {
+      factor = 1
+      modifier = {
+        factor = 0
+        has_political_power
+        <
+        100
+      }
+    }
+  }
+  wet_cat_budget_centre = {
+    icon = generic_political_discourse
+    cost = 75
+    days_re_enable = 365
+    visible = {
+      tag = I25
+      has_completed_focus = WET_CAT_C07
+    }
+    available = {
+      tag = I25
+      has_completed_focus = WET_CAT_C07
+      check_variable = {
+        wet_cat_budget_cooldown
+        <
+        1
+      }
+    }
+    complete_effect = {
+      effect_tooltip = {
+        add_timed_idea = {
+          idea = wet_cat_budget_centre_benefit
+          days = 180
+        }
+      }
+      hidden_effect = {
+        wet_cat_budget_centre_execute = yes
+      }
+    }
+    ai_will_do = {
+      factor = 1
+      modifier = {
+        factor = 0
+        has_political_power
+        <
+        100
+      }
+    }
+  }
+  wet_cat_budget_south = {
+    icon = generic_political_discourse
+    cost = 75
+    days_re_enable = 365
+    visible = {
+      tag = I25
+      has_completed_focus = WET_CAT_C07
+    }
+    available = {
+      tag = I25
+      has_completed_focus = WET_CAT_C07
+      check_variable = {
+        wet_cat_budget_cooldown
+        <
+        1
+      }
+    }
+    complete_effect = {
+      effect_tooltip = {
+        add_timed_idea = {
+          idea = wet_cat_budget_south_benefit
+          days = 180
+        }
+      }
+      hidden_effect = {
+        wet_cat_budget_south_execute = yes
+      }
+    }
+    ai_will_do = {
+      factor = 1
+      modifier = {
+        factor = 0
+        has_political_power
+        <
+        100
+      }
+    }
+  }
+  wet_cat_budget_east = {
+    icon = generic_political_discourse
+    cost = 75
+    days_re_enable = 365
+    visible = {
+      tag = I25
+      has_completed_focus = WET_CAT_C07
+    }
+    available = {
+      tag = I25
+      has_completed_focus = WET_CAT_C07
+      check_variable = {
+        wet_cat_budget_cooldown
+        <
+        1
+      }
+    }
+    complete_effect = {
+      effect_tooltip = {
+        add_timed_idea = {
+          idea = wet_cat_budget_east_benefit
+          days = 180
+        }
+      }
+      hidden_effect = {
+        wet_cat_budget_east_execute = yes
+      }
+    }
+    ai_will_do = {
+      factor = 1
+      modifier = {
+        factor = 0
+        has_political_power
+        <
+        100
+      }
+    }
+  }
+  wet_cat_memorials = {
+    icon = generic_political_discourse
+    cost = 50
+    days_re_enable = 180
+    visible = {
+      tag = I25
+      has_completed_focus = WET_CAT_C06
+    }
+    available = {
+      tag = I25
+      has_completed_focus = WET_CAT_C06
+      check_variable = {
+        wet_cat_memorials_cooldown
+        <
+        1
+      }
+      check_variable = {
+        wet_cat_memorial_uses
+        <
+        4
+      }
+    }
+    complete_effect = {
+      effect_tooltip = {
+        add_war_support = 0.03
+        custom_effect_tooltip = wet_cat_memorial_limit_tt
+      }
+      hidden_effect = {
+        wet_cat_memorials_execute = yes
+      }
+    }
+    ai_will_do = {
+      factor = 1
+      modifier = {
+        factor = 0
+        has_political_power
+        <
+        75
+      }
+    }
+  }
+  wet_cat_festival = {
+    icon = generic_political_discourse
+    cost = 50
+    days_re_enable = 365
+    visible = {
+      tag = I25
+      has_completed_focus = WET_CAT_C01
+    }
+    available = {
+      tag = I25
+      has_completed_focus = WET_CAT_C01
+      check_variable = {
+        wet_cat_festival_cooldown
+        <
+        1
+      }
+    }
+    complete_effect = {
+      effect_tooltip = {
+        add_stability = 0.04
+        add_war_support = -0.02
+      }
+      hidden_effect = {
+        wet_cat_festival_execute = yes
+      }
+    }
+    ai_will_do = {
+      factor = 1
+      modifier = {
+        factor = 0
+        has_political_power
+        <
+        75
+      }
+    }
+  }
+  wet_cat_archive_shen_zoo = {
+    icon = generic_political_discourse
+    cost = 50
+    days_re_enable = 180
+    visible = {
+      tag = I25
+      has_completed_focus = WET_CAT_S07
+      NOT = {
+        has_country_flag = wet_cat_archive_shen_zoo_used
+      }
+    }
+    available = {
+      tag = I25
+      has_completed_focus = WET_CAT_S07
+      NOT = {
+        has_country_flag = wet_cat_archive_shen_zoo_used
+      }
+      check_variable = {
+        wet_cat_archive_cooldown
+        <
+        1
+      }
+    }
+    complete_effect = {
+      effect_tooltip = {
+        add_tech_bonus = {
+          name = wet_cat_studies
+          bonus = 0.5
+          uses = 1
+          category = support_tech
+        }
+      }
+      hidden_effect = {
+        wet_cat_archive_shen_zoo_execute = yes
+      }
+    }
+    ai_will_do = {
+      factor = 1
+      modifier = {
+        factor = 0
+        has_political_power
+        <
+        75
+      }
+    }
+  }
+  wet_cat_archive_shiyama = {
+    icon = generic_political_discourse
+    cost = 50
+    days_re_enable = 180
+    visible = {
+      tag = I25
+      has_completed_focus = WET_CAT_S07
+      NOT = {
+        has_country_flag = wet_cat_archive_shiyama_used
+      }
+    }
+    available = {
+      tag = I25
+      has_completed_focus = WET_CAT_S07
+      NOT = {
+        has_country_flag = wet_cat_archive_shiyama_used
+      }
+      check_variable = {
+        wet_cat_archive_cooldown
+        <
+        1
+      }
+    }
+    complete_effect = {
+      effect_tooltip = {
+        add_stability = 0.03
+      }
+      hidden_effect = {
+        wet_cat_archive_shiyama_execute = yes
+      }
+    }
+    ai_will_do = {
+      factor = 1
+      modifier = {
+        factor = 0
+        has_political_power
+        <
+        75
+      }
+    }
+  }
+  wet_cat_archive_embassy = {
+    icon = generic_political_discourse
+    cost = 50
+    days_re_enable = 180
+    visible = {
+      tag = I25
+      has_completed_focus = WET_CAT_S07
+      NOT = {
+        has_country_flag = wet_cat_archive_embassy_used
+      }
+    }
+    available = {
+      tag = I25
+      has_completed_focus = WET_CAT_S07
+      NOT = {
+        has_country_flag = wet_cat_archive_embassy_used
+      }
+      check_variable = {
+        wet_cat_archive_cooldown
+        <
+        1
+      }
+    }
+    complete_effect = {
+      effect_tooltip = {
+        add_tech_bonus = {
+          name = wet_cat_studies
+          bonus = 0.5
+          uses = 1
+          category = encryption_tech
+        }
+      }
+      hidden_effect = {
+        wet_cat_archive_embassy_execute = yes
+      }
+    }
+    ai_will_do = {
+      factor = 1
+      modifier = {
+        factor = 0
+        has_political_power
+        <
+        75
+      }
+    }
+  }
+  wet_cat_coast = {
+    icon = generic_political_discourse
+    cost = 50
+    days_re_enable = 180
+    visible = {
+      tag = I25
+      has_completed_focus = WET_CAT_P11
+    }
+    available = {
+      tag = I25
+      has_completed_focus = WET_CAT_P11
+      check_variable = {
+        wet_cat_routes_cooldown
+        <
+        1
+      }
+    }
+    complete_effect = {
+      effect_tooltip = {
+        add_timed_idea = {
+          idea = wet_cat_coast_benefit
+          days = 90
+        }
+      }
+      hidden_effect = {
+        wet_cat_coast_execute = yes
+      }
+    }
+    ai_will_do = {
+      factor = 1
+      modifier = {
+        factor = 0
+        has_political_power
+        <
+        75
+      }
+    }
+  }
+  wet_cat_caravans = {
+    icon = generic_political_discourse
+    cost = 50
+    days_re_enable = 180
+    visible = {
+      tag = I25
+      has_completed_focus = WET_CAT_P11
+    }
+    available = {
+      tag = I25
+      has_completed_focus = WET_CAT_P11
+      check_variable = {
+        wet_cat_routes_cooldown
+        <
+        1
+      }
+    }
+    complete_effect = {
+      effect_tooltip = {
+        add_timed_idea = {
+          idea = wet_cat_caravans_benefit
+          days = 90
+        }
+      }
+      hidden_effect = {
+        wet_cat_caravans_execute = yes
+      }
+    }
+    ai_will_do = {
+      factor = 1
+      modifier = {
+        factor = 0
+        has_political_power
+        <
+        75
+      }
+    }
+  }
+  wet_cat_muster = {
+    icon = generic_political_discourse
+    cost = 50
+    days_re_enable = 180
+    visible = {
+      tag = I25
+      has_completed_focus = WET_CAT_W14
+    }
+    available = {
+      tag = I25
+      has_completed_focus = WET_CAT_W14
+      check_variable = {
+        wet_cat_muster_cooldown
+        <
+        1
+      }
+    }
+    complete_effect = {
+      effect_tooltip = {
+        add_stability = -0.02
+        add_timed_idea = {
+          idea = wet_cat_muster_benefit
+          days = 90
+        }
+      }
+      hidden_effect = {
+        wet_cat_muster_execute = yes
+      }
+    }
+    ai_will_do = {
+      factor = 1
+      modifier = {
+        factor = 0
+        has_political_power
+        <
+        75
+      }
+    }
+  }
+
+
+}
+wet_cat_restoration = {
+  wet_cat_renew_greenskins = {
+    icon = generic_prepare_civil_war
+    cost = 0
+    days_re_enable = 1
+    visible = {
+      tag = I25
+      has_country_flag = wet_cat_earned_W04
+    }
+    available = {
+      has_country_flag = wet_cat_earned_W04
+      wet_cat_claim_greenskins_ready = yes
+    }
+    complete_effect = {
+      custom_effect_tooltip = wet_cat_W04_tt
+      hidden_effect = {
+        if = {
+          limit = {
+            has_country_flag = wet_cat_earned_W04
+            wet_cat_claim_greenskins_ready = yes
+          }
+          wet_cat_deliver_greenskins = yes
+          set_country_flag = wet_cat_reward_W04
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 1
+      modifier = {
+        factor = 0.05
+        has_war = yes
+      }
+    }
+  }
+  wet_cat_renew_fleet = {
+    icon = generic_prepare_civil_war
+    cost = 0
+    days_re_enable = 1
+    visible = {
+      tag = I25
+      has_country_flag = wet_cat_earned_W05
+    }
+    available = {
+      has_country_flag = wet_cat_earned_W05
+      wet_cat_claim_fleet_ready = yes
+    }
+    complete_effect = {
+      custom_effect_tooltip = wet_cat_W05_tt
+      hidden_effect = {
+        if = {
+          limit = {
+            has_country_flag = wet_cat_earned_W05
+            wet_cat_claim_fleet_ready = yes
+          }
+          wet_cat_deliver_fleet = yes
+          set_country_flag = wet_cat_reward_W05
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 1
+      modifier = {
+        factor = 0.05
+        has_war = yes
+      }
+    }
+  }
+}

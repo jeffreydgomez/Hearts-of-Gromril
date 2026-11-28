@@ -9,6 +9,10 @@ Bretonnia, Archaon, Nagash
 
 	Fix the "No Compromise, No Surrender" issues
 
+	Make sure all descriptions have
+
+	Target 16 focus trees to start.
+
 	Redo racial bonuses
 
 	Make sure the tech bonuses are for that whole tech type, not just for a specific tech
@@ -39,11 +43,11 @@ Bretonnia, Archaon, Nagash
 
 	Why can't Reikland usually take the final empire unification decision?
 
-	Get better portraits for chaos tribes.
-
 ### Confirm ####
 
 	Add a skaven operation to detonate a doomsphere.
+
+	Get better portraits for chaos tribes.
 
 	Make sure everybody gets an event when Nagash returns, and make it longer and more flavorful
 
@@ -78,7 +82,7 @@ Bretonnia, Archaon, Nagash
 
 #### Tier 2 Focus trees ####
 
-	Grand Cathay, Athel Loren, Araby
+	Athel Loren, Araby
 
 	Design a **Kemmler mission tree**, sharing the unique Krell, escape/return and relic records with Bretonnia.
 

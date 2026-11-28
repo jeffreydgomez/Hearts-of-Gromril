@@ -911,40 +911,47 @@ focus_tree = {
     search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
   }
   focus = {
-    id = WET_REI_I10
-    icon = GFX_focus_generic_national_security
-    x = 4
-    y = 9
-    cost = 3
-    prerequisite = {
-      focus = WET_REI_I08
-      focus = WET_REI_I09
+  id = WET_REI_I10
+  icon = GFX_focus_generic_national_security
+  x = 4
+  y = 9
+  cost = 3
+  prerequisite = {
+    focus = WET_REI_I08
+    focus = WET_REI_I09
+  }
+  available = {
+    custom_trigger_tooltip = {
+      tooltip = WET_REI_I10_requirement
+      wet_rei_restored_empire = yes
     }
-    available = {
-      custom_trigger_tooltip = {
-        tooltip = WET_REI_I10_requirement
-        wet_rei_restored_empire = yes
-      }
-    }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
+  }
+  cancel_if_invalid = no
+  continue_if_invalid = yes
+  available_if_capitulated = no
+  complete_tooltip = {
+    custom_effect_tooltip = wet_rei_settlement_unlock_tt
+  }
+  completion_reward = {
+    effect_tooltip = {
       custom_effect_tooltip = wet_rei_settlement_unlock_tt
     }
-    completion_reward = {
-      effect_tooltip = {
-        custom_effect_tooltip = wet_rei_settlement_unlock_tt
-      }
-      hidden_effect = {
-        wet_rei_count_industry = yes
-      }
+    hidden_effect = {
+      wet_rei_count_industry = yes
+      wet_review_announce_empire = yes
     }
-    ai_will_do = {
-      factor = 1000
-    }
-    search_filters = { FOCUS_FILTER_ARMY FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT }
   }
+  ai_will_do = {
+    factor = 1000
+  }
+  search_filters = {
+    FOCUS_FILTER_ARMY
+    FOCUS_FILTER_POLITICAL
+    FOCUS_FILTER_ANNEXATION
+    FOCUS_FILTER_STABILITY
+    FOCUS_FILTER_WAR_SUPPORT
+  }
+}
   focus = {
     id = WET_REI_I11
     icon = GFX_focus_generic_education
@@ -3509,56 +3516,69 @@ focus_tree = {
     }
   }
   focus = {
-    id = WET_REI_E17
-    icon = GFX_focus_generic_advanced_military_studies
-    x = 23
-    y = 7
-    cost = 5
-    prerequisite = {
-      focus = WET_REI_E03
-      focus = WET_REI_E06
-      focus = WET_REI_E12
-      focus = WET_REI_E27
-      focus = WET_REI_E30
+  id = WET_REI_E17
+  icon = GFX_goal_generic_propaganda
+  x = 23
+  y = 7
+  cost = 5
+  prerequisite = {
+    focus = WET_REI_E03
+    focus = WET_REI_E06
+    focus = WET_REI_E12
+    focus = WET_REI_E27
+    focus = WET_REI_E30
+  }
+  cancel_if_invalid = no
+  continue_if_invalid = yes
+  available_if_capitulated = no
+  complete_tooltip = {
+    add_political_power = 75
+    add_war_support = 0.05
+  }
+  completion_reward = {
+    effect_tooltip = {
+      add_political_power = 75
+      add_war_support = 0.05
     }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
-      unlock_decision_tooltip = wet_rei_generic_invite
-    }
-    completion_reward = {
-      effect_tooltip = {
-        unlock_decision_tooltip = wet_rei_generic_invite
+    hidden_effect = {
+      add_political_power = 0
+      wet_rei_count_industry = yes
+      if = {
+        limit = {
+          NOT = {
+            has_country_flag = wet_review_reward_wet_rei_e17
+          }
+        }
+        set_country_flag = wet_review_reward_wet_rei_e17
+        add_political_power = 75
+        add_war_support = 0.05
       }
-      hidden_effect = {
-        add_political_power = 0
-        wet_rei_count_industry = yes
-      }
     }
-    ai_will_do = {
-      factor = 10
-      modifier = {
-        factor = 0
+  }
+  ai_will_do = {
+    factor = 10
+    modifier = {
+      factor = 0
+      threat
+      <
+      1.0
+    }
+  }
+  search_filters = {
+    FOCUS_FILTER_POLITICAL
+    FOCUS_FILTER_WAR_SUPPORT
+  }
+  available = {
+    OR = {
+      is_ai = no
+      NOT = {
         threat
         <
         1.0
       }
     }
-    search_filters = {
-      FOCUS_FILTER_POLITICAL
-    }
-    available = {
-      OR = {
-        is_ai = no
-        NOT = {
-          threat
-          <
-          1.0
-        }
-      }
-    }
   }
+}
   focus = {
     id = WET_REI_E18
     icon = GFX_goal_generic_major_alliance

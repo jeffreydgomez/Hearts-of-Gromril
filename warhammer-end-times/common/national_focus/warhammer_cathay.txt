@@ -1,0 +1,8391 @@
+focus_tree = {
+  id = WET_cathay_focus
+  country = {
+    factor = 0
+    modifier = {
+      add = 100
+      tag = I25
+    }
+  }
+  default = no
+  reset_on_civilwar = no
+  initial_show_position = {
+    focus = WET_CAT_C00
+  }
+  continuous_focus_position = {
+    x = 400
+    y = 3000
+  }
+  focus = {
+    id = WET_CAT_C00
+    icon = GFX_goal_generic_political_pressure
+    x = 50
+    y = 0
+    cost = 4
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_political_power = 50
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_political_power = 50
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_C00
+        wet_cat_award_C00 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 20
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_CAT_C01
+    icon = GFX_focus_generic_monarchist_sentiment
+    x = 50
+    y = 1
+    cost = 4
+    prerequisite = {
+      focus = WET_CAT_C00
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_stability = 0.02
+      custom_effect_tooltip = wet_cat_C01_decisions_tt
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_stability = 0.02
+        custom_effect_tooltip = wet_cat_C01_decisions_tt
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_C01
+        wet_cat_award_C01 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_STABILITY
+      FOCUS_FILTER_WAR_SUPPORT
+    }
+  }
+  focus = {
+    id = WET_CAT_C02
+    icon = GFX_focus_generic_limited_social_mobilization
+    x = 50
+    y = 2
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_C01
+    }
+    available = {
+      tag = I25
+      any_owned_state = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+        impassable = no
+        NOT = {
+          OR = {
+            infrastructure
+            >
+            4
+          }
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      random_owned_controlled_state = {
+        prioritize = {
+          876
+        }
+        limit = {
+          is_owned_by = I25
+          is_fully_controlled_by = I25
+          impassable = no
+          NOT = {
+            OR = {
+              infrastructure
+              >
+              4
+            }
+          }
+        }
+        add_building_construction = {
+          type = infrastructure
+          level = 1
+          instant_build = yes
+        }
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        random_owned_controlled_state = {
+          prioritize = {
+            876
+          }
+          limit = {
+            is_owned_by = I25
+            is_fully_controlled_by = I25
+            impassable = no
+            NOT = {
+              OR = {
+                infrastructure
+                >
+                4
+              }
+            }
+          }
+          add_building_construction = {
+            type = infrastructure
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_C02
+        wet_cat_award_C02 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_CAT_C03
+    icon = GFX_goal_generic_defence
+    x = 50
+    y = 3
+    cost = 4
+    prerequisite = {
+      focus = WET_CAT_C02
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_war_support = 0.04
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_war_support = 0.04
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_C03
+        wet_cat_award_C03 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_WAR_SUPPORT
+    }
+  }
+  focus = {
+    id = WET_CAT_C04
+    icon = GFX_focus_generic_sympathetic_judges
+    x = 49
+    y = 4
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_C03
+    }
+    mutually_exclusive = {
+      focus = WET_CAT_C05
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_cat_preview_c04
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_cat_preview_c04
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_C04
+        wet_cat_award_C04 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_CAT_C05
+    icon = GFX_focus_generic_advisors
+    x = 51
+    y = 4
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_C03
+    }
+    mutually_exclusive = {
+      focus = WET_CAT_C04
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_stability = 0.03
+      army_experience = 15
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_stability = 0.03
+        army_experience = 15
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_C05
+        wet_cat_award_C05 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_STABILITY
+    }
+  }
+  focus = {
+    id = WET_CAT_C06
+    icon = GFX_focus_generic_national_security
+    x = 50
+    y = 5
+    cost = 4
+    prerequisite = {
+      focus = WET_CAT_C04
+      focus = WET_CAT_C05
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_war_support = 0.04
+      custom_effect_tooltip = wet_cat_C06_decisions_tt
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_war_support = 0.04
+        custom_effect_tooltip = wet_cat_C06_decisions_tt
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_C06
+        wet_cat_award_C06 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_WAR_SUPPORT
+    }
+  }
+  focus = {
+    id = WET_CAT_C07
+    icon = GFX_goal_generic_national_unity
+    x = 50
+    y = 6
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_C06
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_political_power = 50
+      custom_effect_tooltip = wet_cat_C07_decisions_tt
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_political_power = 50
+        custom_effect_tooltip = wet_cat_C07_decisions_tt
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_C07
+        wet_cat_award_C07 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_INDUSTRY
+      FOCUS_FILTER_NAVY
+      FOCUS_FILTER_POLITICAL
+      FOCUS_FILTER_RESEARCH
+    }
+  }
+  focus = {
+  id = WET_CAT_C08
+  icon = GFX_goal_generic_neutrality_focus
+  x = 50
+  y = 7
+  cost = 4
+  prerequisite = {
+    focus = WET_CAT_C07
+  }
+  available = {
+    tag = I25
+  }
+  cancel_if_invalid = no
+  continue_if_invalid = yes
+  available_if_capitulated = no
+  complete_tooltip = {
+    add_tech_bonus = {
+      name = wet_cat_studies
+      bonus = 0.5
+      uses = 1
+      category = support_tech
+    }
+    add_political_power = 50
+  }
+  completion_reward = {
+    effect_tooltip = {
+      add_tech_bonus = {
+        name = wet_cat_studies
+        bonus = 0.5
+        uses = 1
+        category = support_tech
+      }
+      add_political_power = 50
+    }
+    hidden_effect = {
+      set_country_flag = wet_cat_earned_C08
+      wet_cat_award_C08 = yes
+    }
+  }
+  ai_will_do = {
+    factor = 10
+  }
+  search_filters = {
+    FOCUS_FILTER_POLITICAL
+    FOCUS_FILTER_RESEARCH
+    FOCUS_FILTER_ARMY
+  }
+}
+  focus = {
+    id = WET_CAT_C09
+    icon = GFX_focus_generic_monarchy_1
+    x = 49
+    y = 8
+    cost = 4
+    prerequisite = {
+      focus = WET_CAT_C08
+    }
+    mutually_exclusive = {
+      focus = WET_CAT_C10
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_cat_preview_c09
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_cat_preview_c09
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_C09
+        wet_cat_award_C09 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_CAT_C10
+    icon = GFX_focus_generic_improve_the_administration
+    x = 51
+    y = 8
+    cost = 4
+    prerequisite = {
+      focus = WET_CAT_C08
+    }
+    mutually_exclusive = {
+      focus = WET_CAT_C09
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_cat_preview_c10
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_cat_preview_c10
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_C10
+        wet_cat_award_C10 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_CAT_C11
+    icon = GFX_focus_generic_manpower
+    x = 50
+    y = 9
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_C09
+      focus = WET_CAT_C10
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_war_support = 0.06
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_war_support = 0.06
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_C11
+        wet_cat_award_C11 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_WAR_SUPPORT
+    }
+  }
+  focus = {
+    id = WET_CAT_C12
+    icon = GFX_focus_generic_self_management
+    x = 50
+    y = 10
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_C11
+    }
+    available = {
+      tag = I25
+      any_owned_state = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+        impassable = no
+        NOT = {
+          OR = {
+            industrial_complex
+            >
+            4
+          }
+        }
+        free_building_slots = {
+          building = industrial_complex
+          size
+          >
+          0
+          include_locked = no
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      random_owned_controlled_state = {
+        prioritize = {
+          876
+        }
+        limit = {
+          is_owned_by = I25
+          is_fully_controlled_by = I25
+          impassable = no
+          NOT = {
+            OR = {
+              industrial_complex
+              >
+              4
+            }
+          }
+          free_building_slots = {
+            building = industrial_complex
+            size
+            >
+            0
+            include_locked = no
+          }
+        }
+        add_building_construction = {
+          type = industrial_complex
+          level = 1
+          instant_build = yes
+        }
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        random_owned_controlled_state = {
+          prioritize = {
+            876
+          }
+          limit = {
+            is_owned_by = I25
+            is_fully_controlled_by = I25
+            impassable = no
+            NOT = {
+              OR = {
+                industrial_complex
+                >
+                4
+              }
+            }
+            free_building_slots = {
+              building = industrial_complex
+              size
+              >
+              0
+              include_locked = no
+            }
+          }
+          add_building_construction = {
+            type = industrial_complex
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_C12
+        wet_cat_award_C12 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_CAT_C13
+    icon = GFX_focus_generic_printing_press
+    x = 50
+    y = 11
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_C12
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_war_support = 0.06
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_war_support = 0.06
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_C13
+        wet_cat_award_C13 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_WAR_SUPPORT
+    }
+  }
+  focus = {
+    id = WET_CAT_C14
+    icon = GFX_goal_generic_propaganda
+    x = 50
+    y = 12
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_C13
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_stability = 0.03
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_stability = 0.03
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_C14
+        wet_cat_award_C14 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_STABILITY
+    }
+  }
+  focus = {
+    id = WET_CAT_C15
+    icon = GFX_focus_generic_public_meetings
+    x = 49
+    y = 13
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_C14
+    }
+    mutually_exclusive = {
+      focus = WET_CAT_C16
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_cat_preview_c15
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_cat_preview_c15
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_C15
+        wet_cat_award_C15 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_CAT_C16
+    icon = GFX_focus_generic_monarchy_2
+    x = 51
+    y = 13
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_C14
+    }
+    prerequisite = {
+      focus = WET_CAT_D20
+    }
+    mutually_exclusive = {
+      focus = WET_CAT_C15
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_cat_preview_c16
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_cat_preview_c16
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_C16
+        wet_cat_award_C16 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_CAT_C17
+    icon = GFX_focus_generic_happy_cheer
+    x = 50
+    y = 20
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_C15
+      focus = WET_CAT_C16
+    }
+    prerequisite = {
+      focus = WET_CAT_P21
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_stability = 0.05
+      add_political_power = 75
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_stability = 0.05
+        add_political_power = 75
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_C17
+        wet_cat_award_C17 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+      FOCUS_FILTER_STABILITY
+    }
+  }
+  focus = {
+    id = WET_CAT_D00
+    icon = GFX_focus_generic_full_social_mobilization
+    x = 38
+    y = 7
+    cost = 4
+    prerequisite = {
+      focus = WET_CAT_C07
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      army_experience = 15
+    }
+    completion_reward = {
+      effect_tooltip = {
+        army_experience = 15
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_D00
+        wet_cat_award_D00 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+    }
+  }
+  focus = {
+    id = WET_CAT_D01
+    icon = GFX_focus_generic_commission
+    x = 38
+    y = 8
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_D00
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_timed_idea = {
+        idea = wet_cat_d01
+        days = 365
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_timed_idea = {
+          idea = wet_cat_d01
+          days = 365
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_D01
+        wet_cat_award_D01 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+    }
+  }
+  focus = {
+    id = WET_CAT_D02
+    icon = GFX_focus_generic_court
+    x = 38
+    y = 9
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_D01
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_war_support = 0.05
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_war_support = 0.05
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_D02
+        wet_cat_award_D02 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_WAR_SUPPORT
+    }
+  }
+  focus = {
+    id = WET_CAT_D03
+    icon = GFX_focus_generic_conference
+    x = 38
+    y = 10
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_D02
+    }
+    mutually_exclusive = {
+      focus = WET_CAT_D07
+      focus = WET_CAT_D11
+      focus = WET_CAT_D15
+      focus = WET_CAT_D19
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_cat_preview_d03
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_cat_preview_d03
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_D03
+        wet_cat_award_D03 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_CAT_D04
+    icon = GFX_focus_generic_improve_the_administration_2
+    x = 40
+    y = 7
+    cost = 4
+    prerequisite = {
+      focus = WET_CAT_C07
+    }
+    available = {
+      tag = I25
+      any_owned_state = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+        impassable = no
+        NOT = {
+          OR = {
+            industrial_complex
+            >
+            4
+          }
+        }
+        free_building_slots = {
+          building = industrial_complex
+          size
+          >
+          0
+          include_locked = no
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      random_owned_controlled_state = {
+        prioritize = {
+          141
+          142
+        }
+        limit = {
+          is_owned_by = I25
+          is_fully_controlled_by = I25
+          impassable = no
+          NOT = {
+            OR = {
+              industrial_complex
+              >
+              4
+            }
+          }
+          free_building_slots = {
+            building = industrial_complex
+            size
+            >
+            0
+            include_locked = no
+          }
+        }
+        add_building_construction = {
+          type = industrial_complex
+          level = 1
+          instant_build = yes
+        }
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        random_owned_controlled_state = {
+          prioritize = {
+            141
+            142
+          }
+          limit = {
+            is_owned_by = I25
+            is_fully_controlled_by = I25
+            impassable = no
+            NOT = {
+              OR = {
+                industrial_complex
+                >
+                4
+              }
+            }
+            free_building_slots = {
+              building = industrial_complex
+              size
+              >
+              0
+              include_locked = no
+            }
+          }
+          add_building_construction = {
+            type = industrial_complex
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_D04
+        wet_cat_award_D04 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_CAT_D05
+    icon = GFX_focus_generic_public_works
+    x = 40
+    y = 8
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_D04
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_tech_bonus = {
+        name = wet_cat_studies
+        bonus = 0.5
+        uses = 1
+        category = industry
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_tech_bonus = {
+          name = wet_cat_studies
+          bonus = 0.5
+          uses = 1
+          category = industry
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_D05
+        wet_cat_award_D05 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_RESEARCH
+    }
+  }
+  focus = {
+    id = WET_CAT_D06
+    icon = GFX_goal_generic_national_unity
+    x = 40
+    y = 9
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_D05
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_war_support = 0.02
+      add_stability = 0.03
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_war_support = 0.02
+        add_stability = 0.03
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_D06
+        wet_cat_award_D06 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_STABILITY
+      FOCUS_FILTER_WAR_SUPPORT
+    }
+  }
+  focus = {
+    id = WET_CAT_D07
+    icon = GFX_goal_generic_dangerous_deal
+    x = 40
+    y = 10
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_D06
+    }
+    mutually_exclusive = {
+      focus = WET_CAT_D03
+      focus = WET_CAT_D11
+      focus = WET_CAT_D15
+      focus = WET_CAT_D19
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_cat_preview_d07
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_cat_preview_d07
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_D07
+        wet_cat_award_D07 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_CAT_D08
+    icon = GFX_focus_generic_monarchy_2
+    x = 42
+    y = 7
+    cost = 4
+    prerequisite = {
+      focus = WET_CAT_C07
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_political_power = 50
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_political_power = 50
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_D08
+        wet_cat_award_D08 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_CAT_D09
+    icon = GFX_focus_generic_happy_cheer
+    x = 42
+    y = 8
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_D08
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_cat_preview_d09
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_cat_preview_d09
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_D09
+        wet_cat_award_D09 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+      FOCUS_FILTER_RESEARCH
+    }
+  }
+  focus = {
+    id = WET_CAT_D10
+    icon = GFX_focus_generic_self_management
+    x = 42
+    y = 9
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_D09
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_war_support = 0.03
+      add_stability = 0.02
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_war_support = 0.03
+        add_stability = 0.02
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_D10
+        wet_cat_award_D10 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_STABILITY
+      FOCUS_FILTER_WAR_SUPPORT
+    }
+  }
+  focus = {
+    id = WET_CAT_D11
+    icon = GFX_focus_generic_court
+    x = 42
+    y = 10
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_D10
+    }
+    mutually_exclusive = {
+      focus = WET_CAT_D03
+      focus = WET_CAT_D07
+      focus = WET_CAT_D15
+      focus = WET_CAT_D19
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_cat_preview_d11
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_cat_preview_d11
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_D11
+        wet_cat_award_D11 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_CAT_D12
+    icon = GFX_focus_generic_limited_social_mobilization
+    x = 44
+    y = 7
+    cost = 4
+    prerequisite = {
+      focus = WET_CAT_C07
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      army_experience = 20
+    }
+    completion_reward = {
+      effect_tooltip = {
+        army_experience = 20
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_D12
+        wet_cat_award_D12 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+    }
+  }
+  focus = {
+    id = WET_CAT_D13
+    icon = GFX_goal_generic_construction2
+    x = 44
+    y = 8
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_D12
+    }
+    available = {
+      tag = I25
+      any_owned_state = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+        impassable = no
+        NOT = {
+          OR = {
+            infrastructure
+            >
+            4
+          }
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      random_owned_controlled_state = {
+        prioritize = {
+          132
+          133
+        }
+        limit = {
+          is_owned_by = I25
+          is_fully_controlled_by = I25
+          impassable = no
+          NOT = {
+            OR = {
+              infrastructure
+              >
+              4
+            }
+          }
+        }
+        add_building_construction = {
+          type = infrastructure
+          level = 1
+          instant_build = yes
+        }
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        random_owned_controlled_state = {
+          prioritize = {
+            132
+            133
+          }
+          limit = {
+            is_owned_by = I25
+            is_fully_controlled_by = I25
+            impassable = no
+            NOT = {
+              OR = {
+                infrastructure
+                >
+                4
+              }
+            }
+          }
+          add_building_construction = {
+            type = infrastructure
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_D13
+        wet_cat_award_D13 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_CAT_D14
+    icon = GFX_focus_generic_monarchist_sentiment
+    x = 44
+    y = 9
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_D13
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_war_support = 0.05
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_war_support = 0.05
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_D14
+        wet_cat_award_D14 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_WAR_SUPPORT
+    }
+  }
+  focus = {
+    id = WET_CAT_D15
+    icon = GFX_focus_generic_improve_the_administration_2
+    x = 44
+    y = 10
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_D14
+    }
+    mutually_exclusive = {
+      focus = WET_CAT_D03
+      focus = WET_CAT_D07
+      focus = WET_CAT_D11
+      focus = WET_CAT_D19
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_cat_preview_d15
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_cat_preview_d15
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_D15
+        wet_cat_award_D15 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_CAT_D16
+    icon = GFX_focus_generic_advisors
+    x = 46
+    y = 7
+    cost = 4
+    prerequisite = {
+      focus = WET_CAT_C07
+    }
+    available = {
+      tag = I25
+      any_owned_state = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+        impassable = no
+        NOT = {
+          OR = {
+            dockyard
+            >
+            4
+          }
+        }
+        is_coastal = yes
+        free_building_slots = {
+          building = dockyard
+          size
+          >
+          0
+          include_locked = no
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      random_owned_controlled_state = {
+        prioritize = {
+          252
+        }
+        limit = {
+          is_owned_by = I25
+          is_fully_controlled_by = I25
+          impassable = no
+          NOT = {
+            OR = {
+              dockyard
+              >
+              4
+            }
+          }
+          is_coastal = yes
+          free_building_slots = {
+            building = dockyard
+            size
+            >
+            0
+            include_locked = no
+          }
+        }
+        add_building_construction = {
+          type = dockyard
+          level = 1
+          instant_build = yes
+        }
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        random_owned_controlled_state = {
+          prioritize = {
+            252
+          }
+          limit = {
+            is_owned_by = I25
+            is_fully_controlled_by = I25
+            impassable = no
+            NOT = {
+              OR = {
+                dockyard
+                >
+                4
+              }
+            }
+            is_coastal = yes
+            free_building_slots = {
+              building = dockyard
+              size
+              >
+              0
+              include_locked = no
+            }
+          }
+          add_building_construction = {
+            type = dockyard
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_D16
+        wet_cat_award_D16 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+      FOCUS_FILTER_NAVY
+    }
+  }
+  focus = {
+    id = WET_CAT_D17
+    icon = GFX_focus_generic_industrial_experts
+    x = 46
+    y = 8
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_D16
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_tech_bonus = {
+        name = wet_cat_studies
+        bonus = 0.5
+        uses = 1
+        category = naval_equipment
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_tech_bonus = {
+          name = wet_cat_studies
+          bonus = 0.5
+          uses = 1
+          category = naval_equipment
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_D17
+        wet_cat_award_D17 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_NAVY
+      FOCUS_FILTER_RESEARCH
+    }
+  }
+  focus = {
+    id = WET_CAT_D18
+    icon = GFX_focus_generic_full_social_mobilization
+    x = 46
+    y = 9
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_D17
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_war_support = 0.04
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_war_support = 0.04
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_D18
+        wet_cat_award_D18 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_WAR_SUPPORT
+    }
+  }
+  focus = {
+    id = WET_CAT_D19
+    icon = GFX_goal_generic_propaganda
+    x = 46
+    y = 10
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_D18
+    }
+    mutually_exclusive = {
+      focus = WET_CAT_D03
+      focus = WET_CAT_D07
+      focus = WET_CAT_D11
+      focus = WET_CAT_D15
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_cat_preview_d19
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_cat_preview_d19
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_D19
+        wet_cat_award_D19 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+      FOCUS_FILTER_NAVY
+    }
+  }
+  focus = {
+    id = WET_CAT_D20
+    icon = GFX_focus_generic_commission
+    x = 42
+    y = 11
+    cost = 4
+    prerequisite = {
+      focus = WET_CAT_D03
+      focus = WET_CAT_D07
+      focus = WET_CAT_D11
+      focus = WET_CAT_D15
+      focus = WET_CAT_D19
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_stability = 0.03
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_stability = 0.03
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_D20
+        wet_cat_award_D20 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_STABILITY
+    }
+  }
+  focus = {
+    id = WET_CAT_P00
+    icon = GFX_goal_generic_improve_relations
+    x = 20
+    y = 7
+    cost = 4
+    prerequisite = {
+      focus = WET_CAT_C07
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_political_power = 50
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_political_power = 50
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_P00
+        wet_cat_award_P00 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_CAT_P01
+    icon = GFX_focus_generic_world_peace
+    x = 19
+    y = 8
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_P00
+    }
+    mutually_exclusive = {
+      focus = WET_CAT_P02
+    }
+    available = {
+      tag = I25
+      any_owned_state = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+        impassable = no
+        NOT = {
+          OR = {
+            industrial_complex
+            >
+            4
+          }
+        }
+        free_building_slots = {
+          building = industrial_complex
+          size
+          >
+          0
+          include_locked = no
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      random_owned_controlled_state = {
+        prioritize = {
+          122
+          876
+        }
+        limit = {
+          is_owned_by = I25
+          is_fully_controlled_by = I25
+          impassable = no
+          NOT = {
+            OR = {
+              industrial_complex
+              >
+              4
+            }
+          }
+          free_building_slots = {
+            building = industrial_complex
+            size
+            >
+            0
+            include_locked = no
+          }
+        }
+        add_building_construction = {
+          type = industrial_complex
+          level = 1
+          instant_build = yes
+        }
+      }
+      random_owned_controlled_state = {
+        prioritize = {
+          122
+          876
+        }
+        limit = {
+          is_owned_by = I25
+          is_fully_controlled_by = I25
+          impassable = no
+          NOT = {
+            OR = {
+              industrial_complex
+              >
+              4
+            }
+          }
+          free_building_slots = {
+            building = industrial_complex
+            size
+            >
+            0
+            include_locked = no
+          }
+        }
+        add_building_construction = {
+          type = industrial_complex
+          level = 1
+          instant_build = yes
+        }
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        random_owned_controlled_state = {
+          prioritize = {
+            122
+            876
+          }
+          limit = {
+            is_owned_by = I25
+            is_fully_controlled_by = I25
+            impassable = no
+            NOT = {
+              OR = {
+                industrial_complex
+                >
+                4
+              }
+            }
+            free_building_slots = {
+              building = industrial_complex
+              size
+              >
+              0
+              include_locked = no
+            }
+          }
+          add_building_construction = {
+            type = industrial_complex
+            level = 1
+            instant_build = yes
+          }
+        }
+        random_owned_controlled_state = {
+          prioritize = {
+            122
+            876
+          }
+          limit = {
+            is_owned_by = I25
+            is_fully_controlled_by = I25
+            impassable = no
+            NOT = {
+              OR = {
+                industrial_complex
+                >
+                4
+              }
+            }
+            free_building_slots = {
+              building = industrial_complex
+              size
+              >
+              0
+              include_locked = no
+            }
+          }
+          add_building_construction = {
+            type = industrial_complex
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_P01
+        wet_cat_award_P01 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_CAT_P02
+    icon = GFX_focus_generic_treaty
+    x = 21
+    y = 8
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_P00
+    }
+    mutually_exclusive = {
+      focus = WET_CAT_P01
+    }
+    available = {
+      tag = I25
+      any_owned_state = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+        impassable = no
+        NOT = {
+          OR = {
+            arms_factory
+            >
+            4
+          }
+        }
+        free_building_slots = {
+          building = arms_factory
+          size
+          >
+          0
+          include_locked = no
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      random_owned_controlled_state = {
+        prioritize = {
+          325
+          876
+        }
+        limit = {
+          is_owned_by = I25
+          is_fully_controlled_by = I25
+          impassable = no
+          NOT = {
+            OR = {
+              arms_factory
+              >
+              4
+            }
+          }
+          free_building_slots = {
+            building = arms_factory
+            size
+            >
+            0
+            include_locked = no
+          }
+        }
+        add_building_construction = {
+          type = arms_factory
+          level = 1
+          instant_build = yes
+        }
+      }
+      random_owned_controlled_state = {
+        prioritize = {
+          325
+          876
+        }
+        limit = {
+          is_owned_by = I25
+          is_fully_controlled_by = I25
+          impassable = no
+          NOT = {
+            OR = {
+              arms_factory
+              >
+              4
+            }
+          }
+          free_building_slots = {
+            building = arms_factory
+            size
+            >
+            0
+            include_locked = no
+          }
+        }
+        add_building_construction = {
+          type = arms_factory
+          level = 1
+          instant_build = yes
+        }
+      }
+      add_war_support = 0.03
+    }
+    completion_reward = {
+      effect_tooltip = {
+        random_owned_controlled_state = {
+          prioritize = {
+            325
+            876
+          }
+          limit = {
+            is_owned_by = I25
+            is_fully_controlled_by = I25
+            impassable = no
+            NOT = {
+              OR = {
+                arms_factory
+                >
+                4
+              }
+            }
+            free_building_slots = {
+              building = arms_factory
+              size
+              >
+              0
+              include_locked = no
+            }
+          }
+          add_building_construction = {
+            type = arms_factory
+            level = 1
+            instant_build = yes
+          }
+        }
+        random_owned_controlled_state = {
+          prioritize = {
+            325
+            876
+          }
+          limit = {
+            is_owned_by = I25
+            is_fully_controlled_by = I25
+            impassable = no
+            NOT = {
+              OR = {
+                arms_factory
+                >
+                4
+              }
+            }
+            free_building_slots = {
+              building = arms_factory
+              size
+              >
+              0
+              include_locked = no
+            }
+          }
+          add_building_construction = {
+            type = arms_factory
+            level = 1
+            instant_build = yes
+          }
+        }
+        add_war_support = 0.03
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_P02
+        wet_cat_award_P02 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+      FOCUS_FILTER_WAR_SUPPORT
+    }
+  }
+  focus = {
+    id = WET_CAT_P03
+    icon = GFX_goal_generic_alliance
+    x = 20
+    y = 9
+    cost = 4
+    prerequisite = {
+      focus = WET_CAT_P01
+      focus = WET_CAT_P02
+    }
+    available = {
+      tag = I25
+      any_owned_state = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+        impassable = no
+        NOT = {
+          OR = {
+            infrastructure
+            >
+            4
+          }
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      random_owned_controlled_state = {
+        prioritize = {
+          122
+          125
+        }
+        limit = {
+          is_owned_by = I25
+          is_fully_controlled_by = I25
+          impassable = no
+          NOT = {
+            OR = {
+              infrastructure
+              >
+              4
+            }
+          }
+        }
+        add_building_construction = {
+          type = infrastructure
+          level = 1
+          instant_build = yes
+        }
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        random_owned_controlled_state = {
+          prioritize = {
+            122
+            125
+          }
+          limit = {
+            is_owned_by = I25
+            is_fully_controlled_by = I25
+            impassable = no
+            NOT = {
+              OR = {
+                infrastructure
+                >
+                4
+              }
+            }
+          }
+          add_building_construction = {
+            type = infrastructure
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_P03
+        wet_cat_award_P03 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_CAT_P04
+    icon = GFX_focus_generic_winter_warfare
+    x = 19
+    y = 10
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_P03
+    }
+    mutually_exclusive = {
+      focus = WET_CAT_P05
+    }
+    available = {
+      tag = I25
+      325 = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+      }
+      controls_province = 4670
+      325 = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+      }
+      controls_province = 7348
+      OR = {
+        325 = {
+          any_province_building_level = {
+            province = {
+              id = 4670
+            }
+            building = bunker
+            level
+            <
+            10
+          }
+        }
+        325 = {
+          any_province_building_level = {
+            province = {
+              id = 7348
+            }
+            building = bunker
+            level
+            <
+            10
+          }
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      325 = {
+        if = {
+          limit = {
+            any_province_building_level = {
+              province = {
+                id = 4670
+              }
+              building = bunker
+              level
+              <
+              10
+            }
+          }
+          add_building_construction = {
+            type = bunker
+            province = 4670
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      325 = {
+        if = {
+          limit = {
+            any_province_building_level = {
+              province = {
+                id = 4670
+              }
+              building = bunker
+              level
+              <
+              10
+            }
+          }
+          add_building_construction = {
+            type = bunker
+            province = 4670
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      325 = {
+        if = {
+          limit = {
+            any_province_building_level = {
+              province = {
+                id = 7348
+              }
+              building = bunker
+              level
+              <
+              10
+            }
+          }
+          add_building_construction = {
+            type = bunker
+            province = 7348
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      325 = {
+        if = {
+          limit = {
+            any_province_building_level = {
+              province = {
+                id = 7348
+              }
+              building = bunker
+              level
+              <
+              10
+            }
+          }
+          add_building_construction = {
+            type = bunker
+            province = 7348
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        325 = {
+          if = {
+            limit = {
+              any_province_building_level = {
+                province = {
+                  id = 4670
+                }
+                building = bunker
+                level
+                <
+                10
+              }
+            }
+            add_building_construction = {
+              type = bunker
+              province = 4670
+              level = 1
+              instant_build = yes
+            }
+          }
+        }
+        325 = {
+          if = {
+            limit = {
+              any_province_building_level = {
+                province = {
+                  id = 4670
+                }
+                building = bunker
+                level
+                <
+                10
+              }
+            }
+            add_building_construction = {
+              type = bunker
+              province = 4670
+              level = 1
+              instant_build = yes
+            }
+          }
+        }
+        325 = {
+          if = {
+            limit = {
+              any_province_building_level = {
+                province = {
+                  id = 7348
+                }
+                building = bunker
+                level
+                <
+                10
+              }
+            }
+            add_building_construction = {
+              type = bunker
+              province = 7348
+              level = 1
+              instant_build = yes
+            }
+          }
+        }
+        325 = {
+          if = {
+            limit = {
+              any_province_building_level = {
+                province = {
+                  id = 7348
+                }
+                building = bunker
+                level
+                <
+                10
+              }
+            }
+            add_building_construction = {
+              type = bunker
+              province = 7348
+              level = 1
+              instant_build = yes
+            }
+          }
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_P04
+        wet_cat_award_P04 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+    }
+  }
+  focus = {
+    id = WET_CAT_P05
+    icon = GFX_focus_generic_provoke_border_clashes
+    x = 21
+    y = 10
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_P03
+    }
+    mutually_exclusive = {
+      focus = WET_CAT_P04
+    }
+    available = {
+      tag = I25
+      any_owned_state = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+        impassable = no
+        NOT = {
+          OR = {
+            infrastructure
+            >
+            4
+          }
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      random_owned_controlled_state = {
+        prioritize = {
+          148
+          252
+        }
+        limit = {
+          is_owned_by = I25
+          is_fully_controlled_by = I25
+          impassable = no
+          NOT = {
+            OR = {
+              infrastructure
+              >
+              4
+            }
+          }
+        }
+        add_building_construction = {
+          type = infrastructure
+          level = 1
+          instant_build = yes
+        }
+      }
+      random_owned_controlled_state = {
+        prioritize = {
+          148
+          252
+        }
+        limit = {
+          is_owned_by = I25
+          is_fully_controlled_by = I25
+          impassable = no
+          NOT = {
+            OR = {
+              infrastructure
+              >
+              4
+            }
+          }
+        }
+        add_building_construction = {
+          type = infrastructure
+          level = 1
+          instant_build = yes
+        }
+      }
+      add_equipment_to_stockpile = {
+        type = motorized_equipment_1
+        amount = 100
+        producer = I25
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        random_owned_controlled_state = {
+          prioritize = {
+            148
+            252
+          }
+          limit = {
+            is_owned_by = I25
+            is_fully_controlled_by = I25
+            impassable = no
+            NOT = {
+              OR = {
+                infrastructure
+                >
+                4
+              }
+            }
+          }
+          add_building_construction = {
+            type = infrastructure
+            level = 1
+            instant_build = yes
+          }
+        }
+        random_owned_controlled_state = {
+          prioritize = {
+            148
+            252
+          }
+          limit = {
+            is_owned_by = I25
+            is_fully_controlled_by = I25
+            impassable = no
+            NOT = {
+              OR = {
+                infrastructure
+                >
+                4
+              }
+            }
+          }
+          add_building_construction = {
+            type = infrastructure
+            level = 1
+            instant_build = yes
+          }
+        }
+        add_equipment_to_stockpile = {
+          type = motorized_equipment_1
+          amount = 100
+          producer = I25
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_P05
+        wet_cat_award_P05 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_CAT_P06
+    icon = GFX_goal_generic_military_deal
+    x = 20
+    y = 11
+    cost = 4
+    prerequisite = {
+      focus = WET_CAT_P04
+      focus = WET_CAT_P05
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_tech_bonus = {
+        name = wet_cat_studies
+        bonus = 0.5
+        uses = 1
+        category = industry
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_tech_bonus = {
+          name = wet_cat_studies
+          bonus = 0.5
+          uses = 1
+          category = industry
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_P06
+        wet_cat_award_P06 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_RESEARCH
+    }
+  }
+  focus = {
+    id = WET_CAT_P07
+    icon = GFX_focus_generic_industry_3
+    x = 19
+    y = 12
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_P06
+    }
+    mutually_exclusive = {
+      focus = WET_CAT_P08
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_cat_preview_p07
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_cat_preview_p07
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_P07
+        wet_cat_award_P07 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_CAT_P08
+    icon = GFX_goal_generic_production2
+    x = 21
+    y = 12
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_P06
+    }
+    mutually_exclusive = {
+      focus = WET_CAT_P07
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_cat_preview_p08
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_cat_preview_p08
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_P08
+        wet_cat_award_P08 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_CAT_P09
+    icon = GFX_goal_generic_major_alliance
+    x = 20
+    y = 13
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_P07
+      focus = WET_CAT_P08
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_war_support = 0.04
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_war_support = 0.04
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_P09
+        wet_cat_award_P09 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_WAR_SUPPORT
+    }
+  }
+  focus = {
+    id = WET_CAT_P10
+    icon = GFX_focus_generic_hill_training
+    x = 18
+    y = 14
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_P09
+    }
+    mutually_exclusive = {
+      focus = WET_CAT_P11
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_stability = 0.04
+      show_ideas_tooltip = wet_cat_preview_p10
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_stability = 0.04
+        show_ideas_tooltip = wet_cat_preview_p10
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_P10
+        wet_cat_award_P10 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_INDUSTRY
+      FOCUS_FILTER_STABILITY
+    }
+  }
+  focus = {
+    id = WET_CAT_P11
+    icon = GFX_focus_generic_royal_wedding
+    x = 22
+    y = 14
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_P09
+    }
+    mutually_exclusive = {
+      focus = WET_CAT_P10
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_war_support = 0.05
+      show_ideas_tooltip = wet_cat_preview_p11
+      custom_effect_tooltip = wet_cat_P11_decisions_tt
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_war_support = 0.05
+        show_ideas_tooltip = wet_cat_preview_p11
+        custom_effect_tooltip = wet_cat_P11_decisions_tt
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_P11
+        wet_cat_award_P11 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_INDUSTRY
+      FOCUS_FILTER_NAVY
+      FOCUS_FILTER_WAR_SUPPORT
+    }
+  }
+  focus = {
+    id = WET_CAT_P12
+    icon = GFX_focus_generic_welfare
+    x = 18
+    y = 15
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_P10
+    }
+    available = {
+      tag = I25
+      any_owned_state = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+        impassable = no
+        NOT = {
+          OR = {
+            fuel_silo
+            >
+            5
+          }
+        }
+        free_building_slots = {
+          building = fuel_silo
+          size
+          >
+          0
+          include_locked = no
+        }
+      }
+      any_owned_state = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+        impassable = no
+        NOT = {
+          OR = {
+            infrastructure
+            >
+            4
+          }
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      random_owned_controlled_state = {
+        prioritize = {
+          876
+        }
+        limit = {
+          is_owned_by = I25
+          is_fully_controlled_by = I25
+          impassable = no
+          NOT = {
+            OR = {
+              fuel_silo
+              >
+              5
+            }
+          }
+          free_building_slots = {
+            building = fuel_silo
+            size
+            >
+            0
+            include_locked = no
+          }
+        }
+        add_building_construction = {
+          type = fuel_silo
+          level = 1
+          instant_build = yes
+        }
+      }
+      random_owned_controlled_state = {
+        prioritize = {
+          122
+          125
+        }
+        limit = {
+          is_owned_by = I25
+          is_fully_controlled_by = I25
+          impassable = no
+          NOT = {
+            OR = {
+              infrastructure
+              >
+              4
+            }
+          }
+        }
+        add_building_construction = {
+          type = infrastructure
+          level = 1
+          instant_build = yes
+        }
+      }
+      random_owned_controlled_state = {
+        prioritize = {
+          122
+          125
+        }
+        limit = {
+          is_owned_by = I25
+          is_fully_controlled_by = I25
+          impassable = no
+          NOT = {
+            OR = {
+              infrastructure
+              >
+              4
+            }
+          }
+        }
+        add_building_construction = {
+          type = infrastructure
+          level = 1
+          instant_build = yes
+        }
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        random_owned_controlled_state = {
+          prioritize = {
+            876
+          }
+          limit = {
+            is_owned_by = I25
+            is_fully_controlled_by = I25
+            impassable = no
+            NOT = {
+              OR = {
+                fuel_silo
+                >
+                5
+              }
+            }
+            free_building_slots = {
+              building = fuel_silo
+              size
+              >
+              0
+              include_locked = no
+            }
+          }
+          add_building_construction = {
+            type = fuel_silo
+            level = 1
+            instant_build = yes
+          }
+        }
+        random_owned_controlled_state = {
+          prioritize = {
+            122
+            125
+          }
+          limit = {
+            is_owned_by = I25
+            is_fully_controlled_by = I25
+            impassable = no
+            NOT = {
+              OR = {
+                infrastructure
+                >
+                4
+              }
+            }
+          }
+          add_building_construction = {
+            type = infrastructure
+            level = 1
+            instant_build = yes
+          }
+        }
+        random_owned_controlled_state = {
+          prioritize = {
+            122
+            125
+          }
+          limit = {
+            is_owned_by = I25
+            is_fully_controlled_by = I25
+            impassable = no
+            NOT = {
+              OR = {
+                infrastructure
+                >
+                4
+              }
+            }
+          }
+          add_building_construction = {
+            type = infrastructure
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_P12
+        wet_cat_award_P12 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_CAT_P13
+    icon = GFX_focus_generic_concessions
+    x = 18
+    y = 16
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_P12
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_war_support = 0.05
+      add_timed_idea = {
+        idea = wet_cat_p13
+        days = 180
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_war_support = 0.05
+        add_timed_idea = {
+          idea = wet_cat_p13
+          days = 180
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_P13
+        wet_cat_award_P13 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_WAR_SUPPORT
+    }
+  }
+  focus = {
+    id = WET_CAT_P14
+    icon = GFX_focus_generic_stockpile_fuel
+    x = 18
+    y = 17
+    cost = 4
+    prerequisite = {
+      focus = WET_CAT_P13
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_stability = 0.03
+      add_timed_idea = {
+        idea = wet_cat_p14
+        days = 180
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_stability = 0.03
+        add_timed_idea = {
+          idea = wet_cat_p14
+          days = 180
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_P14
+        wet_cat_award_P14 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_STABILITY
+    }
+  }
+  focus = {
+    id = WET_CAT_P15
+    icon = GFX_goal_generic_positive_trade_relations
+    x = 18
+    y = 18
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_P14
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_stability = 0.03
+      show_ideas_tooltip = wet_cat_preview_p15
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_stability = 0.03
+        show_ideas_tooltip = wet_cat_preview_p15
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_P15
+        wet_cat_award_P15 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+      FOCUS_FILTER_STABILITY
+    }
+  }
+  focus = {
+    id = WET_CAT_P16
+    icon = GFX_focus_generic_government_in_exile
+    x = 22
+    y = 15
+    cost = 4
+    prerequisite = {
+      focus = WET_CAT_P11
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      A01 = {
+        if = {
+          limit = {
+            exists = yes
+            NOT = {
+              has_war_with = I25
+            }
+          }
+          add_opinion_modifier = {
+            target = I25
+            modifier = wet_cat_western_envoys
+            years = 5
+          }
+        }
+      }
+      A29 = {
+        if = {
+          limit = {
+            exists = yes
+            NOT = {
+              has_war_with = I25
+            }
+          }
+          add_opinion_modifier = {
+            target = I25
+            modifier = wet_cat_western_envoys
+            years = 5
+          }
+        }
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        A01 = {
+          if = {
+            limit = {
+              exists = yes
+              NOT = {
+                has_war_with = I25
+              }
+            }
+            add_opinion_modifier = {
+              target = I25
+              modifier = wet_cat_western_envoys
+              years = 5
+            }
+          }
+        }
+        A29 = {
+          if = {
+            limit = {
+              exists = yes
+              NOT = {
+                has_war_with = I25
+              }
+            }
+            add_opinion_modifier = {
+              target = I25
+              modifier = wet_cat_western_envoys
+              years = 5
+            }
+          }
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_P16
+        wet_cat_award_P16 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_CAT_P17
+    icon = GFX_focus_generic_merchant_fleet
+    x = 21
+    y = 16
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_P16
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      navy_experience = 15
+      custom_effect_tooltip = wet_cat_P17_tt
+    }
+    completion_reward = {
+      effect_tooltip = {
+        navy_experience = 15
+        custom_effect_tooltip = wet_cat_P17_tt
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_P17
+        wet_cat_award_P17 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_NAVY
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_CAT_P18
+    icon = GFX_focus_generic_military_mission
+    x = 24
+    y = 16
+    cost = 4
+    prerequisite = {
+      focus = WET_CAT_P16
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      navy_experience = 10
+      custom_effect_tooltip = wet_cat_aid_unlock_tt
+    }
+    completion_reward = {
+      effect_tooltip = {
+        navy_experience = 10
+        custom_effect_tooltip = wet_cat_aid_unlock_tt
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_P18
+        wet_cat_award_P18 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_NAVY
+    }
+  }
+  focus = {
+    id = WET_CAT_P19
+    icon = GFX_focus_generic_diplomatic_treaty
+    x = 24
+    y = 17
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_P18
+    }
+    available = {
+      tag = I25
+      tag = I25
+      NOT = {
+        has_country_flag = wet_cat_offer_order
+      }
+      check_variable = {
+        wet_cat_offer_order_cooldown
+        <
+        1
+      }
+      any_country = {
+        is_faction_leader = yes
+        has_government = democratic
+        exists = yes
+        is_subject = no
+        is_faction_leader = yes
+        has_government = democratic
+        NOT = {
+          tag = I25
+        }
+        NOT = {
+          has_war_with = I25
+        }
+        I25 = {
+          exists = yes
+          is_subject = no
+          is_in_faction = no
+          has_government = democratic
+          wet_can_join_faction = yes
+          NOT = {
+            OR = {
+              has_war_support
+              <
+              0.60
+            }
+          }
+          NOT = {
+            any_enemy_country = {
+              is_in_faction_with = PREV.PREV
+            }
+          }
+        }
+        I25 = {
+          OR = {
+            NOT = {
+              has_country_flag = wet_cat_offer_order_paid_retry
+            }
+            NOT = {
+              OR = {
+                always = yes
+              }
+            }
+          }
+        }
+      }
+      OR = {
+        is_ai = no
+        NOT = {
+          OR = {
+            threat
+            <
+            1
+          }
+        }
+      }
+      OR = {
+        is_ai = no
+        NOT = {
+          threat
+          <
+          1.0
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    bypass = {
+      is_subject = no
+      any_country = {
+        is_faction_leader = yes
+        has_government = democratic
+        is_in_faction_with = I25
+      }
+    }
+    complete_tooltip = {
+      custom_effect_tooltip = wet_cat_P19_tt
+    }
+    completion_reward = {
+      effect_tooltip = {
+        custom_effect_tooltip = wet_cat_P19_tt
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_P19
+        wet_cat_award_P19 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+      modifier = {
+        factor = 0
+        threat
+        <
+        1
+      }
+      modifier = {
+        factor = 0
+        threat
+        <
+        1.0
+      }
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_CAT_P20
+    icon = GFX_goal_generic_forceful_treaty
+    x = 22
+    y = 18
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_P17
+      focus = WET_CAT_P19
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_timed_idea = {
+        idea = wet_cat_p20
+        days = 365
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_timed_idea = {
+          idea = wet_cat_p20
+          days = 365
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_P20
+        wet_cat_award_P20 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_NAVY
+    }
+  }
+  focus = {
+    id = WET_CAT_P21
+    icon = GFX_goal_generic_military_sphere
+    x = 20
+    y = 19
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_P15
+      focus = WET_CAT_P20
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_stability = 0.05
+      add_political_power = 50
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_stability = 0.05
+        add_political_power = 50
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_P21
+        wet_cat_award_P21 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+      FOCUS_FILTER_STABILITY
+    }
+  }
+  focus = {
+    id = WET_CAT_S00
+    icon = GFX_goal_generic_secret_weapon
+    x = 33
+    y = 6
+    cost = 4
+    prerequisite = {
+      focus = WET_CAT_C06
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_political_power = 40
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_political_power = 40
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_S00
+        wet_cat_award_S00 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_CAT_S01
+    icon = GFX_focus_generic_phoenix
+    x = 30
+    y = 7
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_S00
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      if = {
+        limit = {
+          has_dlc = "La Resistance"
+        }
+        add_timed_idea = {
+          idea = wet_cat_s01
+          days = 365
+        }
+      }
+      if = {
+        limit = {
+          NOT = {
+            has_dlc = "La Resistance"
+          }
+        }
+        add_tech_bonus = {
+          name = wet_cat_studies
+          bonus = 0.5
+          uses = 1
+          category = encryption_tech
+        }
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        if = {
+          limit = {
+            has_dlc = "La Resistance"
+          }
+          add_timed_idea = {
+            idea = wet_cat_s01
+            days = 365
+          }
+        }
+        if = {
+          limit = {
+            NOT = {
+              has_dlc = "La Resistance"
+            }
+          }
+          add_tech_bonus = {
+            name = wet_cat_studies
+            bonus = 0.5
+            uses = 1
+            category = encryption_tech
+          }
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_S01
+        wet_cat_award_S01 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_RESEARCH
+    }
+  }
+  focus = {
+    id = WET_CAT_S02
+    icon = GFX_focus_generic_whispers
+    x = 30
+    y = 8
+    cost = 4
+    prerequisite = {
+      focus = WET_CAT_S01
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_tech_bonus = {
+        name = wet_cat_studies
+        bonus = 0.5
+        uses = 1
+        category = decryption_tech
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_tech_bonus = {
+          name = wet_cat_studies
+          bonus = 0.5
+          uses = 1
+          category = decryption_tech
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_S02
+        wet_cat_award_S02 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_RESEARCH
+    }
+  }
+  focus = {
+    id = WET_CAT_S03
+    icon = GFX_focus_generic_smugglers
+    x = 30
+    y = 9
+    cost = 4
+    prerequisite = {
+      focus = WET_CAT_S02
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_tech_bonus = {
+        name = wet_cat_studies
+        bonus = 0.5
+        uses = 1
+        category = encryption_tech
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_tech_bonus = {
+          name = wet_cat_studies
+          bonus = 0.5
+          uses = 1
+          category = encryption_tech
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_S03
+        wet_cat_award_S03 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_RESEARCH
+    }
+  }
+  focus = {
+    id = WET_CAT_S04
+    icon = GFX_focus_generic_university_1
+    x = 29
+    y = 10
+    cost = 4
+    prerequisite = {
+      focus = WET_CAT_S03
+    }
+    mutually_exclusive = {
+      focus = WET_CAT_S05
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_war_support = 0.04
+      add_stability = -0.03
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_war_support = 0.04
+        add_stability = -0.03
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_S04
+        wet_cat_award_S04 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_STABILITY
+      FOCUS_FILTER_WAR_SUPPORT
+    }
+  }
+  focus = {
+    id = WET_CAT_S05
+    icon = GFX_focus_generic_education
+    x = 31
+    y = 10
+    cost = 4
+    prerequisite = {
+      focus = WET_CAT_S03
+    }
+    mutually_exclusive = {
+      focus = WET_CAT_S04
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_stability = 0.03
+      add_political_power = 25
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_stability = 0.03
+        add_political_power = 25
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_S05
+        wet_cat_award_S05 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+      FOCUS_FILTER_STABILITY
+    }
+  }
+  focus = {
+    id = WET_CAT_S06
+    icon = GFX_focus_generic_conspiracy
+    x = 30
+    y = 11
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_S04
+      focus = WET_CAT_S05
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_stability = 0.05
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_stability = 0.05
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_S06
+        wet_cat_award_S06 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_STABILITY
+    }
+  }
+  focus = {
+    id = WET_CAT_S07
+    icon = GFX_goal_generic_special_forces
+    x = 34
+    y = 7
+    cost = 4
+    prerequisite = {
+      focus = WET_CAT_S00
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_political_power = 30
+      custom_effect_tooltip = wet_cat_S07_decisions_tt
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_political_power = 30
+        custom_effect_tooltip = wet_cat_S07_decisions_tt
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_S07
+        wet_cat_award_S07 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+      FOCUS_FILTER_RESEARCH
+      FOCUS_FILTER_STABILITY
+    }
+  }
+  focus = {
+    id = WET_CAT_S08
+    icon = GFX_focus_generic_swooping_falcon
+    x = 33
+    y = 8
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_S07
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_tech_bonus = {
+        name = wet_cat_studies
+        bonus = 0.5
+        uses = 1
+        category = support_tech
+      }
+      add_war_support = 0.02
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_tech_bonus = {
+          name = wet_cat_studies
+          bonus = 0.5
+          uses = 1
+          category = support_tech
+        }
+        add_war_support = 0.02
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_S08
+        wet_cat_award_S08 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_RESEARCH
+      FOCUS_FILTER_WAR_SUPPORT
+    }
+  }
+  focus = {
+    id = WET_CAT_S09
+    icon = GFX_focus_generic_secret_service_agency
+    x = 35
+    y = 8
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_S07
+    }
+    available = {
+      tag = I25
+      any_owned_state = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+        impassable = no
+        NOT = {
+          OR = {
+            infrastructure
+            >
+            4
+          }
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      random_owned_controlled_state = {
+        prioritize = {
+          139
+        }
+        limit = {
+          is_owned_by = I25
+          is_fully_controlled_by = I25
+          impassable = no
+          NOT = {
+            OR = {
+              infrastructure
+              >
+              4
+            }
+          }
+        }
+        add_building_construction = {
+          type = infrastructure
+          level = 1
+          instant_build = yes
+        }
+      }
+      add_stability = 0.03
+    }
+    completion_reward = {
+      effect_tooltip = {
+        random_owned_controlled_state = {
+          prioritize = {
+            139
+          }
+          limit = {
+            is_owned_by = I25
+            is_fully_controlled_by = I25
+            impassable = no
+            NOT = {
+              OR = {
+                infrastructure
+                >
+                4
+              }
+            }
+          }
+          add_building_construction = {
+            type = infrastructure
+            level = 1
+            instant_build = yes
+          }
+        }
+        add_stability = 0.03
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_S09
+        wet_cat_award_S09 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+      FOCUS_FILTER_STABILITY
+    }
+  }
+  focus = {
+    id = WET_CAT_S10
+    icon = GFX_focus_generic_university_3
+    x = 34
+    y = 9
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_S08
+      focus = WET_CAT_S09
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_tech_bonus = {
+        name = wet_cat_studies
+        bonus = 0.5
+        uses = 1
+        category = wet_cat_sentinels
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_tech_bonus = {
+          name = wet_cat_studies
+          bonus = 0.5
+          uses = 1
+          category = wet_cat_sentinels
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_S10
+        wet_cat_award_S10 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_RESEARCH
+    }
+  }
+  focus = {
+    id = WET_CAT_S11
+    icon = GFX_focus_generic_mineral_prospecting
+    x = 34
+    y = 10
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_S10
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_cat_preview_s11
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_cat_preview_s11
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_S11
+        wet_cat_award_S11 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_CAT_S12
+    icon = GFX_focus_generic_improve_the_administration
+    x = 26
+    y = 7
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_S00
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      army_experience = 10
+    }
+    completion_reward = {
+      effect_tooltip = {
+        army_experience = 10
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_S12
+        wet_cat_award_S12 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+    }
+  }
+  focus = {
+    id = WET_CAT_S13
+    icon = GFX_goal_generic_positive_trade_relations
+    x = 25
+    y = 8
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_S12
+    }
+    mutually_exclusive = {
+      focus = WET_CAT_S14
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      army_experience = 15
+      custom_effect_tooltip = wet_cat_S13_tt
+    }
+    completion_reward = {
+      effect_tooltip = {
+        army_experience = 15
+        custom_effect_tooltip = wet_cat_S13_tt
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_S13
+        wet_cat_award_S13 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_CAT_S14
+    icon = GFX_focus_generic_reinforcing_the_supply_network
+    x = 27
+    y = 8
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_S12
+    }
+    mutually_exclusive = {
+      focus = WET_CAT_S13
+    }
+    available = {
+      tag = I25
+      132 = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+      }
+      controls_province = 4789
+      133 = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+      }
+      controls_province = 4798
+      OR = {
+        132 = {
+          any_province_building_level = {
+            province = {
+              id = 4789
+            }
+            building = bunker
+            level
+            <
+            10
+          }
+        }
+        133 = {
+          any_province_building_level = {
+            province = {
+              id = 4798
+            }
+            building = bunker
+            level
+            <
+            10
+          }
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      132 = {
+        if = {
+          limit = {
+            any_province_building_level = {
+              province = {
+                id = 4789
+              }
+              building = bunker
+              level
+              <
+              10
+            }
+          }
+          add_building_construction = {
+            type = bunker
+            province = 4789
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      132 = {
+        if = {
+          limit = {
+            any_province_building_level = {
+              province = {
+                id = 4789
+              }
+              building = bunker
+              level
+              <
+              10
+            }
+          }
+          add_building_construction = {
+            type = bunker
+            province = 4789
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      133 = {
+        if = {
+          limit = {
+            any_province_building_level = {
+              province = {
+                id = 4798
+              }
+              building = bunker
+              level
+              <
+              10
+            }
+          }
+          add_building_construction = {
+            type = bunker
+            province = 4798
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      133 = {
+        if = {
+          limit = {
+            any_province_building_level = {
+              province = {
+                id = 4798
+              }
+              building = bunker
+              level
+              <
+              10
+            }
+          }
+          add_building_construction = {
+            type = bunker
+            province = 4798
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      add_war_support = 0.03
+    }
+    completion_reward = {
+      effect_tooltip = {
+        132 = {
+          if = {
+            limit = {
+              any_province_building_level = {
+                province = {
+                  id = 4789
+                }
+                building = bunker
+                level
+                <
+                10
+              }
+            }
+            add_building_construction = {
+              type = bunker
+              province = 4789
+              level = 1
+              instant_build = yes
+            }
+          }
+        }
+        132 = {
+          if = {
+            limit = {
+              any_province_building_level = {
+                province = {
+                  id = 4789
+                }
+                building = bunker
+                level
+                <
+                10
+              }
+            }
+            add_building_construction = {
+              type = bunker
+              province = 4789
+              level = 1
+              instant_build = yes
+            }
+          }
+        }
+        133 = {
+          if = {
+            limit = {
+              any_province_building_level = {
+                province = {
+                  id = 4798
+                }
+                building = bunker
+                level
+                <
+                10
+              }
+            }
+            add_building_construction = {
+              type = bunker
+              province = 4798
+              level = 1
+              instant_build = yes
+            }
+          }
+        }
+        133 = {
+          if = {
+            limit = {
+              any_province_building_level = {
+                province = {
+                  id = 4798
+                }
+                building = bunker
+                level
+                <
+                10
+              }
+            }
+            add_building_construction = {
+              type = bunker
+              province = 4798
+              level = 1
+              instant_build = yes
+            }
+          }
+        }
+        add_war_support = 0.03
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_S14
+        wet_cat_award_S14 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_WAR_SUPPORT
+    }
+  }
+  focus = {
+    id = WET_CAT_S15
+    icon = GFX_focus_generic_infiltration
+    x = 26
+    y = 9
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_S13
+      focus = WET_CAT_S14
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_timed_idea = {
+        idea = wet_cat_s15
+        days = 365
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_timed_idea = {
+          idea = wet_cat_s15
+          days = 365
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_S15
+        wet_cat_award_S15 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+    }
+  }
+  focus = {
+    id = WET_CAT_E00
+    icon = GFX_goal_generic_construct_civ_factory
+    x = 2
+    y = 0
+    cost = 4
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_political_power = 50
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_political_power = 50
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_E00
+        wet_cat_award_E00 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 20
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_CAT_E01
+    icon = GFX_goal_generic_production
+    x = 0
+    y = 1
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_E00
+    }
+    available = {
+      tag = I25
+      any_owned_state = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+        impassable = no
+        NOT = {
+          OR = {
+            fuel_silo
+            >
+            5
+          }
+        }
+        free_building_slots = {
+          building = fuel_silo
+          size
+          >
+          0
+          include_locked = no
+        }
+      }
+      any_owned_state = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+        impassable = no
+        NOT = {
+          OR = {
+            infrastructure
+            >
+            4
+          }
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      random_owned_controlled_state = {
+        prioritize = {
+          122
+        }
+        limit = {
+          is_owned_by = I25
+          is_fully_controlled_by = I25
+          impassable = no
+          NOT = {
+            OR = {
+              fuel_silo
+              >
+              5
+            }
+          }
+          free_building_slots = {
+            building = fuel_silo
+            size
+            >
+            0
+            include_locked = no
+          }
+        }
+        add_building_construction = {
+          type = fuel_silo
+          level = 1
+          instant_build = yes
+        }
+      }
+      random_owned_controlled_state = {
+        prioritize = {
+          122
+        }
+        limit = {
+          is_owned_by = I25
+          is_fully_controlled_by = I25
+          impassable = no
+          NOT = {
+            OR = {
+              infrastructure
+              >
+              4
+            }
+          }
+        }
+        add_building_construction = {
+          type = infrastructure
+          level = 1
+          instant_build = yes
+        }
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        random_owned_controlled_state = {
+          prioritize = {
+            122
+          }
+          limit = {
+            is_owned_by = I25
+            is_fully_controlled_by = I25
+            impassable = no
+            NOT = {
+              OR = {
+                fuel_silo
+                >
+                5
+              }
+            }
+            free_building_slots = {
+              building = fuel_silo
+              size
+              >
+              0
+              include_locked = no
+            }
+          }
+          add_building_construction = {
+            type = fuel_silo
+            level = 1
+            instant_build = yes
+          }
+        }
+        random_owned_controlled_state = {
+          prioritize = {
+            122
+          }
+          limit = {
+            is_owned_by = I25
+            is_fully_controlled_by = I25
+            impassable = no
+            NOT = {
+              OR = {
+                infrastructure
+                >
+                4
+              }
+            }
+          }
+          add_building_construction = {
+            type = infrastructure
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_E01
+        wet_cat_award_E01 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_CAT_E02
+    icon = GFX_focus_generic_land_reclamation
+    x = 0
+    y = 2
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_E01
+    }
+    available = {
+      tag = I25
+      any_owned_state = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+        impassable = no
+        NOT = {
+          OR = {
+            fuel_silo
+            >
+            5
+          }
+        }
+        free_building_slots = {
+          building = fuel_silo
+          size
+          >
+          0
+          include_locked = no
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      random_owned_controlled_state = {
+        prioritize = {
+          122
+          125
+        }
+        limit = {
+          is_owned_by = I25
+          is_fully_controlled_by = I25
+          impassable = no
+          NOT = {
+            OR = {
+              fuel_silo
+              >
+              5
+            }
+          }
+          free_building_slots = {
+            building = fuel_silo
+            size
+            >
+            0
+            include_locked = no
+          }
+        }
+        add_building_construction = {
+          type = fuel_silo
+          level = 1
+          instant_build = yes
+        }
+      }
+      random_owned_controlled_state = {
+        prioritize = {
+          122
+          125
+        }
+        limit = {
+          is_owned_by = I25
+          is_fully_controlled_by = I25
+          impassable = no
+          NOT = {
+            OR = {
+              fuel_silo
+              >
+              5
+            }
+          }
+          free_building_slots = {
+            building = fuel_silo
+            size
+            >
+            0
+            include_locked = no
+          }
+        }
+        add_building_construction = {
+          type = fuel_silo
+          level = 1
+          instant_build = yes
+        }
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        random_owned_controlled_state = {
+          prioritize = {
+            122
+            125
+          }
+          limit = {
+            is_owned_by = I25
+            is_fully_controlled_by = I25
+            impassable = no
+            NOT = {
+              OR = {
+                fuel_silo
+                >
+                5
+              }
+            }
+            free_building_slots = {
+              building = fuel_silo
+              size
+              >
+              0
+              include_locked = no
+            }
+          }
+          add_building_construction = {
+            type = fuel_silo
+            level = 1
+            instant_build = yes
+          }
+        }
+        random_owned_controlled_state = {
+          prioritize = {
+            122
+            125
+          }
+          limit = {
+            is_owned_by = I25
+            is_fully_controlled_by = I25
+            impassable = no
+            NOT = {
+              OR = {
+                fuel_silo
+                >
+                5
+              }
+            }
+            free_building_slots = {
+              building = fuel_silo
+              size
+              >
+              0
+              include_locked = no
+            }
+          }
+          add_building_construction = {
+            type = fuel_silo
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_E02
+        wet_cat_award_E02 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_CAT_E03
+    icon = GFX_goal_generic_construction
+    x = 0
+    y = 3
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_E02
+    }
+    available = {
+      tag = I25
+      any_owned_state = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+        impassable = no
+        NOT = {
+          OR = {
+            infrastructure
+            >
+            4
+          }
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      random_owned_controlled_state = {
+        prioritize = {
+          131
+          876
+        }
+        limit = {
+          is_owned_by = I25
+          is_fully_controlled_by = I25
+          impassable = no
+          NOT = {
+            OR = {
+              infrastructure
+              >
+              4
+            }
+          }
+        }
+        add_building_construction = {
+          type = infrastructure
+          level = 1
+          instant_build = yes
+        }
+      }
+      random_owned_controlled_state = {
+        prioritize = {
+          131
+          876
+        }
+        limit = {
+          is_owned_by = I25
+          is_fully_controlled_by = I25
+          impassable = no
+          NOT = {
+            OR = {
+              infrastructure
+              >
+              4
+            }
+          }
+        }
+        add_building_construction = {
+          type = infrastructure
+          level = 1
+          instant_build = yes
+        }
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        random_owned_controlled_state = {
+          prioritize = {
+            131
+            876
+          }
+          limit = {
+            is_owned_by = I25
+            is_fully_controlled_by = I25
+            impassable = no
+            NOT = {
+              OR = {
+                infrastructure
+                >
+                4
+              }
+            }
+          }
+          add_building_construction = {
+            type = infrastructure
+            level = 1
+            instant_build = yes
+          }
+        }
+        random_owned_controlled_state = {
+          prioritize = {
+            131
+            876
+          }
+          limit = {
+            is_owned_by = I25
+            is_fully_controlled_by = I25
+            impassable = no
+            NOT = {
+              OR = {
+                infrastructure
+                >
+                4
+              }
+            }
+          }
+          add_building_construction = {
+            type = infrastructure
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_E03
+        wet_cat_award_E03 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_CAT_E04
+    icon = GFX_goal_generic_trade
+    x = 0
+    y = 4
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_E03
+    }
+    available = {
+      tag = I25
+      any_owned_state = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+        impassable = no
+        NOT = {
+          OR = {
+            industrial_complex
+            >
+            4
+          }
+        }
+        free_building_slots = {
+          building = industrial_complex
+          size
+          >
+          0
+          include_locked = no
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      random_owned_controlled_state = {
+        prioritize = {
+          148
+          252
+        }
+        limit = {
+          is_owned_by = I25
+          is_fully_controlled_by = I25
+          impassable = no
+          NOT = {
+            OR = {
+              industrial_complex
+              >
+              4
+            }
+          }
+          free_building_slots = {
+            building = industrial_complex
+            size
+            >
+            0
+            include_locked = no
+          }
+        }
+        add_building_construction = {
+          type = industrial_complex
+          level = 1
+          instant_build = yes
+        }
+      }
+      random_owned_controlled_state = {
+        prioritize = {
+          148
+          252
+        }
+        limit = {
+          is_owned_by = I25
+          is_fully_controlled_by = I25
+          impassable = no
+          NOT = {
+            OR = {
+              industrial_complex
+              >
+              4
+            }
+          }
+          free_building_slots = {
+            building = industrial_complex
+            size
+            >
+            0
+            include_locked = no
+          }
+        }
+        add_building_construction = {
+          type = industrial_complex
+          level = 1
+          instant_build = yes
+        }
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        random_owned_controlled_state = {
+          prioritize = {
+            148
+            252
+          }
+          limit = {
+            is_owned_by = I25
+            is_fully_controlled_by = I25
+            impassable = no
+            NOT = {
+              OR = {
+                industrial_complex
+                >
+                4
+              }
+            }
+            free_building_slots = {
+              building = industrial_complex
+              size
+              >
+              0
+              include_locked = no
+            }
+          }
+          add_building_construction = {
+            type = industrial_complex
+            level = 1
+            instant_build = yes
+          }
+        }
+        random_owned_controlled_state = {
+          prioritize = {
+            148
+            252
+          }
+          limit = {
+            is_owned_by = I25
+            is_fully_controlled_by = I25
+            impassable = no
+            NOT = {
+              OR = {
+                industrial_complex
+                >
+                4
+              }
+            }
+            free_building_slots = {
+              building = industrial_complex
+              size
+              >
+              0
+              include_locked = no
+            }
+          }
+          add_building_construction = {
+            type = industrial_complex
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_E04
+        wet_cat_award_E04 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_CAT_E05
+    icon = GFX_goal_generic_construct_military
+    x = 2
+    y = 1
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_E00
+    }
+    available = {
+      tag = I25
+      any_owned_state = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+        impassable = no
+        NOT = {
+          OR = {
+            industrial_complex
+            >
+            4
+          }
+        }
+        free_building_slots = {
+          building = industrial_complex
+          size
+          >
+          0
+          include_locked = no
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      random_owned_controlled_state = {
+        prioritize = {
+          122
+          125
+        }
+        limit = {
+          is_owned_by = I25
+          is_fully_controlled_by = I25
+          impassable = no
+          NOT = {
+            OR = {
+              industrial_complex
+              >
+              4
+            }
+          }
+          free_building_slots = {
+            building = industrial_complex
+            size
+            >
+            0
+            include_locked = no
+          }
+        }
+        add_building_construction = {
+          type = industrial_complex
+          level = 1
+          instant_build = yes
+        }
+      }
+      random_owned_controlled_state = {
+        prioritize = {
+          122
+          125
+        }
+        limit = {
+          is_owned_by = I25
+          is_fully_controlled_by = I25
+          impassable = no
+          NOT = {
+            OR = {
+              industrial_complex
+              >
+              4
+            }
+          }
+          free_building_slots = {
+            building = industrial_complex
+            size
+            >
+            0
+            include_locked = no
+          }
+        }
+        add_building_construction = {
+          type = industrial_complex
+          level = 1
+          instant_build = yes
+        }
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        random_owned_controlled_state = {
+          prioritize = {
+            122
+            125
+          }
+          limit = {
+            is_owned_by = I25
+            is_fully_controlled_by = I25
+            impassable = no
+            NOT = {
+              OR = {
+                industrial_complex
+                >
+                4
+              }
+            }
+            free_building_slots = {
+              building = industrial_complex
+              size
+              >
+              0
+              include_locked = no
+            }
+          }
+          add_building_construction = {
+            type = industrial_complex
+            level = 1
+            instant_build = yes
+          }
+        }
+        random_owned_controlled_state = {
+          prioritize = {
+            122
+            125
+          }
+          limit = {
+            is_owned_by = I25
+            is_fully_controlled_by = I25
+            impassable = no
+            NOT = {
+              OR = {
+                industrial_complex
+                >
+                4
+              }
+            }
+            free_building_slots = {
+              building = industrial_complex
+              size
+              >
+              0
+              include_locked = no
+            }
+          }
+          add_building_construction = {
+            type = industrial_complex
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_E05
+        wet_cat_award_E05 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_CAT_E06
+    icon = GFX_focus_generic_central_planning
+    x = 2
+    y = 2
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_E05
+    }
+    available = {
+      tag = I25
+      any_owned_state = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+        impassable = no
+        NOT = {
+          OR = {
+            arms_factory
+            >
+            4
+          }
+        }
+        free_building_slots = {
+          building = arms_factory
+          size
+          >
+          0
+          include_locked = no
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      random_owned_controlled_state = {
+        prioritize = {
+          325
+        }
+        limit = {
+          is_owned_by = I25
+          is_fully_controlled_by = I25
+          impassable = no
+          NOT = {
+            OR = {
+              arms_factory
+              >
+              4
+            }
+          }
+          free_building_slots = {
+            building = arms_factory
+            size
+            >
+            0
+            include_locked = no
+          }
+        }
+        add_building_construction = {
+          type = arms_factory
+          level = 1
+          instant_build = yes
+        }
+      }
+      random_owned_controlled_state = {
+        prioritize = {
+          325
+        }
+        limit = {
+          is_owned_by = I25
+          is_fully_controlled_by = I25
+          impassable = no
+          NOT = {
+            OR = {
+              arms_factory
+              >
+              4
+            }
+          }
+          free_building_slots = {
+            building = arms_factory
+            size
+            >
+            0
+            include_locked = no
+          }
+        }
+        add_building_construction = {
+          type = arms_factory
+          level = 1
+          instant_build = yes
+        }
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        random_owned_controlled_state = {
+          prioritize = {
+            325
+          }
+          limit = {
+            is_owned_by = I25
+            is_fully_controlled_by = I25
+            impassable = no
+            NOT = {
+              OR = {
+                arms_factory
+                >
+                4
+              }
+            }
+            free_building_slots = {
+              building = arms_factory
+              size
+              >
+              0
+              include_locked = no
+            }
+          }
+          add_building_construction = {
+            type = arms_factory
+            level = 1
+            instant_build = yes
+          }
+        }
+        random_owned_controlled_state = {
+          prioritize = {
+            325
+          }
+          limit = {
+            is_owned_by = I25
+            is_fully_controlled_by = I25
+            impassable = no
+            NOT = {
+              OR = {
+                arms_factory
+                >
+                4
+              }
+            }
+            free_building_slots = {
+              building = arms_factory
+              size
+              >
+              0
+              include_locked = no
+            }
+          }
+          add_building_construction = {
+            type = arms_factory
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_E06
+        wet_cat_award_E06 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_CAT_E07
+    icon = GFX_goal_generic_construct_civilian
+    x = 2
+    y = 3
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_E06
+    }
+    available = {
+      tag = I25
+      any_owned_state = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+        impassable = no
+        NOT = {
+          OR = {
+            arms_factory
+            >
+            4
+          }
+        }
+        free_building_slots = {
+          building = arms_factory
+          size
+          >
+          0
+          include_locked = no
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      random_owned_controlled_state = {
+        prioritize = {
+          876
+          131
+        }
+        limit = {
+          is_owned_by = I25
+          is_fully_controlled_by = I25
+          impassable = no
+          NOT = {
+            OR = {
+              arms_factory
+              >
+              4
+            }
+          }
+          free_building_slots = {
+            building = arms_factory
+            size
+            >
+            0
+            include_locked = no
+          }
+        }
+        add_building_construction = {
+          type = arms_factory
+          level = 1
+          instant_build = yes
+        }
+      }
+      random_owned_controlled_state = {
+        prioritize = {
+          876
+          131
+        }
+        limit = {
+          is_owned_by = I25
+          is_fully_controlled_by = I25
+          impassable = no
+          NOT = {
+            OR = {
+              arms_factory
+              >
+              4
+            }
+          }
+          free_building_slots = {
+            building = arms_factory
+            size
+            >
+            0
+            include_locked = no
+          }
+        }
+        add_building_construction = {
+          type = arms_factory
+          level = 1
+          instant_build = yes
+        }
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        random_owned_controlled_state = {
+          prioritize = {
+            876
+            131
+          }
+          limit = {
+            is_owned_by = I25
+            is_fully_controlled_by = I25
+            impassable = no
+            NOT = {
+              OR = {
+                arms_factory
+                >
+                4
+              }
+            }
+            free_building_slots = {
+              building = arms_factory
+              size
+              >
+              0
+              include_locked = no
+            }
+          }
+          add_building_construction = {
+            type = arms_factory
+            level = 1
+            instant_build = yes
+          }
+        }
+        random_owned_controlled_state = {
+          prioritize = {
+            876
+            131
+          }
+          limit = {
+            is_owned_by = I25
+            is_fully_controlled_by = I25
+            impassable = no
+            NOT = {
+              OR = {
+                arms_factory
+                >
+                4
+              }
+            }
+            free_building_slots = {
+              building = arms_factory
+              size
+              >
+              0
+              include_locked = no
+            }
+          }
+          add_building_construction = {
+            type = arms_factory
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_E07
+        wet_cat_award_E07 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_CAT_E08
+    icon = GFX_focus_generic_large_navy
+    x = 4
+    y = 1
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_E00
+    }
+    available = {
+      tag = I25
+      any_owned_state = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+        impassable = no
+        NOT = {
+          OR = {
+            dockyard
+            >
+            4
+          }
+        }
+        is_coastal = yes
+        free_building_slots = {
+          building = dockyard
+          size
+          >
+          0
+          include_locked = no
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      random_owned_controlled_state = {
+        prioritize = {
+          252
+        }
+        limit = {
+          is_owned_by = I25
+          is_fully_controlled_by = I25
+          impassable = no
+          NOT = {
+            OR = {
+              dockyard
+              >
+              4
+            }
+          }
+          is_coastal = yes
+          free_building_slots = {
+            building = dockyard
+            size
+            >
+            0
+            include_locked = no
+          }
+        }
+        add_building_construction = {
+          type = dockyard
+          level = 1
+          instant_build = yes
+        }
+      }
+      random_owned_controlled_state = {
+        prioritize = {
+          252
+        }
+        limit = {
+          is_owned_by = I25
+          is_fully_controlled_by = I25
+          impassable = no
+          NOT = {
+            OR = {
+              dockyard
+              >
+              4
+            }
+          }
+          is_coastal = yes
+          free_building_slots = {
+            building = dockyard
+            size
+            >
+            0
+            include_locked = no
+          }
+        }
+        add_building_construction = {
+          type = dockyard
+          level = 1
+          instant_build = yes
+        }
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        random_owned_controlled_state = {
+          prioritize = {
+            252
+          }
+          limit = {
+            is_owned_by = I25
+            is_fully_controlled_by = I25
+            impassable = no
+            NOT = {
+              OR = {
+                dockyard
+                >
+                4
+              }
+            }
+            is_coastal = yes
+            free_building_slots = {
+              building = dockyard
+              size
+              >
+              0
+              include_locked = no
+            }
+          }
+          add_building_construction = {
+            type = dockyard
+            level = 1
+            instant_build = yes
+          }
+        }
+        random_owned_controlled_state = {
+          prioritize = {
+            252
+          }
+          limit = {
+            is_owned_by = I25
+            is_fully_controlled_by = I25
+            impassable = no
+            NOT = {
+              OR = {
+                dockyard
+                >
+                4
+              }
+            }
+            is_coastal = yes
+            free_building_slots = {
+              building = dockyard
+              size
+              >
+              0
+              include_locked = no
+            }
+          }
+          add_building_construction = {
+            type = dockyard
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_E08
+        wet_cat_award_E08 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+      FOCUS_FILTER_NAVY
+    }
+  }
+  focus = {
+    id = WET_CAT_E09
+    icon = GFX_focus_generic_modernize_industry
+    x = 4
+    y = 2
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_E08
+    }
+    available = {
+      tag = I25
+      252 = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+      }
+      controls_province = 5963
+      148 = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+      }
+      controls_province = 5295
+      OR = {
+        252 = {
+          any_province_building_level = {
+            province = {
+              id = 5963
+            }
+            building = naval_base
+            level
+            <
+            10
+          }
+        }
+        148 = {
+          any_province_building_level = {
+            province = {
+              id = 5295
+            }
+            building = naval_base
+            level
+            <
+            10
+          }
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      252 = {
+        if = {
+          limit = {
+            any_province_building_level = {
+              province = {
+                id = 5963
+              }
+              building = naval_base
+              level
+              <
+              10
+            }
+          }
+          add_building_construction = {
+            type = naval_base
+            province = 5963
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      148 = {
+        if = {
+          limit = {
+            any_province_building_level = {
+              province = {
+                id = 5295
+              }
+              building = naval_base
+              level
+              <
+              10
+            }
+          }
+          add_building_construction = {
+            type = naval_base
+            province = 5295
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        252 = {
+          if = {
+            limit = {
+              any_province_building_level = {
+                province = {
+                  id = 5963
+                }
+                building = naval_base
+                level
+                <
+                10
+              }
+            }
+            add_building_construction = {
+              type = naval_base
+              province = 5963
+              level = 1
+              instant_build = yes
+            }
+          }
+        }
+        148 = {
+          if = {
+            limit = {
+              any_province_building_level = {
+                province = {
+                  id = 5295
+                }
+                building = naval_base
+                level
+                <
+                10
+              }
+            }
+            add_building_construction = {
+              type = naval_base
+              province = 5295
+              level = 1
+              instant_build = yes
+            }
+          }
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_E09
+        wet_cat_award_E09 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_NAVY
+    }
+  }
+  focus = {
+    id = WET_CAT_E10
+    icon = GFX_focus_generic_industry_investment
+    x = 2
+    y = 5
+    cost = 4
+    prerequisite = {
+      focus = WET_CAT_E04
+      focus = WET_CAT_E07
+      focus = WET_CAT_E09
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_cat_preview_e10
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_cat_preview_e10
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_E10
+        wet_cat_award_E10 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_CAT_E11
+    icon = GFX_focus_generic_economic_recovery
+    x = 2
+    y = 6
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_E10
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_cat_preview_e11
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_cat_preview_e11
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_E11
+        wet_cat_award_E11 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_CAT_T00
+    icon = GFX_goal_generic_scientific_exchange
+    x = 10
+    y = 0
+    cost = 4
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_tech_bonus = {
+        name = wet_cat_studies
+        bonus = 0.5
+        uses = 1
+        category = electronics
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_tech_bonus = {
+          name = wet_cat_studies
+          bonus = 0.5
+          uses = 1
+          category = electronics
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_T00
+        wet_cat_award_T00 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 20
+    }
+    search_filters = {
+      FOCUS_FILTER_RESEARCH
+    }
+  }
+  focus = {
+    id = WET_CAT_T01
+    icon = GFX_goal_generic_intelligence_exchange
+    x = 6
+    y = 1
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_T00
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_tech_bonus = {
+        name = wet_cat_studies
+        bonus = 0.5
+        uses = 2
+        category = industry
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_tech_bonus = {
+          name = wet_cat_studies
+          bonus = 0.5
+          uses = 2
+          category = industry
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_T01
+        wet_cat_award_T01 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_RESEARCH
+    }
+  }
+  focus = {
+    id = WET_CAT_T02
+    icon = GFX_focus_generic_university_2
+    x = 6
+    y = 2
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_T01
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_tech_bonus = {
+        name = wet_cat_studies
+        bonus = 0.5
+        uses = 1
+        category = construction_tech
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_tech_bonus = {
+          name = wet_cat_studies
+          bonus = 0.5
+          uses = 1
+          category = construction_tech
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_T02
+        wet_cat_award_T02 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_RESEARCH
+    }
+  }
+  focus = {
+    id = WET_CAT_T03
+    icon = GFX_focus_generic_advanced_military_studies
+    x = 10
+    y = 1
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_T00
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_tech_bonus = {
+        name = wet_cat_studies
+        bonus = 0.5
+        uses = 1
+        category = wet_cat_harmony
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_tech_bonus = {
+          name = wet_cat_studies
+          bonus = 0.5
+          uses = 1
+          category = wet_cat_harmony
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_T03
+        wet_cat_award_T03 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_RESEARCH
+    }
+  }
+  focus = {
+    id = WET_CAT_T04
+    icon = GFX_focus_generic_military_academy
+    x = 9
+    y = 2
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_T03
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_tech_bonus = {
+        name = wet_cat_studies
+        bonus = 0.5
+        uses = 1
+        category = support_tech
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_tech_bonus = {
+          name = wet_cat_studies
+          bonus = 0.5
+          uses = 1
+          category = support_tech
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_T04
+        wet_cat_award_T04 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_RESEARCH
+    }
+  }
+  focus = {
+    id = WET_CAT_T05
+    icon = GFX_focus_generic_industrial_experts
+    x = 14
+    y = 1
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_T00
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_tech_bonus = {
+        name = wet_cat_studies
+        bonus = 0.5
+        uses = 1
+        category = industry
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_tech_bonus = {
+          name = wet_cat_studies
+          bonus = 0.5
+          uses = 1
+          category = industry
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_T05
+        wet_cat_award_T05 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_RESEARCH
+    }
+  }
+  focus = {
+    id = WET_CAT_T06
+    icon = GFX_goal_generic_scientific_exchange
+    x = 14
+    y = 2
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_T05
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_tech_bonus = {
+        name = wet_cat_studies
+        bonus = 0.5
+        uses = 1
+        category = artillery
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_tech_bonus = {
+          name = wet_cat_studies
+          bonus = 0.5
+          uses = 1
+          category = artillery
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_T06
+        wet_cat_award_T06 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_RESEARCH
+    }
+  }
+  focus = {
+    id = WET_CAT_T07
+    icon = GFX_focus_generic_industrialists
+    x = 13
+    y = 3
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_T06
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_tech_bonus = {
+        name = wet_cat_studies
+        bonus = 0.5
+        uses = 1
+        category = artillery
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_tech_bonus = {
+          name = wet_cat_studies
+          bonus = 0.5
+          uses = 1
+          category = artillery
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_T07
+        wet_cat_award_T07 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_RESEARCH
+    }
+  }
+  focus = {
+    id = WET_CAT_T08
+    icon = GFX_focus_generic_education
+    x = 11
+    y = 2
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_T03
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_tech_bonus = {
+        name = wet_cat_studies
+        bonus = 0.5
+        uses = 1
+        category = wet_cat_sentinels
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_tech_bonus = {
+          name = wet_cat_studies
+          bonus = 0.5
+          uses = 1
+          category = wet_cat_sentinels
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_T08
+        wet_cat_award_T08 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_RESEARCH
+    }
+  }
+  focus = {
+    id = WET_CAT_T09
+    icon = GFX_focus_generic_printing_press
+    x = 9
+    y = 3
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_T04
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_tech_bonus = {
+        name = wet_cat_studies
+        bonus = 0.5
+        uses = 1
+        category = radar_tech
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_tech_bonus = {
+          name = wet_cat_studies
+          bonus = 0.5
+          uses = 1
+          category = radar_tech
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_T09
+        wet_cat_award_T09 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_RESEARCH
+    }
+  }
+  focus = {
+    id = WET_CAT_T10
+    icon = GFX_focus_generic_university_3
+    x = 15
+    y = 3
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_T06
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_tech_bonus = {
+        name = wet_cat_studies
+        bonus = 0.5
+        uses = 1
+        category = tactical_bomber
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_tech_bonus = {
+          name = wet_cat_studies
+          bonus = 0.5
+          uses = 1
+          category = tactical_bomber
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_T10
+        wet_cat_award_T10 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_AIR
+      FOCUS_FILTER_RESEARCH
+    }
+  }
+  focus = {
+    id = WET_CAT_T11
+    icon = GFX_focus_generic_military_academy
+    x = 10
+    y = 4
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_T02
+      focus = WET_CAT_T07
+      focus = WET_CAT_T08
+      focus = WET_CAT_T09
+      focus = WET_CAT_T10
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_cat_preview_t11
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_cat_preview_t11
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_T11
+        wet_cat_award_T11 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+      FOCUS_FILTER_RESEARCH
+    }
+  }
+  focus = {
+    id = WET_CAT_W00
+    icon = GFX_goal_generic_intelligence_exchange
+    x = 60
+    y = 0
+    cost = 4
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      army_experience = 10
+    }
+    completion_reward = {
+      effect_tooltip = {
+        army_experience = 10
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_W00
+        wet_cat_award_W00 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 20
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+    }
+  }
+  focus = {
+    id = WET_CAT_W01
+    icon = GFX_goal_generic_army_doctrines
+    x = 66
+    y = 1
+    cost = 4
+    prerequisite = {
+      focus = WET_CAT_W00
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_war_support = 0.06
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_war_support = 0.06
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_W01
+        wet_cat_award_W01 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+      modifier = {
+        factor = 0.05
+        has_war = yes
+      }
+    }
+    search_filters = {
+      FOCUS_FILTER_WAR_SUPPORT
+    }
+  }
+  focus = {
+    id = WET_CAT_W02
+    icon = GFX_focus_generic_urban_training
+    x = 66
+    y = 2
+    cost = 4
+    prerequisite = {
+      focus = WET_CAT_W01
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_war_support = 0.06
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_war_support = 0.06
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_W02
+        wet_cat_award_W02 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+      modifier = {
+        factor = 0.05
+        has_war = yes
+      }
+    }
+    search_filters = {
+      FOCUS_FILTER_WAR_SUPPORT
+    }
+  }
+  focus = {
+    id = WET_CAT_W03
+    icon = GFX_focus_generic_soldier_salute
+    x = 66
+    y = 13
+    cost = 3
+    prerequisite = {
+      focus = WET_CAT_W02
+    }
+    prerequisite = {
+      focus = WET_CAT_C14
+    }
+    available = {
+      tag = I25
+      NOT = {
+        OR = {
+          has_war_support
+          <
+          0.40
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_timed_idea = {
+        idea = wet_cat_w03
+        days = 180
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_timed_idea = {
+          idea = wet_cat_w03
+          days = 180
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_W03
+        wet_cat_award_W03 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+      modifier = {
+        factor = 0.05
+        has_war = yes
+      }
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+    }
+  }
+  focus = {
+    id = WET_CAT_W04
+    icon = GFX_goal_generic_allies_build_infantry
+    x = 65
+    y = 14
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_W03
+    }
+    available = {
+      tag = I25
+      wet_cat_claim_greenskins_ready = yes
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    bypass = {
+      NOT = {
+        any_country = {
+          exists = yes
+          wet_name_is_greenskin = yes
+          any_owned_state = {
+            wet_cat_home_region = yes
+          }
+        }
+      }
+      116 = {
+        owner = {
+          OR = {
+            tag = I25
+            is_in_faction_with = I25
+            is_subject_of = I25
+          }
+        }
+        controller = {
+          OR = {
+            tag = I25
+            is_in_faction_with = I25
+            is_subject_of = I25
+          }
+        }
+      }
+      118 = {
+        owner = {
+          OR = {
+            tag = I25
+            is_in_faction_with = I25
+            is_subject_of = I25
+          }
+        }
+        controller = {
+          OR = {
+            tag = I25
+            is_in_faction_with = I25
+            is_subject_of = I25
+          }
+        }
+      }
+      121 = {
+        owner = {
+          OR = {
+            tag = I25
+            is_in_faction_with = I25
+            is_subject_of = I25
+          }
+        }
+        controller = {
+          OR = {
+            tag = I25
+            is_in_faction_with = I25
+            is_subject_of = I25
+          }
+        }
+      }
+    }
+    complete_tooltip = {
+      custom_effect_tooltip = wet_cat_W04_tt
+    }
+    completion_reward = {
+      effect_tooltip = {
+        custom_effect_tooltip = wet_cat_W04_tt
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_W04
+        wet_cat_award_W04 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+      modifier = {
+        factor = 0.05
+        has_war = yes
+      }
+    }
+    search_filters = {
+      FOCUS_FILTER_ANNEXATION
+      FOCUS_FILTER_ARMY
+    }
+  }
+  focus = {
+    id = WET_CAT_W05
+    icon = GFX_focus_generic_trade_interdiction
+    x = 67
+    y = 14
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_W03
+    }
+    available = {
+      tag = I25
+      wet_cat_claim_fleet_ready = yes
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    bypass = {
+      I33 = {
+        exists = no
+      }
+      144 = {
+        owner = {
+          OR = {
+            tag = I25
+            is_in_faction_with = I25
+            is_subject_of = I25
+          }
+        }
+        controller = {
+          OR = {
+            tag = I25
+            is_in_faction_with = I25
+            is_subject_of = I25
+          }
+        }
+      }
+      254 = {
+        owner = {
+          OR = {
+            tag = I25
+            is_in_faction_with = I25
+            is_subject_of = I25
+          }
+        }
+        controller = {
+          OR = {
+            tag = I25
+            is_in_faction_with = I25
+            is_subject_of = I25
+          }
+        }
+      }
+    }
+    complete_tooltip = {
+      custom_effect_tooltip = wet_cat_W05_tt
+    }
+    completion_reward = {
+      effect_tooltip = {
+        custom_effect_tooltip = wet_cat_W05_tt
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_W05
+        wet_cat_award_W05 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+      modifier = {
+        factor = 0.05
+        has_war = yes
+      }
+    }
+    search_filters = {
+      FOCUS_FILTER_ANNEXATION
+      FOCUS_FILTER_ARMY
+    }
+  }
+  focus = {
+    id = WET_CAT_W06
+    icon = GFX_focus_generic_desert_training
+    x = 65
+    y = 15
+    cost = 4
+    prerequisite = {
+      focus = WET_CAT_W04
+    }
+    available = {
+      tag = I25
+      116 = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+      }
+      118 = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+      }
+      121 = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+      }
+      any_owned_state = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+        impassable = no
+        NOT = {
+          OR = {
+            infrastructure
+            >
+            4
+          }
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      random_owned_controlled_state = {
+        prioritize = {
+          116
+          118
+          121
+        }
+        limit = {
+          is_owned_by = I25
+          is_fully_controlled_by = I25
+          impassable = no
+          NOT = {
+            OR = {
+              infrastructure
+              >
+              4
+            }
+          }
+        }
+        add_building_construction = {
+          type = infrastructure
+          level = 1
+          instant_build = yes
+        }
+      }
+      random_owned_controlled_state = {
+        prioritize = {
+          116
+          118
+          121
+        }
+        limit = {
+          is_owned_by = I25
+          is_fully_controlled_by = I25
+          impassable = no
+          NOT = {
+            OR = {
+              infrastructure
+              >
+              4
+            }
+          }
+        }
+        add_building_construction = {
+          type = infrastructure
+          level = 1
+          instant_build = yes
+        }
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        random_owned_controlled_state = {
+          prioritize = {
+            116
+            118
+            121
+          }
+          limit = {
+            is_owned_by = I25
+            is_fully_controlled_by = I25
+            impassable = no
+            NOT = {
+              OR = {
+                infrastructure
+                >
+                4
+              }
+            }
+          }
+          add_building_construction = {
+            type = infrastructure
+            level = 1
+            instant_build = yes
+          }
+        }
+        random_owned_controlled_state = {
+          prioritize = {
+            116
+            118
+            121
+          }
+          limit = {
+            is_owned_by = I25
+            is_fully_controlled_by = I25
+            impassable = no
+            NOT = {
+              OR = {
+                infrastructure
+                >
+                4
+              }
+            }
+          }
+          add_building_construction = {
+            type = infrastructure
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_W06
+        wet_cat_award_W06 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_CAT_W07
+    icon = GFX_goal_generic_navy_battleship
+    x = 67
+    y = 15
+    cost = 4
+    prerequisite = {
+      focus = WET_CAT_W05
+    }
+    available = {
+      tag = I25
+      144 = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+      }
+      254 = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+      }
+      any_owned_state = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+        impassable = no
+        NOT = {
+          OR = {
+            industrial_complex
+            >
+            4
+          }
+        }
+        free_building_slots = {
+          building = industrial_complex
+          size
+          >
+          0
+          include_locked = no
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      random_owned_controlled_state = {
+        prioritize = {
+          144
+          254
+        }
+        limit = {
+          is_owned_by = I25
+          is_fully_controlled_by = I25
+          impassable = no
+          NOT = {
+            OR = {
+              industrial_complex
+              >
+              4
+            }
+          }
+          free_building_slots = {
+            building = industrial_complex
+            size
+            >
+            0
+            include_locked = no
+          }
+        }
+        add_building_construction = {
+          type = industrial_complex
+          level = 1
+          instant_build = yes
+        }
+      }
+      navy_experience = 15
+    }
+    completion_reward = {
+      effect_tooltip = {
+        random_owned_controlled_state = {
+          prioritize = {
+            144
+            254
+          }
+          limit = {
+            is_owned_by = I25
+            is_fully_controlled_by = I25
+            impassable = no
+            NOT = {
+              OR = {
+                industrial_complex
+                >
+                4
+              }
+            }
+            free_building_slots = {
+              building = industrial_complex
+              size
+              >
+              0
+              include_locked = no
+            }
+          }
+          add_building_construction = {
+            type = industrial_complex
+            level = 1
+            instant_build = yes
+          }
+        }
+        navy_experience = 15
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_W07
+        wet_cat_award_W07 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+      FOCUS_FILTER_NAVY
+    }
+  }
+  focus = {
+    id = WET_CAT_W08
+    icon = GFX_focus_generic_energy
+    x = 66
+    y = 16
+    cost = 4
+    prerequisite = {
+      focus = WET_CAT_W06
+      focus = WET_CAT_W07
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_stability = 0.03
+      add_war_support = 0.03
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_stability = 0.03
+        add_war_support = 0.03
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_W08
+        wet_cat_award_W08 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_STABILITY
+      FOCUS_FILTER_WAR_SUPPORT
+    }
+  }
+  focus = {
+    id = WET_CAT_W09
+    icon = GFX_goal_generic_axis_build_infantry
+    x = 58
+    y = 1
+    cost = 4
+    prerequisite = {
+      focus = WET_CAT_W00
+    }
+    available = {
+      tag = I25
+      any_owned_state = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+        impassable = no
+        NOT = {
+          OR = {
+            arms_factory
+            >
+            4
+          }
+        }
+        free_building_slots = {
+          building = arms_factory
+          size
+          >
+          0
+          include_locked = no
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      random_owned_controlled_state = {
+        prioritize = {
+          325
+          876
+        }
+        limit = {
+          is_owned_by = I25
+          is_fully_controlled_by = I25
+          impassable = no
+          NOT = {
+            OR = {
+              arms_factory
+              >
+              4
+            }
+          }
+          free_building_slots = {
+            building = arms_factory
+            size
+            >
+            0
+            include_locked = no
+          }
+        }
+        add_building_construction = {
+          type = arms_factory
+          level = 1
+          instant_build = yes
+        }
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        random_owned_controlled_state = {
+          prioritize = {
+            325
+            876
+          }
+          limit = {
+            is_owned_by = I25
+            is_fully_controlled_by = I25
+            impassable = no
+            NOT = {
+              OR = {
+                arms_factory
+                >
+                4
+              }
+            }
+            free_building_slots = {
+              building = arms_factory
+              size
+              >
+              0
+              include_locked = no
+            }
+          }
+          add_building_construction = {
+            type = arms_factory
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_W09
+        wet_cat_award_W09 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_CAT_W10
+    icon = GFX_goal_generic_position_armies
+    x = 58
+    y = 2
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_W09
+    }
+    available = {
+      tag = I25
+      any_owned_state = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+        impassable = no
+        NOT = {
+          OR = {
+            fuel_silo
+            >
+            5
+          }
+        }
+        free_building_slots = {
+          building = fuel_silo
+          size
+          >
+          0
+          include_locked = no
+        }
+      }
+      any_owned_state = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+        impassable = no
+        NOT = {
+          OR = {
+            infrastructure
+            >
+            4
+          }
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      random_owned_controlled_state = {
+        prioritize = {
+          325
+        }
+        limit = {
+          is_owned_by = I25
+          is_fully_controlled_by = I25
+          impassable = no
+          NOT = {
+            OR = {
+              fuel_silo
+              >
+              5
+            }
+          }
+          free_building_slots = {
+            building = fuel_silo
+            size
+            >
+            0
+            include_locked = no
+          }
+        }
+        add_building_construction = {
+          type = fuel_silo
+          level = 1
+          instant_build = yes
+        }
+      }
+      random_owned_controlled_state = {
+        prioritize = {
+          325
+        }
+        limit = {
+          is_owned_by = I25
+          is_fully_controlled_by = I25
+          impassable = no
+          NOT = {
+            OR = {
+              infrastructure
+              >
+              4
+            }
+          }
+        }
+        add_building_construction = {
+          type = infrastructure
+          level = 1
+          instant_build = yes
+        }
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        random_owned_controlled_state = {
+          prioritize = {
+            325
+          }
+          limit = {
+            is_owned_by = I25
+            is_fully_controlled_by = I25
+            impassable = no
+            NOT = {
+              OR = {
+                fuel_silo
+                >
+                5
+              }
+            }
+            free_building_slots = {
+              building = fuel_silo
+              size
+              >
+              0
+              include_locked = no
+            }
+          }
+          add_building_construction = {
+            type = fuel_silo
+            level = 1
+            instant_build = yes
+          }
+        }
+        random_owned_controlled_state = {
+          prioritize = {
+            325
+          }
+          limit = {
+            is_owned_by = I25
+            is_fully_controlled_by = I25
+            impassable = no
+            NOT = {
+              OR = {
+                infrastructure
+                >
+                4
+              }
+            }
+          }
+          add_building_construction = {
+            type = infrastructure
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_W10
+        wet_cat_award_W10 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_CAT_W11
+    icon = GFX_focus_generic_combined_arms
+    x = 58
+    y = 3
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_W10
+    }
+    available = {
+      tag = I25
+      325 = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+      }
+      controls_province = 4670
+      325 = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+      }
+      controls_province = 7348
+      325 = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+      }
+      controls_province = 7357
+      OR = {
+        325 = {
+          any_province_building_level = {
+            province = {
+              id = 4670
+            }
+            building = bunker
+            level
+            <
+            10
+          }
+        }
+        325 = {
+          any_province_building_level = {
+            province = {
+              id = 7348
+            }
+            building = bunker
+            level
+            <
+            10
+          }
+        }
+        325 = {
+          any_province_building_level = {
+            province = {
+              id = 7357
+            }
+            building = bunker
+            level
+            <
+            10
+          }
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      325 = {
+        if = {
+          limit = {
+            any_province_building_level = {
+              province = {
+                id = 4670
+              }
+              building = bunker
+              level
+              <
+              10
+            }
+          }
+          add_building_construction = {
+            type = bunker
+            province = 4670
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      325 = {
+        if = {
+          limit = {
+            any_province_building_level = {
+              province = {
+                id = 7348
+              }
+              building = bunker
+              level
+              <
+              10
+            }
+          }
+          add_building_construction = {
+            type = bunker
+            province = 7348
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      325 = {
+        if = {
+          limit = {
+            any_province_building_level = {
+              province = {
+                id = 7357
+              }
+              building = bunker
+              level
+              <
+              10
+            }
+          }
+          add_building_construction = {
+            type = bunker
+            province = 7357
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        325 = {
+          if = {
+            limit = {
+              any_province_building_level = {
+                province = {
+                  id = 4670
+                }
+                building = bunker
+                level
+                <
+                10
+              }
+            }
+            add_building_construction = {
+              type = bunker
+              province = 4670
+              level = 1
+              instant_build = yes
+            }
+          }
+        }
+        325 = {
+          if = {
+            limit = {
+              any_province_building_level = {
+                province = {
+                  id = 7348
+                }
+                building = bunker
+                level
+                <
+                10
+              }
+            }
+            add_building_construction = {
+              type = bunker
+              province = 7348
+              level = 1
+              instant_build = yes
+            }
+          }
+        }
+        325 = {
+          if = {
+            limit = {
+              any_province_building_level = {
+                province = {
+                  id = 7357
+                }
+                building = bunker
+                level
+                <
+                10
+              }
+            }
+            add_building_construction = {
+              type = bunker
+              province = 7357
+              level = 1
+              instant_build = yes
+            }
+          }
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_W11
+        wet_cat_award_W11 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+    }
+  }
+  focus = {
+    id = WET_CAT_W12
+    icon = GFX_focus_generic_mountain_troops
+    x = 58
+    y = 4
+    cost = 4
+    prerequisite = {
+      focus = WET_CAT_W11
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      show_ideas_tooltip = wet_cat_preview_w12
+    }
+    completion_reward = {
+      effect_tooltip = {
+        show_ideas_tooltip = wet_cat_preview_w12
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_W12
+        wet_cat_award_W12 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_CAT_W13
+    icon = GFX_focus_generic_mountain_fortification
+    x = 58
+    y = 5
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_W12
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_timed_idea = {
+        idea = wet_cat_w13
+        days = 365
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_timed_idea = {
+          idea = wet_cat_w13
+          days = 365
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_W13
+        wet_cat_award_W13 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+    }
+  }
+  focus = {
+    id = WET_CAT_W14
+    icon = GFX_goal_generic_cavalry
+    x = 58
+    y = 6
+    cost = 4
+    prerequisite = {
+      focus = WET_CAT_W13
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_war_support = 0.05
+      army_experience = 10
+      custom_effect_tooltip = wet_cat_W14_decisions_tt
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_war_support = 0.05
+        army_experience = 10
+        custom_effect_tooltip = wet_cat_W14_decisions_tt
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_W14
+        wet_cat_award_W14 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_MANPOWER
+      FOCUS_FILTER_STABILITY
+      FOCUS_FILTER_WAR_SUPPORT
+    }
+  }
+  focus = {
+    id = WET_CAT_W15
+    icon = GFX_focus_generic_field_hostpital
+    x = 58
+    y = 7
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_W14
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      army_experience = 20
+      add_timed_idea = {
+        idea = wet_cat_w15
+        days = 180
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        army_experience = 20
+        add_timed_idea = {
+          idea = wet_cat_w15
+          days = 180
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_W15
+        wet_cat_award_W15 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+    }
+  }
+  focus = {
+    id = WET_CAT_W16
+    icon = GFX_goal_generic_small_arms
+    x = 60
+    y = 2
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_W09
+    }
+    available = {
+      tag = I25
+      any_owned_state = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+        impassable = no
+        NOT = {
+          OR = {
+            arms_factory
+            >
+            4
+          }
+        }
+        free_building_slots = {
+          building = arms_factory
+          size
+          >
+          0
+          include_locked = no
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      random_owned_controlled_state = {
+        prioritize = {
+          132
+          133
+        }
+        limit = {
+          is_owned_by = I25
+          is_fully_controlled_by = I25
+          impassable = no
+          NOT = {
+            OR = {
+              arms_factory
+              >
+              4
+            }
+          }
+          free_building_slots = {
+            building = arms_factory
+            size
+            >
+            0
+            include_locked = no
+          }
+        }
+        add_building_construction = {
+          type = arms_factory
+          level = 1
+          instant_build = yes
+        }
+      }
+      add_equipment_to_stockpile = {
+        type = motorized_equipment_1
+        amount = 100
+        producer = I25
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        random_owned_controlled_state = {
+          prioritize = {
+            132
+            133
+          }
+          limit = {
+            is_owned_by = I25
+            is_fully_controlled_by = I25
+            impassable = no
+            NOT = {
+              OR = {
+                arms_factory
+                >
+                4
+              }
+            }
+            free_building_slots = {
+              building = arms_factory
+              size
+              >
+              0
+              include_locked = no
+            }
+          }
+          add_building_construction = {
+            type = arms_factory
+            level = 1
+            instant_build = yes
+          }
+        }
+        add_equipment_to_stockpile = {
+          type = motorized_equipment_1
+          amount = 100
+          producer = I25
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_W16
+        wet_cat_award_W16 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_CAT_W17
+    icon = GFX_focus_generic_jungle_training
+    x = 56
+    y = 2
+    cost = 4
+    prerequisite = {
+      focus = WET_CAT_W09
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      navy_experience = 20
+    }
+    completion_reward = {
+      effect_tooltip = {
+        navy_experience = 20
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_W17
+        wet_cat_award_W17 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_NAVY
+    }
+  }
+  focus = {
+    id = WET_CAT_W18
+    icon = GFX_focus_generic_university_2
+    x = 56
+    y = 3
+    cost = 4
+    prerequisite = {
+      focus = WET_CAT_W17
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_tech_bonus = {
+        name = wet_cat_studies
+        bonus = 0.5
+        uses = 1
+        category = dd_tech
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_tech_bonus = {
+          name = wet_cat_studies
+          bonus = 0.5
+          uses = 1
+          category = dd_tech
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_W18
+        wet_cat_award_W18 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_RESEARCH
+    }
+  }
+  focus = {
+    id = WET_CAT_W19
+    icon = GFX_goal_generic_occupy_states_coastal
+    x = 56
+    y = 4
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_W18
+    }
+    available = {
+      tag = I25
+      any_owned_state = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+        impassable = no
+        NOT = {
+          OR = {
+            dockyard
+            >
+            4
+          }
+        }
+        is_coastal = yes
+        free_building_slots = {
+          building = dockyard
+          size
+          >
+          0
+          include_locked = no
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      random_owned_controlled_state = {
+        prioritize = {
+          148
+          252
+        }
+        limit = {
+          is_owned_by = I25
+          is_fully_controlled_by = I25
+          impassable = no
+          NOT = {
+            OR = {
+              dockyard
+              >
+              4
+            }
+          }
+          is_coastal = yes
+          free_building_slots = {
+            building = dockyard
+            size
+            >
+            0
+            include_locked = no
+          }
+        }
+        add_building_construction = {
+          type = dockyard
+          level = 1
+          instant_build = yes
+        }
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        random_owned_controlled_state = {
+          prioritize = {
+            148
+            252
+          }
+          limit = {
+            is_owned_by = I25
+            is_fully_controlled_by = I25
+            impassable = no
+            NOT = {
+              OR = {
+                dockyard
+                >
+                4
+              }
+            }
+            is_coastal = yes
+            free_building_slots = {
+              building = dockyard
+              size
+              >
+              0
+              include_locked = no
+            }
+          }
+          add_building_construction = {
+            type = dockyard
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_W19
+        wet_cat_award_W19 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+      FOCUS_FILTER_NAVY
+    }
+  }
+  focus = {
+    id = WET_CAT_W20
+    icon = GFX_focus_generic_army_doctrines_2
+    x = 54
+    y = 2
+    cost = 4
+    prerequisite = {
+      focus = WET_CAT_W09
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_tech_bonus = {
+        name = wet_cat_studies
+        bonus = 0.5
+        uses = 1
+        category = air_equipment
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_tech_bonus = {
+          name = wet_cat_studies
+          bonus = 0.5
+          uses = 1
+          category = air_equipment
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_W20
+        wet_cat_award_W20 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_AIR
+      FOCUS_FILTER_RESEARCH
+    }
+  }
+  focus = {
+    id = WET_CAT_W21
+    icon = GFX_focus_generic_nighttime_bombing
+    x = 54
+    y = 3
+    cost = 5
+    prerequisite = {
+      focus = WET_CAT_W20
+    }
+    available = {
+      tag = I25
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_tech_bonus = {
+        name = wet_cat_studies
+        bonus = 0.5
+        uses = 1
+        category = light_fighter
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_tech_bonus = {
+          name = wet_cat_studies
+          bonus = 0.5
+          uses = 1
+          category = light_fighter
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_W21
+        wet_cat_award_W21 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_AIR
+      FOCUS_FILTER_RESEARCH
+    }
+  }
+  focus = {
+    id = WET_CAT_W22
+    icon = GFX_goal_generic_army_doctrines
+    x = 58
+    y = 8
+    cost = 3
+    prerequisite = {
+      focus = WET_CAT_W15
+    }
+    available = {
+      tag = I25
+      custom_trigger_tooltip = {
+        tooltip = wet_cat_secure_home_tt
+        NOT = {
+          any_state = {
+            is_core_of = I25
+            controller = {
+              has_war_with = I25
+            }
+          }
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_war_support = 0.05
+      add_stability = 0.03
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_war_support = 0.05
+        add_stability = 0.03
+      }
+      hidden_effect = {
+        set_country_flag = wet_cat_earned_W22
+        wet_cat_award_W22 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_STABILITY
+      FOCUS_FILTER_WAR_SUPPORT
+    }
+  }
+}

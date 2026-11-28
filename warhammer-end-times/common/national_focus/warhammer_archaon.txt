@@ -17,79 +17,100 @@ focus_tree = {
     y = 1570
   }
   focus = {
-    id = WET_ARC_C01
-    icon = GFX_focus_generic_monarchy_2
-    x = 53
-    y = 0
-    cost = 5
-    available = {
-      is_subject = no
-      is_faction_leader = yes
-      custom_trigger_tooltip = {
-        tooltip = WET_ARC_REQUIRE_C01
-        wet_arc_live_ruler = yes
-      }
+  id = WET_ARC_C01
+  icon = GFX_focus_generic_monarchy_2
+  x = 53
+  y = 0
+  cost = 5
+  available = {
+    is_subject = no
+    is_faction_leader = yes
+    custom_trigger_tooltip = {
+      tooltip = WET_ARC_REQUIRE_C01
+      wet_arc_live_ruler = yes
     }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
+  }
+  cancel_if_invalid = no
+  continue_if_invalid = yes
+  available_if_capitulated = no
+  complete_tooltip = {
+    add_ideas = wet_arc_everchosen
+    add_offsite_building = {
+      type = arms_factory
+      level = 50
+    }
+  }
+  completion_reward = {
+    effect_tooltip = {
       add_ideas = wet_arc_everchosen
       add_offsite_building = {
         type = arms_factory
         level = 50
       }
     }
-    completion_reward = {
-      effect_tooltip = {
+    hidden_effect = {
+      if = {
+        limit = {
+          wet_arc_live_ruler = yes
+          is_subject = no
+          is_faction_leader = yes
+        }
         add_ideas = wet_arc_everchosen
+        set_global_flag = wet_story_archaon_coronated
+        wet_review_announce_coronation = yes
+        set_country_flag = wet_arc_active
+        WET_B99_leader = {
+          if = {
+            limit = {
+              NOT = {
+                is_army_leader = yes
+              }
+              NOT = {
+                has_character_flag = wet_ruler_command_suspended
+              }
+            }
+            add_field_marshal_role = {
+              traits = {
+                brilliant_strategist
+              }
+              skill = 5
+              attack_skill = 5
+              defense_skill = 4
+              planning_skill = 5
+              logistics_skill = 4
+            }
+          }
+          wet_ruler_enable_field_marshal = yes
+          add_unit_leader_trait = brilliant_strategist
+        }
+        set_portraits = {
+          character = WET_B99_leader
+          army = {
+            large = GFX_WET_portrait_B99
+            small = GFX_WET_portrait_B99
+          }
+        }
         add_offsite_building = {
           type = arms_factory
           level = 50
         }
+        set_country_flag = wet_arc_claim_C01_done
       }
-      hidden_effect = {
-        if = {
-          limit = {
-            wet_arc_live_ruler = yes
-            is_subject = no
-            is_faction_leader = yes
-          }
-          add_ideas = wet_arc_everchosen
-          set_global_flag = wet_story_archaon_coronated
-          set_country_flag = wet_arc_active
-          WET_B99_leader = { if = { limit = { NOT = { is_army_leader = yes } NOT = { has_character_flag = wet_ruler_command_suspended } } add_field_marshal_role = { traits = {
-              brilliant_strategist
-            }
-            skill = 5
-            attack_skill = 5
-            defense_skill = 4
-            planning_skill = 5
-            logistics_skill = 4 } } wet_ruler_enable_field_marshal = yes add_unit_leader_trait = brilliant_strategist }
-          set_portraits = {
-            character = WET_B99_leader
-            army = {
-              large = GFX_WET_portrait_B99
-              small = GFX_WET_portrait_B99
-            }
-          }
-          add_offsite_building = {
-            type = arms_factory
-            level = 50
-          }
-          set_country_flag = wet_arc_claim_C01_done
-        }
-        else = {
-          set_country_flag = wet_arc_claim_C01_pending
-        }
-        wet_arc_count_industry = yes
+      else = {
+        set_country_flag = wet_arc_claim_C01_pending
       }
+      wet_arc_count_industry = yes
     }
-    ai_will_do = {
-      factor = 100
-    }
-    search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ARMY }
   }
+  ai_will_do = {
+    factor = 100
+  }
+  search_filters = {
+    FOCUS_FILTER_POLITICAL
+    FOCUS_FILTER_INDUSTRY
+    FOCUS_FILTER_ARMY
+  }
+}
   focus = {
     id = WET_ARC_K00
     icon = GFX_focus_generic_sympathetic_judges
@@ -1425,71 +1446,72 @@ focus_tree = {
     search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_WAR_SUPPORT }
   }
   focus = {
-    id = WET_ARC_KO06
-    icon = GFX_goal_generic_fortify_city
-    x = 6
-    y = 4
-    cost = 5
-    prerequisite = {
-      focus = WET_ARC_KO04
-    }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
+  id = WET_ARC_KO06
+  icon = GFX_goal_generic_fortify_city
+  x = 6
+  y = 4
+  cost = 5
+  prerequisite = {
+    focus = WET_ARC_KO04
+  }
+  cancel_if_invalid = no
+  continue_if_invalid = yes
+  available_if_capitulated = no
+  complete_tooltip = {
+    army_experience = 15
+    custom_effect_tooltip = WET_ARC_KO06_special_tt
+    unlock_decision_tooltip = wet_arc_assault_auric
+    unlock_decision_tooltip = wet_arc_sabotage_auric
+  }
+  completion_reward = {
+    effect_tooltip = {
       army_experience = 15
       custom_effect_tooltip = WET_ARC_KO06_special_tt
       unlock_decision_tooltip = wet_arc_assault_auric
       unlock_decision_tooltip = wet_arc_sabotage_auric
     }
-    completion_reward = {
-      effect_tooltip = {
-        army_experience = 15
-        custom_effect_tooltip = WET_ARC_KO06_special_tt
-        unlock_decision_tooltip = wet_arc_assault_auric
-        unlock_decision_tooltip = wet_arc_sabotage_auric
-      }
-      hidden_effect = {
-        army_experience = 15
-        set_country_flag = wet_arc_auric_operations
-        set_country_flag = wet_arc_resolve_auric_focus_pending
-        if = {
-          limit = {
-            has_country_flag = wet_arc_resolve_auric_focus_pending
-            has_completed_focus = WET_ARC_KO06
-            NOT = {
-              has_country_flag = wet_arc_resolve_auric_done
-            }
-            OR = {
-              controls_state = 651
-              controls_state = 885
-              controls_state = 332
-              controls_state = 547
-              controls_state = 547
-              controls_state = 691
-              controls_state = 691
-            }
-            has_country_flag = wet_arc_auric_prepared
-            has_global_flag = wet_story_auric_bastion_raised
-            NOT = {
-              has_global_flag = wet_story_auric_bastion_broken
-            }
+    hidden_effect = {
+      army_experience = 15
+      set_country_flag = wet_arc_auric_operations
+      set_country_flag = wet_arc_resolve_auric_focus_pending
+      if = {
+        limit = {
+          has_country_flag = wet_arc_resolve_auric_focus_pending
+          has_completed_focus = WET_ARC_KO06
+          NOT = {
+            has_country_flag = wet_arc_resolve_auric_done
           }
-          clr_country_flag = wet_arc_resolve_auric_focus_pending
-          set_global_flag = wet_story_auric_bastion_broken
-          army_experience = 15
-          set_country_flag = wet_arc_resolve_auric_done
+          OR = {
+            controls_state = 651
+            controls_state = 885
+            controls_state = 332
+            controls_state = 547
+            controls_state = 547
+            controls_state = 691
+            controls_state = 691
+          }
+          has_country_flag = wet_arc_auric_prepared
+          has_global_flag = wet_story_auric_bastion_raised
+          NOT = {
+            has_global_flag = wet_story_auric_bastion_broken
+          }
         }
-        wet_arc_count_industry = yes
+        clr_country_flag = wet_arc_resolve_auric_focus_pending
+        set_global_flag = wet_story_auric_bastion_broken
+        wet_review_announce_auric_broken = yes
+        army_experience = 15
+        set_country_flag = wet_arc_resolve_auric_done
       }
-    }
-    ai_will_do = {
-      factor = 10
-    }
-    search_filters = {
-      FOCUS_FILTER_ARMY
+      wet_arc_count_industry = yes
     }
   }
+  ai_will_do = {
+    factor = 10
+  }
+  search_filters = {
+    FOCUS_FILTER_ARMY
+  }
+}
   focus = {
     id = WET_ARC_KO16
     icon = GFX_goal_generic_occupy_start_war
@@ -1544,36 +1566,48 @@ focus_tree = {
     search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ARMY FOCUS_FILTER_WAR_SUPPORT }
   }
   focus = {
-    id = WET_ARC_KO25
-    icon = GFX_focus_generic_commission
-    x = 6
-    y = 6
-    cost = 5
-    prerequisite = {
-      focus = WET_ARC_KO16
-    }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
-      add_ideas = wet_arc_broken_provinces
-      unlock_decision_tooltip = wet_arc_frontier_campaign
-    }
-    completion_reward = {
-      effect_tooltip = {
-        add_ideas = wet_arc_broken_provinces
-        unlock_decision_tooltip = wet_arc_frontier_campaign
-      }
-      hidden_effect = {
-        add_ideas = wet_arc_broken_provinces
-        wet_arc_count_industry = yes
-      }
-    }
-    ai_will_do = {
-      factor = 10
-    }
-    search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY }
+  id = WET_ARC_KO25
+  icon = GFX_focus_generic_commission
+  x = 6
+  y = 6
+  cost = 5
+  prerequisite = {
+    focus = WET_ARC_KO16
   }
+  cancel_if_invalid = no
+  continue_if_invalid = yes
+  available_if_capitulated = no
+  complete_tooltip = {
+    add_ideas = wet_arc_broken_provinces
+    army_experience = 25
+  }
+  completion_reward = {
+    effect_tooltip = {
+      add_ideas = wet_arc_broken_provinces
+      army_experience = 25
+    }
+    hidden_effect = {
+      add_ideas = wet_arc_broken_provinces
+      wet_arc_count_industry = yes
+      if = {
+        limit = {
+          NOT = {
+            has_country_flag = wet_review_reward_wet_arc_ko25
+          }
+        }
+        set_country_flag = wet_review_reward_wet_arc_ko25
+        army_experience = 25
+      }
+    }
+  }
+  ai_will_do = {
+    factor = 10
+  }
+  search_filters = {
+    FOCUS_FILTER_ARMY
+    FOCUS_FILTER_POLITICAL
+  }
+}
   focus = {
     id = WET_ARC_KO26
     icon = GFX_focus_generic_advisors
@@ -2626,24 +2660,1759 @@ focus_tree = {
     }
   }
   focus = {
-    id = WET_ARC_KC02
-    icon = GFX_focus_generic_mountain_troops
-    x = 15
-    y = 4
-    cost = 5
-    prerequisite = {
-      focus = WET_ARC_KC01
+  id = WET_ARC_KC02
+  icon = GFX_focus_generic_mountain_troops
+  x = 15
+  y = 4
+  cost = 5
+  prerequisite = {
+    focus = WET_ARC_KC01
+  }
+  cancel_if_invalid = no
+  continue_if_invalid = yes
+  available_if_capitulated = no
+  complete_tooltip = {
+    army_experience = 15
+    custom_effect_tooltip = WET_ARC_KC02_special_tt
+    unlock_decision_tooltip = wet_arc_great_bastion_assault
+    unlock_decision_tooltip = wet_arc_great_bastion_sabotage
+    random_owned_controlled_state = {
+      prioritize = {
+        698
+        81
+        308
+        381
+        876
+        209
+        770
+        349
+        415
+        372
+        417
+        599
+        893
+        14
+        310
+        363
+        367
+        371
+        376
+        550
+        768
+        398
+        27
+        368
+        28
+        547
+        766
+        30
+        137
+        150
+        359
+        244
+        275
+        771
+        20
+        35
+        483
+        534
+        241
+        253
+        688
+        236
+        322
+        200
+        125
+        358
+        392
+        439
+        886
+        920
+        252
+        894
+        129
+        410
+        131
+        84
+        122
+        205
+        207
+        228
+        237
+        462
+        504
+        509
+        585
+        654
+        679
+        86
+        576
+        6
+        126
+        360
+        915
+        875
+        231
+        254
+        163
+        680
+        474
+        541
+        587
+        592
+        718
+        752
+        761
+        895
+        56
+        366
+        427
+        457
+        605
+        685
+        712
+        773
+        774
+        208
+        454
+        924
+        610
+        33
+        734
+        375
+        779
+        9
+        36
+        130
+        148
+        206
+        598
+        660
+        676
+        682
+        743
+        878
+        13
+        62
+        276
+        416
+        455
+        479
+        626
+        655
+        658
+        735
+        465
+        476
+        574
+        618
+        631
+        756
+        872
+        8
+        60
+        87
+        135
+        215
+        270
+        365
+        404
+        429
+        549
+        684
+        871
+        881
+        22
+        34
+        66
+        146
+        204
+        265
+        316
+        353
+        377
+        524
+        570
+        643
+        727
+        877
+        891
+        750
+        136
+        144
+        229
+        246
+        414
+        513
+        573
+        885
+        17
+        38
+        100
+        110
+        112
+        128
+        138
+        277
+        339
+        449
+        484
+        486
+        539
+        542
+        603
+        607
+        669
+        678
+        693
+        97
+        104
+        123
+        217
+        332
+        450
+        460
+        695
+        873
+        47
+        916
+        220
+        267
+        382
+        535
+        536
+        623
+        663
+        686
+        7
+        44
+        71
+        106
+        304
+        391
+        393
+        412
+        435
+        540
+        546
+        554
+        558
+        615
+        617
+        629
+        675
+        720
+        728
+        729
+        730
+        740
+        751
+        758
+        32
+        88
+        115
+        116
+        124
+        240
+        266
+        362
+        386
+        224
+        499
+        519
+        551
+        571
+        656
+        778
+        782
+        784
+        882
+        884
+        887
+        5
+        50
+        114
+        127
+        142
+        170
+        212
+        268
+        287
+        307
+        401
+        419
+        422
+        530
+        531
+        612
+        625
+        681
+        742
+        866
+        2
+        3
+        37
+        53
+        65
+        230
+        247
+        452
+        407
+        468
+        514
+        538
+        579
+        640
+        641
+        648
+        667
+        775
+        24
+        55
+        80
+        89
+        98
+        113
+        140
+        184
+        309
+        361
+        378
+        428
+        451
+        493
+        526
+        557
+        638
+        647
+        649
+        661
+        749
+        46
+        68
+        219
+        255
+        286
+        313
+        437
+        463
+        480
+        502
+        506
+        528
+        601
+        692
+        19
+        95
+        119
+        251
+        331
+        338
+        344
+        464
+        482
+        567
+        597
+        620
+        636
+        651
+        711
+        713
+        714
+        736
+        4
+        16
+        54
+        93
+        179
+        223
+        917
+        299
+        383
+        395
+        406
+        507
+        512
+        517
+        559
+        580
+        639
+        677
+        689
+        697
+        715
+        724
+        783
+        888
+        21
+        51
+        83
+        99
+        118
+        156
+        185
+        166
+        169
+        181
+        260
+        314
+        165
+        461
+        471
+        478
+        496
+        508
+        510
+        525
+        555
+        581
+        696
+        700
+        710
+        719
+        755
+        23
+        109
+        111
+        134
+        147
+        182
+        214
+        232
+        239
+        242
+        264
+        300
+        350
+        348
+        370
+        373
+        380
+        440
+        481
+        492
+        543
+        545
+        575
+        614
+        619
+        637
+        657
+        687
+        748
+        868
+        883
+        31
+        39
+        43
+        67
+        94
+        145
+        180
+        216
+        224
+        243
+        250
+        337
+        352
+        364
+        389
+        413
+        453
+        458
+        470
+        475
+        495
+        518
+        520
+        527
+        562
+        583
+        586
+        596
+        608
+        616
+        704
+        739
+        741
+        757
+        890
+        896
+        897
+        898
+        899
+        15
+        45
+        133
+        141
+        149
+        325
+        329
+        354
+        390
+        432
+        553
+        569
+        589
+        590
+        604
+        705
+        746
+        1
+        57
+        61
+        63
+        69
+        77
+        107
+        132
+        221
+        238
+        245
+        249
+        269
+        285
+        303
+        317
+        171
+        369
+        424
+        466
+        488
+        501
+        529
+        548
+        621
+        674
+        694
+        723
+        869
+        716
+        40
+        64
+        75
+        261
+        341
+        411
+        522
+        611
+        673
+        780
+        879
+        25
+        82
+        315
+        400
+        405
+        420
+        426
+        433
+        515
+        560
+        568
+        564
+        627
+        634
+        642
+        708
+        722
+        880
+        10
+        26
+        222
+        52
+        90
+        105
+        121
+        153
+        190
+        191
+        211
+        323
+        327
+        328
+        333
+        356
+        384
+        396
+        444
+        490
+        516
+        537
+        577
+        635
+        652
+        653
+        670
+        690
+        691
+        709
+        733
+        763
+        764
+        769
+        776
+        59
+        108
+        151
+        168
+        172
+        174
+        221
+        284
+        302
+        305
+        311
+        346
+        355
+        357
+        387
+        408
+        523
+        544
+        600
+        622
+        645
+        668
+        732
+        772
+        11
+        29
+        473
+        85
+        91
+        103
+        154
+        155
+        288
+        342
+        430
+        431
+        436
+        446
+        556
+        561
+        591
+        593
+        602
+        609
+        632
+        633
+        650
+        70
+        706
+        737
+        753
+        759
+        786
+        49
+        176
+        290
+        923
+        334
+        343
+        919
+        403
+        409
+        434
+        448
+        472
+        494
+        498
+        572
+        630
+        721
+        744
+        762
+        777
+        867
+        900
+        901
+        902
+        18
+        72
+        74
+        102
+        160
+        187
+        210
+        278
+        294
+        336
+        418
+        442
+        469
+        485
+        487
+        922
+        521
+        578
+        588
+        594
+        644
+        701
+        703
+        767
+        889
+        41
+        48
+        58
+        73
+        139
+        143
+        282
+        233
+        262
+        263
+        272
+        289
+        296
+        397
+        196
+        443
+        489
+        503
+        595
+        624
+        659
+        747
+        911
+        162
+        928
+        248
+        283
+        318
+        438
+        441
+        445
+        447
+        511
+        533
+        908
+        606
+        664
+        672
+        726
+        738
+        754
+        760
+        927
+        903
+        904
+        905
+        906
+        76
+        78
+        92
+        96
+        120
+        161
+        189
+        202
+        203
+        234
+        258
+        320
+        345
+        347
+        374
+        402
+        467
+        582
+        707
+        745
+        765
+        874
+        117
+        152
+        158
+        164
+        195
+        201
+        274
+        291
+        298
+        312
+        326
+        388
+        477
+        500
+        918
+        563
+        584
+        613
+        702
+        718
+        910
+        912
+        42
+        699
+        101
+        177
+        199
+        213
+        235
+        271
+        279
+        292
+        293
+        301
+        321
+        379
+        423
+        456
+        921
+        497
+        646
+        662
+        717
+        725
+        781
+        925
+        79
+        197
+        173
+        175
+        188
+        193
+        198
+        218
+        225
+        226
+        227
+        256
+        257
+        330
+        930
+        335
+        399
+        421
+        425
+        491
+        505
+        532
+        552
+        566
+        628
+        665
+        671
+        186
+        913
+        157
+        192
+        273
+        281
+        280
+        306
+        319
+        324
+        926
+        340
+        351
+        394
+        929
+        565
+        909
+        666
+        683
+        208
+        785
+        907
+        12
+        914
+        159
+        167
+        178
+        183
+        194
+        259
+        295
+        297
+        385
+        731
+        870
+        892
+      }
+      limit = {
+        is_owned_by = B99
+        is_fully_controlled_by = B99
+        impassable = no
+        NOT = {
+          infrastructure
+          >
+          4
+        }
+      }
+      add_building_construction = {
+        type = infrastructure
+        level = 1
+        instant_build = yes
+      }
     }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
+  }
+  completion_reward = {
+    effect_tooltip = {
       army_experience = 15
       custom_effect_tooltip = WET_ARC_KC02_special_tt
       unlock_decision_tooltip = wet_arc_great_bastion_assault
       unlock_decision_tooltip = wet_arc_great_bastion_sabotage
       random_owned_controlled_state = {
-        prioritize = { 698 81 308 381 876 209 770 349 415 372 417 599 893 14 310 363 367 371 376 550 768 398 27 368 28 547 766 30 137 150 359 244 275 771 20 35 483 534 241 253 688 236 322 200 125 358 392 439 886 920 252 894 129 410 131 84 122 205 207 228 237 462 504 509 585 654 679 86 576 6 126 360 915 875 231 254 163 680 474 541 587 592 718 752 761 895 56 366 427 457 605 685 712 773 774 208 454 924 610 33 734 375 779 9 36 130 148 206 598 660 676 682 743 878 13 62 276 416 455 479 626 655 658 735 465 476 574 618 631 756 872 8 60 87 135 215 270 365 404 429 549 684 871 881 22 34 66 146 204 265 316 353 377 524 570 643 727 877 891 750 136 144 229 246 414 513 573 885 17 38 100 110 112 128 138 277 339 449 484 486 539 542 603 607 669 678 693 97 104 123 217 332 450 460 695 873 47 916 220 267 382 535 536 623 663 686 7 44 71 106 304 391 393 412 435 540 546 554 558 615 617 629 675 720 728 729 730 740 751 758 32 88 115 116 124 240 266 362 386 224 499 519 551 571 656 778 782 784 882 884 887 5 50 114 127 142 170 212 268 287 307 401 419 422 530 531 612 625 681 742 866 2 3 37 53 65 230 247 452 407 468 514 538 579 640 641 648 667 775 24 55 80 89 98 113 140 184 309 361 378 428 451 493 526 557 638 647 649 661 749 46 68 219 255 286 313 437 463 480 502 506 528 601 692 19 95 119 251 331 338 344 464 482 567 597 620 636 651 711 713 714 736 4 16 54 93 179 223 917 299 383 395 406 507 512 517 559 580 639 677 689 697 715 724 783 888 21 51 83 99 118 156 185 166 169 181 260 314 165 461 471 478 496 508 510 525 555 581 696 700 710 719 755 23 109 111 134 147 182 214 232 239 242 264 300 350 348 370 373 380 440 481 492 543 545 575 614 619 637 657 687 748 868 883 31 39 43 67 94 145 180 216 224 243 250 337 352 364 389 413 453 458 470 475 495 518 520 527 562 583 586 596 608 616 704 739 741 757 890 896 897 898 899 15 45 133 141 149 325 329 354 390 432 553 569 589 590 604 705 746 1 57 61 63 69 77 107 132 221 238 245 249 269 285 303 317 171 369 424 466 488 501 529 548 621 674 694 723 869 716 40 64 75 261 341 411 522 611 673 780 879 25 82 315 400 405 420 426 433 515 560 568 564 627 634 642 708 722 880 10 26 222 52 90 105 121 153 190 191 211 323 327 328 333 356 384 396 444 490 516 537 577 635 652 653 670 690 691 709 733 763 764 769 776 59 108 151 168 172 174 221 284 302 305 311 346 355 357 387 408 523 544 600 622 645 668 732 772 11 29 473 85 91 103 154 155 288 342 430 431 436 446 556 561 591 593 602 609 632 633 650 70 706 737 753 759 786 49 176 290 923 334 343 919 403 409 434 448 472 494 498 572 630 721 744 762 777 867 900 901 902 18 72 74 102 160 187 210 278 294 336 418 442 469 485 487 922 521 578 588 594 644 701 703 767 889 41 48 58 73 139 143 282 233 262 263 272 289 296 397 196 443 489 503 595 624 659 747 911 162 928 248 283 318 438 441 445 447 511 533 908 606 664 672 726 738 754 760 927 903 904 905 906 76 78 92 96 120 161 189 202 203 234 258 320 345 347 374 402 467 582 707 745 765 874 117 152 158 164 195 201 274 291 298 312 326 388 477 500 918 563 584 613 702 718 910 912 42 699 101 177 199 213 235 271 279 292 293 301 321 379 423 456 921 497 646 662 717 725 781 925 79 197 173 175 188 193 198 218 225 226 227 256 257 330 930 335 399 421 425 491 505 532 552 566 628 665 671 186 913 157 192 273 281 280 306 319 324 926 340 351 394 929 565 909 666 683 208 785 907 12 914 159 167 178 183 194 259 295 297 385 731 870 892 }
+        prioritize = {
+          698
+          81
+          308
+          381
+          876
+          209
+          770
+          349
+          415
+          372
+          417
+          599
+          893
+          14
+          310
+          363
+          367
+          371
+          376
+          550
+          768
+          398
+          27
+          368
+          28
+          547
+          766
+          30
+          137
+          150
+          359
+          244
+          275
+          771
+          20
+          35
+          483
+          534
+          241
+          253
+          688
+          236
+          322
+          200
+          125
+          358
+          392
+          439
+          886
+          920
+          252
+          894
+          129
+          410
+          131
+          84
+          122
+          205
+          207
+          228
+          237
+          462
+          504
+          509
+          585
+          654
+          679
+          86
+          576
+          6
+          126
+          360
+          915
+          875
+          231
+          254
+          163
+          680
+          474
+          541
+          587
+          592
+          718
+          752
+          761
+          895
+          56
+          366
+          427
+          457
+          605
+          685
+          712
+          773
+          774
+          208
+          454
+          924
+          610
+          33
+          734
+          375
+          779
+          9
+          36
+          130
+          148
+          206
+          598
+          660
+          676
+          682
+          743
+          878
+          13
+          62
+          276
+          416
+          455
+          479
+          626
+          655
+          658
+          735
+          465
+          476
+          574
+          618
+          631
+          756
+          872
+          8
+          60
+          87
+          135
+          215
+          270
+          365
+          404
+          429
+          549
+          684
+          871
+          881
+          22
+          34
+          66
+          146
+          204
+          265
+          316
+          353
+          377
+          524
+          570
+          643
+          727
+          877
+          891
+          750
+          136
+          144
+          229
+          246
+          414
+          513
+          573
+          885
+          17
+          38
+          100
+          110
+          112
+          128
+          138
+          277
+          339
+          449
+          484
+          486
+          539
+          542
+          603
+          607
+          669
+          678
+          693
+          97
+          104
+          123
+          217
+          332
+          450
+          460
+          695
+          873
+          47
+          916
+          220
+          267
+          382
+          535
+          536
+          623
+          663
+          686
+          7
+          44
+          71
+          106
+          304
+          391
+          393
+          412
+          435
+          540
+          546
+          554
+          558
+          615
+          617
+          629
+          675
+          720
+          728
+          729
+          730
+          740
+          751
+          758
+          32
+          88
+          115
+          116
+          124
+          240
+          266
+          362
+          386
+          224
+          499
+          519
+          551
+          571
+          656
+          778
+          782
+          784
+          882
+          884
+          887
+          5
+          50
+          114
+          127
+          142
+          170
+          212
+          268
+          287
+          307
+          401
+          419
+          422
+          530
+          531
+          612
+          625
+          681
+          742
+          866
+          2
+          3
+          37
+          53
+          65
+          230
+          247
+          452
+          407
+          468
+          514
+          538
+          579
+          640
+          641
+          648
+          667
+          775
+          24
+          55
+          80
+          89
+          98
+          113
+          140
+          184
+          309
+          361
+          378
+          428
+          451
+          493
+          526
+          557
+          638
+          647
+          649
+          661
+          749
+          46
+          68
+          219
+          255
+          286
+          313
+          437
+          463
+          480
+          502
+          506
+          528
+          601
+          692
+          19
+          95
+          119
+          251
+          331
+          338
+          344
+          464
+          482
+          567
+          597
+          620
+          636
+          651
+          711
+          713
+          714
+          736
+          4
+          16
+          54
+          93
+          179
+          223
+          917
+          299
+          383
+          395
+          406
+          507
+          512
+          517
+          559
+          580
+          639
+          677
+          689
+          697
+          715
+          724
+          783
+          888
+          21
+          51
+          83
+          99
+          118
+          156
+          185
+          166
+          169
+          181
+          260
+          314
+          165
+          461
+          471
+          478
+          496
+          508
+          510
+          525
+          555
+          581
+          696
+          700
+          710
+          719
+          755
+          23
+          109
+          111
+          134
+          147
+          182
+          214
+          232
+          239
+          242
+          264
+          300
+          350
+          348
+          370
+          373
+          380
+          440
+          481
+          492
+          543
+          545
+          575
+          614
+          619
+          637
+          657
+          687
+          748
+          868
+          883
+          31
+          39
+          43
+          67
+          94
+          145
+          180
+          216
+          224
+          243
+          250
+          337
+          352
+          364
+          389
+          413
+          453
+          458
+          470
+          475
+          495
+          518
+          520
+          527
+          562
+          583
+          586
+          596
+          608
+          616
+          704
+          739
+          741
+          757
+          890
+          896
+          897
+          898
+          899
+          15
+          45
+          133
+          141
+          149
+          325
+          329
+          354
+          390
+          432
+          553
+          569
+          589
+          590
+          604
+          705
+          746
+          1
+          57
+          61
+          63
+          69
+          77
+          107
+          132
+          221
+          238
+          245
+          249
+          269
+          285
+          303
+          317
+          171
+          369
+          424
+          466
+          488
+          501
+          529
+          548
+          621
+          674
+          694
+          723
+          869
+          716
+          40
+          64
+          75
+          261
+          341
+          411
+          522
+          611
+          673
+          780
+          879
+          25
+          82
+          315
+          400
+          405
+          420
+          426
+          433
+          515
+          560
+          568
+          564
+          627
+          634
+          642
+          708
+          722
+          880
+          10
+          26
+          222
+          52
+          90
+          105
+          121
+          153
+          190
+          191
+          211
+          323
+          327
+          328
+          333
+          356
+          384
+          396
+          444
+          490
+          516
+          537
+          577
+          635
+          652
+          653
+          670
+          690
+          691
+          709
+          733
+          763
+          764
+          769
+          776
+          59
+          108
+          151
+          168
+          172
+          174
+          221
+          284
+          302
+          305
+          311
+          346
+          355
+          357
+          387
+          408
+          523
+          544
+          600
+          622
+          645
+          668
+          732
+          772
+          11
+          29
+          473
+          85
+          91
+          103
+          154
+          155
+          288
+          342
+          430
+          431
+          436
+          446
+          556
+          561
+          591
+          593
+          602
+          609
+          632
+          633
+          650
+          70
+          706
+          737
+          753
+          759
+          786
+          49
+          176
+          290
+          923
+          334
+          343
+          919
+          403
+          409
+          434
+          448
+          472
+          494
+          498
+          572
+          630
+          721
+          744
+          762
+          777
+          867
+          900
+          901
+          902
+          18
+          72
+          74
+          102
+          160
+          187
+          210
+          278
+          294
+          336
+          418
+          442
+          469
+          485
+          487
+          922
+          521
+          578
+          588
+          594
+          644
+          701
+          703
+          767
+          889
+          41
+          48
+          58
+          73
+          139
+          143
+          282
+          233
+          262
+          263
+          272
+          289
+          296
+          397
+          196
+          443
+          489
+          503
+          595
+          624
+          659
+          747
+          911
+          162
+          928
+          248
+          283
+          318
+          438
+          441
+          445
+          447
+          511
+          533
+          908
+          606
+          664
+          672
+          726
+          738
+          754
+          760
+          927
+          903
+          904
+          905
+          906
+          76
+          78
+          92
+          96
+          120
+          161
+          189
+          202
+          203
+          234
+          258
+          320
+          345
+          347
+          374
+          402
+          467
+          582
+          707
+          745
+          765
+          874
+          117
+          152
+          158
+          164
+          195
+          201
+          274
+          291
+          298
+          312
+          326
+          388
+          477
+          500
+          918
+          563
+          584
+          613
+          702
+          718
+          910
+          912
+          42
+          699
+          101
+          177
+          199
+          213
+          235
+          271
+          279
+          292
+          293
+          301
+          321
+          379
+          423
+          456
+          921
+          497
+          646
+          662
+          717
+          725
+          781
+          925
+          79
+          197
+          173
+          175
+          188
+          193
+          198
+          218
+          225
+          226
+          227
+          256
+          257
+          330
+          930
+          335
+          399
+          421
+          425
+          491
+          505
+          532
+          552
+          566
+          628
+          665
+          671
+          186
+          913
+          157
+          192
+          273
+          281
+          280
+          306
+          319
+          324
+          926
+          340
+          351
+          394
+          929
+          565
+          909
+          666
+          683
+          208
+          785
+          907
+          12
+          914
+          159
+          167
+          178
+          183
+          194
+          259
+          295
+          297
+          385
+          731
+          870
+          892
+        }
         limit = {
           is_owned_by = B99
           is_fully_controlled_by = B99
@@ -2661,65 +4430,41 @@ focus_tree = {
         }
       }
     }
-    completion_reward = {
-      effect_tooltip = {
-        army_experience = 15
-        custom_effect_tooltip = WET_ARC_KC02_special_tt
-        unlock_decision_tooltip = wet_arc_great_bastion_assault
-        unlock_decision_tooltip = wet_arc_great_bastion_sabotage
-        random_owned_controlled_state = {
-          prioritize = { 698 81 308 381 876 209 770 349 415 372 417 599 893 14 310 363 367 371 376 550 768 398 27 368 28 547 766 30 137 150 359 244 275 771 20 35 483 534 241 253 688 236 322 200 125 358 392 439 886 920 252 894 129 410 131 84 122 205 207 228 237 462 504 509 585 654 679 86 576 6 126 360 915 875 231 254 163 680 474 541 587 592 718 752 761 895 56 366 427 457 605 685 712 773 774 208 454 924 610 33 734 375 779 9 36 130 148 206 598 660 676 682 743 878 13 62 276 416 455 479 626 655 658 735 465 476 574 618 631 756 872 8 60 87 135 215 270 365 404 429 549 684 871 881 22 34 66 146 204 265 316 353 377 524 570 643 727 877 891 750 136 144 229 246 414 513 573 885 17 38 100 110 112 128 138 277 339 449 484 486 539 542 603 607 669 678 693 97 104 123 217 332 450 460 695 873 47 916 220 267 382 535 536 623 663 686 7 44 71 106 304 391 393 412 435 540 546 554 558 615 617 629 675 720 728 729 730 740 751 758 32 88 115 116 124 240 266 362 386 224 499 519 551 571 656 778 782 784 882 884 887 5 50 114 127 142 170 212 268 287 307 401 419 422 530 531 612 625 681 742 866 2 3 37 53 65 230 247 452 407 468 514 538 579 640 641 648 667 775 24 55 80 89 98 113 140 184 309 361 378 428 451 493 526 557 638 647 649 661 749 46 68 219 255 286 313 437 463 480 502 506 528 601 692 19 95 119 251 331 338 344 464 482 567 597 620 636 651 711 713 714 736 4 16 54 93 179 223 917 299 383 395 406 507 512 517 559 580 639 677 689 697 715 724 783 888 21 51 83 99 118 156 185 166 169 181 260 314 165 461 471 478 496 508 510 525 555 581 696 700 710 719 755 23 109 111 134 147 182 214 232 239 242 264 300 350 348 370 373 380 440 481 492 543 545 575 614 619 637 657 687 748 868 883 31 39 43 67 94 145 180 216 224 243 250 337 352 364 389 413 453 458 470 475 495 518 520 527 562 583 586 596 608 616 704 739 741 757 890 896 897 898 899 15 45 133 141 149 325 329 354 390 432 553 569 589 590 604 705 746 1 57 61 63 69 77 107 132 221 238 245 249 269 285 303 317 171 369 424 466 488 501 529 548 621 674 694 723 869 716 40 64 75 261 341 411 522 611 673 780 879 25 82 315 400 405 420 426 433 515 560 568 564 627 634 642 708 722 880 10 26 222 52 90 105 121 153 190 191 211 323 327 328 333 356 384 396 444 490 516 537 577 635 652 653 670 690 691 709 733 763 764 769 776 59 108 151 168 172 174 221 284 302 305 311 346 355 357 387 408 523 544 600 622 645 668 732 772 11 29 473 85 91 103 154 155 288 342 430 431 436 446 556 561 591 593 602 609 632 633 650 70 706 737 753 759 786 49 176 290 923 334 343 919 403 409 434 448 472 494 498 572 630 721 744 762 777 867 900 901 902 18 72 74 102 160 187 210 278 294 336 418 442 469 485 487 922 521 578 588 594 644 701 703 767 889 41 48 58 73 139 143 282 233 262 263 272 289 296 397 196 443 489 503 595 624 659 747 911 162 928 248 283 318 438 441 445 447 511 533 908 606 664 672 726 738 754 760 927 903 904 905 906 76 78 92 96 120 161 189 202 203 234 258 320 345 347 374 402 467 582 707 745 765 874 117 152 158 164 195 201 274 291 298 312 326 388 477 500 918 563 584 613 702 718 910 912 42 699 101 177 199 213 235 271 279 292 293 301 321 379 423 456 921 497 646 662 717 725 781 925 79 197 173 175 188 193 198 218 225 226 227 256 257 330 930 335 399 421 425 491 505 532 552 566 628 665 671 186 913 157 192 273 281 280 306 319 324 926 340 351 394 929 565 909 666 683 208 785 907 12 914 159 167 178 183 194 259 295 297 385 731 870 892 }
-          limit = {
-            is_owned_by = B99
-            is_fully_controlled_by = B99
-            impassable = no
-            NOT = {
-              infrastructure
-              >
-              4
-            }
+    hidden_effect = {
+      army_experience = 15
+      set_country_flag = wet_arc_cathay_wall_operations
+      set_country_flag = wet_arc_resolve_great_bastion_focus_pending
+      if = {
+        limit = {
+          has_country_flag = wet_arc_resolve_great_bastion_focus_pending
+          has_completed_focus = WET_ARC_KC02
+          NOT = {
+            has_country_flag = wet_arc_resolve_great_bastion_done
           }
-          add_building_construction = {
-            type = infrastructure
-            level = 1
-            instant_build = yes
+          wet_arc_holds_great_bastion = yes
+          NOT = {
+            has_global_flag = wet_story_great_bastion_breached
           }
         }
-      }
-      hidden_effect = {
-        army_experience = 15
-        set_country_flag = wet_arc_cathay_wall_operations
-        set_country_flag = wet_arc_resolve_great_bastion_focus_pending
-        if = {
-          limit = {
-            has_country_flag = wet_arc_resolve_great_bastion_focus_pending
-            has_completed_focus = WET_ARC_KC02
-            NOT = {
-              has_country_flag = wet_arc_resolve_great_bastion_done
-            }
-            wet_arc_holds_great_bastion = yes
-            NOT = {
-              has_global_flag = wet_story_great_bastion_breached
-            }
-          }
-          clr_country_flag = wet_arc_resolve_great_bastion_focus_pending
-          set_global_flag = wet_story_great_bastion_breached
-          add_to_variable = {
-            wet_arc_infrastructure_credits = 1
-          }
-          wet_arc_spend_construction_credits = yes
-          set_country_flag = wet_arc_resolve_great_bastion_done
+        clr_country_flag = wet_arc_resolve_great_bastion_focus_pending
+        set_global_flag = wet_story_great_bastion_breached
+        wet_review_announce_great_bastion = yes
+        add_to_variable = {
+          wet_arc_infrastructure_credits = 1
         }
-        wet_arc_count_industry = yes
+        wet_arc_spend_construction_credits = yes
+        set_country_flag = wet_arc_resolve_great_bastion_done
       }
-    }
-    ai_will_do = {
-      factor = 10
-    }
-    search_filters = {
-      FOCUS_FILTER_ARMY
+      wet_arc_count_industry = yes
     }
   }
+  ai_will_do = {
+    factor = 10
+  }
+  search_filters = {
+    FOCUS_FILTER_ARMY
+  }
+}
   focus = {
     id = WET_ARC_KC09
     icon = GFX_focus_generic_provoke_border_clashes
@@ -3970,38 +5715,63 @@ focus_tree = {
     }
   }
   focus = {
-    id = WET_ARC_K14
-    icon = GFX_focus_generic_subjugation
-    x = 80
-    y = 2
-    cost = 4
-    prerequisite = {
-      focus = WET_ARC_N00
+  id = WET_ARC_K14
+  icon = GFX_goal_generic_navy_doctrines_tactics
+  x = 80
+  y = 2
+  cost = 4
+  prerequisite = {
+    focus = WET_ARC_N00
+  }
+  cancel_if_invalid = no
+  continue_if_invalid = yes
+  available_if_capitulated = no
+  complete_tooltip = {
+    navy_experience = 25
+    add_tech_bonus = {
+      name = wet_review_naval
+      bonus = 0.5
+      uses = 1
+      category = naval_equipment
     }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
-      unlock_decision_tooltip = wet_arc_coastal_access
-    }
-    completion_reward = {
-      effect_tooltip = {
-        unlock_decision_tooltip = wet_arc_coastal_access
+  }
+  completion_reward = {
+    effect_tooltip = {
+      navy_experience = 25
+      add_tech_bonus = {
+        name = wet_review_naval
+        bonus = 0.5
+        uses = 1
+        category = naval_equipment
       }
-      hidden_effect = {
-        unlock_decision_tooltip = wet_arc_coastal_access
-        wet_arc_count_industry = yes
-      }
     }
-    search_filters = { FOCUS_FILTER_ARMY FOCUS_FILTER_ANNEXATION }
-    ai_will_do = {
-      factor = 10
-      modifier = {
-        factor = 0.05
-        has_war = yes
+    hidden_effect = {
+      wet_arc_count_industry = yes
+      if = {
+        limit = {
+          NOT = {
+            has_country_flag = wet_review_reward_wet_arc_k14
+          }
+        }
+        set_country_flag = wet_review_reward_wet_arc_k14
+        navy_experience = 25
+        add_tech_bonus = {
+          name = wet_review_naval
+          bonus = 0.5
+          uses = 1
+          category = naval_equipment
+        }
       }
     }
   }
+  search_filters = {
+    FOCUS_FILTER_NAVY
+    FOCUS_FILTER_RESEARCH
+  }
+  ai_will_do = {
+    factor = 10
+  }
+}
   focus = {
     id = WET_ARC_K15
     icon = GFX_goal_generic_construct_naval_dockyard
@@ -5516,92 +7286,141 @@ focus_tree = {
     search_filters = { FOCUS_FILTER_POLITICAL }
   }
   focus = {
-    id = WET_ARC_T20
-    icon = GFX_focus_generic_university_1
-    x = 44
-    y = 4
-    cost = 5
-    prerequisite = {
-      focus = WET_ARC_T18
-    }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
-      unlock_decision_tooltip = wet_arc_infiltration
-    }
-    completion_reward = {
-      effect_tooltip = {
-        unlock_decision_tooltip = wet_arc_infiltration
-      }
-      hidden_effect = {
-        unlock_decision_tooltip = wet_arc_infiltration
-        wet_arc_count_industry = yes
-      }
-    }
-    ai_will_do = {
-      factor = 10
-    }
-    search_filters = { FOCUS_FILTER_POLITICAL }
+  id = WET_ARC_T20
+  icon = GFX_focus_generic_university_1
+  x = 44
+  y = 4
+  cost = 5
+  prerequisite = {
+    focus = WET_ARC_T18
   }
+  cancel_if_invalid = no
+  continue_if_invalid = yes
+  available_if_capitulated = no
+  complete_tooltip = {
+    add_ideas = wet_review_arc_agents
+  }
+  completion_reward = {
+    effect_tooltip = {
+      add_ideas = wet_review_arc_agents
+    }
+    hidden_effect = {
+      wet_arc_count_industry = yes
+      if = {
+        limit = {
+          NOT = {
+            has_country_flag = wet_review_reward_wet_arc_t20
+          }
+        }
+        set_country_flag = wet_review_reward_wet_arc_t20
+        add_ideas = wet_review_arc_agents
+        set_country_flag = wet_arc_network_ready
+      }
+    }
+  }
+  ai_will_do = {
+    factor = 10
+  }
+  search_filters = {
+    FOCUS_FILTER_POLITICAL
+  }
+}
   focus = {
-    id = WET_ARC_T21
-    icon = GFX_focus_generic_turning_a_blind_eye
-    x = 44
-    y = 5
-    cost = 5
-    prerequisite = {
-      focus = WET_ARC_T20
-    }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
-      unlock_decision_tooltip = wet_arc_gate_sabotage
-    }
-    completion_reward = {
-      effect_tooltip = {
-        unlock_decision_tooltip = wet_arc_gate_sabotage
-      }
-      hidden_effect = {
-        unlock_decision_tooltip = wet_arc_gate_sabotage
-        wet_arc_count_industry = yes
-      }
-    }
-    ai_will_do = {
-      factor = 10
-    }
-    search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY }
+  id = WET_ARC_T21
+  icon = GFX_goal_generic_army_doctrines
+  x = 44
+  y = 5
+  cost = 5
+  prerequisite = {
+    focus = WET_ARC_T20
   }
+  cancel_if_invalid = no
+  continue_if_invalid = yes
+  available_if_capitulated = no
+  complete_tooltip = {
+    add_timed_idea = {
+      idea = wet_review_arc_gatekeepers
+      days = 365
+    }
+  }
+  completion_reward = {
+    effect_tooltip = {
+      add_timed_idea = {
+        idea = wet_review_arc_gatekeepers
+        days = 365
+      }
+    }
+    hidden_effect = {
+      wet_arc_count_industry = yes
+      if = {
+        limit = {
+          NOT = {
+            has_country_flag = wet_review_reward_wet_arc_t21
+          }
+        }
+        set_country_flag = wet_review_reward_wet_arc_t21
+        add_timed_idea = {
+          idea = wet_review_arc_gatekeepers
+          days = 365
+        }
+      }
+    }
+  }
+  ai_will_do = {
+    factor = 10
+  }
+  search_filters = {
+    FOCUS_FILTER_ARMY
+  }
+}
   focus = {
-    id = WET_ARC_T23
-    icon = GFX_focus_generic_printing_press
-    x = 44
-    y = 6
-    cost = 5
-    prerequisite = {
-      focus = WET_ARC_T21
-    }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
-      unlock_decision_tooltip = wet_arc_false_orders
-    }
-    completion_reward = {
-      effect_tooltip = {
-        unlock_decision_tooltip = wet_arc_false_orders
-      }
-      hidden_effect = {
-        unlock_decision_tooltip = wet_arc_false_orders
-        wet_arc_count_industry = yes
-      }
-    }
-    ai_will_do = {
-      factor = 10
-    }
-    search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY }
+  id = WET_ARC_T23
+  icon = GFX_goal_generic_army_doctrines
+  x = 44
+  y = 6
+  cost = 5
+  prerequisite = {
+    focus = WET_ARC_T21
   }
+  cancel_if_invalid = no
+  continue_if_invalid = yes
+  available_if_capitulated = no
+  complete_tooltip = {
+    add_timed_idea = {
+      idea = wet_review_arc_orders
+      days = 365
+    }
+  }
+  completion_reward = {
+    effect_tooltip = {
+      add_timed_idea = {
+        idea = wet_review_arc_orders
+        days = 365
+      }
+    }
+    hidden_effect = {
+      wet_arc_count_industry = yes
+      if = {
+        limit = {
+          NOT = {
+            has_country_flag = wet_review_reward_wet_arc_t23
+          }
+        }
+        set_country_flag = wet_review_reward_wet_arc_t23
+        add_timed_idea = {
+          idea = wet_review_arc_orders
+          days = 365
+        }
+      }
+    }
+  }
+  ai_will_do = {
+    factor = 10
+  }
+  search_filters = {
+    FOCUS_FILTER_ARMY
+  }
+}
   focus = {
     id = WET_ARC_T19
     icon = GFX_focus_generic_improve_the_administration
@@ -8336,41 +10155,52 @@ focus_tree = {
     search_filters = { FOCUS_FILTER_ARMY }
   }
   focus = {
-    id = WET_ARC_N28
-    icon = GFX_focus_generic_sympathetic_judges
-    x = 77
-    y = 2
-    cost = 5
-    prerequisite = {
-      focus = WET_ARC_N00
-    }
-    available = {
+  id = WET_ARC_N28
+  icon = GFX_goal_generic_army_doctrines
+  x = 77
+  y = 2
+  cost = 5
+  prerequisite = {
+    focus = WET_ARC_N00
+  }
+  available = {
+    always = yes
+    custom_trigger_tooltip = {
+      tooltip = WET_ARC_REQUIRE_N28
       always = yes
-      custom_trigger_tooltip = {
-        tooltip = WET_ARC_REQUIRE_N28
-        always = yes
-        NOT = {
-          has_country_flag = wet_arc_prepare_plague_hosts_done
-        }
-        NOT = {
-          has_country_flag = wet_arc_plague_hosts_ready
-        }
+      NOT = {
+        has_country_flag = wet_arc_prepare_plague_hosts_done
+      }
+      NOT = {
+        has_country_flag = wet_arc_plague_hosts_ready
       }
     }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
-      custom_effect_tooltip = WET_ARC_N28_special_tt
+  }
+  cancel_if_invalid = no
+  continue_if_invalid = yes
+  available_if_capitulated = no
+  complete_tooltip = {
+    army_experience = 15
+  }
+  completion_reward = {
+    effect_tooltip = {
+      army_experience = 15
     }
-    completion_reward = {
-      effect_tooltip = {
-        custom_effect_tooltip = WET_ARC_N28_special_tt
-      }
-      hidden_effect = {
+    hidden_effect = {
+      if = {
+        limit = {
+          always = yes
+          NOT = {
+            has_country_flag = wet_arc_prepare_plague_hosts_done
+          }
+          NOT = {
+            has_country_flag = wet_arc_plague_hosts_ready
+          }
+          always = yes
+        }
         if = {
           limit = {
-            always = yes
+            has_completed_focus = WET_ARC_N28
             NOT = {
               has_country_flag = wet_arc_prepare_plague_hosts_done
             }
@@ -8379,113 +10209,132 @@ focus_tree = {
             }
             always = yes
           }
-          if = {
-            limit = {
-              has_completed_focus = WET_ARC_N28
-              NOT = {
-                has_country_flag = wet_arc_prepare_plague_hosts_done
-              }
-              NOT = {
-                has_country_flag = wet_arc_plague_hosts_ready
-              }
-              always = yes
-            }
-            set_country_flag = wet_arc_plague_hosts_ready
-            set_country_flag = wet_arc_prepare_plague_hosts_done
+          set_country_flag = wet_arc_plague_hosts_ready
+          set_country_flag = wet_arc_prepare_plague_hosts_done
+        }
+        set_country_flag = wet_arc_claim_N28_done
+      }
+      else = {
+        set_country_flag = wet_arc_claim_N28_pending
+      }
+      wet_arc_count_industry = yes
+      if = {
+        limit = {
+          NOT = {
+            has_country_flag = wet_review_reward_wet_arc_n28
           }
-          set_country_flag = wet_arc_claim_N28_done
         }
-        else = {
-          set_country_flag = wet_arc_claim_N28_pending
+        set_country_flag = wet_review_reward_wet_arc_n28
+        army_experience = 15
+      }
+    }
+  }
+  ai_will_do = {
+    factor = 10
+  }
+  search_filters = {
+    FOCUS_FILTER_ARMY
+  }
+}
+  focus = {
+  id = WET_ARC_N29
+  icon = GFX_goal_generic_army_doctrines
+  x = 77
+  y = 3
+  cost = 5
+  prerequisite = {
+    focus = WET_ARC_N28
+  }
+  cancel_if_invalid = no
+  continue_if_invalid = yes
+  available_if_capitulated = no
+  complete_tooltip = {
+    add_timed_idea = {
+      idea = wet_review_arc_hosts
+      days = 180
+    }
+  }
+  completion_reward = {
+    effect_tooltip = {
+      add_timed_idea = {
+        idea = wet_review_arc_hosts
+        days = 180
+      }
+    }
+    hidden_effect = {
+      set_country_flag = wet_arc_plague_operations
+      wet_arc_count_industry = yes
+      if = {
+        limit = {
+          NOT = {
+            has_country_flag = wet_review_reward_wet_arc_n29
+          }
         }
-        wet_arc_count_industry = yes
+        set_country_flag = wet_review_reward_wet_arc_n29
+        add_timed_idea = {
+          idea = wet_review_arc_hosts
+          days = 180
+        }
       }
     }
-    ai_will_do = {
-      factor = 10
-    }
-    search_filters = { FOCUS_FILTER_ARMY }
   }
-  focus = {
-    id = WET_ARC_N29
-    icon = GFX_focus_generic_jungle_training
-    x = 77
-    y = 3
-    cost = 5
-    prerequisite = {
-      focus = WET_ARC_N28
-    }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
-      unlock_decision_tooltip = wet_arc_plague_supply
-      unlock_decision_tooltip = wet_arc_plague_coastal
-      unlock_decision_tooltip = wet_arc_plague_siege
-    }
-    completion_reward = {
-      effect_tooltip = {
-        unlock_decision_tooltip = wet_arc_plague_supply
-        unlock_decision_tooltip = wet_arc_plague_coastal
-        unlock_decision_tooltip = wet_arc_plague_siege
-      }
-      hidden_effect = {
-        set_country_flag = wet_arc_plague_operations
-        wet_arc_count_industry = yes
-      }
-    }
-    ai_will_do = {
-      factor = 10
-    }
-    search_filters = { FOCUS_FILTER_ARMY FOCUS_FILTER_NAVY }
+  ai_will_do = {
+    factor = 10
   }
+  search_filters = {
+    FOCUS_FILTER_ARMY
+  }
+}
   focus = {
-    id = WET_ARC_N30
-    icon = GFX_goal_generic_trade
-    x = 77
-    y = 4
-    cost = 3
-    prerequisite = {
-      focus = WET_ARC_N29
+  id = WET_ARC_N30
+  icon = GFX_goal_generic_trade
+  x = 77
+  y = 4
+  cost = 3
+  prerequisite = {
+    focus = WET_ARC_N29
+  }
+  available = {
+    custom_trigger_tooltip = {
+      tooltip = WET_ARC_REQUIRE_N30
+      has_completed_focus = WET_ARC_N29
     }
-    available = {
-      custom_trigger_tooltip = {
-        tooltip = WET_ARC_REQUIRE_N30
-        has_country_flag = wet_arc_plague_success
-      }
-    }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
+  }
+  cancel_if_invalid = no
+  continue_if_invalid = yes
+  available_if_capitulated = no
+  complete_tooltip = {
+    army_experience = 25
+    add_war_support = 0.05
+  }
+  completion_reward = {
+    effect_tooltip = {
       army_experience = 25
       add_war_support = 0.05
     }
-    completion_reward = {
-      effect_tooltip = {
+    hidden_effect = {
+      if = {
+        limit = {
+          has_completed_focus = WET_ARC_N29
+        }
         army_experience = 25
         add_war_support = 0.05
+        set_country_flag = wet_arc_claim_N30_done
       }
-      hidden_effect = {
-        if = {
-          limit = {
-            has_country_flag = wet_arc_plague_success
-          }
-          army_experience = 25
-          add_war_support = 0.05
-          set_country_flag = wet_arc_claim_N30_done
-        }
-        else = {
-          set_country_flag = wet_arc_claim_N30_pending
-        }
-        wet_arc_count_industry = yes
+      else = {
+        set_country_flag = wet_arc_claim_N30_pending
       }
+      wet_arc_count_industry = yes
     }
-    ai_will_do = {
-      factor = 10
-    }
-    search_filters = { FOCUS_FILTER_ARMY FOCUS_FILTER_WAR_SUPPORT }
   }
+  ai_will_do = {
+    factor = 10
+  }
+  search_filters = {
+    FOCUS_FILTER_ARMY
+    FOCUS_FILTER_WAR_SUPPORT
+  }
+}
   focus = {
     id = WET_ARC_N31
     icon = GFX_goal_generic_secret_weapon
