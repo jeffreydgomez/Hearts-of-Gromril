@@ -9,9 +9,7 @@ Bretonnia, Archaon, Nagash
 
 	Fix the "No Compromise, No Surrender" issues
 
-	Make sure all descriptions have
-
-	Target 16 focus trees to start.
+	Keep Nagash and Red Fangs from Clashing as much?
 
 	Redo racial bonuses
 
@@ -31,13 +29,9 @@ Bretonnia, Archaon, Nagash
 
 	Rebalance resources - particularly metal, horses, and food.
 
-	Generic decisions
-
-	Winds of Magic Sfuff?
+	Winds of Magic Stuff?
 
 	Archaone still gets a million decisions from his missoins
-
-	The racial and religious decisions should not say "Not AI" - that should be a hidden trigger.
 
 	Can skaven get more out of Warpstone than other people? A decision to ... eat it?
 

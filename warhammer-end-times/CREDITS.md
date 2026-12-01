@@ -141,7 +141,7 @@ Named-character artwork is sometimes reused for a fictional leader or commander 
 | Astragoth Ironhand | Warhammer Wiki media archive; individual artist not identified in retrieved metadata. Source page and original file retained.; Warhammer Wiki media archive; individual artist not identified in retrieved metadata. Source page and original file retained. Named-character artwork reused as a documented generic commander stand-in; does not recruit that canonical character. | Military commanders; Retained curated portrait sources; Superseded model portraits retained in provenance; includes documented stand-in use | [Source page](https://warhammerfantasy.fandom.com/wiki/Astragoth_Ironhand) · [Image](https://static.wikia.nocookie.net/warhammerfb/images/7/7e/AstragothTotalWar.jpg/revision/latest?cb=20230315212051) |
 | Astragoth Ironhand — drawn concept art | Simon Tosovsky (credited on the original concept sheet); Creative Assembly / SEGA / Games Workshop. | National leaders | [Source page](https://whfb.reactor.cc/post/5599379) · [Image](https://img1.reactor.cc/pics/post/full/Drazhoath-the-Ashen-Warhammer-Fantasy-Simon-Tosovsky-Evgeniya-Egorova-8047947.jpeg) |
 | Azazel | Warhammer Wiki media archive. Individual artist not identified in retrieved metadata; original URL and file retained.; Warhammer Wiki media archive; individual artist not identified in retrieved metadata. Source page and original file retained. | Daemon commander stand-ins; Military commanders; National leaders; includes documented stand-in use | [Source page](https://warhammerfantasy.fandom.com/wiki/Azazel) · [Image](https://static.wikia.nocookie.net/warhammerfb/images/6/6f/Azazel-_The_Prince_of_Damnation.jpg/revision/latest?cb=20211218092642) |
-| Beastlord | Warhammer Wiki media archive; individual artist not identified in retrieved metadata. Source page and original file retained. | Generic leader pools; Military commanders; National leaders; includes documented stand-in use | [Source page](https://warhammerfantasy.fandom.com/wiki/Beastlord) · [Image](https://static.wikia.nocookie.net/warhammerfb/images/5/5d/Beastlord.png/revision/latest?cb=20160208201622) |
+| Beastlord | Warhammer Wiki media archive; individual artist not identified in retrieved metadata. Source page and original file retained. | Daemonic incursion leader: Ghorlak Root-Gnawer; Generic leader pools; Military commanders; National leaders; includes documented stand-in use | [Source page](https://warhammerfantasy.fandom.com/wiki/Beastlord) · [Image](https://static.wikia.nocookie.net/warhammerfb/images/5/5d/Beastlord.png/revision/latest?cb=20160208201622) |
 | Belegar Ironhammer | Warhammer Wiki media archive; individual artist not identified in retrieved metadata. Source page and original file retained. | National leaders | [Source page](https://warhammerfantasy.fandom.com/wiki/Belegar_Ironhammer) · [Image](https://static.wikia.nocookie.net/warhammerfb/images/d/d8/King_Belegar.png/revision/latest?cb=20160521112536) |
 | Bhashiva the White Tiger (Total War render) / Eastern Beastmen | Warhammer Wiki media archive; individual artist not identified in retrieved metadata. Source page and original file retained. | Military commanders; Superseded model portraits retained in provenance; includes documented stand-in use | [Source page](https://warhammerfantasy.fandom.com/wiki/Eastern_Beastmen) · [Image](https://static.wikia.nocookie.net/warhammerfb/images/7/71/BhashivaRenderTWWIII.jpg/revision/latest?cb=20260216155803) |
 | Blue Scribes | Warhammer Wiki media archive. Individual artist not identified in retrieved metadata; original URL and file retained. | Daemon commander stand-ins; Military commanders; includes documented stand-in use | [Source page](https://warhammerfantasy.fandom.com/wiki/Blue_Scribes) · [Image](https://static.wikia.nocookie.net/warhammerfb/images/1/1d/Warhammer_The_Blue_Scribe.png/revision/latest?cb=20170304235724) |
@@ -224,7 +224,7 @@ Named-character artwork is sometimes reused for a fictional leader or commander 
 | Mannfred von Carstein | Warhammer Wiki media archive; individual artist not identified in retrieved metadata. Source page and original file retained.; Warhammer Wiki media archive; individual artist not identified in retrieved metadata. Source page and original file retained. Named-character artwork reused as a documented generic commander stand-in; does not recruit that canonical character. | Generic leader pools; Military commanders; National leaders; Retained curated portrait sources; includes documented stand-in use | [Source page](https://warhammerfantasy.fandom.com/wiki/Mannfred_von_Carstein) · [Image](https://static.wikia.nocookie.net/warhammerfb/images/7/74/Mannfred_von_Carstein.PNG/revision/latest?cb=20150724201838) |
 | Marauder Chieftain | Warhammer Wiki media archive; individual artist not identified in retrieved metadata. Source page and original file retained. | Generic leader pools; National leaders; includes documented stand-in use | [Source page](https://warhammerfantasy.fandom.com/wiki/Marauder_Chieftain) · [Image](https://static.wikia.nocookie.net/warhammerfb/images/3/34/MarauderChieftain6thEditionArt.jpg/revision/latest?cb=20221206163733) |
 | Marius Leitdorf | Creator not identified in retrieved metadata; see linked character and image pages. | National leaders; Retained curated portrait sources | [Source page](https://warhammerfantasy.fandom.com/wiki/Marius_Leitdorf) · [Image](https://static.wikia.nocookie.net/warhammerfb/images/b/bd/WFRP_EIR_0065_Marius_Lietdorf_%281%29.jpg/revision/latest?cb=20210729090948) |
-| Masque of Slaanesh | Warhammer Wiki media archive. Individual artist not identified in retrieved metadata; original URL and file retained. | Daemon commander stand-ins; Daemonic incursion leader: Sythrissa Mirage-Weaver; Military commanders; includes documented stand-in use | [Source page](https://warhammerfantasy.fandom.com/wiki/Masque_of_Slaanesh) · [Image](https://static.wikia.nocookie.net/warhammerfb/images/3/31/Warhammer_Masque_of_Slaanesh.png/revision/latest?cb=20170305224613) |
+| Masque of Slaanesh | Warhammer Wiki media archive. Individual artist not identified in retrieved metadata; original URL and file retained. | Daemon commander stand-ins; Daemonic incursion leader: Selythra of the Hollow Dream; Daemonic incursion leader: Sythrissa Mirage-Weaver; Military commanders; includes documented stand-in use | [Source page](https://warhammerfantasy.fandom.com/wiki/Masque_of_Slaanesh) · [Image](https://static.wikia.nocookie.net/warhammerfb/images/3/31/Warhammer_Masque_of_Slaanesh.png/revision/latest?cb=20170305224613) |
 | Mazdamundi | Warhammer Wiki media archive; individual artist not identified in retrieved metadata. Source page and original file retained. | National leaders; Retained curated portrait sources | [Source page](https://warhammerfantasy.fandom.com/wiki/Mazdamundi) · [Image](https://static.wikia.nocookie.net/warhammerfb/images/4/48/Total_War_Warhammer_Mazdamundi.jpg/revision/latest?cb=20170420164441) |
 | Mengil Manhide's Manflayers | Warhammer Wiki media archive; individual artist not identified in retrieved metadata. Source page and original file retained. | National leaders | [Source page](https://warhammerfantasy.fandom.com/wiki/Mengil_Manhide%27s_Manflayers) · [Image](https://static.wikia.nocookie.net/warhammerfb/images/2/24/Mengil.webp/revision/latest?cb=20220615133902) |
 | Miao Ying | Warhammer Wiki media archive; individual artist not identified in retrieved metadata. Source page and original file retained. | Generic leader pools; National leaders; includes documented stand-in use | [Source page](https://warhammerfantasy.fandom.com/wiki/Miao_Ying) · [Image](https://static.wikia.nocookie.net/warhammerfb/images/b/bd/Miao_Ying_Cathay_Total_War_Warhammer_3_illustration.jpg/revision/latest?cb=20210923141613) |
@@ -330,6 +330,10 @@ Eighteen original fictional Chaos tribal advisor portraits (six each for Norscan
 
 Original prompts, cached PNGs and recorded hashes are retained in the local development archive. The inventory below names those records and includes retained earlier versions as well as current artwork.
 
+Twenty-four original fictional portraits for the Empire, Bretonnia, Kislev and Cathay were generated with **OpenAI built-in image_gen**. Each cultural set contains four military officers, a counselor and a craftsman. They replace EU4-derived generic cabinet and military portraits, including recruitment pools. Exact prompts, original PNGs, hashes, native crops and assignments are retained in the human portrait generation record. These are generic cultural depictions, not portraits of named canonical heroes. Superseded imported artwork remains credited.
+
+Balthasar Gelt also has a dedicated gold-mask illustration generated with **OpenAI built-in image_gen**, replacing his generic EU4 commander placeholder. Its original PNG, exact prompt and native portrait conversions are retained in the same record.
+
 | Asset | Cached artwork | Generation record |
 | --- | --- | --- |
 | Hung Counselor | hung_counselor.png | Prompt / provenance |
@@ -351,6 +355,31 @@ Original prompts, cached PNGs and recorded hashes are retained in the local deve
 | Norscan Seer | norscan_seer.png | Prompt / provenance |
 | Norscan Smith | norscan_smith.png | Prompt / provenance |
 | Realms Of Chaos | realms_of_chaos.png | Prompt / provenance |
+| Balthasar Gelt | balthasar_gelt.png | Prompt / provenance |
+| Bretonnia Admiral | bretonnia_admiral.png | Prompt / provenance |
+| Bretonnia Artisan | bretonnia_artisan.png | Prompt / provenance |
+| Bretonnia Captain | bretonnia_captain.png | Prompt / provenance |
+| Bretonnia Counselor | bretonnia_counselor.png | Prompt / provenance |
+| Bretonnia Marshal | bretonnia_marshal.png | Prompt / provenance |
+| Bretonnia Strategist | bretonnia_strategist.png | Prompt / provenance |
+| Cathay Admiral | cathay_admiral.png | Prompt / provenance |
+| Cathay Artisan | cathay_artisan.png | Prompt / provenance |
+| Cathay Captain | cathay_captain.png | Prompt / provenance |
+| Cathay Counselor | cathay_counselor.png | Prompt / provenance |
+| Cathay Marshal | cathay_marshal.png | Prompt / provenance |
+| Cathay Strategist | cathay_strategist.png | Prompt / provenance |
+| Empire Admiral | empire_admiral.png | Prompt / provenance |
+| Empire Artisan | empire_artisan.png | Prompt / provenance |
+| Empire Captain | empire_captain.png | Prompt / provenance |
+| Empire Counselor | empire_counselor.png | Prompt / provenance |
+| Empire Marshal | empire_marshal.png | Prompt / provenance |
+| Empire Strategist | empire_strategist.png | Prompt / provenance |
+| Kislev Admiral | kislev_admiral.png | Prompt / provenance |
+| Kislev Artisan | kislev_artisan.png | Prompt / provenance |
+| Kislev Captain | kislev_captain.png | Prompt / provenance |
+| Kislev Counselor | kislev_counselor.png | Prompt / provenance |
+| Kislev Marshal | kislev_marshal.png | Prompt / provenance |
+| Kislev Strategist | kislev_strategist.png | Prompt / provenance |
 | Chaos | chaos.png | Prompt / provenance |
 | Evil | evil.png | Prompt / provenance |
 | Order | order.png | Prompt / provenance |
