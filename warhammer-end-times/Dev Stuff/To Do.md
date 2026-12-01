@@ -31,7 +31,7 @@ Bretonnia, Archaon, Nagash
 
 	Winds of Magic Stuff?
 
-	Archaone still gets a million decisions from his missoins
+	Archaon still gets a million decisions from his missoins
 
 	Can skaven get more out of Warpstone than other people? A decision to ... eat it?
 
@@ -59,6 +59,8 @@ Bretonnia, Archaon, Nagash
 #### LESS URGENT TO DO ####
 
 	Pictures for events
+
+	Faction stuff for No Compromise, No surrender
 
 	Integrate/use parts of HOI4 performance improvement mods.
 

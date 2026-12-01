@@ -1,0 +1,28 @@
+# The native research/military gates normally depend on selectable goals.
+# Warhammer has no goal progression, so initialize these gates directly.
+on_actions = {
+  on_startup = {
+    effect = {
+      if = {
+        limit = { has_dlc = "No Compromise, No Surrender" }
+        every_country = {
+          limit = { is_faction_leader = yes }
+          set_faction_research_unlocked = yes
+          set_faction_military_unlocked = yes
+        }
+      }
+    }
+  }
+  on_faction_formed = {
+    effect = {
+      if = {
+        limit = {
+          has_dlc = "No Compromise, No Surrender"
+          is_faction_leader = yes
+        }
+        set_faction_research_unlocked = yes
+        set_faction_military_unlocked = yes
+      }
+    }
+  }
+}
