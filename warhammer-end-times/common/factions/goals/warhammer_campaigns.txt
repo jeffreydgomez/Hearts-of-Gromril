@@ -1,0 +1,949 @@
+# Adapted from installed vanilla NCNS goals; see conversion/faction_features.py.
+wet_ncns_order_members = {
+  name = wet_ncns_order_members
+  description = wet_ncns_order_members_desc
+  category = short_term
+  group = FOCUS_FILTER_POLITICAL_CHARACTER
+  visible = {
+    has_dlc = "No Compromise, No Surrender"
+    wet_ncns_is_order = yes
+  }
+  available = {
+    NOT = {
+      has_completed_faction_goal = wet_ncns_order_members
+    }
+  }
+  completed = {
+    num_faction_members
+    >
+    4
+  }
+  complete_effect = {
+    add_faction_power_projection = 100
+    custom_effect_tooltip = THE_FACTION_LEADER
+    add_faction_initiative = 1
+  }
+  ai_will_do = {
+    base = 10
+  }
+}
+wet_ncns_order_civilian = {
+  name = wet_ncns_order_civilian
+  description = wet_ncns_order_civilian_desc
+  category = medium_term
+  group = FOCUS_FILTER_INDUSTRY
+  visible = {
+    has_dlc = "No Compromise, No Surrender"
+    wet_ncns_is_order = yes
+  }
+  available = {
+    NOT = {
+      has_completed_faction_goal = wet_ncns_order_civilian
+    }
+  }
+  completed = {
+    count_in_collection = {
+      collection = {
+        input = game:scope
+        operators = {
+          faction_members
+        }
+        name = FACTION_NAME
+      }
+      buildings = {
+        industrial_complex
+      }
+      size
+      >
+      74
+    }
+  }
+  complete_effect = {
+    add_faction_power_projection = 200
+    custom_effect_tooltip = THE_FACTION_LEADER
+    add_faction_initiative = 1
+    every_faction_member = {
+      if = {
+        limit = {
+          NOT = {
+            has_completed_goal = wet_ncns_order_civilian
+          }
+        }
+        add_tech_bonus = {
+          name = wet_ncns_guild_research
+          bonus = 0.5
+          uses = 1
+          category = industry
+        }
+      }
+    }
+  }
+  ai_will_do = {
+    base = 10
+  }
+}
+wet_ncns_order_industry = {
+  name = wet_ncns_order_industry
+  description = wet_ncns_order_industry_desc
+  category = long_term
+  group = FOCUS_FILTER_INDUSTRY
+  visible = {
+    has_dlc = "No Compromise, No Surrender"
+    wet_ncns_is_order = yes
+  }
+  available = {
+    NOT = {
+      has_completed_faction_goal = wet_ncns_order_industry
+    }
+  }
+  completed = {
+    count_in_collection = {
+      collection = {
+        input = game:scope
+        operators = {
+          faction_members
+        }
+        name = FACTION_NAME
+      }
+      buildings = {
+        industrial_complex
+        arms_factory
+        dockyard
+      }
+      size
+      >
+      249
+    }
+  }
+  complete_effect = {
+    add_faction_power_projection = 500
+    custom_effect_tooltip = THE_FACTION_LEADER
+    add_faction_initiative = 1
+    every_faction_member = {
+      if = {
+        limit = {
+          NOT = {
+            has_completed_goal = wet_ncns_order_industry
+          }
+        }
+        add_political_power = 50
+      }
+    }
+  }
+  ai_will_do = {
+    base = 10
+  }
+}
+wet_ncns_chaos_infantry = {
+  name = wet_ncns_chaos_infantry
+  description = wet_ncns_chaos_infantry_desc
+  category = short_term
+  group = FOCUS_FILTER_ARMY_XP
+  visible = {
+    has_dlc = "No Compromise, No Surrender"
+    wet_ncns_is_chaos = yes
+  }
+  available = {
+    NOT = {
+      has_completed_faction_goal = wet_ncns_chaos_infantry
+    }
+  }
+  completed = {
+    count_in_collection = {
+      collection = {
+        input = game:scope
+        operators = {
+          faction_members
+        }
+        name = FACTION_NAME
+      }
+      unit = infantry
+      size
+      >
+      249
+    }
+  }
+  complete_effect = {
+    add_faction_power_projection = 100
+    custom_effect_tooltip = THE_FACTION_LEADER
+    add_faction_initiative = 1
+    every_faction_member = {
+      if = {
+        limit = {
+          NOT = {
+            has_completed_goal = wet_ncns_chaos_infantry
+          }
+        }
+        army_experience = 25
+      }
+    }
+  }
+  ai_will_do = {
+    base = 10
+  }
+}
+wet_ncns_chaos_military = {
+  name = wet_ncns_chaos_military
+  description = wet_ncns_chaos_military_desc
+  category = medium_term
+  group = FOCUS_FILTER_INDUSTRY
+  visible = {
+    has_dlc = "No Compromise, No Surrender"
+    wet_ncns_is_chaos = yes
+  }
+  available = {
+    NOT = {
+      has_completed_faction_goal = wet_ncns_chaos_military
+    }
+  }
+  completed = {
+    count_in_collection = {
+      collection = {
+        input = game:scope
+        operators = {
+          faction_members
+        }
+        name = FACTION_NAME
+      }
+      buildings = {
+        arms_factory
+      }
+      size
+      >
+      59
+    }
+  }
+  complete_effect = {
+    add_faction_power_projection = 200
+    custom_effect_tooltip = THE_FACTION_LEADER
+    add_faction_initiative = 1
+    every_faction_member = {
+      if = {
+        limit = {
+          NOT = {
+            has_completed_goal = wet_ncns_chaos_military
+          }
+        }
+        add_tech_bonus = {
+          name = wet_ncns_deep_mining
+          bonus = 0.5
+          uses = 1
+          category = excavation_tech
+        }
+      }
+    }
+  }
+  ai_will_do = {
+    base = 10
+  }
+}
+wet_ncns_chaos_offensive = {
+  name = wet_ncns_chaos_offensive
+  description = wet_ncns_chaos_offensive_desc
+  category = long_term
+  group = FOCUS_FILTER_ANNEXATION
+  visible = {
+    has_dlc = "No Compromise, No Surrender"
+    wet_ncns_is_chaos = yes
+  }
+  available = {
+    NOT = {
+      has_completed_faction_goal = wet_ncns_chaos_offensive
+    }
+  }
+  completed = {
+    collection_size = {
+      input = {
+        input = game:all_states
+        operators = {
+          limit = {
+            is_core_of = OWNER
+            owner = {
+              has_war_with = ROOT
+            }
+            controller = {
+              OR = {
+                tag = ROOT
+                is_in_faction_with = ROOT
+              }
+            }
+          }
+        }
+        name = wet_ncns_enemy_heartlands
+      }
+      value
+      >
+      9
+    }
+  }
+  complete_effect = {
+    add_faction_power_projection = 500
+    custom_effect_tooltip = THE_FACTION_LEADER
+    add_faction_initiative = 1
+    every_faction_member = {
+      if = {
+        limit = {
+          NOT = {
+            has_completed_goal = wet_ncns_chaos_offensive
+          }
+        }
+        add_war_support = 0.05
+      }
+    }
+  }
+  ai_will_do = {
+    base = 10
+  }
+}
+wet_ncns_skaven_stockpile = {
+  name = wet_ncns_skaven_stockpile
+  description = wet_ncns_skaven_stockpile_desc
+  category = short_term
+  group = FOCUS_FILTER_INDUSTRY
+  visible = {
+    has_dlc = "No Compromise, No Surrender"
+    wet_ncns_is_skaven = yes
+  }
+  available = {
+    NOT = {
+      has_completed_faction_goal = wet_ncns_skaven_stockpile
+    }
+  }
+  completed = {
+    count_in_collection = {
+      collection = {
+        input = game:scope
+        operators = {
+          faction_members
+        }
+        name = FACTION_NAME
+      }
+      stockpile = infantry_equipment
+      size
+      >
+      9999
+    }
+    count_in_collection = {
+      collection = {
+        input = game:scope
+        operators = {
+          faction_members
+        }
+        name = FACTION_NAME
+      }
+      stockpile = artillery_equipment
+      size
+      >
+      249
+    }
+    count_in_collection = {
+      collection = {
+        input = game:scope
+        operators = {
+          faction_members
+        }
+        name = FACTION_NAME
+      }
+      stockpile = support_equipment
+      size
+      >
+      499
+    }
+  }
+  complete_effect = {
+    add_faction_power_projection = 100
+    custom_effect_tooltip = THE_FACTION_LEADER
+    add_faction_initiative = 1
+    every_faction_member = {
+      if = {
+        limit = {
+          NOT = {
+            has_completed_goal = wet_ncns_skaven_stockpile
+          }
+        }
+        add_political_power = 25
+      }
+    }
+  }
+  ai_will_do = {
+    base = 10
+  }
+}
+wet_ncns_skaven_military = {
+  name = wet_ncns_skaven_military
+  description = wet_ncns_skaven_military_desc
+  category = medium_term
+  group = FOCUS_FILTER_INDUSTRY
+  visible = {
+    has_dlc = "No Compromise, No Surrender"
+    wet_ncns_is_skaven = yes
+  }
+  available = {
+    NOT = {
+      has_completed_faction_goal = wet_ncns_skaven_military
+    }
+  }
+  completed = {
+    count_in_collection = {
+      collection = {
+        input = game:scope
+        operators = {
+          faction_members
+        }
+        name = FACTION_NAME
+      }
+      buildings = {
+        arms_factory
+      }
+      size
+      >
+      59
+    }
+  }
+  complete_effect = {
+    add_faction_power_projection = 200
+    custom_effect_tooltip = THE_FACTION_LEADER
+    add_faction_initiative = 1
+    every_faction_member = {
+      if = {
+        limit = {
+          NOT = {
+            has_completed_goal = wet_ncns_skaven_military
+          }
+        }
+        add_tech_bonus = {
+          name = wet_ncns_deep_mining
+          bonus = 0.5
+          uses = 1
+          category = excavation_tech
+        }
+      }
+    }
+  }
+  ai_will_do = {
+    base = 10
+  }
+}
+wet_ncns_skaven_resources = {
+  name = wet_ncns_skaven_resources
+  description = wet_ncns_skaven_resources_desc
+  category = long_term
+  group = resources_to_market_icon
+  visible = {
+    has_dlc = "No Compromise, No Surrender"
+    wet_ncns_is_skaven = yes
+  }
+  available = {
+    NOT = {
+      has_completed_faction_goal = wet_ncns_skaven_resources
+    }
+  }
+  completed = {
+    has_resources_in_collection = {
+      collection = {
+        input = game:scope
+        operators = {
+          faction_members
+        }
+        name = FACTION_NAME
+      }
+      resource = steel
+      amount
+      >
+      149
+      extracted = yes
+    }
+    has_resources_in_collection = {
+      collection = {
+        input = game:scope
+        operators = {
+          faction_members
+        }
+        name = FACTION_NAME
+      }
+      resource = chromium
+      amount
+      >
+      49
+      extracted = yes
+    }
+  }
+  complete_effect = {
+    add_faction_power_projection = 500
+    custom_effect_tooltip = THE_FACTION_LEADER
+    add_faction_initiative = 1
+    every_faction_member = {
+      if = {
+        limit = {
+          NOT = {
+            has_completed_goal = wet_ncns_skaven_resources
+          }
+        }
+        add_political_power = 50
+      }
+    }
+  }
+  ai_will_do = {
+    base = 10
+  }
+}
+wet_ncns_waaagh_infantry = {
+  name = wet_ncns_waaagh_infantry
+  description = wet_ncns_waaagh_infantry_desc
+  category = short_term
+  group = FOCUS_FILTER_ARMY_XP
+  visible = {
+    has_dlc = "No Compromise, No Surrender"
+    wet_ncns_is_waaagh = yes
+  }
+  available = {
+    NOT = {
+      has_completed_faction_goal = wet_ncns_waaagh_infantry
+    }
+  }
+  completed = {
+    count_in_collection = {
+      collection = {
+        input = game:scope
+        operators = {
+          faction_members
+        }
+        name = FACTION_NAME
+      }
+      unit = infantry
+      size
+      >
+      249
+    }
+  }
+  complete_effect = {
+    add_faction_power_projection = 100
+    custom_effect_tooltip = THE_FACTION_LEADER
+    add_faction_initiative = 1
+    every_faction_member = {
+      if = {
+        limit = {
+          NOT = {
+            has_completed_goal = wet_ncns_waaagh_infantry
+          }
+        }
+        army_experience = 25
+      }
+    }
+  }
+  ai_will_do = {
+    base = 10
+  }
+}
+wet_ncns_waaagh_military = {
+  name = wet_ncns_waaagh_military
+  description = wet_ncns_waaagh_military_desc
+  category = medium_term
+  group = FOCUS_FILTER_INDUSTRY
+  visible = {
+    has_dlc = "No Compromise, No Surrender"
+    wet_ncns_is_waaagh = yes
+  }
+  available = {
+    NOT = {
+      has_completed_faction_goal = wet_ncns_waaagh_military
+    }
+  }
+  completed = {
+    count_in_collection = {
+      collection = {
+        input = game:scope
+        operators = {
+          faction_members
+        }
+        name = FACTION_NAME
+      }
+      buildings = {
+        arms_factory
+      }
+      size
+      >
+      59
+    }
+  }
+  complete_effect = {
+    add_faction_power_projection = 200
+    custom_effect_tooltip = THE_FACTION_LEADER
+    add_faction_initiative = 1
+    every_faction_member = {
+      if = {
+        limit = {
+          NOT = {
+            has_completed_goal = wet_ncns_waaagh_military
+          }
+        }
+        add_tech_bonus = {
+          name = wet_ncns_deep_mining
+          bonus = 0.5
+          uses = 1
+          category = excavation_tech
+        }
+      }
+    }
+  }
+  ai_will_do = {
+    base = 10
+  }
+}
+wet_ncns_waaagh_offensive = {
+  name = wet_ncns_waaagh_offensive
+  description = wet_ncns_waaagh_offensive_desc
+  category = long_term
+  group = FOCUS_FILTER_ANNEXATION
+  visible = {
+    has_dlc = "No Compromise, No Surrender"
+    wet_ncns_is_waaagh = yes
+  }
+  available = {
+    NOT = {
+      has_completed_faction_goal = wet_ncns_waaagh_offensive
+    }
+  }
+  completed = {
+    collection_size = {
+      input = {
+        input = game:all_states
+        operators = {
+          limit = {
+            is_core_of = OWNER
+            owner = {
+              has_war_with = ROOT
+            }
+            controller = {
+              OR = {
+                tag = ROOT
+                is_in_faction_with = ROOT
+              }
+            }
+          }
+        }
+        name = wet_ncns_enemy_heartlands
+      }
+      value
+      >
+      9
+    }
+  }
+  complete_effect = {
+    add_faction_power_projection = 500
+    custom_effect_tooltip = THE_FACTION_LEADER
+    add_faction_initiative = 1
+    every_faction_member = {
+      if = {
+        limit = {
+          NOT = {
+            has_completed_goal = wet_ncns_waaagh_offensive
+          }
+        }
+        add_war_support = 0.05
+      }
+    }
+  }
+  ai_will_do = {
+    base = 10
+  }
+}
+wet_ncns_nagash_infantry = {
+  name = wet_ncns_nagash_infantry
+  description = wet_ncns_nagash_infantry_desc
+  category = short_term
+  group = FOCUS_FILTER_ARMY_XP
+  visible = {
+    has_dlc = "No Compromise, No Surrender"
+    wet_ncns_is_nagash = yes
+  }
+  available = {
+    NOT = {
+      has_completed_faction_goal = wet_ncns_nagash_infantry
+    }
+  }
+  completed = {
+    count_in_collection = {
+      collection = {
+        input = game:scope
+        operators = {
+          faction_members
+        }
+        name = FACTION_NAME
+      }
+      unit = infantry
+      size
+      >
+      249
+    }
+  }
+  complete_effect = {
+    add_faction_power_projection = 100
+    custom_effect_tooltip = THE_FACTION_LEADER
+    add_faction_initiative = 1
+    every_faction_member = {
+      if = {
+        limit = {
+          NOT = {
+            has_completed_goal = wet_ncns_nagash_infantry
+          }
+        }
+        army_experience = 25
+      }
+    }
+  }
+  ai_will_do = {
+    base = 10
+  }
+}
+wet_ncns_nagash_civilian = {
+  name = wet_ncns_nagash_civilian
+  description = wet_ncns_nagash_civilian_desc
+  category = medium_term
+  group = FOCUS_FILTER_INDUSTRY
+  visible = {
+    has_dlc = "No Compromise, No Surrender"
+    wet_ncns_is_nagash = yes
+  }
+  available = {
+    NOT = {
+      has_completed_faction_goal = wet_ncns_nagash_civilian
+    }
+  }
+  completed = {
+    count_in_collection = {
+      collection = {
+        input = game:scope
+        operators = {
+          faction_members
+        }
+        name = FACTION_NAME
+      }
+      buildings = {
+        industrial_complex
+      }
+      size
+      >
+      74
+    }
+  }
+  complete_effect = {
+    add_faction_power_projection = 200
+    custom_effect_tooltip = THE_FACTION_LEADER
+    add_faction_initiative = 1
+    every_faction_member = {
+      if = {
+        limit = {
+          NOT = {
+            has_completed_goal = wet_ncns_nagash_civilian
+          }
+        }
+        add_tech_bonus = {
+          name = wet_ncns_guild_research
+          bonus = 0.5
+          uses = 1
+          category = industry
+        }
+      }
+    }
+  }
+  ai_will_do = {
+    base = 10
+  }
+}
+wet_ncns_nagash_industry = {
+  name = wet_ncns_nagash_industry
+  description = wet_ncns_nagash_industry_desc
+  category = long_term
+  group = FOCUS_FILTER_INDUSTRY
+  visible = {
+    has_dlc = "No Compromise, No Surrender"
+    wet_ncns_is_nagash = yes
+  }
+  available = {
+    NOT = {
+      has_completed_faction_goal = wet_ncns_nagash_industry
+    }
+  }
+  completed = {
+    count_in_collection = {
+      collection = {
+        input = game:scope
+        operators = {
+          faction_members
+        }
+        name = FACTION_NAME
+      }
+      buildings = {
+        industrial_complex
+        arms_factory
+        dockyard
+      }
+      size
+      >
+      249
+    }
+  }
+  complete_effect = {
+    add_faction_power_projection = 500
+    custom_effect_tooltip = THE_FACTION_LEADER
+    add_faction_initiative = 1
+    every_faction_member = {
+      if = {
+        limit = {
+          NOT = {
+            has_completed_goal = wet_ncns_nagash_industry
+          }
+        }
+        add_political_power = 50
+      }
+    }
+  }
+  ai_will_do = {
+    base = 10
+  }
+}
+wet_ncns_common_fortress = {
+  name = wet_ncns_common_fortress
+  description = wet_ncns_common_fortress_desc
+  category = short_term
+  group = FOCUS_FILTER_CONSOLIDATION
+  visible = {
+    has_dlc = "No Compromise, No Surrender"
+  }
+  available = {
+    NOT = {
+      has_completed_faction_goal = wet_ncns_common_fortress
+    }
+  }
+  completed = {
+    count_in_collection = {
+      collection = {
+        input = game:scope
+        operators = {
+          faction_members
+        }
+        name = FACTION_NAME
+      }
+      buildings = {
+        bunker
+        coastal_bunker
+      }
+      size
+      >
+      29
+    }
+  }
+  complete_effect = {
+    add_faction_power_projection = 100
+    custom_effect_tooltip = THE_FACTION_LEADER
+    add_faction_initiative = 1
+    every_faction_member = {
+      if = {
+        limit = {
+          NOT = {
+            has_completed_goal = wet_ncns_common_fortress
+          }
+        }
+        army_experience = 25
+      }
+    }
+  }
+  ai_will_do = {
+    base = 10
+  }
+}
+wet_ncns_common_large_faction = {
+  name = wet_ncns_common_large_faction
+  description = wet_ncns_common_large_faction_desc
+  category = medium_term
+  group = FOCUS_FILTER_POLITICAL_CHARACTER
+  visible = {
+    has_dlc = "No Compromise, No Surrender"
+  }
+  available = {
+    NOT = {
+      has_completed_faction_goal = wet_ncns_common_large_faction
+    }
+  }
+  completed = {
+    num_faction_members
+    >
+    9
+  }
+  complete_effect = {
+    add_faction_power_projection = 200
+    custom_effect_tooltip = THE_FACTION_LEADER
+    add_faction_initiative = 1
+  }
+  ai_will_do = {
+    base = 10
+  }
+}
+wet_ncns_common_resources = {
+  name = wet_ncns_common_resources
+  description = wet_ncns_common_resources_desc
+  category = long_term
+  group = resources_to_market_icon
+  visible = {
+    has_dlc = "No Compromise, No Surrender"
+    NOT = {
+      OR = {
+        wet_ncns_is_skaven = yes
+      }
+    }
+  }
+  available = {
+    NOT = {
+      has_completed_faction_goal = wet_ncns_common_resources
+    }
+  }
+  completed = {
+    has_resources_in_collection = {
+      collection = {
+        input = game:scope
+        operators = {
+          faction_members
+        }
+        name = FACTION_NAME
+      }
+      resource = steel
+      amount
+      >
+      149
+      extracted = yes
+    }
+    has_resources_in_collection = {
+      collection = {
+        input = game:scope
+        operators = {
+          faction_members
+        }
+        name = FACTION_NAME
+      }
+      resource = chromium
+      amount
+      >
+      49
+      extracted = yes
+    }
+  }
+  complete_effect = {
+    add_faction_power_projection = 500
+    custom_effect_tooltip = THE_FACTION_LEADER
+    add_faction_initiative = 1
+    every_faction_member = {
+      if = {
+        limit = {
+          NOT = {
+            has_completed_goal = wet_ncns_common_resources
+          }
+        }
+        add_political_power = 50
+      }
+    }
+  }
+  ai_will_do = {
+    base = 10
+  }
+}

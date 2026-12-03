@@ -1,0 +1,50 @@
+# Support Naggaroth's existing Phoenix Claim campaign and defensive wars.
+# Diplomacy/goal generation keeps its existing consent and strength checks.
+wet_nag_prepare_ulthuan_campaign = {
+  allowed = { tag = H12 is_ai = yes }
+  enable = {
+    is_subject = no
+    has_capitulated = no
+    has_war = no
+    has_wargoal_against = H06
+    can_declare_war_on = H06
+    wet_nag_invasion_fleet = yes
+    H06 = { wet_nag_legal_enemy = yes }
+  }
+  abort_when_not_enabled = yes
+  ai_strategy = { type = prepare_for_war id = H06 value = 200 }
+  ai_strategy = { type = declare_war id = H06 value = 100 }
+}
+
+wet_nag_invade_ulthuan = {
+  allowed = { tag = H12 is_ai = yes }
+  enable = {
+    is_subject = no
+    has_capitulated = no
+    NOT = { wet_nag_compact_active = yes }
+    H06 = {
+      exists = yes
+      has_capitulated = no
+      NOT = { is_in_faction_with = H12 }
+      NOT = { is_subject_of = H12 }
+    }
+    OR = {
+      has_war_with = H06
+      AND = {
+        has_war = no
+        has_wargoal_against = H06
+        can_declare_war_on = H06
+        wet_nag_invasion_fleet = yes
+        H06 = { wet_nag_legal_enemy = yes }
+      }
+    }
+  }
+  abort_when_not_enabled = yes
+  # Triple the importance score of invasions against Ulthuan.
+  ai_strategy = { type = invade id = H06 value = 200 }
+  ai_strategy = { type = naval_invasion_focus value = 50 }
+  # Request more troops for H06 landings and concentrate fleet supremacy on
+  # the actual invasion route, without hardcoding vanilla sea-region IDs.
+  ai_strategy = { type = invasion_unit_request tag = H06 value = 50 }
+  ai_strategy = { type = naval_invasion_dominance_weight value = 100 }
+}

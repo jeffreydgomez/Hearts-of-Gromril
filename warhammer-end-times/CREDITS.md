@@ -330,7 +330,9 @@ Eighteen original fictional Chaos tribal advisor portraits (six each for Norscan
 
 Original prompts, cached PNGs and recorded hashes are retained in the local development archive. The inventory below names those records and includes retained earlier versions as well as current artwork.
 
-Twenty-four original fictional portraits for the Empire, Bretonnia, Kislev and Cathay were generated with **OpenAI built-in image_gen**. Each cultural set contains four military officers, a counselor and a craftsman. They replace EU4-derived generic cabinet and military portraits, including recruitment pools. Exact prompts, original PNGs, hashes, native crops and assignments are retained in the human portrait generation record. These are generic cultural depictions, not portraits of named canonical heroes. Superseded imported artwork remains credited.
+Forty-eight original fictional portraits for the Empire, Bretonnia, Kislev and Cathay were generated with **OpenAI built-in image_gen**. Each cultural set contains four military officers, a counselor, a craftsman and six distinct political advocates. Every political advisor in these cultural cabinets has a different face. They replace EU4-derived generic cabinet and military portraits, including recruitment pools. Exact prompts, original PNGs, hashes, native crops and assignments are retained in the human portrait generation record. These are generic cultural depictions, not portraits of named canonical heroes. Superseded imported artwork remains credited.
+
+The 66 generic human advisor thumbnails use the installed Hearts of Iron IV photograph frame and document overlay (`portrait_PLACEHOLDER_small.dds`), by **Paradox Interactive**. The original paintings are fitted inside that frame; source artwork and commander portraits are unchanged. Template hashes and export composition are retained in the generation records and `advisor_portrait_framing.py`.
 
 Balthasar Gelt also has a dedicated gold-mask illustration generated with **OpenAI built-in image_gen**, replacing his generic EU4 commander placeholder. Its original PNG, exact prompt and native portrait conversions are retained in the same record.
 
@@ -360,24 +362,48 @@ Balthasar Gelt also has a dedicated gold-mask illustration generated with **Open
 | Bretonnia Artisan | bretonnia_artisan.png | Prompt / provenance |
 | Bretonnia Captain | bretonnia_captain.png | Prompt / provenance |
 | Bretonnia Counselor | bretonnia_counselor.png | Prompt / provenance |
+| Bretonnia Ideology Communism | bretonnia_ideology_communism.png | Prompt / provenance |
+| Bretonnia Ideology Democratic | bretonnia_ideology_democratic.png | Prompt / provenance |
+| Bretonnia Ideology Fascism | bretonnia_ideology_fascism.png | Prompt / provenance |
+| Bretonnia Ideology Horned Rat | bretonnia_ideology_horned_rat.png | Prompt / provenance |
+| Bretonnia Ideology Neutrality | bretonnia_ideology_neutrality.png | Prompt / provenance |
+| Bretonnia Ideology Waaagh | bretonnia_ideology_waaagh.png | Prompt / provenance |
 | Bretonnia Marshal | bretonnia_marshal.png | Prompt / provenance |
 | Bretonnia Strategist | bretonnia_strategist.png | Prompt / provenance |
 | Cathay Admiral | cathay_admiral.png | Prompt / provenance |
 | Cathay Artisan | cathay_artisan.png | Prompt / provenance |
 | Cathay Captain | cathay_captain.png | Prompt / provenance |
 | Cathay Counselor | cathay_counselor.png | Prompt / provenance |
+| Cathay Ideology Communism | cathay_ideology_communism.png | Prompt / provenance |
+| Cathay Ideology Democratic | cathay_ideology_democratic.png | Prompt / provenance |
+| Cathay Ideology Fascism | cathay_ideology_fascism.png | Prompt / provenance |
+| Cathay Ideology Horned Rat | cathay_ideology_horned_rat.png | Prompt / provenance |
+| Cathay Ideology Neutrality | cathay_ideology_neutrality.png | Prompt / provenance |
+| Cathay Ideology Waaagh | cathay_ideology_waaagh.png | Prompt / provenance |
 | Cathay Marshal | cathay_marshal.png | Prompt / provenance |
 | Cathay Strategist | cathay_strategist.png | Prompt / provenance |
 | Empire Admiral | empire_admiral.png | Prompt / provenance |
 | Empire Artisan | empire_artisan.png | Prompt / provenance |
 | Empire Captain | empire_captain.png | Prompt / provenance |
 | Empire Counselor | empire_counselor.png | Prompt / provenance |
+| Empire Ideology Communism | empire_ideology_communism.png | Prompt / provenance |
+| Empire Ideology Democratic | empire_ideology_democratic.png | Prompt / provenance |
+| Empire Ideology Fascism | empire_ideology_fascism.png | Prompt / provenance |
+| Empire Ideology Horned Rat | empire_ideology_horned_rat.png | Prompt / provenance |
+| Empire Ideology Neutrality | empire_ideology_neutrality.png | Prompt / provenance |
+| Empire Ideology Waaagh | empire_ideology_waaagh.png | Prompt / provenance |
 | Empire Marshal | empire_marshal.png | Prompt / provenance |
 | Empire Strategist | empire_strategist.png | Prompt / provenance |
 | Kislev Admiral | kislev_admiral.png | Prompt / provenance |
 | Kislev Artisan | kislev_artisan.png | Prompt / provenance |
 | Kislev Captain | kislev_captain.png | Prompt / provenance |
 | Kislev Counselor | kislev_counselor.png | Prompt / provenance |
+| Kislev Ideology Communism | kislev_ideology_communism.png | Prompt / provenance |
+| Kislev Ideology Democratic | kislev_ideology_democratic.png | Prompt / provenance |
+| Kislev Ideology Fascism | kislev_ideology_fascism.png | Prompt / provenance |
+| Kislev Ideology Horned Rat | kislev_ideology_horned_rat.png | Prompt / provenance |
+| Kislev Ideology Neutrality | kislev_ideology_neutrality.png | Prompt / provenance |
+| Kislev Ideology Waaagh | kislev_ideology_waaagh.png | Prompt / provenance |
 | Kislev Marshal | kislev_marshal.png | Prompt / provenance |
 | Kislev Strategist | kislev_strategist.png | Prompt / provenance |
 | Chaos | chaos.png | Prompt / provenance |

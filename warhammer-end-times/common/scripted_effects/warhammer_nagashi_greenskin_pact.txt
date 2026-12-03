@@ -1,0 +1,107 @@
+wet_ngs_send_greenskin_pact = {
+  if = {
+    limit = {
+      wet_ngs_greenskin_pact_available = yes
+    }
+    set_country_flag = wet_ngs_greenskin_offer_sent
+    G24 = {
+      set_country_flag = wet_ngs_greenskin_pact_pending
+      country_event = {
+        id = wet_ngs_greenskin_pact.1
+      }
+      country_event = {
+        id = wet_ngs_greenskin_pact.5
+        days = 30
+      }
+    }
+  }
+}
+wet_ngs_accept_greenskin_pact = {
+  if = {
+    limit = {
+      tag = G24
+      has_country_flag = wet_ngs_greenskin_pact_pending
+    }
+    if = {
+      limit = {
+        wet_ngs_greenskin_pact_relations = yes
+      }
+      clr_country_flag = wet_ngs_greenskin_pact_pending
+      diplomatic_relation = {
+        country = U24
+        relation = non_aggression_pact
+        active = yes
+      }
+      wet_review_announce_pact = {
+        PARTNER = U24
+      }
+      U24 = {
+        if = {
+          limit = {
+            exists = yes
+          }
+          country_event = {
+            id = wet_ngs_greenskin_pact.2
+          }
+        }
+      }
+    }
+    else = {
+      if = {
+        limit = {
+          tag = G24
+          has_country_flag = wet_ngs_greenskin_pact_pending
+        }
+        clr_country_flag = wet_ngs_greenskin_pact_pending
+        U24 = {
+          if = {
+            limit = {
+              exists = yes
+            }
+            country_event = {
+              id = wet_ngs_greenskin_pact.4
+            }
+          }
+        }
+      }
+    }
+  }
+}
+wet_ngs_decline_greenskin_pact = {
+  if = {
+    limit = {
+      tag = G24
+      has_country_flag = wet_ngs_greenskin_pact_pending
+    }
+    clr_country_flag = wet_ngs_greenskin_pact_pending
+    U24 = {
+      if = {
+        limit = {
+          exists = yes
+        }
+        country_event = {
+          id = wet_ngs_greenskin_pact.3
+        }
+      }
+    }
+  }
+}
+wet_ngs_expire_greenskin_pact = {
+  if = {
+    limit = {
+      tag = G24
+      has_country_flag = wet_ngs_greenskin_pact_pending
+    }
+    clr_country_flag = wet_ngs_greenskin_pact_pending
+    U24 = {
+      if = {
+        limit = {
+          exists = yes
+        }
+        country_event = {
+          id = wet_ngs_greenskin_pact.4
+        }
+      }
+    }
+  }
+}

@@ -1,9 +1,9 @@
 # Generated from EU4 at 2502.11.11; religion determines ruling ideology.
-set_research_slots = 2
+set_research_slots = 3
 set_technology = { wet_light_cavalry = 1 }
 capital = 1
-set_stability = 0.63
-set_war_support = 0.67
+set_stability = 0.48
+set_war_support = 0.37
 set_politics = { ruling_party = democratic elections_allowed = no last_election = "2519.1.1" }
 set_rule = { can_join_factions = no can_join_opposite_factions = no can_create_factions = no }
 set_popularities = { democratic = 69 neutrality = 27 fascism = 4 communism = 0 waaagh = 0 horned_rat = 0 }
@@ -144,3 +144,24 @@ set_technology = {
 set_technology = { tech_trucks = 1 }
 
 recruit_character = WET_VTX_Gelt
+
+# Hireable advocates for every political allegiance.
+recruit_character = WET_A01_advisor_ideology_democratic
+recruit_character = WET_A01_advisor_ideology_neutrality
+recruit_character = WET_A01_advisor_ideology_fascism
+recruit_character = WET_A01_advisor_ideology_communism
+recruit_character = WET_A01_advisor_ideology_waaagh
+recruit_character = WET_A01_advisor_ideology_horned_rat
+
+# BEGIN WET faction initiative
+# Scenario allowance: two native shared-research/command purchases.
+if = {
+  limit = {
+    has_dlc = "No Compromise, No Surrender"
+    is_faction_leader = yes
+    NOT = { has_global_flag = wet_ncns_starting_initiative_order }
+  }
+  set_global_flag = wet_ncns_starting_initiative_order
+  add_faction_initiative = 2
+}
+# END WET faction initiative

@@ -1,5 +1,6 @@
 wet_ath_council = {
   wet_ath_retry_grand = {
+    desc = wet_ath_retry_grand_desc
     icon = generic_diplomacy
     visible = {
       tag = B01
@@ -120,6 +121,7 @@ wet_ath_council = {
     }
   }
   wet_ath_retry_phoenix = {
+    desc = wet_ath_retry_phoenix_desc
     icon = generic_diplomacy
     visible = {
       tag = B01
@@ -240,21 +242,32 @@ wet_ath_council = {
     }
   }
   wet_ath_renew_order = {
+    desc = wet_ath_renew_order_desc
     icon = generic_diplomacy
     visible = {
-      tag = B01
       OR = {
-        has_completed_focus = WET_ATH_D02
-        has_completed_focus = WET_ATH_D03
+        has_decision = wet_ath_renew_order
+        AND = {
+          tag = B01
+          OR = {
+            has_completed_focus = WET_ATH_D02
+            has_completed_focus = WET_ATH_D03
+          }
+        }
       }
     }
     available = {
       NOT = {
         has_idea = wet_ath_order
       }
+      hidden_trigger = {
+        NOT = {
+          has_country_flag = wet_ath_renew_order_countdown_cooldown
+        }
+      }
     }
     cost = 50
-    days_re_enable = 365
+    days_re_enable = 0
     complete_effect = {
       add_timed_idea = {
         idea = wet_ath_order
@@ -276,12 +289,28 @@ wet_ath_council = {
           add_political_power = 50
         }
       }
+      hidden_effect = {
+        set_country_flag = {
+          flag = wet_ath_renew_order_countdown_cooldown
+          days = 365
+        }
+      }
     }
     ai_will_do = {
       factor = 1
     }
+    days_remove = 365
+    cancel_if_not_visible = no
+    cancel_trigger = {
+      hidden_trigger = {
+        NOT = {
+          has_idea = wet_ath_order
+        }
+      }
+    }
   }
   wet_ath_recognise_order = {
+    desc = wet_ath_recognise_order_desc
     icon = generic_diplomacy
     visible = {
       tag = B01
@@ -337,6 +366,7 @@ wet_ath_council = {
     }
   }
   wet_ath_annual_council = {
+    desc = wet_ath_annual_council_desc
     icon = generic_diplomacy
     visible = {
       tag = B01
@@ -358,7 +388,7 @@ wet_ath_council = {
     cost = 50
     days_re_enable = 365
     complete_effect = {
-      custom_effect_tooltip = wet_ath_annual_council_tt
+      custom_effect_tooltip = wet_dr_preview_wet_ath_annual_council_tt
       hidden_effect = {
         if = {
           limit = {
@@ -389,6 +419,7 @@ wet_ath_council = {
     }
   }
   wet_ath_recall_hosts = {
+    desc = wet_ath_recall_hosts_desc
     icon = generic_diplomacy
     visible = {
       tag = B01
@@ -419,6 +450,7 @@ wet_ath_council = {
     }
   }
   wet_ath_reopen_gate = {
+    desc = wet_ath_reopen_gate_desc
     icon = generic_diplomacy
     visible = {
       tag = B01
@@ -429,7 +461,9 @@ wet_ath_council = {
       exists = yes
       is_subject = no
       is_in_faction = no
-      has_capitulated = no
+      hidden_trigger = {
+        has_capitulated = no
+      }
       has_country_flag = wet_ath_haven_committed
       NOT = {
         has_global_flag = wet_ath_lileath_dead
@@ -554,6 +588,7 @@ wet_ath_council = {
 }
 wet_ath_loyalty = {
   wet_ath_secure_7 = {
+    desc = wet_ath_secure_7_desc
     icon = generic_political_discourse
     cost = 25
     visible = {
@@ -619,6 +654,7 @@ wet_ath_loyalty = {
     }
   }
   wet_ath_secure_7_safe = {
+    desc = wet_ath_secure_7_safe_desc
     icon = generic_political_discourse
     cost = 0
     visible = {
@@ -635,6 +671,7 @@ wet_ath_loyalty = {
     }
   }
   wet_ath_secure_544 = {
+    desc = wet_ath_secure_544_desc
     icon = generic_political_discourse
     cost = 25
     visible = {
@@ -700,6 +737,7 @@ wet_ath_loyalty = {
     }
   }
   wet_ath_secure_544_safe = {
+    desc = wet_ath_secure_544_safe_desc
     icon = generic_political_discourse
     cost = 0
     visible = {
@@ -716,6 +754,7 @@ wet_ath_loyalty = {
     }
   }
   wet_ath_secure_887 = {
+    desc = wet_ath_secure_887_desc
     icon = generic_political_discourse
     cost = 25
     visible = {
@@ -781,6 +820,7 @@ wet_ath_loyalty = {
     }
   }
   wet_ath_secure_887_safe = {
+    desc = wet_ath_secure_887_safe_desc
     icon = generic_political_discourse
     cost = 0
     visible = {
@@ -797,6 +837,7 @@ wet_ath_loyalty = {
     }
   }
   wet_ath_secure_772 = {
+    desc = wet_ath_secure_772_desc
     icon = generic_political_discourse
     cost = 25
     visible = {
@@ -862,6 +903,7 @@ wet_ath_loyalty = {
     }
   }
   wet_ath_secure_772_safe = {
+    desc = wet_ath_secure_772_safe_desc
     icon = generic_political_discourse
     cost = 0
     visible = {
@@ -878,6 +920,7 @@ wet_ath_loyalty = {
     }
   }
   wet_ath_secure_216 = {
+    desc = wet_ath_secure_216_desc
     icon = generic_political_discourse
     cost = 25
     visible = {
@@ -945,6 +988,7 @@ wet_ath_loyalty = {
     }
   }
   wet_ath_secure_216_safe = {
+    desc = wet_ath_secure_216_safe_desc
     icon = generic_political_discourse
     cost = 0
     visible = {
@@ -963,6 +1007,7 @@ wet_ath_loyalty = {
 }
 wet_ath_haven = {
   wet_ath_haven_report = {
+    desc = wet_ath_haven_report_desc
     icon = generic_political_discourse
     cost = 0
     available = {
@@ -970,7 +1015,9 @@ wet_ath_haven = {
       exists = yes
       is_subject = no
       is_in_faction = no
-      has_capitulated = no
+      hidden_trigger = {
+        has_capitulated = no
+      }
       has_country_flag = wet_ath_haven_committed
       NOT = {
         has_global_flag = wet_ath_lileath_dead
@@ -994,6 +1041,7 @@ wet_ath_haven = {
 }
 wet_ath_winds = {
   wet_ath_absorb_aqshy = {
+    desc = wet_ath_absorb_aqshy_desc
     icon = generic_political_discourse
     cost = 1000
     days_re_enable = 1
@@ -1027,7 +1075,9 @@ wet_ath_winds = {
           has_global_flag = wet_vortex_aqshy_claimed
           any_country = {
             exists = yes
-            has_capitulated = no
+            hidden_trigger = {
+              has_capitulated = no
+            }
             NOT = {
               has_war_with = B01
             }
@@ -1042,6 +1092,7 @@ wet_ath_winds = {
       }
     }
     complete_effect = {
+      custom_effect_tooltip = wet_dr_wet_ath_absorb_aqshy_effects_tt
       show_ideas_tooltip = wet_ath_wind_aqshy
       hidden_effect = {
         if = {
@@ -1135,6 +1186,7 @@ wet_ath_winds = {
     }
   }
   wet_ath_absorb_azyr = {
+    desc = wet_ath_absorb_azyr_desc
     icon = generic_political_discourse
     cost = 1000
     days_re_enable = 1
@@ -1168,7 +1220,9 @@ wet_ath_winds = {
           has_global_flag = wet_vortex_azyr_claimed
           any_country = {
             exists = yes
-            has_capitulated = no
+            hidden_trigger = {
+              has_capitulated = no
+            }
             NOT = {
               has_war_with = B01
             }
@@ -1183,6 +1237,7 @@ wet_ath_winds = {
       }
     }
     complete_effect = {
+      custom_effect_tooltip = wet_dr_wet_ath_absorb_azyr_effects_tt
       show_ideas_tooltip = wet_ath_wind_azyr
       hidden_effect = {
         if = {
@@ -1276,6 +1331,7 @@ wet_ath_winds = {
     }
   }
   wet_ath_absorb_chamon = {
+    desc = wet_ath_absorb_chamon_desc
     icon = generic_political_discourse
     cost = 1000
     days_re_enable = 1
@@ -1309,7 +1365,9 @@ wet_ath_winds = {
           has_global_flag = wet_vortex_chamon_claimed
           any_country = {
             exists = yes
-            has_capitulated = no
+            hidden_trigger = {
+              has_capitulated = no
+            }
             NOT = {
               has_war_with = B01
             }
@@ -1324,6 +1382,7 @@ wet_ath_winds = {
       }
     }
     complete_effect = {
+      custom_effect_tooltip = wet_dr_wet_ath_absorb_chamon_effects_tt
       show_ideas_tooltip = wet_ath_wind_chamon
       hidden_effect = {
         if = {
@@ -1417,6 +1476,7 @@ wet_ath_winds = {
     }
   }
   wet_ath_absorb_ghur = {
+    desc = wet_ath_absorb_ghur_desc
     icon = generic_political_discourse
     cost = 1000
     days_re_enable = 1
@@ -1450,7 +1510,9 @@ wet_ath_winds = {
           has_global_flag = wet_vortex_ghur_claimed
           any_country = {
             exists = yes
-            has_capitulated = no
+            hidden_trigger = {
+              has_capitulated = no
+            }
             NOT = {
               has_war_with = B01
             }
@@ -1465,6 +1527,7 @@ wet_ath_winds = {
       }
     }
     complete_effect = {
+      custom_effect_tooltip = wet_dr_wet_ath_absorb_ghur_effects_tt
       show_ideas_tooltip = wet_ath_wind_ghur
       hidden_effect = {
         if = {
@@ -1558,6 +1621,7 @@ wet_ath_winds = {
     }
   }
   wet_ath_absorb_ghyran = {
+    desc = wet_ath_absorb_ghyran_desc
     icon = generic_political_discourse
     cost = 1000
     days_re_enable = 1
@@ -1591,7 +1655,9 @@ wet_ath_winds = {
           has_global_flag = wet_vortex_ghyran_claimed
           any_country = {
             exists = yes
-            has_capitulated = no
+            hidden_trigger = {
+              has_capitulated = no
+            }
             NOT = {
               has_war_with = B01
             }
@@ -1606,6 +1672,7 @@ wet_ath_winds = {
       }
     }
     complete_effect = {
+      custom_effect_tooltip = wet_dr_wet_ath_absorb_ghyran_effects_tt
       show_ideas_tooltip = wet_ath_wind_ghyran
       hidden_effect = {
         if = {
@@ -1699,6 +1766,7 @@ wet_ath_winds = {
     }
   }
   wet_ath_absorb_hysh = {
+    desc = wet_ath_absorb_hysh_desc
     icon = generic_political_discourse
     cost = 1000
     days_re_enable = 1
@@ -1732,7 +1800,9 @@ wet_ath_winds = {
           has_global_flag = wet_vortex_hysh_claimed
           any_country = {
             exists = yes
-            has_capitulated = no
+            hidden_trigger = {
+              has_capitulated = no
+            }
             NOT = {
               has_war_with = B01
             }
@@ -1747,6 +1817,7 @@ wet_ath_winds = {
       }
     }
     complete_effect = {
+      custom_effect_tooltip = wet_dr_wet_ath_absorb_hysh_effects_tt
       show_ideas_tooltip = wet_ath_wind_hysh
       hidden_effect = {
         if = {
@@ -1840,6 +1911,7 @@ wet_ath_winds = {
     }
   }
   wet_ath_absorb_shyish = {
+    desc = wet_ath_absorb_shyish_desc
     icon = generic_political_discourse
     cost = 1000
     days_re_enable = 1
@@ -1873,7 +1945,9 @@ wet_ath_winds = {
           has_global_flag = wet_vortex_shyish_claimed
           any_country = {
             exists = yes
-            has_capitulated = no
+            hidden_trigger = {
+              has_capitulated = no
+            }
             NOT = {
               has_war_with = B01
             }
@@ -1888,6 +1962,7 @@ wet_ath_winds = {
       }
     }
     complete_effect = {
+      custom_effect_tooltip = wet_dr_wet_ath_absorb_shyish_effects_tt
       show_ideas_tooltip = wet_ath_wind_shyish
       hidden_effect = {
         if = {
@@ -1981,6 +2056,7 @@ wet_ath_winds = {
     }
   }
   wet_ath_absorb_ulgu = {
+    desc = wet_ath_absorb_ulgu_desc
     icon = generic_political_discourse
     cost = 1000
     days_re_enable = 1
@@ -2014,7 +2090,9 @@ wet_ath_winds = {
           has_global_flag = wet_vortex_ulgu_claimed
           any_country = {
             exists = yes
-            has_capitulated = no
+            hidden_trigger = {
+              has_capitulated = no
+            }
             NOT = {
               has_war_with = B01
             }
@@ -2029,6 +2107,7 @@ wet_ath_winds = {
       }
     }
     complete_effect = {
+      custom_effect_tooltip = wet_dr_wet_ath_absorb_ulgu_effects_tt
       show_ideas_tooltip = wet_ath_wind_ulgu
       hidden_effect = {
         if = {

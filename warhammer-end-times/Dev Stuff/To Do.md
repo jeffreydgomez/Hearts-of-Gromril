@@ -7,7 +7,9 @@ Bretonnia, Archaon, Nagash
 
 #### URGENT / QUICK #####
 
-	Fix the "No Compromise, No Surrender" issues
+	If the everchosen is at war with the grand alliance, and bordering kisleve, they should prepare and then declare on Kislev.
+
+	Naggaroth needs a way of successfully invading Ulthuan.
 
 	Keep Nagash and Red Fangs from Clashing as much?
 
@@ -35,7 +37,7 @@ Bretonnia, Archaon, Nagash
 
 	Can skaven get more out of Warpstone than other people? A decision to ... eat it?
 
-	Why can't Reikland usually take the final empire unification decision?
+	No surrender faction stuff
 
 ### Confirm ####
 

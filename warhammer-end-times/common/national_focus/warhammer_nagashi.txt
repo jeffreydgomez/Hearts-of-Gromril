@@ -7282,36 +7282,43 @@ focus_tree = {
     }
   }
   focus = {
-    id = WET_NGS_D00
-    icon = GFX_focus_generic_happy_cheer
-    x = 43
-    y = 2
-    cost = 2
-    prerequisite = {
-      focus = WET_NGS_M01
-    }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
+  id = WET_NGS_D00
+  icon = GFX_focus_generic_happy_cheer
+  x = 43
+  y = 2
+  cost = 2
+  prerequisite = {
+    focus = WET_NGS_M01
+  }
+  cancel_if_invalid = no
+  continue_if_invalid = yes
+  available_if_capitulated = no
+  complete_tooltip = {
+    add_political_power = 25
+  }
+  completion_reward = {
+    effect_tooltip = {
       add_political_power = 25
     }
-    completion_reward = {
-      effect_tooltip = {
-        add_political_power = 25
-      }
-      hidden_effect = {
-        set_country_flag = wet_ngs_earned_D00
-        wet_ngs_award_D00 = yes
-      }
-    }
-    ai_will_do = {
-      factor = 15
-    }
-    search_filters = {
-      FOCUS_FILTER_POLITICAL
+    hidden_effect = {
+      set_country_flag = wet_ngs_earned_D00
+      wet_ngs_award_D00 = yes
     }
   }
+  ai_will_do = {
+    factor = 15
+    modifier = {
+      factor = 100
+      wet_ngs_greenskin_pact_available = yes
+      NOT = {
+        has_completed_focus = WET_NGS_D18
+      }
+    }
+  }
+  search_filters = {
+    FOCUS_FILTER_POLITICAL
+  }
+}
   focus = {
     id = WET_NGS_D01
     icon = GFX_focus_generic_royal_wedding
@@ -8684,4 +8691,42 @@ focus_tree = {
       FOCUS_FILTER_ARMY
     }
   }
+
+focus = {
+  id = WET_NGS_D18
+  icon = GFX_goal_generic_positive_trade_relations
+  x = 47
+  y = 3
+  cost = 5
+  prerequisite = {
+    focus = WET_NGS_D00
+  }
+  available = {
+    custom_trigger_tooltip = {
+      tooltip = WET_NGS_D18_requirements
+      wet_ngs_greenskin_pact_available = yes
+    }
+  }
+  cancel_if_invalid = yes
+  continue_if_invalid = no
+  available_if_capitulated = no
+  complete_tooltip = {
+    custom_effect_tooltip = WET_NGS_D18_special_tt
+  }
+  completion_reward = {
+    effect_tooltip = {
+      custom_effect_tooltip = WET_NGS_D18_special_tt
+    }
+    hidden_effect = {
+      set_country_flag = wet_ngs_earned_D18
+      wet_ngs_award_D18 = yes
+    }
+  }
+  ai_will_do = {
+    factor = 1000
+  }
+  search_filters = {
+    FOCUS_FILTER_POLITICAL
+  }
+}
 }

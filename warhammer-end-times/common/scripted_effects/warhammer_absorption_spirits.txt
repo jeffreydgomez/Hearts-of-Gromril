@@ -1,0 +1,106 @@
+wet_submission_chaos_resolve = {
+  if = {
+    limit = {
+      has_idea = wet_submission_call_to_chaos
+      has_country_flag = wet_submission_chaos_due
+    }
+    clr_country_flag = wet_submission_chaos_due
+    random_neighbor_country = {
+      limit = {
+        wet_call_to_chaos_target = yes
+      }
+      save_event_target_as = wet_submitting_realm
+      wet_call_to_chaos_complete = yes
+      if = {
+        limit = {
+          NOT = {
+            exists = yes
+          }
+        }
+        ROOT = {
+          country_event = {
+            id = wet_submission.2
+          }
+        }
+      }
+    }
+  }
+}
+wet_submission_waaagh_resolve = {
+  if = {
+    limit = {
+      has_idea = wet_submission_gathering_waaagh
+      has_country_flag = wet_submission_waaagh_due
+    }
+    clr_country_flag = wet_submission_waaagh_due
+    random_neighbor_country = {
+      limit = {
+        wet_join_the_waaagh_target = yes
+      }
+      save_event_target_as = wet_submitting_realm
+      wet_join_the_waaagh_complete = yes
+      if = {
+        limit = {
+          NOT = {
+            exists = yes
+          }
+        }
+        ROOT = {
+          country_event = {
+            id = wet_submission.4
+          }
+        }
+      }
+    }
+  }
+}
+wet_submission_daily = {
+  if = {
+    limit = {
+      has_idea = wet_submission_call_to_chaos
+    }
+    subtract_from_variable = {
+      wet_submission_chaos_clock = 1
+    }
+    if = {
+      limit = {
+        check_variable = {
+          wet_submission_chaos_clock
+          <
+          1
+        }
+      }
+      set_variable = {
+        wet_submission_chaos_clock = 30
+      }
+      set_country_flag = wet_submission_chaos_due
+      country_event = {
+        id = wet_submission.1
+      }
+    }
+  }
+  if = {
+    limit = {
+      has_idea = wet_submission_gathering_waaagh
+    }
+    subtract_from_variable = {
+      wet_submission_waaagh_clock = 1
+    }
+    if = {
+      limit = {
+        check_variable = {
+          wet_submission_waaagh_clock
+          <
+          1
+        }
+      }
+      set_variable = {
+        wet_submission_waaagh_clock = 30
+      }
+      set_country_flag = wet_submission_waaagh_due
+      country_event = {
+        id = wet_submission.3
+      }
+    }
+  }
+}

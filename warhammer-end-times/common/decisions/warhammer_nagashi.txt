@@ -1,6 +1,6 @@
 wet_ngs_campaigns = {
   wet_ngs_muster = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_muster_desc
     icon = generic_army_support
     allowed = {
       tag = U24
@@ -24,8 +24,10 @@ wet_ngs_campaigns = {
         <
         5
       }
-      NOT = {
-        has_country_flag = wet_ngs_muster_cooldown
+      hidden_trigger = {
+        NOT = {
+          has_country_flag = wet_ngs_muster_cooldown
+        }
       }
       FROM = {
         has_state_flag = wet_ngs_muster_baseline
@@ -41,6 +43,7 @@ wet_ngs_campaigns = {
     }
     cost = 50
     complete_effect = {
+      custom_effect_tooltip = wet_dr_wet_ngs_muster_effects_tt
       effect_tooltip = {
         FROM = {
           add_manpower = var:wet_ngs_muster_amount
@@ -94,635 +97,633 @@ wet_ngs_courts = {
 }
 wet_ngs_relics = {
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
 wet_ngs_captives = {
   wet_ngs_retry_abduct_volkmar = {
-  icon = generic_intelligence_exchange
-  allowed = {
-    tag = U24
-  }
-  visible = {
-    has_completed_focus = WET_NGS_V01
-    has_country_flag = wet_ngs_abduct_volkmar_retry_unlocked
-    NOT = {
-      wet_ngs_holds_volkmar = yes
+    desc = wet_ngs_retry_abduct_volkmar_desc
+    icon = generic_intelligence_exchange
+    allowed = {
+      tag = U24
     }
-    NOT = {
-      has_country_flag = wet_ngs_restored
+    visible = {
+      has_completed_focus = WET_NGS_V01
+      has_country_flag = wet_ngs_abduct_volkmar_retry_unlocked
+      NOT = {
+        wet_ngs_holds_volkmar = yes
+      }
+      NOT = {
+        has_country_flag = wet_ngs_restored
+      }
+      NOT = {
+        has_global_flag = wet_ngs_volkmar_dead
+      }
     }
-    NOT = {
-      has_global_flag = wet_ngs_volkmar_dead
-    }
-  }
-  available = {
-    has_completed_focus = WET_NGS_V01
-    has_country_flag = wet_ngs_abduct_volkmar_retry_unlocked
-    NOT = {
-      wet_ngs_holds_volkmar = yes
-    }
-    NOT = {
-      has_country_flag = wet_ngs_restored
-    }
-    NOT = {
-      has_global_flag = wet_ngs_volkmar_dead
-    }
-    NOT = {
-      has_country_flag = wet_ngs_abduct_volkmar_active
-    }
-    NOT = {
-      has_country_flag = wet_ngs_abduct_volkmar_handover_waiting
-    }
-    check_variable = {
-      wet_ngs_abduct_volkmar_retry_days
-      <
-      1
-    }
-    OR = {
-      wet_ngs_can_seize_volkmar = yes
-      AND = {
-        A13 = {
-          exists = yes
-          has_country_flag = wet_ngs_pledged
-          has_country_flag = wet_rei_volkmar_custodian
-          A80 = {
-            has_country_flag = wet_rei_volkmar_captive
+    available = {
+      has_completed_focus = WET_NGS_V01
+      has_country_flag = wet_ngs_abduct_volkmar_retry_unlocked
+      NOT = {
+        wet_ngs_holds_volkmar = yes
+      }
+      NOT = {
+        has_country_flag = wet_ngs_restored
+      }
+      NOT = {
+        has_global_flag = wet_ngs_volkmar_dead
+      }
+      NOT = {
+        has_country_flag = wet_ngs_abduct_volkmar_active
+      }
+      NOT = {
+        has_country_flag = wet_ngs_abduct_volkmar_handover_waiting
+      }
+      check_variable = {
+        wet_ngs_abduct_volkmar_retry_days
+        <
+        1
+      }
+      OR = {
+        wet_ngs_can_seize_volkmar = yes
+        AND = {
+          A13 = {
+            exists = yes
+            has_country_flag = wet_ngs_pledged
+            has_country_flag = wet_rei_volkmar_custodian
+            A80 = {
+              has_country_flag = wet_rei_volkmar_captive
+            }
+            NOT = {
+              has_country_flag = wet_ngs_offer_volkmar_handover
+            }
           }
-          NOT = {
-            has_country_flag = wet_ngs_offer_volkmar_handover
+          capital_scope = {
+            is_fully_controlled_by = U24
           }
-        }
-        capital_scope = {
-          is_fully_controlled_by = U24
         }
       }
     }
-  }
-  cost = 100
-  days_re_enable = 120
-  complete_effect = {
-    hidden_effect = {
-      if = {
-        limit = {
-          has_completed_focus = WET_NGS_V01
-          has_country_flag = wet_ngs_abduct_volkmar_retry_unlocked
-          NOT = {
-            wet_ngs_holds_volkmar = yes
-          }
-          NOT = {
-            has_country_flag = wet_ngs_restored
-          }
-          NOT = {
-            has_global_flag = wet_ngs_volkmar_dead
-          }
-          NOT = {
-            has_country_flag = wet_ngs_abduct_volkmar_active
-          }
-          NOT = {
-            has_country_flag = wet_ngs_abduct_volkmar_handover_waiting
-          }
-          check_variable = {
-            wet_ngs_abduct_volkmar_retry_days
-            <
-            1
-          }
-          OR = {
-            wet_ngs_can_seize_volkmar = yes
-            AND = {
-              A13 = {
-                exists = yes
-                has_country_flag = wet_ngs_pledged
-                has_country_flag = wet_rei_volkmar_custodian
-                A80 = {
-                  has_country_flag = wet_rei_volkmar_captive
+    cost = 100
+    days_re_enable = 120
+    complete_effect = {
+      custom_effect_tooltip = wet_dr_wet_ngs_retry_abduct_volkmar_effects_tt
+      hidden_effect = {
+        if = {
+          limit = {
+            has_completed_focus = WET_NGS_V01
+            has_country_flag = wet_ngs_abduct_volkmar_retry_unlocked
+            NOT = {
+              wet_ngs_holds_volkmar = yes
+            }
+            NOT = {
+              has_country_flag = wet_ngs_restored
+            }
+            NOT = {
+              has_global_flag = wet_ngs_volkmar_dead
+            }
+            NOT = {
+              has_country_flag = wet_ngs_abduct_volkmar_active
+            }
+            NOT = {
+              has_country_flag = wet_ngs_abduct_volkmar_handover_waiting
+            }
+            check_variable = {
+              wet_ngs_abduct_volkmar_retry_days
+              <
+              1
+            }
+            OR = {
+              wet_ngs_can_seize_volkmar = yes
+              AND = {
+                A13 = {
+                  exists = yes
+                  has_country_flag = wet_ngs_pledged
+                  has_country_flag = wet_rei_volkmar_custodian
+                  A80 = {
+                    has_country_flag = wet_rei_volkmar_captive
+                  }
+                  NOT = {
+                    has_country_flag = wet_ngs_offer_volkmar_handover
+                  }
                 }
-                NOT = {
-                  has_country_flag = wet_ngs_offer_volkmar_handover
+                capital_scope = {
+                  is_fully_controlled_by = U24
                 }
-              }
-              capital_scope = {
-                is_fully_controlled_by = U24
               }
             }
           }
+          set_variable = {
+            wet_ngs_abduct_volkmar_retry_days = 120
+          }
+          wet_ngs_retry_abduction_volkmar = yes
         }
-        set_variable = {
-          wet_ngs_abduct_volkmar_retry_days = 120
-        }
-        wet_ngs_retry_abduction_volkmar = yes
+      }
+    }
+    ai_will_do = {
+      factor = 40
+      modifier = {
+        factor = 0
+        wet_ngs_three_victims = yes
       }
     }
   }
-  ai_will_do = {
-    factor = 40
-    modifier = {
-      factor = 0
-      wet_ngs_three_victims = yes
-    }
-  }
-}
   wet_ngs_retry_abduct_morgiana = {
-  icon = generic_intelligence_exchange
-  allowed = {
-    tag = U24
-  }
-  visible = {
-    has_completed_focus = WET_NGS_V02
-    has_country_flag = wet_ngs_abduct_morgiana_retry_unlocked
-    NOT = {
-      wet_ngs_holds_morgiana = yes
+    desc = wet_ngs_retry_abduct_morgiana_desc
+    icon = generic_intelligence_exchange
+    allowed = {
+      tag = U24
     }
-    NOT = {
-      has_country_flag = wet_ngs_restored
+    visible = {
+      has_completed_focus = WET_NGS_V02
+      has_country_flag = wet_ngs_abduct_morgiana_retry_unlocked
+      NOT = {
+        wet_ngs_holds_morgiana = yes
+      }
+      NOT = {
+        has_country_flag = wet_ngs_restored
+      }
+      NOT = {
+        has_global_flag = wet_ngs_morgiana_dead
+      }
     }
-    NOT = {
-      has_global_flag = wet_ngs_morgiana_dead
+    available = {
+      has_completed_focus = WET_NGS_V02
+      has_country_flag = wet_ngs_abduct_morgiana_retry_unlocked
+      NOT = {
+        wet_ngs_holds_morgiana = yes
+      }
+      NOT = {
+        has_country_flag = wet_ngs_restored
+      }
+      NOT = {
+        has_global_flag = wet_ngs_morgiana_dead
+      }
+      NOT = {
+        has_country_flag = wet_ngs_abduct_morgiana_active
+      }
+      NOT = {
+        has_country_flag = wet_ngs_abduct_morgiana_handover_waiting
+      }
+      check_variable = {
+        wet_ngs_abduct_morgiana_retry_days
+        <
+        1
+      }
+      wet_ngs_can_seize_morgiana = yes
     }
-  }
-  available = {
-    has_completed_focus = WET_NGS_V02
-    has_country_flag = wet_ngs_abduct_morgiana_retry_unlocked
-    NOT = {
-      wet_ngs_holds_morgiana = yes
-    }
-    NOT = {
-      has_country_flag = wet_ngs_restored
-    }
-    NOT = {
-      has_global_flag = wet_ngs_morgiana_dead
-    }
-    NOT = {
-      has_country_flag = wet_ngs_abduct_morgiana_active
-    }
-    NOT = {
-      has_country_flag = wet_ngs_abduct_morgiana_handover_waiting
-    }
-    check_variable = {
-      wet_ngs_abduct_morgiana_retry_days
-      <
-      1
-    }
-    wet_ngs_can_seize_morgiana = yes
-  }
-  cost = 100
-  days_re_enable = 120
-  complete_effect = {
-    hidden_effect = {
-      if = {
-        limit = {
-          has_completed_focus = WET_NGS_V02
-          has_country_flag = wet_ngs_abduct_morgiana_retry_unlocked
-          NOT = {
-            wet_ngs_holds_morgiana = yes
+    cost = 100
+    days_re_enable = 120
+    complete_effect = {
+      custom_effect_tooltip = wet_dr_wet_ngs_retry_abduct_morgiana_effects_tt
+      hidden_effect = {
+        if = {
+          limit = {
+            has_completed_focus = WET_NGS_V02
+            has_country_flag = wet_ngs_abduct_morgiana_retry_unlocked
+            NOT = {
+              wet_ngs_holds_morgiana = yes
+            }
+            NOT = {
+              has_country_flag = wet_ngs_restored
+            }
+            NOT = {
+              has_global_flag = wet_ngs_morgiana_dead
+            }
+            NOT = {
+              has_country_flag = wet_ngs_abduct_morgiana_active
+            }
+            NOT = {
+              has_country_flag = wet_ngs_abduct_morgiana_handover_waiting
+            }
+            check_variable = {
+              wet_ngs_abduct_morgiana_retry_days
+              <
+              1
+            }
+            wet_ngs_can_seize_morgiana = yes
           }
-          NOT = {
-            has_country_flag = wet_ngs_restored
+          set_variable = {
+            wet_ngs_abduct_morgiana_retry_days = 120
           }
-          NOT = {
-            has_global_flag = wet_ngs_morgiana_dead
-          }
-          NOT = {
-            has_country_flag = wet_ngs_abduct_morgiana_active
-          }
-          NOT = {
-            has_country_flag = wet_ngs_abduct_morgiana_handover_waiting
-          }
-          check_variable = {
-            wet_ngs_abduct_morgiana_retry_days
-            <
-            1
-          }
-          wet_ngs_can_seize_morgiana = yes
+          wet_ngs_retry_abduction_morgiana = yes
         }
-        set_variable = {
-          wet_ngs_abduct_morgiana_retry_days = 120
-        }
-        wet_ngs_retry_abduction_morgiana = yes
+      }
+    }
+    ai_will_do = {
+      factor = 40
+      modifier = {
+        factor = 0
+        wet_ngs_three_victims = yes
       }
     }
   }
-  ai_will_do = {
-    factor = 40
-    modifier = {
-      factor = 0
-      wet_ngs_three_victims = yes
-    }
-  }
-}
   wet_ngs_retry_abduct_aliathra = {
-  icon = generic_intelligence_exchange
-  allowed = {
-    tag = U24
-  }
-  visible = {
-    has_completed_focus = WET_NGS_V03
-    has_country_flag = wet_ngs_abduct_aliathra_retry_unlocked
-    NOT = {
-      wet_ngs_holds_aliathra = yes
+    desc = wet_ngs_retry_abduct_aliathra_desc
+    icon = generic_intelligence_exchange
+    allowed = {
+      tag = U24
     }
-    NOT = {
-      has_country_flag = wet_ngs_restored
+    visible = {
+      has_completed_focus = WET_NGS_V03
+      has_country_flag = wet_ngs_abduct_aliathra_retry_unlocked
+      NOT = {
+        wet_ngs_holds_aliathra = yes
+      }
+      NOT = {
+        has_country_flag = wet_ngs_restored
+      }
+      NOT = {
+        has_global_flag = wet_story_aliathra_dead
+      }
     }
-    NOT = {
-      has_global_flag = wet_story_aliathra_dead
-    }
-  }
-  available = {
-    has_completed_focus = WET_NGS_V03
-    has_country_flag = wet_ngs_abduct_aliathra_retry_unlocked
-    NOT = {
-      wet_ngs_holds_aliathra = yes
-    }
-    NOT = {
-      has_country_flag = wet_ngs_restored
-    }
-    NOT = {
-      has_global_flag = wet_story_aliathra_dead
-    }
-    NOT = {
-      has_country_flag = wet_ngs_abduct_aliathra_active
-    }
-    NOT = {
-      has_country_flag = wet_ngs_abduct_aliathra_handover_waiting
-    }
-    check_variable = {
-      wet_ngs_abduct_aliathra_retry_days
-      <
-      1
-    }
-    OR = {
-      wet_ngs_can_seize_aliathra = yes
-      AND = {
-        A13 = {
-          exists = yes
-          has_country_flag = wet_ngs_pledged
-          has_country_flag = wet_ult_custodian
-          H06 = {
-            wet_ult_captive = yes
+    available = {
+      has_completed_focus = WET_NGS_V03
+      has_country_flag = wet_ngs_abduct_aliathra_retry_unlocked
+      NOT = {
+        wet_ngs_holds_aliathra = yes
+      }
+      NOT = {
+        has_country_flag = wet_ngs_restored
+      }
+      NOT = {
+        has_global_flag = wet_story_aliathra_dead
+      }
+      NOT = {
+        has_country_flag = wet_ngs_abduct_aliathra_active
+      }
+      NOT = {
+        has_country_flag = wet_ngs_abduct_aliathra_handover_waiting
+      }
+      check_variable = {
+        wet_ngs_abduct_aliathra_retry_days
+        <
+        1
+      }
+      OR = {
+        wet_ngs_can_seize_aliathra = yes
+        AND = {
+          A13 = {
+            exists = yes
+            has_country_flag = wet_ngs_pledged
+            has_country_flag = wet_ult_custodian
+            H06 = {
+              wet_ult_captive = yes
+            }
+            any_controlled_state = {
+              has_state_flag = wet_ult_prison
+              is_fully_controlled_by = A13
+            }
+            NOT = {
+              has_country_flag = wet_ngs_offer_aliathra_handover
+            }
           }
-          any_controlled_state = {
-            has_state_flag = wet_ult_prison
-            is_fully_controlled_by = A13
+          capital_scope = {
+            is_fully_controlled_by = U24
           }
-          NOT = {
-            has_country_flag = wet_ngs_offer_aliathra_handover
-          }
-        }
-        capital_scope = {
-          is_fully_controlled_by = U24
         }
       }
     }
-  }
-  cost = 100
-  days_re_enable = 120
-  complete_effect = {
-    hidden_effect = {
-      if = {
-        limit = {
-          has_completed_focus = WET_NGS_V03
-          has_country_flag = wet_ngs_abduct_aliathra_retry_unlocked
-          NOT = {
-            wet_ngs_holds_aliathra = yes
-          }
-          NOT = {
-            has_country_flag = wet_ngs_restored
-          }
-          NOT = {
-            has_global_flag = wet_story_aliathra_dead
-          }
-          NOT = {
-            has_country_flag = wet_ngs_abduct_aliathra_active
-          }
-          NOT = {
-            has_country_flag = wet_ngs_abduct_aliathra_handover_waiting
-          }
-          check_variable = {
-            wet_ngs_abduct_aliathra_retry_days
-            <
-            1
-          }
-          OR = {
-            wet_ngs_can_seize_aliathra = yes
-            AND = {
-              A13 = {
-                exists = yes
-                has_country_flag = wet_ngs_pledged
-                has_country_flag = wet_ult_custodian
-                H06 = {
-                  wet_ult_captive = yes
+    cost = 100
+    days_re_enable = 120
+    complete_effect = {
+      custom_effect_tooltip = wet_dr_wet_ngs_retry_abduct_aliathra_effects_tt
+      hidden_effect = {
+        if = {
+          limit = {
+            has_completed_focus = WET_NGS_V03
+            has_country_flag = wet_ngs_abduct_aliathra_retry_unlocked
+            NOT = {
+              wet_ngs_holds_aliathra = yes
+            }
+            NOT = {
+              has_country_flag = wet_ngs_restored
+            }
+            NOT = {
+              has_global_flag = wet_story_aliathra_dead
+            }
+            NOT = {
+              has_country_flag = wet_ngs_abduct_aliathra_active
+            }
+            NOT = {
+              has_country_flag = wet_ngs_abduct_aliathra_handover_waiting
+            }
+            check_variable = {
+              wet_ngs_abduct_aliathra_retry_days
+              <
+              1
+            }
+            OR = {
+              wet_ngs_can_seize_aliathra = yes
+              AND = {
+                A13 = {
+                  exists = yes
+                  has_country_flag = wet_ngs_pledged
+                  has_country_flag = wet_ult_custodian
+                  H06 = {
+                    wet_ult_captive = yes
+                  }
+                  any_controlled_state = {
+                    has_state_flag = wet_ult_prison
+                    is_fully_controlled_by = A13
+                  }
+                  NOT = {
+                    has_country_flag = wet_ngs_offer_aliathra_handover
+                  }
                 }
-                any_controlled_state = {
-                  has_state_flag = wet_ult_prison
-                  is_fully_controlled_by = A13
+                capital_scope = {
+                  is_fully_controlled_by = U24
                 }
-                NOT = {
-                  has_country_flag = wet_ngs_offer_aliathra_handover
-                }
-              }
-              capital_scope = {
-                is_fully_controlled_by = U24
               }
             }
           }
+          set_variable = {
+            wet_ngs_abduct_aliathra_retry_days = 120
+          }
+          wet_ngs_retry_abduction_aliathra = yes
         }
-        set_variable = {
-          wet_ngs_abduct_aliathra_retry_days = 120
-        }
-        wet_ngs_retry_abduction_aliathra = yes
+      }
+    }
+    ai_will_do = {
+      factor = 40
+      modifier = {
+        factor = 0
+        wet_ngs_three_victims = yes
       }
     }
   }
-  ai_will_do = {
-    factor = 40
-    modifier = {
-      factor = 0
-      wet_ngs_three_victims = yes
-    }
-  }
-}
   wet_ngs_retry_abduct_emil = {
-  icon = generic_intelligence_exchange
-  allowed = {
-    tag = U24
-  }
-  visible = {
-    has_completed_focus = WET_NGS_V04
-    has_country_flag = wet_ngs_abduct_emil_retry_unlocked
-    NOT = {
-      wet_ngs_holds_emil = yes
+    desc = wet_ngs_retry_abduct_emil_desc
+    icon = generic_intelligence_exchange
+    allowed = {
+      tag = U24
     }
-    NOT = {
-      has_country_flag = wet_ngs_restored
+    visible = {
+      has_completed_focus = WET_NGS_V04
+      has_country_flag = wet_ngs_abduct_emil_retry_unlocked
+      NOT = {
+        wet_ngs_holds_emil = yes
+      }
+      NOT = {
+        has_country_flag = wet_ngs_restored
+      }
+      NOT = {
+        has_global_flag = wet_ngs_emil_dead
+      }
     }
-    NOT = {
-      has_global_flag = wet_ngs_emil_dead
+    available = {
+      has_completed_focus = WET_NGS_V04
+      has_country_flag = wet_ngs_abduct_emil_retry_unlocked
+      NOT = {
+        wet_ngs_holds_emil = yes
+      }
+      NOT = {
+        has_country_flag = wet_ngs_restored
+      }
+      NOT = {
+        has_global_flag = wet_ngs_emil_dead
+      }
+      NOT = {
+        has_country_flag = wet_ngs_abduct_emil_active
+      }
+      NOT = {
+        has_country_flag = wet_ngs_abduct_emil_handover_waiting
+      }
+      check_variable = {
+        wet_ngs_abduct_emil_retry_days
+        <
+        1
+      }
+      wet_ngs_can_seize_emil = yes
     }
-  }
-  available = {
-    has_completed_focus = WET_NGS_V04
-    has_country_flag = wet_ngs_abduct_emil_retry_unlocked
-    NOT = {
-      wet_ngs_holds_emil = yes
-    }
-    NOT = {
-      has_country_flag = wet_ngs_restored
-    }
-    NOT = {
-      has_global_flag = wet_ngs_emil_dead
-    }
-    NOT = {
-      has_country_flag = wet_ngs_abduct_emil_active
-    }
-    NOT = {
-      has_country_flag = wet_ngs_abduct_emil_handover_waiting
-    }
-    check_variable = {
-      wet_ngs_abduct_emil_retry_days
-      <
-      1
-    }
-    wet_ngs_can_seize_emil = yes
-  }
-  cost = 100
-  days_re_enable = 120
-  complete_effect = {
-    hidden_effect = {
-      if = {
-        limit = {
-          has_completed_focus = WET_NGS_V04
-          has_country_flag = wet_ngs_abduct_emil_retry_unlocked
-          NOT = {
-            wet_ngs_holds_emil = yes
+    cost = 100
+    days_re_enable = 120
+    complete_effect = {
+      custom_effect_tooltip = wet_dr_wet_ngs_retry_abduct_emil_effects_tt
+      hidden_effect = {
+        if = {
+          limit = {
+            has_completed_focus = WET_NGS_V04
+            has_country_flag = wet_ngs_abduct_emil_retry_unlocked
+            NOT = {
+              wet_ngs_holds_emil = yes
+            }
+            NOT = {
+              has_country_flag = wet_ngs_restored
+            }
+            NOT = {
+              has_global_flag = wet_ngs_emil_dead
+            }
+            NOT = {
+              has_country_flag = wet_ngs_abduct_emil_active
+            }
+            NOT = {
+              has_country_flag = wet_ngs_abduct_emil_handover_waiting
+            }
+            check_variable = {
+              wet_ngs_abduct_emil_retry_days
+              <
+              1
+            }
+            wet_ngs_can_seize_emil = yes
           }
-          NOT = {
-            has_country_flag = wet_ngs_restored
+          set_variable = {
+            wet_ngs_abduct_emil_retry_days = 120
           }
-          NOT = {
-            has_global_flag = wet_ngs_emil_dead
-          }
-          NOT = {
-            has_country_flag = wet_ngs_abduct_emil_active
-          }
-          NOT = {
-            has_country_flag = wet_ngs_abduct_emil_handover_waiting
-          }
-          check_variable = {
-            wet_ngs_abduct_emil_retry_days
-            <
-            1
-          }
-          wet_ngs_can_seize_emil = yes
+          wet_ngs_retry_abduction_emil = yes
         }
-        set_variable = {
-          wet_ngs_abduct_emil_retry_days = 120
-        }
-        wet_ngs_retry_abduction_emil = yes
+      }
+    }
+    ai_will_do = {
+      factor = 40
+      modifier = {
+        factor = 0
+        wet_ngs_three_victims = yes
       }
     }
   }
-  ai_will_do = {
-    factor = 40
-    modifier = {
-      factor = 0
-      wet_ngs_three_victims = yes
-    }
-  }
-}
   wet_ngs_retry_abduct_alarielle = {
-  icon = generic_intelligence_exchange
-  allowed = {
-    tag = U24
-  }
-  visible = {
-    has_completed_focus = WET_NGS_V05
-    has_country_flag = wet_ngs_abduct_alarielle_retry_unlocked
-    NOT = {
-      wet_ngs_holds_alarielle = yes
+    desc = wet_ngs_retry_abduct_alarielle_desc
+    icon = generic_intelligence_exchange
+    allowed = {
+      tag = U24
     }
-    NOT = {
-      has_country_flag = wet_ngs_restored
+    visible = {
+      has_completed_focus = WET_NGS_V05
+      has_country_flag = wet_ngs_abduct_alarielle_retry_unlocked
+      NOT = {
+        wet_ngs_holds_alarielle = yes
+      }
+      NOT = {
+        has_country_flag = wet_ngs_restored
+      }
+      NOT = {
+        has_global_flag = wet_ngs_alarielle_dead
+      }
     }
-    NOT = {
-      has_global_flag = wet_ngs_alarielle_dead
+    available = {
+      has_completed_focus = WET_NGS_V05
+      has_country_flag = wet_ngs_abduct_alarielle_retry_unlocked
+      NOT = {
+        wet_ngs_holds_alarielle = yes
+      }
+      NOT = {
+        has_country_flag = wet_ngs_restored
+      }
+      NOT = {
+        has_global_flag = wet_ngs_alarielle_dead
+      }
+      NOT = {
+        has_country_flag = wet_ngs_abduct_alarielle_active
+      }
+      NOT = {
+        has_country_flag = wet_ngs_abduct_alarielle_handover_waiting
+      }
+      check_variable = {
+        wet_ngs_abduct_alarielle_retry_days
+        <
+        1
+      }
+      wet_ngs_can_seize_alarielle = yes
     }
-  }
-  available = {
-    has_completed_focus = WET_NGS_V05
-    has_country_flag = wet_ngs_abduct_alarielle_retry_unlocked
-    NOT = {
-      wet_ngs_holds_alarielle = yes
-    }
-    NOT = {
-      has_country_flag = wet_ngs_restored
-    }
-    NOT = {
-      has_global_flag = wet_ngs_alarielle_dead
-    }
-    NOT = {
-      has_country_flag = wet_ngs_abduct_alarielle_active
-    }
-    NOT = {
-      has_country_flag = wet_ngs_abduct_alarielle_handover_waiting
-    }
-    check_variable = {
-      wet_ngs_abduct_alarielle_retry_days
-      <
-      1
-    }
-    wet_ngs_can_seize_alarielle = yes
-  }
-  cost = 100
-  days_re_enable = 120
-  complete_effect = {
-    hidden_effect = {
-      if = {
-        limit = {
-          has_completed_focus = WET_NGS_V05
-          has_country_flag = wet_ngs_abduct_alarielle_retry_unlocked
-          NOT = {
-            wet_ngs_holds_alarielle = yes
+    cost = 100
+    days_re_enable = 120
+    complete_effect = {
+      custom_effect_tooltip = wet_dr_wet_ngs_retry_abduct_alarielle_effects_tt
+      hidden_effect = {
+        if = {
+          limit = {
+            has_completed_focus = WET_NGS_V05
+            has_country_flag = wet_ngs_abduct_alarielle_retry_unlocked
+            NOT = {
+              wet_ngs_holds_alarielle = yes
+            }
+            NOT = {
+              has_country_flag = wet_ngs_restored
+            }
+            NOT = {
+              has_global_flag = wet_ngs_alarielle_dead
+            }
+            NOT = {
+              has_country_flag = wet_ngs_abduct_alarielle_active
+            }
+            NOT = {
+              has_country_flag = wet_ngs_abduct_alarielle_handover_waiting
+            }
+            check_variable = {
+              wet_ngs_abduct_alarielle_retry_days
+              <
+              1
+            }
+            wet_ngs_can_seize_alarielle = yes
           }
-          NOT = {
-            has_country_flag = wet_ngs_restored
+          set_variable = {
+            wet_ngs_abduct_alarielle_retry_days = 120
           }
-          NOT = {
-            has_global_flag = wet_ngs_alarielle_dead
-          }
-          NOT = {
-            has_country_flag = wet_ngs_abduct_alarielle_active
-          }
-          NOT = {
-            has_country_flag = wet_ngs_abduct_alarielle_handover_waiting
-          }
-          check_variable = {
-            wet_ngs_abduct_alarielle_retry_days
-            <
-            1
-          }
-          wet_ngs_can_seize_alarielle = yes
+          wet_ngs_retry_abduction_alarielle = yes
         }
-        set_variable = {
-          wet_ngs_abduct_alarielle_retry_days = 120
-        }
-        wet_ngs_retry_abduction_alarielle = yes
+      }
+    }
+    ai_will_do = {
+      factor = 40
+      modifier = {
+        factor = 0
+        wet_ngs_three_victims = yes
       }
     }
   }
-  ai_will_do = {
-    factor = 40
-    modifier = {
-      factor = 0
-      wet_ngs_three_victims = yes
-    }
-  }
-}
   wet_ngs_retry_abduct_kroak = {
-  icon = generic_intelligence_exchange
-  allowed = {
-    tag = U24
-  }
-  visible = {
-    has_completed_focus = WET_NGS_V06
-    has_country_flag = wet_ngs_abduct_kroak_retry_unlocked
-    NOT = {
-      wet_ngs_holds_kroak = yes
+    desc = wet_ngs_retry_abduct_kroak_desc
+    icon = generic_intelligence_exchange
+    allowed = {
+      tag = U24
     }
-    NOT = {
-      has_country_flag = wet_ngs_restored
+    visible = {
+      has_completed_focus = WET_NGS_V06
+      has_country_flag = wet_ngs_abduct_kroak_retry_unlocked
+      NOT = {
+        wet_ngs_holds_kroak = yes
+      }
+      NOT = {
+        has_country_flag = wet_ngs_restored
+      }
+      NOT = {
+        has_global_flag = wet_ngs_kroak_dead
+      }
     }
-    NOT = {
-      has_global_flag = wet_ngs_kroak_dead
+    available = {
+      has_completed_focus = WET_NGS_V06
+      has_country_flag = wet_ngs_abduct_kroak_retry_unlocked
+      NOT = {
+        wet_ngs_holds_kroak = yes
+      }
+      NOT = {
+        has_country_flag = wet_ngs_restored
+      }
+      NOT = {
+        has_global_flag = wet_ngs_kroak_dead
+      }
+      NOT = {
+        has_country_flag = wet_ngs_abduct_kroak_active
+      }
+      NOT = {
+        has_country_flag = wet_ngs_abduct_kroak_handover_waiting
+      }
+      check_variable = {
+        wet_ngs_abduct_kroak_retry_days
+        <
+        1
+      }
+      wet_ngs_can_seize_kroak = yes
     }
-  }
-  available = {
-    has_completed_focus = WET_NGS_V06
-    has_country_flag = wet_ngs_abduct_kroak_retry_unlocked
-    NOT = {
-      wet_ngs_holds_kroak = yes
-    }
-    NOT = {
-      has_country_flag = wet_ngs_restored
-    }
-    NOT = {
-      has_global_flag = wet_ngs_kroak_dead
-    }
-    NOT = {
-      has_country_flag = wet_ngs_abduct_kroak_active
-    }
-    NOT = {
-      has_country_flag = wet_ngs_abduct_kroak_handover_waiting
-    }
-    check_variable = {
-      wet_ngs_abduct_kroak_retry_days
-      <
-      1
-    }
-    wet_ngs_can_seize_kroak = yes
-  }
-  cost = 100
-  days_re_enable = 120
-  complete_effect = {
-    hidden_effect = {
-      if = {
-        limit = {
-          has_completed_focus = WET_NGS_V06
-          has_country_flag = wet_ngs_abduct_kroak_retry_unlocked
-          NOT = {
-            wet_ngs_holds_kroak = yes
+    cost = 100
+    days_re_enable = 120
+    complete_effect = {
+      custom_effect_tooltip = wet_dr_wet_ngs_retry_abduct_kroak_effects_tt
+      hidden_effect = {
+        if = {
+          limit = {
+            has_completed_focus = WET_NGS_V06
+            has_country_flag = wet_ngs_abduct_kroak_retry_unlocked
+            NOT = {
+              wet_ngs_holds_kroak = yes
+            }
+            NOT = {
+              has_country_flag = wet_ngs_restored
+            }
+            NOT = {
+              has_global_flag = wet_ngs_kroak_dead
+            }
+            NOT = {
+              has_country_flag = wet_ngs_abduct_kroak_active
+            }
+            NOT = {
+              has_country_flag = wet_ngs_abduct_kroak_handover_waiting
+            }
+            check_variable = {
+              wet_ngs_abduct_kroak_retry_days
+              <
+              1
+            }
+            wet_ngs_can_seize_kroak = yes
           }
-          NOT = {
-            has_country_flag = wet_ngs_restored
+          set_variable = {
+            wet_ngs_abduct_kroak_retry_days = 120
           }
-          NOT = {
-            has_global_flag = wet_ngs_kroak_dead
-          }
-          NOT = {
-            has_country_flag = wet_ngs_abduct_kroak_active
-          }
-          NOT = {
-            has_country_flag = wet_ngs_abduct_kroak_handover_waiting
-          }
-          check_variable = {
-            wet_ngs_abduct_kroak_retry_days
-            <
-            1
-          }
-          wet_ngs_can_seize_kroak = yes
+          wet_ngs_retry_abduction_kroak = yes
         }
-        set_variable = {
-          wet_ngs_abduct_kroak_retry_days = 120
-        }
-        wet_ngs_retry_abduction_kroak = yes
+      }
+    }
+    ai_will_do = {
+      factor = 40
+      modifier = {
+        factor = 0
+        wet_ngs_three_victims = yes
       }
     }
   }
-  ai_will_do = {
-    factor = 40
-    modifier = {
-      factor = 0
-      wet_ngs_three_victims = yes
-    }
-  }
-}
-
 }
 wet_ngs_restoration = {
   wet_ngs_ritual_status = {
-    icon = generic_political_discourse
     desc = wet_ngs_ritual_status_desc
+    icon = generic_political_discourse
     allowed = {
       tag = U24
     }
@@ -765,10 +766,8 @@ wet_ngs_restoration = {
   }
 }
 wet_ngs_diplomacy = {
-
-
   wet_ngs_renounce_policy = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_renounce_policy_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -779,16 +778,14 @@ wet_ngs_diplomacy = {
     cost = 100
     days_re_enable = 0
     available = {
-      AND = {
-        OR = {
-          has_country_flag = wet_ngs_policy_living
-          has_country_flag = wet_ngs_policy_rats
-          has_country_flag = wet_ngs_policy_chaos
-          has_country_flag = wet_ngs_policy_independent
-        }
-        NOT = {
-          has_country_flag = wet_ngs_renunciation_notice
-        }
+      OR = {
+        has_country_flag = wet_ngs_policy_living
+        has_country_flag = wet_ngs_policy_rats
+        has_country_flag = wet_ngs_policy_chaos
+        has_country_flag = wet_ngs_policy_independent
+      }
+      NOT = {
+        has_country_flag = wet_ngs_renunciation_notice
       }
     }
     days_remove = 30
@@ -856,7 +853,7 @@ wet_ngs_diplomacy = {
     }
   }
   wet_ngs_reopen_policy = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_reopen_policy_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -867,12 +864,10 @@ wet_ngs_diplomacy = {
     cost = 0
     days_re_enable = 0
     available = {
-      AND = {
-        has_country_flag = wet_ngs_renunciation_ready
-        NOT = {
-          any_country = {
-            wet_ngs_pact_live = yes
-          }
+      has_country_flag = wet_ngs_renunciation_ready
+      NOT = {
+        any_country = {
+          wet_ngs_pact_live = yes
         }
       }
     }
@@ -931,7 +926,7 @@ wet_ngs_diplomacy = {
     }
   }
   wet_ngs_reconsider_refused_policy = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_reconsider_refused_policy_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -942,36 +937,34 @@ wet_ngs_diplomacy = {
     cost = 0
     days_re_enable = 0
     available = {
-      AND = {
-        OR = {
-          has_country_flag = wet_ngs_policy_living
-          has_country_flag = wet_ngs_policy_rats
-          has_country_flag = wet_ngs_policy_chaos
-          has_country_flag = wet_ngs_policy_independent
-        }
-        NOT = {
-          has_country_flag = wet_ngs_policy_independent
-        }
-        check_variable = {
-          wet_ngs_policy_review_days
-          <
-          1
-        }
-        NOT = {
-          any_country = {
-            OR = {
-              wet_ngs_pact_live = yes
-              has_country_flag = wet_ngs_offer_compact_living
-              has_country_flag = wet_ngs_offer_compact_rats
-              has_country_flag = wet_ngs_offer_compact_chaos
-            }
+      OR = {
+        has_country_flag = wet_ngs_policy_living
+        has_country_flag = wet_ngs_policy_rats
+        has_country_flag = wet_ngs_policy_chaos
+        has_country_flag = wet_ngs_policy_independent
+      }
+      NOT = {
+        has_country_flag = wet_ngs_policy_independent
+      }
+      check_variable = {
+        wet_ngs_policy_review_days
+        <
+        1
+      }
+      NOT = {
+        any_country = {
+          OR = {
+            wet_ngs_pact_live = yes
+            has_country_flag = wet_ngs_offer_compact_living
+            has_country_flag = wet_ngs_offer_compact_rats
+            has_country_flag = wet_ngs_offer_compact_chaos
           }
         }
-        NOT = {
-          any_of_scopes = {
-            array = wet_ngs_pact_partner
-            exists = yes
-          }
+      }
+      NOT = {
+        any_of_scopes = {
+          array = wet_ngs_pact_partner
+          exists = yes
         }
       }
     }
@@ -1053,13 +1046,10 @@ wet_ngs_diplomacy = {
       factor = 5
     }
   }
-
-
-
 }
 wet_ngs_recovery = {
   wet_ngs_recover_H07 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_H07_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -1077,11 +1067,9 @@ wet_ngs_recovery = {
         is_owned_by = U24
         is_fully_controlled_by = U24
       }
-      AND = {
-        has_country_flag = wet_ngs_earned_H07
-        NOT = {
-          has_country_flag = wet_ngs_reward_H07
-        }
+      has_country_flag = wet_ngs_earned_H07
+      NOT = {
+        has_country_flag = wet_ngs_reward_H07
       }
     }
     complete_effect = {
@@ -1092,7 +1080,7 @@ wet_ngs_recovery = {
           uses = 1
           category = engineers_tech
         }
-        custom_effect_tooltip = WET_NGS_H07_special_tt
+        custom_effect_tooltip = wet_dr_preview_WET_NGS_H07_special_tt
       }
       hidden_effect = {
         if = {
@@ -1115,7 +1103,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_H10 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_H10_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -1133,16 +1121,14 @@ wet_ngs_recovery = {
         has_completed_focus = WET_NGS_H06
         has_completed_focus = WET_NGS_H08
       }
-      AND = {
-        has_country_flag = wet_ngs_earned_H10
-        NOT = {
-          has_country_flag = wet_ngs_reward_H10
-        }
+      has_country_flag = wet_ngs_earned_H10
+      NOT = {
+        has_country_flag = wet_ngs_reward_H10
       }
     }
     complete_effect = {
       effect_tooltip = {
-        custom_effect_tooltip = WET_NGS_H10_special_tt
+        custom_effect_tooltip = wet_dr_preview_WET_NGS_H10_special_tt
       }
       hidden_effect = {
         if = {
@@ -1165,7 +1151,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_H11 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_H11_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -1181,11 +1167,9 @@ wet_ngs_recovery = {
     available = {
       has_completed_focus = WET_NGS_H04
       has_completed_focus = WET_NGS_H05
-      AND = {
-        has_country_flag = wet_ngs_earned_H11
-        NOT = {
-          has_country_flag = wet_ngs_reward_H11
-        }
+      has_country_flag = wet_ngs_earned_H11
+      NOT = {
+        has_country_flag = wet_ngs_reward_H11
       }
     }
     complete_effect = {
@@ -1196,7 +1180,7 @@ wet_ngs_recovery = {
           uses = 1
           category = infantry_weapons
         }
-        custom_effect_tooltip = WET_NGS_H11_special_tt
+        custom_effect_tooltip = wet_dr_preview_WET_NGS_H11_special_tt
       }
       hidden_effect = {
         if = {
@@ -1217,7 +1201,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_M02 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_M02_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -1232,15 +1216,13 @@ wet_ngs_recovery = {
     days_re_enable = 0
     available = {
       has_completed_focus = WET_NGS_M01
-      AND = {
-        has_country_flag = wet_ngs_earned_M02
-        NOT = {
-          has_country_flag = wet_ngs_reward_M02
-        }
-        A13 = {
-          wet_ngs_court_eligible = yes
-          wet_syl_vampire_court = yes
-        }
+      has_country_flag = wet_ngs_earned_M02
+      NOT = {
+        has_country_flag = wet_ngs_reward_M02
+      }
+      A13 = {
+        wet_ngs_court_eligible = yes
+        wet_syl_vampire_court = yes
       }
     }
     complete_effect = {
@@ -1269,7 +1251,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_M10 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_M10_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -1283,13 +1265,11 @@ wet_ngs_recovery = {
     cost = 0
     days_re_enable = 0
     available = {
-      AND = {
-        has_country_flag = wet_ngs_earned_M10
-        NOT = {
-          has_country_flag = wet_ngs_reward_M10
-        }
-        wet_ngs_agent_A13 = yes
+      has_country_flag = wet_ngs_earned_M10
+      NOT = {
+        has_country_flag = wet_ngs_reward_M10
       }
+      wet_ngs_agent_A13 = yes
     }
     complete_effect = {
       effect_tooltip = {
@@ -1299,7 +1279,7 @@ wet_ngs_recovery = {
           uses = 1
           category = land_doctrine
         }
-        custom_effect_tooltip = WET_NGS_M10_special_tt
+        custom_effect_tooltip = wet_dr_preview_WET_NGS_M10_special_tt
       }
       hidden_effect = {
         if = {
@@ -1319,7 +1299,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_M03 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_M03_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -1334,15 +1314,13 @@ wet_ngs_recovery = {
     days_re_enable = 0
     available = {
       has_completed_focus = WET_NGS_M01
-      AND = {
-        has_country_flag = wet_ngs_earned_M03
-        NOT = {
-          has_country_flag = wet_ngs_reward_M03
-        }
-        B16 = {
-          wet_ngs_court_eligible = yes
-          has_character = WET_B16_leader
-        }
+      has_country_flag = wet_ngs_earned_M03
+      NOT = {
+        has_country_flag = wet_ngs_reward_M03
+      }
+      B16 = {
+        wet_ngs_court_eligible = yes
+        has_character = WET_B16_leader
       }
     }
     complete_effect = {
@@ -1371,7 +1349,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_M11 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_M11_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -1385,13 +1363,11 @@ wet_ngs_recovery = {
     cost = 0
     days_re_enable = 0
     available = {
-      AND = {
-        has_country_flag = wet_ngs_earned_M11
-        NOT = {
-          has_country_flag = wet_ngs_reward_M11
-        }
-        wet_ngs_agent_B16 = yes
+      has_country_flag = wet_ngs_earned_M11
+      NOT = {
+        has_country_flag = wet_ngs_reward_M11
       }
+      wet_ngs_agent_B16 = yes
     }
     complete_effect = {
       effect_tooltip = {
@@ -1416,7 +1392,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_M04 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_M04_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -1431,15 +1407,13 @@ wet_ngs_recovery = {
     days_re_enable = 0
     available = {
       has_completed_focus = WET_NGS_M01
-      AND = {
-        has_country_flag = wet_ngs_earned_M04
-        NOT = {
-          has_country_flag = wet_ngs_reward_M04
-        }
-        A20 = {
-          wet_ngs_court_eligible = yes
-          has_character = WET_A20_leader
-        }
+      has_country_flag = wet_ngs_earned_M04
+      NOT = {
+        has_country_flag = wet_ngs_reward_M04
+      }
+      A20 = {
+        wet_ngs_court_eligible = yes
+        has_character = WET_A20_leader
       }
     }
     complete_effect = {
@@ -1468,7 +1442,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_M12 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_M12_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -1482,18 +1456,16 @@ wet_ngs_recovery = {
     cost = 0
     days_re_enable = 0
     available = {
-      AND = {
-        has_country_flag = wet_ngs_earned_M12
-        NOT = {
-          has_country_flag = wet_ngs_reward_M12
-        }
-        wet_ngs_agent_A20 = yes
+      has_country_flag = wet_ngs_earned_M12
+      NOT = {
+        has_country_flag = wet_ngs_reward_M12
       }
+      wet_ngs_agent_A20 = yes
     }
     complete_effect = {
       effect_tooltip = {
         add_ideas = wet_ngs_m12
-        custom_effect_tooltip = WET_NGS_M12_special_tt
+        custom_effect_tooltip = wet_dr_preview_WET_NGS_M12_special_tt
       }
       hidden_effect = {
         if = {
@@ -1513,7 +1485,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_M05 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_M05_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -1527,15 +1499,13 @@ wet_ngs_recovery = {
     cost = 0
     days_re_enable = 0
     available = {
-      AND = {
-        has_country_flag = wet_ngs_earned_M05
-        NOT = {
-          has_country_flag = wet_ngs_reward_M05
-        }
-        A68 = {
-          wet_ngs_court_eligible = yes
-          has_character = WET_A68_leader
-        }
+      has_country_flag = wet_ngs_earned_M05
+      NOT = {
+        has_country_flag = wet_ngs_reward_M05
+      }
+      A68 = {
+        wet_ngs_court_eligible = yes
+        has_character = WET_A68_leader
       }
     }
     complete_effect = {
@@ -1563,7 +1533,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_M13 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_M13_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -1577,13 +1547,11 @@ wet_ngs_recovery = {
     cost = 0
     days_re_enable = 0
     available = {
-      AND = {
-        has_country_flag = wet_ngs_earned_M13
-        NOT = {
-          has_country_flag = wet_ngs_reward_M13
-        }
-        wet_ngs_agent_A68 = yes
+      has_country_flag = wet_ngs_earned_M13
+      NOT = {
+        has_country_flag = wet_ngs_reward_M13
       }
+      wet_ngs_agent_A68 = yes
     }
     complete_effect = {
       effect_tooltip = {
@@ -1608,7 +1576,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_M06 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_M06_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -1622,15 +1590,13 @@ wet_ngs_recovery = {
     cost = 0
     days_re_enable = 0
     available = {
-      AND = {
-        has_country_flag = wet_ngs_earned_M06
-        NOT = {
-          has_country_flag = wet_ngs_reward_M06
-        }
-        B27 = {
-          wet_ngs_court_eligible = yes
-          has_character = WET_B27_leader
-        }
+      has_country_flag = wet_ngs_earned_M06
+      NOT = {
+        has_country_flag = wet_ngs_reward_M06
+      }
+      B27 = {
+        wet_ngs_court_eligible = yes
+        has_character = WET_B27_leader
       }
     }
     complete_effect = {
@@ -1658,7 +1624,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_M14 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_M14_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -1672,18 +1638,16 @@ wet_ngs_recovery = {
     cost = 0
     days_re_enable = 0
     available = {
-      AND = {
-        has_country_flag = wet_ngs_earned_M14
-        NOT = {
-          has_country_flag = wet_ngs_reward_M14
-        }
-        wet_ngs_agent_B27 = yes
+      has_country_flag = wet_ngs_earned_M14
+      NOT = {
+        has_country_flag = wet_ngs_reward_M14
       }
+      wet_ngs_agent_B27 = yes
     }
     complete_effect = {
       effect_tooltip = {
         add_ideas = wet_ngs_m14
-        custom_effect_tooltip = WET_NGS_M14_special_tt
+        custom_effect_tooltip = wet_dr_preview_WET_NGS_M14_special_tt
       }
       hidden_effect = {
         if = {
@@ -1703,7 +1667,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_M07 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_M07_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -1718,15 +1682,13 @@ wet_ngs_recovery = {
     days_re_enable = 0
     available = {
       has_completed_focus = WET_NGS_M01
-      AND = {
-        has_country_flag = wet_ngs_earned_M07
-        NOT = {
-          has_country_flag = wet_ngs_reward_M07
-        }
-        V01 = {
-          wet_ngs_court_eligible = yes
-          has_character = WET_V01_leader
-        }
+      has_country_flag = wet_ngs_earned_M07
+      NOT = {
+        has_country_flag = wet_ngs_reward_M07
+      }
+      V01 = {
+        wet_ngs_court_eligible = yes
+        has_character = WET_V01_leader
       }
     }
     complete_effect = {
@@ -1755,7 +1717,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_M15 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_M15_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -1769,18 +1731,16 @@ wet_ngs_recovery = {
     cost = 0
     days_re_enable = 0
     available = {
-      AND = {
-        has_country_flag = wet_ngs_earned_M15
-        NOT = {
-          has_country_flag = wet_ngs_reward_M15
-        }
-        wet_ngs_agent_V01 = yes
+      has_country_flag = wet_ngs_earned_M15
+      NOT = {
+        has_country_flag = wet_ngs_reward_M15
       }
+      wet_ngs_agent_V01 = yes
     }
     complete_effect = {
       effect_tooltip = {
         add_ideas = wet_ngs_m15
-        custom_effect_tooltip = WET_NGS_M15_special_tt
+        custom_effect_tooltip = wet_dr_preview_WET_NGS_M15_special_tt
       }
       hidden_effect = {
         if = {
@@ -1800,7 +1760,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_M08 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_M08_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -1815,15 +1775,13 @@ wet_ngs_recovery = {
     days_re_enable = 0
     available = {
       has_completed_focus = WET_NGS_M01
-      AND = {
-        has_country_flag = wet_ngs_earned_M08
-        NOT = {
-          has_country_flag = wet_ngs_reward_M08
-        }
-        U18 = {
-          wet_ngs_court_eligible = yes
-          has_character = WET_U18_leader
-        }
+      has_country_flag = wet_ngs_earned_M08
+      NOT = {
+        has_country_flag = wet_ngs_reward_M08
+      }
+      U18 = {
+        wet_ngs_court_eligible = yes
+        has_character = WET_U18_leader
       }
     }
     complete_effect = {
@@ -1852,7 +1810,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_M16 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_M16_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -1866,18 +1824,16 @@ wet_ngs_recovery = {
     cost = 0
     days_re_enable = 0
     available = {
-      AND = {
-        has_country_flag = wet_ngs_earned_M16
-        NOT = {
-          has_country_flag = wet_ngs_reward_M16
-        }
-        wet_ngs_agent_U18 = yes
+      has_country_flag = wet_ngs_earned_M16
+      NOT = {
+        has_country_flag = wet_ngs_reward_M16
       }
+      wet_ngs_agent_U18 = yes
     }
     complete_effect = {
       effect_tooltip = {
         add_ideas = wet_ngs_m16
-        custom_effect_tooltip = WET_NGS_M16_special_tt
+        custom_effect_tooltip = wet_dr_preview_WET_NGS_M16_special_tt
       }
       hidden_effect = {
         if = {
@@ -1897,7 +1853,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_M09 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_M09_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -1912,15 +1868,13 @@ wet_ngs_recovery = {
     days_re_enable = 0
     available = {
       has_completed_focus = WET_NGS_M01
-      AND = {
-        has_country_flag = wet_ngs_earned_M09
-        NOT = {
-          has_country_flag = wet_ngs_reward_M09
-        }
-        A74 = {
-          wet_ngs_court_eligible = yes
-          has_character = WET_A74_leader
-        }
+      has_country_flag = wet_ngs_earned_M09
+      NOT = {
+        has_country_flag = wet_ngs_reward_M09
+      }
+      A74 = {
+        wet_ngs_court_eligible = yes
+        has_character = WET_A74_leader
       }
     }
     complete_effect = {
@@ -1949,7 +1903,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_M17 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_M17_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -1963,18 +1917,16 @@ wet_ngs_recovery = {
     cost = 0
     days_re_enable = 0
     available = {
-      AND = {
-        has_country_flag = wet_ngs_earned_M17
-        NOT = {
-          has_country_flag = wet_ngs_reward_M17
-        }
-        wet_ngs_agent_A74 = yes
+      has_country_flag = wet_ngs_earned_M17
+      NOT = {
+        has_country_flag = wet_ngs_reward_M17
       }
+      wet_ngs_agent_A74 = yes
     }
     complete_effect = {
       effect_tooltip = {
         add_ideas = wet_ngs_m17
-        custom_effect_tooltip = WET_NGS_M17_special_tt
+        custom_effect_tooltip = wet_dr_preview_WET_NGS_M17_special_tt
       }
       hidden_effect = {
         if = {
@@ -1994,7 +1946,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_M18 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_M18_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -2009,13 +1961,11 @@ wet_ngs_recovery = {
     days_re_enable = 0
     available = {
       has_completed_focus = WET_NGS_M01
-      AND = {
-        has_country_flag = wet_ngs_earned_M18
-        NOT = {
-          has_country_flag = wet_ngs_reward_M18
-        }
-        wet_ngs_three_agents = yes
+      has_country_flag = wet_ngs_earned_M18
+      NOT = {
+        has_country_flag = wet_ngs_reward_M18
       }
+      wet_ngs_three_agents = yes
     }
     complete_effect = {
       effect_tooltip = {
@@ -2045,7 +1995,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_M20 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_M20_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -2059,13 +2009,11 @@ wet_ngs_recovery = {
     cost = 0
     days_re_enable = 0
     available = {
-      AND = {
-        has_country_flag = wet_ngs_earned_M20
-        NOT = {
-          has_country_flag = wet_ngs_reward_M20
-        }
-        wet_ngs_six_agents = yes
+      has_country_flag = wet_ngs_earned_M20
+      NOT = {
+        has_country_flag = wet_ngs_reward_M20
       }
+      wet_ngs_six_agents = yes
     }
     complete_effect = {
       effect_tooltip = {
@@ -2090,7 +2038,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_A00 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_A00_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -2105,13 +2053,11 @@ wet_ngs_recovery = {
     days_re_enable = 0
     available = {
       has_completed_focus = WET_NGS_M18
-      AND = {
-        has_country_flag = wet_ngs_earned_A00
-        NOT = {
-          has_country_flag = wet_ngs_reward_A00
-        }
-        wet_ngs_three_agents = yes
+      has_country_flag = wet_ngs_earned_A00
+      NOT = {
+        has_country_flag = wet_ngs_reward_A00
       }
+      wet_ngs_three_agents = yes
     }
     complete_effect = {
       effect_tooltip = {
@@ -2141,7 +2087,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_A01 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_A01_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -2156,11 +2102,9 @@ wet_ngs_recovery = {
     days_re_enable = 0
     available = {
       has_completed_focus = WET_NGS_A00
-      AND = {
-        has_country_flag = wet_ngs_earned_A01
-        NOT = {
-          has_country_flag = wet_ngs_reward_A01
-        }
+      has_country_flag = wet_ngs_earned_A01
+      NOT = {
+        has_country_flag = wet_ngs_reward_A01
       }
     }
     complete_effect = {
@@ -2185,7 +2129,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_A02 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_A02_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -2200,11 +2144,9 @@ wet_ngs_recovery = {
     days_re_enable = 0
     available = {
       has_completed_focus = WET_NGS_A00
-      AND = {
-        has_country_flag = wet_ngs_earned_A02
-        NOT = {
-          has_country_flag = wet_ngs_reward_A02
-        }
+      has_country_flag = wet_ngs_earned_A02
+      NOT = {
+        has_country_flag = wet_ngs_reward_A02
       }
     }
     complete_effect = {
@@ -2229,7 +2171,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_A03 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_A03_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -2244,11 +2186,9 @@ wet_ngs_recovery = {
     days_re_enable = 0
     available = {
       has_completed_focus = WET_NGS_A00
-      AND = {
-        has_country_flag = wet_ngs_earned_A03
-        NOT = {
-          has_country_flag = wet_ngs_reward_A03
-        }
+      has_country_flag = wet_ngs_earned_A03
+      NOT = {
+        has_country_flag = wet_ngs_reward_A03
       }
     }
     complete_effect = {
@@ -2273,7 +2213,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_A04 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_A04_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -2288,11 +2228,9 @@ wet_ngs_recovery = {
     days_re_enable = 0
     available = {
       has_completed_focus = WET_NGS_A00
-      AND = {
-        has_country_flag = wet_ngs_earned_A04
-        NOT = {
-          has_country_flag = wet_ngs_reward_A04
-        }
+      has_country_flag = wet_ngs_earned_A04
+      NOT = {
+        has_country_flag = wet_ngs_reward_A04
       }
     }
     complete_effect = {
@@ -2317,7 +2255,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_A05 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_A05_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -2332,11 +2270,9 @@ wet_ngs_recovery = {
     days_re_enable = 0
     available = {
       has_completed_focus = WET_NGS_A00
-      AND = {
-        has_country_flag = wet_ngs_earned_A05
-        NOT = {
-          has_country_flag = wet_ngs_reward_A05
-        }
+      has_country_flag = wet_ngs_earned_A05
+      NOT = {
+        has_country_flag = wet_ngs_reward_A05
       }
     }
     complete_effect = {
@@ -2361,7 +2297,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_A06 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_A06_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -2376,11 +2312,9 @@ wet_ngs_recovery = {
     days_re_enable = 0
     available = {
       has_completed_focus = WET_NGS_A00
-      AND = {
-        has_country_flag = wet_ngs_earned_A06
-        NOT = {
-          has_country_flag = wet_ngs_reward_A06
-        }
+      has_country_flag = wet_ngs_earned_A06
+      NOT = {
+        has_country_flag = wet_ngs_reward_A06
       }
     }
     complete_effect = {
@@ -2405,7 +2339,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_A09 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_A09_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -2420,11 +2354,9 @@ wet_ngs_recovery = {
     days_re_enable = 0
     available = {
       has_completed_focus = WET_NGS_A00
-      AND = {
-        has_country_flag = wet_ngs_earned_A09
-        NOT = {
-          has_country_flag = wet_ngs_reward_A09
-        }
+      has_country_flag = wet_ngs_earned_A09
+      NOT = {
+        has_country_flag = wet_ngs_reward_A09
       }
     }
     complete_effect = {
@@ -2449,7 +2381,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_A10 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_A10_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -2464,11 +2396,9 @@ wet_ngs_recovery = {
     days_re_enable = 0
     available = {
       has_completed_focus = WET_NGS_A00
-      AND = {
-        has_country_flag = wet_ngs_earned_A10
-        NOT = {
-          has_country_flag = wet_ngs_reward_A10
-        }
+      has_country_flag = wet_ngs_earned_A10
+      NOT = {
+        has_country_flag = wet_ngs_reward_A10
       }
     }
     complete_effect = {
@@ -2493,7 +2423,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_A11 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_A11_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -2508,11 +2438,9 @@ wet_ngs_recovery = {
     days_re_enable = 0
     available = {
       has_completed_focus = WET_NGS_A00
-      AND = {
-        has_country_flag = wet_ngs_earned_A11
-        NOT = {
-          has_country_flag = wet_ngs_reward_A11
-        }
+      has_country_flag = wet_ngs_earned_A11
+      NOT = {
+        has_country_flag = wet_ngs_reward_A11
       }
     }
     complete_effect = {
@@ -2537,7 +2465,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_A12 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_A12_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -2552,11 +2480,9 @@ wet_ngs_recovery = {
     days_re_enable = 0
     available = {
       has_completed_focus = WET_NGS_A00
-      AND = {
-        has_country_flag = wet_ngs_earned_A12
-        NOT = {
-          has_country_flag = wet_ngs_reward_A12
-        }
+      has_country_flag = wet_ngs_earned_A12
+      NOT = {
+        has_country_flag = wet_ngs_reward_A12
       }
     }
     complete_effect = {
@@ -2581,7 +2507,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_A13 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_A13_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -2596,11 +2522,9 @@ wet_ngs_recovery = {
     days_re_enable = 0
     available = {
       has_completed_focus = WET_NGS_A00
-      AND = {
-        has_country_flag = wet_ngs_earned_A13
-        NOT = {
-          has_country_flag = wet_ngs_reward_A13
-        }
+      has_country_flag = wet_ngs_earned_A13
+      NOT = {
+        has_country_flag = wet_ngs_reward_A13
       }
     }
     complete_effect = {
@@ -2625,7 +2549,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_A14 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_A14_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -2640,11 +2564,9 @@ wet_ngs_recovery = {
     days_re_enable = 0
     available = {
       has_completed_focus = WET_NGS_A00
-      AND = {
-        has_country_flag = wet_ngs_earned_A14
-        NOT = {
-          has_country_flag = wet_ngs_reward_A14
-        }
+      has_country_flag = wet_ngs_earned_A14
+      NOT = {
+        has_country_flag = wet_ngs_reward_A14
       }
     }
     complete_effect = {
@@ -2669,7 +2591,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_A15 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_A15_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -2683,13 +2605,11 @@ wet_ngs_recovery = {
     cost = 0
     days_re_enable = 0
     available = {
-      AND = {
-        has_country_flag = wet_ngs_earned_A15
-        NOT = {
-          has_country_flag = wet_ngs_reward_A15
-        }
-        wet_ngs_seven_relics = yes
+      has_country_flag = wet_ngs_earned_A15
+      NOT = {
+        has_country_flag = wet_ngs_reward_A15
       }
+      wet_ngs_seven_relics = yes
     }
     complete_effect = {
       effect_tooltip = {
@@ -2713,7 +2633,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_P00 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_P00_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -2727,14 +2647,12 @@ wet_ngs_recovery = {
     cost = 0
     days_re_enable = 0
     available = {
-      AND = {
-        has_country_flag = wet_ngs_earned_P00
-        NOT = {
-          has_country_flag = wet_ngs_reward_P00
-        }
-        wet_ngs_seven_relics = yes
-        wet_ngs_three_victims = yes
+      has_country_flag = wet_ngs_earned_P00
+      NOT = {
+        has_country_flag = wet_ngs_reward_P00
       }
+      wet_ngs_seven_relics = yes
+      wet_ngs_three_victims = yes
     }
     complete_effect = {
       effect_tooltip = {
@@ -2760,7 +2678,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_P05 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_P05_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -2778,11 +2696,9 @@ wet_ngs_recovery = {
         is_owned_by = U24
         is_fully_controlled_by = U24
       }
-      AND = {
-        has_country_flag = wet_ngs_earned_P05
-        NOT = {
-          has_country_flag = wet_ngs_reward_P05
-        }
+      has_country_flag = wet_ngs_earned_P05
+      NOT = {
+        has_country_flag = wet_ngs_reward_P05
       }
       NOT = {
         has_completed_focus = WET_NGS_P10
@@ -2813,7 +2729,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_P06 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_P06_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -2854,7 +2770,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_P03 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_P03_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -2894,7 +2810,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_P07 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_P07_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -2908,16 +2824,14 @@ wet_ngs_recovery = {
     cost = 0
     days_re_enable = 0
     available = {
-      AND = {
-        has_country_flag = wet_ngs_earned_P07
-        NOT = {
-          has_country_flag = wet_ngs_reward_P07
-        }
-        has_country_flag = wet_ngs_dolmen_found
-        wet_ngs_dolmen_access = yes
-        NOT = {
-          has_global_flag = wet_story_valaya_consumed
-        }
+      has_country_flag = wet_ngs_earned_P07
+      NOT = {
+        has_country_flag = wet_ngs_reward_P07
+      }
+      has_country_flag = wet_ngs_dolmen_found
+      wet_ngs_dolmen_access = yes
+      NOT = {
+        has_global_flag = wet_story_valaya_consumed
       }
       NOT = {
         has_completed_focus = WET_NGS_P10
@@ -2949,7 +2863,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_P08 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_P08_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -2963,13 +2877,11 @@ wet_ngs_recovery = {
     cost = 0
     days_re_enable = 0
     available = {
-      AND = {
-        has_country_flag = wet_ngs_earned_P08
-        NOT = {
-          has_country_flag = wet_ngs_reward_P08
-        }
-        has_country_flag = wet_ngs_crucibles
+      has_country_flag = wet_ngs_earned_P08
+      NOT = {
+        has_country_flag = wet_ngs_reward_P08
       }
+      has_country_flag = wet_ngs_crucibles
       NOT = {
         has_completed_focus = WET_NGS_P10
       }
@@ -2996,7 +2908,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_P09 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_P09_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -3036,7 +2948,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_P10 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_P10_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -3087,7 +2999,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_P11 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_P11_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -3101,17 +3013,15 @@ wet_ngs_recovery = {
     cost = 0
     days_re_enable = 0
     available = {
-      AND = {
-        has_country_flag = wet_ngs_earned_P11
-        NOT = {
-          has_country_flag = wet_ngs_reward_P11
-        }
-        has_country_flag = wet_ngs_vessel_made
-        208 = {
-          has_state_flag = wet_ngs_vessel_site
-          is_owned_by = U24
-          is_fully_controlled_by = U24
-        }
+      has_country_flag = wet_ngs_earned_P11
+      NOT = {
+        has_country_flag = wet_ngs_reward_P11
+      }
+      has_country_flag = wet_ngs_vessel_made
+      208 = {
+        has_state_flag = wet_ngs_vessel_site
+        is_owned_by = U24
+        is_fully_controlled_by = U24
       }
     }
     complete_effect = {
@@ -3141,7 +3051,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_R00 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_R00_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -3156,13 +3066,11 @@ wet_ngs_recovery = {
     days_re_enable = 0
     available = {
       has_completed_focus = WET_NGS_P11
-      AND = {
-        has_country_flag = wet_ngs_earned_R00
-        NOT = {
-          has_country_flag = wet_ngs_reward_R00
-        }
-        wet_ngs_ritual_ready = yes
+      has_country_flag = wet_ngs_earned_R00
+      NOT = {
+        has_country_flag = wet_ngs_reward_R00
       }
+      wet_ngs_ritual_ready = yes
     }
     complete_effect = {
       effect_tooltip = {
@@ -3187,7 +3095,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_R02 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_R02_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -3207,11 +3115,9 @@ wet_ngs_recovery = {
         tooltip = wet_ngs_restored_focus_requirement_tt
         wet_ngs_restored = yes
       }
-      AND = {
-        has_country_flag = wet_ngs_earned_R02
-        NOT = {
-          has_country_flag = wet_ngs_reward_R02
-        }
+      has_country_flag = wet_ngs_earned_R02
+      NOT = {
+        has_country_flag = wet_ngs_reward_R02
       }
     }
     complete_effect = {
@@ -3238,7 +3144,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_R03 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_R03_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -3253,11 +3159,9 @@ wet_ngs_recovery = {
     days_re_enable = 0
     available = {
       has_completed_focus = WET_NGS_R00
-      AND = {
-        has_country_flag = wet_ngs_earned_R03
-        NOT = {
-          has_country_flag = wet_ngs_reward_R03
-        }
+      has_country_flag = wet_ngs_earned_R03
+      NOT = {
+        has_country_flag = wet_ngs_reward_R03
       }
     }
     complete_effect = {
@@ -3282,7 +3186,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_R04 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_R04_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -3297,11 +3201,9 @@ wet_ngs_recovery = {
     days_re_enable = 0
     available = {
       has_completed_focus = WET_NGS_R00
-      AND = {
-        has_country_flag = wet_ngs_earned_R04
-        NOT = {
-          has_country_flag = wet_ngs_reward_R04
-        }
+      has_country_flag = wet_ngs_earned_R04
+      NOT = {
+        has_country_flag = wet_ngs_reward_R04
       }
     }
     complete_effect = {
@@ -3327,7 +3229,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_R06 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_R06_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -3341,45 +3243,43 @@ wet_ngs_recovery = {
     cost = 0
     days_re_enable = 0
     available = {
-      AND = {
-        has_country_flag = wet_ngs_earned_R06
-        NOT = {
-          has_country_flag = wet_ngs_reward_R06
+      has_country_flag = wet_ngs_earned_R06
+      NOT = {
+        has_country_flag = wet_ngs_reward_R06
+      }
+      count_triggers = {
+        amount = 3
+        A13 = {
+          exists = yes
+          is_in_faction_with = U24
         }
-        count_triggers = {
-          amount = 3
-          A13 = {
-            exists = yes
-            is_in_faction_with = U24
-          }
-          B16 = {
-            exists = yes
-            is_in_faction_with = U24
-          }
-          A20 = {
-            exists = yes
-            is_in_faction_with = U24
-          }
-          A68 = {
-            exists = yes
-            is_in_faction_with = U24
-          }
-          B27 = {
-            exists = yes
-            is_in_faction_with = U24
-          }
-          V01 = {
-            exists = yes
-            is_in_faction_with = U24
-          }
-          U18 = {
-            exists = yes
-            is_in_faction_with = U24
-          }
-          A74 = {
-            exists = yes
-            is_in_faction_with = U24
-          }
+        B16 = {
+          exists = yes
+          is_in_faction_with = U24
+        }
+        A20 = {
+          exists = yes
+          is_in_faction_with = U24
+        }
+        A68 = {
+          exists = yes
+          is_in_faction_with = U24
+        }
+        B27 = {
+          exists = yes
+          is_in_faction_with = U24
+        }
+        V01 = {
+          exists = yes
+          is_in_faction_with = U24
+        }
+        U18 = {
+          exists = yes
+          is_in_faction_with = U24
+        }
+        A74 = {
+          exists = yes
+          is_in_faction_with = U24
         }
       }
     }
@@ -3440,7 +3340,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_R09 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_R09_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -3455,11 +3355,9 @@ wet_ngs_recovery = {
     days_re_enable = 0
     available = {
       has_completed_focus = WET_NGS_R01
-      AND = {
-        has_country_flag = wet_ngs_earned_R09
-        NOT = {
-          has_country_flag = wet_ngs_reward_R09
-        }
+      has_country_flag = wet_ngs_earned_R09
+      NOT = {
+        has_country_flag = wet_ngs_reward_R09
       }
     }
     complete_effect = {
@@ -3484,7 +3382,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_N00 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_N00_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -3499,11 +3397,9 @@ wet_ngs_recovery = {
     days_re_enable = 0
     available = {
       has_completed_focus = WET_NGS_R09
-      AND = {
-        has_country_flag = wet_ngs_earned_N00
-        NOT = {
-          has_country_flag = wet_ngs_reward_N00
-        }
+      has_country_flag = wet_ngs_earned_N00
+      NOT = {
+        has_country_flag = wet_ngs_reward_N00
       }
     }
     complete_effect = {
@@ -3528,7 +3424,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_N01 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_N01_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -3543,21 +3439,19 @@ wet_ngs_recovery = {
     days_re_enable = 0
     available = {
       has_completed_focus = WET_NGS_N00
-      AND = {
-        has_country_flag = wet_ngs_earned_N01
-        NOT = {
-          has_country_flag = wet_ngs_reward_N01
-        }
-        always = yes
-        NOT = {
-          has_country_flag = wet_ngs_activate_south_effort_done
-        }
-        any_enemy_country = {
-          wet_ngs_south_enemy = yes
-        }
-        NOT = {
-          has_country_flag = wet_ngs_effort_south_used
-        }
+      has_country_flag = wet_ngs_earned_N01
+      NOT = {
+        has_country_flag = wet_ngs_reward_N01
+      }
+      always = yes
+      NOT = {
+        has_country_flag = wet_ngs_activate_south_effort_done
+      }
+      any_enemy_country = {
+        wet_ngs_south_enemy = yes
+      }
+      NOT = {
+        has_country_flag = wet_ngs_effort_south_used
       }
     }
     complete_effect = {
@@ -3592,7 +3486,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_N02 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_N02_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -3606,11 +3500,9 @@ wet_ngs_recovery = {
     cost = 0
     days_re_enable = 0
     available = {
-      AND = {
-        has_country_flag = wet_ngs_earned_N02
-        NOT = {
-          has_country_flag = wet_ngs_reward_N02
-        }
+      has_country_flag = wet_ngs_earned_N02
+      NOT = {
+        has_country_flag = wet_ngs_reward_N02
       }
     }
     complete_effect = {
@@ -3630,7 +3522,6 @@ wet_ngs_recovery = {
             instant_build = yes
           }
         }
-        custom_effect_tooltip = wet_focus_deferred_construction_tt
       }
       hidden_effect = {
         if = {
@@ -3649,7 +3540,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_N06 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_N06_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -3663,11 +3554,9 @@ wet_ngs_recovery = {
     cost = 0
     days_re_enable = 0
     available = {
-      AND = {
-        has_country_flag = wet_ngs_earned_N06
-        NOT = {
-          has_country_flag = wet_ngs_reward_N06
-        }
+      has_country_flag = wet_ngs_earned_N06
+      NOT = {
+        has_country_flag = wet_ngs_reward_N06
       }
     }
     complete_effect = {
@@ -3691,7 +3580,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_N09 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_N09_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -3714,21 +3603,19 @@ wet_ngs_recovery = {
         wet_ngs_restored = yes
       }
       always = yes
-      AND = {
-        has_country_flag = wet_ngs_earned_N09
-        NOT = {
-          has_country_flag = wet_ngs_reward_N09
-        }
-        always = yes
-        NOT = {
-          has_country_flag = wet_ngs_underworld_done
-        }
-        NOT = {
-          has_global_flag = wet_story_usirian_consumed
-        }
-        NOT = {
-          has_global_flag = wet_skv_pyramid_exists
-        }
+      has_country_flag = wet_ngs_earned_N09
+      NOT = {
+        has_country_flag = wet_ngs_reward_N09
+      }
+      always = yes
+      NOT = {
+        has_country_flag = wet_ngs_underworld_done
+      }
+      NOT = {
+        has_global_flag = wet_story_usirian_consumed
+      }
+      NOT = {
+        has_global_flag = wet_skv_pyramid_exists
       }
     }
     complete_effect = {
@@ -3772,7 +3659,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_N10 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_N10_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -3786,13 +3673,11 @@ wet_ngs_recovery = {
     cost = 0
     days_re_enable = 0
     available = {
-      AND = {
-        has_country_flag = wet_ngs_earned_N10
-        NOT = {
-          has_country_flag = wet_ngs_reward_N10
-        }
-        has_country_flag = wet_ngs_usirian_consumed
+      has_country_flag = wet_ngs_earned_N10
+      NOT = {
+        has_country_flag = wet_ngs_reward_N10
       }
+      has_country_flag = wet_ngs_usirian_consumed
     }
     complete_effect = {
       effect_tooltip = {
@@ -3816,7 +3701,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_N11 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_N11_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -3833,13 +3718,11 @@ wet_ngs_recovery = {
       618 = {
         is_fully_controlled_by = U24
       }
-      AND = {
-        has_country_flag = wet_ngs_earned_N11
-        NOT = {
-          has_country_flag = wet_ngs_reward_N11
-        }
-        has_country_flag = wet_ngs_south_campaign
+      has_country_flag = wet_ngs_earned_N11
+      NOT = {
+        has_country_flag = wet_ngs_reward_N11
       }
+      has_country_flag = wet_ngs_south_campaign
     }
     complete_effect = {
       effect_tooltip = {
@@ -3866,7 +3749,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_N12 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_N12_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -3880,13 +3763,11 @@ wet_ngs_recovery = {
     cost = 0
     days_re_enable = 0
     available = {
-      AND = {
-        has_country_flag = wet_ngs_earned_N12
-        NOT = {
-          has_country_flag = wet_ngs_reward_N12
-        }
-        wet_ngs_nehekhara_secured = yes
+      has_country_flag = wet_ngs_earned_N12
+      NOT = {
+        has_country_flag = wet_ngs_reward_N12
       }
+      wet_ngs_nehekhara_secured = yes
     }
     complete_effect = {
       effect_tooltip = {
@@ -3911,7 +3792,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_N15 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_N15_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -3927,11 +3808,9 @@ wet_ngs_recovery = {
     available = {
       has_completed_focus = WET_NGS_N12
       has_completed_focus = WET_NGS_N10
-      AND = {
-        has_country_flag = wet_ngs_earned_N15
-        NOT = {
-          has_country_flag = wet_ngs_reward_N15
-        }
+      has_country_flag = wet_ngs_earned_N15
+      NOT = {
+        has_country_flag = wet_ngs_reward_N15
       }
     }
     complete_effect = {
@@ -3958,7 +3837,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_E00 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_E00_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -3973,20 +3852,18 @@ wet_ngs_recovery = {
     days_re_enable = 0
     available = {
       has_completed_focus = WET_NGS_R09
-      AND = {
-        has_country_flag = wet_ngs_earned_E00
-        NOT = {
-          has_country_flag = wet_ngs_reward_E00
+      has_country_flag = wet_ngs_earned_E00
+      NOT = {
+        has_country_flag = wet_ngs_reward_E00
+      }
+      NOT = {
+        any_country = {
+          wet_ngs_pact_live = yes
+          has_country_flag = wet_ngs_pact_chaos
         }
-        NOT = {
-          any_country = {
-            wet_ngs_pact_live = yes
-            has_country_flag = wet_ngs_pact_chaos
-          }
-        }
-        NOT = {
-          has_country_flag = wet_ngs_policy_chaos
-        }
+      }
+      NOT = {
+        has_country_flag = wet_ngs_policy_chaos
       }
     }
     complete_effect = {
@@ -4020,7 +3897,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_E03 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_E03_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -4034,24 +3911,22 @@ wet_ngs_recovery = {
     cost = 0
     days_re_enable = 0
     available = {
-      AND = {
-        has_country_flag = wet_ngs_earned_E03
-        NOT = {
-          has_country_flag = wet_ngs_reward_E03
-        }
-        any_country = {
-          wet_ngs_everchosen_enemy = yes
-        }
-        always = yes
-        NOT = {
-          has_country_flag = wet_ngs_activate_north_effort_done
-        }
-        any_enemy_country = {
-          wet_ngs_everchosen_enemy = yes
-        }
-        NOT = {
-          has_country_flag = wet_ngs_effort_north_used
-        }
+      has_country_flag = wet_ngs_earned_E03
+      NOT = {
+        has_country_flag = wet_ngs_reward_E03
+      }
+      any_country = {
+        wet_ngs_everchosen_enemy = yes
+      }
+      always = yes
+      NOT = {
+        has_country_flag = wet_ngs_activate_north_effort_done
+      }
+      any_enemy_country = {
+        wet_ngs_everchosen_enemy = yes
+      }
+      NOT = {
+        has_country_flag = wet_ngs_effort_north_used
       }
     }
     complete_effect = {
@@ -4088,7 +3963,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_E04 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_E04_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -4102,16 +3977,14 @@ wet_ngs_recovery = {
     cost = 0
     days_re_enable = 0
     available = {
-      AND = {
-        has_country_flag = wet_ngs_earned_E04
-        NOT = {
-          has_country_flag = wet_ngs_reward_E04
-        }
-        any_of_scopes = {
-          array = wet_ngs_north_target
-          wet_is_everchosen_leader = yes
-          wet_ngs_goal_legal = yes
-        }
+      has_country_flag = wet_ngs_earned_E04
+      NOT = {
+        has_country_flag = wet_ngs_reward_E04
+      }
+      any_of_scopes = {
+        array = wet_ngs_north_target
+        wet_is_everchosen_leader = yes
+        wet_ngs_goal_legal = yes
       }
     }
     complete_effect = {
@@ -4140,7 +4013,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_E05 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_E05_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -4154,19 +4027,17 @@ wet_ngs_recovery = {
     cost = 0
     days_re_enable = 0
     available = {
-      AND = {
-        has_country_flag = wet_ngs_earned_E05
-        NOT = {
-          has_country_flag = wet_ngs_reward_E05
-        }
-        any_enemy_country = {
-          wet_ngs_everchosen_enemy = yes
-        }
+      has_country_flag = wet_ngs_earned_E05
+      NOT = {
+        has_country_flag = wet_ngs_reward_E05
+      }
+      any_enemy_country = {
+        wet_ngs_everchosen_enemy = yes
       }
     }
     complete_effect = {
       effect_tooltip = {
-        custom_effect_tooltip = WET_NGS_E05_special_tt
+        custom_effect_tooltip = wet_dr_preview_WET_NGS_E05_special_tt
       }
       hidden_effect = {
         if = {
@@ -4188,21 +4059,20 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_E07 = {
-  desc = wet_decision_no_description
-  icon = generic_political_discourse
-  allowed = {
-    tag = U24
-  }
-  visible = {
-    has_country_flag = wet_ngs_earned_E07
-    NOT = {
-      has_country_flag = wet_ngs_reward_E07
+    desc = wet_ngs_recover_E07_desc
+    icon = generic_political_discourse
+    allowed = {
+      tag = U24
     }
-  }
-  cost = 0
-  days_re_enable = 0
-  available = {
-    AND = {
+    visible = {
+      has_country_flag = wet_ngs_earned_E07
+      NOT = {
+        has_country_flag = wet_ngs_reward_E07
+      }
+    }
+    cost = 0
+    days_re_enable = 0
+    available = {
       has_country_flag = wet_ngs_earned_E07
       NOT = {
         has_country_flag = wet_ngs_reward_E07
@@ -4259,81 +4129,80 @@ wet_ngs_recovery = {
         }
       }
     }
-  }
-  complete_effect = {
-    effect_tooltip = {
-      army_experience = 50
-      show_ideas_tooltip = wet_focus_preview_wet_ngs_e07
-    }
-    hidden_effect = {
-      if = {
-        limit = {
-          has_country_flag = wet_ngs_earned_E07
-          NOT = {
-            has_country_flag = wet_ngs_reward_E07
+    complete_effect = {
+      effect_tooltip = {
+        army_experience = 50
+        show_ideas_tooltip = wet_focus_preview_wet_ngs_e07
+      }
+      hidden_effect = {
+        if = {
+          limit = {
+            has_country_flag = wet_ngs_earned_E07
+            NOT = {
+              has_country_flag = wet_ngs_reward_E07
+            }
+            count_triggers = {
+              amount = 2
+              A13 = {
+                is_in_faction_with = U24
+                any_enemy_country = {
+                  wet_ngs_everchosen_enemy = yes
+                }
+              }
+              B16 = {
+                is_in_faction_with = U24
+                any_enemy_country = {
+                  wet_ngs_everchosen_enemy = yes
+                }
+              }
+              A20 = {
+                is_in_faction_with = U24
+                any_enemy_country = {
+                  wet_ngs_everchosen_enemy = yes
+                }
+              }
+              A68 = {
+                is_in_faction_with = U24
+                any_enemy_country = {
+                  wet_ngs_everchosen_enemy = yes
+                }
+              }
+              B27 = {
+                is_in_faction_with = U24
+                any_enemy_country = {
+                  wet_ngs_everchosen_enemy = yes
+                }
+              }
+              V01 = {
+                is_in_faction_with = U24
+                any_enemy_country = {
+                  wet_ngs_everchosen_enemy = yes
+                }
+              }
+              U18 = {
+                is_in_faction_with = U24
+                any_enemy_country = {
+                  wet_ngs_everchosen_enemy = yes
+                }
+              }
+              A74 = {
+                is_in_faction_with = U24
+                any_enemy_country = {
+                  wet_ngs_everchosen_enemy = yes
+                }
+              }
+            }
           }
-          count_triggers = {
-            amount = 2
-            A13 = {
-              is_in_faction_with = U24
-              any_enemy_country = {
-                wet_ngs_everchosen_enemy = yes
-              }
-            }
-            B16 = {
-              is_in_faction_with = U24
-              any_enemy_country = {
-                wet_ngs_everchosen_enemy = yes
-              }
-            }
-            A20 = {
-              is_in_faction_with = U24
-              any_enemy_country = {
-                wet_ngs_everchosen_enemy = yes
-              }
-            }
-            A68 = {
-              is_in_faction_with = U24
-              any_enemy_country = {
-                wet_ngs_everchosen_enemy = yes
-              }
-            }
-            B27 = {
-              is_in_faction_with = U24
-              any_enemy_country = {
-                wet_ngs_everchosen_enemy = yes
-              }
-            }
-            V01 = {
-              is_in_faction_with = U24
-              any_enemy_country = {
-                wet_ngs_everchosen_enemy = yes
-              }
-            }
-            U18 = {
-              is_in_faction_with = U24
-              any_enemy_country = {
-                wet_ngs_everchosen_enemy = yes
-              }
-            }
-            A74 = {
-              is_in_faction_with = U24
-              any_enemy_country = {
-                wet_ngs_everchosen_enemy = yes
-              }
-            }
-          }
+          wet_ngs_award_E07 = yes
         }
-        wet_ngs_award_E07 = yes
       }
     }
+    ai_will_do = {
+      factor = 5
+    }
   }
-  ai_will_do = {
-    factor = 5
-  }
-}
   wet_ngs_recover_E08 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_E08_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -4348,11 +4217,9 @@ wet_ngs_recovery = {
     days_re_enable = 0
     available = {
       has_completed_focus = WET_NGS_E04
-      AND = {
-        has_country_flag = wet_ngs_earned_E08
-        NOT = {
-          has_country_flag = wet_ngs_reward_E08
-        }
+      has_country_flag = wet_ngs_earned_E08
+      NOT = {
+        has_country_flag = wet_ngs_reward_E08
       }
     }
     complete_effect = {
@@ -4377,7 +4244,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_E09 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_E09_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -4395,16 +4262,14 @@ wet_ngs_recovery = {
         has_completed_focus = WET_NGS_E07
         has_completed_focus = WET_NGS_E06
       }
-      AND = {
-        has_country_flag = wet_ngs_earned_E09
-        NOT = {
-          has_country_flag = wet_ngs_reward_E09
-        }
-        has_country_flag = wet_ngs_north_victory
-        any_of_scopes = {
-          array = wet_ngs_north_capital
-          is_fully_controlled_by = U24
-        }
+      has_country_flag = wet_ngs_earned_E09
+      NOT = {
+        has_country_flag = wet_ngs_reward_E09
+      }
+      has_country_flag = wet_ngs_north_victory
+      any_of_scopes = {
+        array = wet_ngs_north_capital
+        is_fully_controlled_by = U24
       }
     }
     complete_effect = {
@@ -4438,7 +4303,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_E10 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_E10_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -4453,17 +4318,15 @@ wet_ngs_recovery = {
     days_re_enable = 0
     available = {
       always = yes
-      AND = {
-        has_country_flag = wet_ngs_earned_E10
-        NOT = {
-          has_country_flag = wet_ngs_reward_E10
-        }
-        always = yes
-        NOT = {
-          has_country_flag = wet_ngs_containment_done
-        }
-        has_global_flag = wet_story_final_crisis
+      has_country_flag = wet_ngs_earned_E10
+      NOT = {
+        has_country_flag = wet_ngs_reward_E10
       }
+      always = yes
+      NOT = {
+        has_country_flag = wet_ngs_containment_done
+      }
+      has_global_flag = wet_story_final_crisis
     }
     complete_effect = {
       effect_tooltip = {
@@ -4498,7 +4361,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_E11 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_E11_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -4516,15 +4379,13 @@ wet_ngs_recovery = {
         has_character = WET_A13_leader
       }
       always = yes
-      AND = {
-        has_country_flag = wet_ngs_earned_E11
-        NOT = {
-          has_country_flag = wet_ngs_reward_E11
-        }
-        always = yes
-        NOT = {
-          has_country_flag = wet_ngs_exclude_mannfred_done
-        }
+      has_country_flag = wet_ngs_earned_E11
+      NOT = {
+        has_country_flag = wet_ngs_reward_E11
+      }
+      always = yes
+      NOT = {
+        has_country_flag = wet_ngs_exclude_mannfred_done
       }
     }
     complete_effect = {
@@ -4556,7 +4417,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_D00 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_D00_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -4571,11 +4432,9 @@ wet_ngs_recovery = {
     days_re_enable = 0
     available = {
       has_completed_focus = WET_NGS_M01
-      AND = {
-        has_country_flag = wet_ngs_earned_D00
-        NOT = {
-          has_country_flag = wet_ngs_reward_D00
-        }
+      has_country_flag = wet_ngs_earned_D00
+      NOT = {
+        has_country_flag = wet_ngs_reward_D00
       }
     }
     complete_effect = {
@@ -4600,7 +4459,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_D02 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_D02_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -4615,16 +4474,14 @@ wet_ngs_recovery = {
     days_re_enable = 0
     available = {
       has_completed_focus = WET_NGS_D01
-      AND = {
-        has_country_flag = wet_ngs_earned_D02
+      has_country_flag = wet_ngs_earned_D02
+      NOT = {
+        has_country_flag = wet_ngs_reward_D02
+      }
+      any_country = {
+        wet_ngs_living_leader = yes
         NOT = {
-          has_country_flag = wet_ngs_reward_D02
-        }
-        any_country = {
-          wet_ngs_living_leader = yes
-          NOT = {
-            has_war_with = U24
-          }
+          has_war_with = U24
         }
       }
     }
@@ -4656,7 +4513,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_D03 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_D03_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -4670,16 +4527,14 @@ wet_ngs_recovery = {
     cost = 0
     days_re_enable = 0
     available = {
-      AND = {
-        has_country_flag = wet_ngs_earned_D03
+      has_country_flag = wet_ngs_earned_D03
+      NOT = {
+        has_country_flag = wet_ngs_reward_D03
+      }
+      any_country = {
+        wet_ngs_rats_leader = yes
         NOT = {
-          has_country_flag = wet_ngs_reward_D03
-        }
-        any_country = {
-          wet_ngs_rats_leader = yes
-          NOT = {
-            has_war_with = U24
-          }
+          has_war_with = U24
         }
       }
     }
@@ -4710,7 +4565,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_D04 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_D04_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -4727,16 +4582,14 @@ wet_ngs_recovery = {
       NOT = {
         has_completed_focus = WET_NGS_E00
       }
-      AND = {
-        has_country_flag = wet_ngs_earned_D04
+      has_country_flag = wet_ngs_earned_D04
+      NOT = {
+        has_country_flag = wet_ngs_reward_D04
+      }
+      any_country = {
+        wet_ngs_chaos_leader = yes
         NOT = {
-          has_country_flag = wet_ngs_reward_D04
-        }
-        any_country = {
-          wet_ngs_chaos_leader = yes
-          NOT = {
-            has_war_with = U24
-          }
+          has_war_with = U24
         }
       }
     }
@@ -4770,7 +4623,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_D05 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_D05_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -4785,11 +4638,9 @@ wet_ngs_recovery = {
     days_re_enable = 0
     available = {
       has_completed_focus = WET_NGS_D01
-      AND = {
-        has_country_flag = wet_ngs_earned_D05
-        NOT = {
-          has_country_flag = wet_ngs_reward_D05
-        }
+      has_country_flag = wet_ngs_earned_D05
+      NOT = {
+        has_country_flag = wet_ngs_reward_D05
       }
     }
     complete_effect = {
@@ -4814,7 +4665,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_D06 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_D06_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -4828,15 +4679,13 @@ wet_ngs_recovery = {
     cost = 0
     days_re_enable = 0
     available = {
-      AND = {
-        has_country_flag = wet_ngs_earned_D06
-        NOT = {
-          has_country_flag = wet_ngs_reward_D06
-        }
-        any_country = {
-          wet_ngs_pact_live = yes
-          has_country_flag = wet_ngs_pact_living
-        }
+      has_country_flag = wet_ngs_earned_D06
+      NOT = {
+        has_country_flag = wet_ngs_reward_D06
+      }
+      any_country = {
+        wet_ngs_pact_live = yes
+        has_country_flag = wet_ngs_pact_living
       }
     }
     complete_effect = {
@@ -4864,25 +4713,24 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_D08 = {
-  desc = wet_decision_no_description
-  icon = generic_political_discourse
-  allowed = {
-    tag = U24
-  }
-  visible = {
-    has_country_flag = wet_ngs_earned_D08
-    NOT = {
-      has_country_flag = wet_ngs_reward_D08
+    desc = wet_ngs_recover_D08_desc
+    icon = generic_political_discourse
+    allowed = {
+      tag = U24
     }
-  }
-  cost = 0
-  days_re_enable = 0
-  available = {
-    custom_trigger_tooltip = {
-      tooltip = wet_ngs_restored_focus_requirement_tt
-      wet_ngs_restored = yes
+    visible = {
+      has_country_flag = wet_ngs_earned_D08
+      NOT = {
+        has_country_flag = wet_ngs_reward_D08
+      }
     }
-    AND = {
+    cost = 0
+    days_re_enable = 0
+    available = {
+      custom_trigger_tooltip = {
+        tooltip = wet_ngs_restored_focus_requirement_tt
+        wet_ngs_restored = yes
+      }
       has_country_flag = wet_ngs_earned_D08
       NOT = {
         has_country_flag = wet_ngs_reward_D08
@@ -4891,33 +4739,32 @@ wet_ngs_recovery = {
         has_country_flag = wet_ngs_policy_chaos
       }
     }
-  }
-  complete_effect = {
-    effect_tooltip = {
-      custom_effect_tooltip = WET_NGS_D08_special_tt
-    }
-    hidden_effect = {
-      if = {
-        limit = {
-          has_country_flag = wet_ngs_earned_D08
-          NOT = {
-            has_country_flag = wet_ngs_reward_D08
+    complete_effect = {
+      effect_tooltip = {
+        custom_effect_tooltip = WET_NGS_D08_special_tt
+      }
+      hidden_effect = {
+        if = {
+          limit = {
+            has_country_flag = wet_ngs_earned_D08
+            NOT = {
+              has_country_flag = wet_ngs_reward_D08
+            }
+            wet_ngs_restored = yes
+            NOT = {
+              has_country_flag = wet_ngs_policy_chaos
+            }
           }
-          wet_ngs_restored = yes
-          NOT = {
-            has_country_flag = wet_ngs_policy_chaos
-          }
+          wet_ngs_award_D08 = yes
         }
-        wet_ngs_award_D08 = yes
       }
     }
+    ai_will_do = {
+      factor = 5
+    }
   }
-  ai_will_do = {
-    factor = 5
-  }
-}
   wet_ngs_recover_D09 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_D09_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -4931,15 +4778,13 @@ wet_ngs_recovery = {
     cost = 0
     days_re_enable = 0
     available = {
-      AND = {
-        has_country_flag = wet_ngs_earned_D09
-        NOT = {
-          has_country_flag = wet_ngs_reward_D09
-        }
-        any_country = {
-          wet_ngs_pact_live = yes
-          has_country_flag = wet_ngs_pact_rats
-        }
+      has_country_flag = wet_ngs_earned_D09
+      NOT = {
+        has_country_flag = wet_ngs_reward_D09
+      }
+      any_country = {
+        wet_ngs_pact_live = yes
+        has_country_flag = wet_ngs_pact_rats
       }
     }
     complete_effect = {
@@ -4972,54 +4817,52 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_D11 = {
-  desc = wet_decision_no_description
-  icon = generic_political_discourse
-  allowed = {
-    tag = U24
-  }
-  visible = {
-    has_country_flag = wet_ngs_earned_D11
-    NOT = {
-      has_country_flag = wet_ngs_reward_D11
+    desc = wet_ngs_recover_D11_desc
+    icon = generic_political_discourse
+    allowed = {
+      tag = U24
     }
-  }
-  cost = 0
-  days_re_enable = 0
-  available = {
-    custom_trigger_tooltip = {
-      tooltip = wet_ngs_restored_focus_requirement_tt
-      wet_ngs_restored = yes
-    }
-    AND = {
+    visible = {
       has_country_flag = wet_ngs_earned_D11
       NOT = {
         has_country_flag = wet_ngs_reward_D11
       }
     }
-  }
-  complete_effect = {
-    effect_tooltip = {
-      custom_effect_tooltip = WET_NGS_D11_special_tt
-    }
-    hidden_effect = {
-      if = {
-        limit = {
-          has_country_flag = wet_ngs_earned_D11
-          NOT = {
-            has_country_flag = wet_ngs_reward_D11
-          }
-          wet_ngs_restored = yes
-        }
-        wet_ngs_award_D11 = yes
+    cost = 0
+    days_re_enable = 0
+    available = {
+      custom_trigger_tooltip = {
+        tooltip = wet_ngs_restored_focus_requirement_tt
+        wet_ngs_restored = yes
+      }
+      has_country_flag = wet_ngs_earned_D11
+      NOT = {
+        has_country_flag = wet_ngs_reward_D11
       }
     }
+    complete_effect = {
+      effect_tooltip = {
+        custom_effect_tooltip = WET_NGS_D11_special_tt
+      }
+      hidden_effect = {
+        if = {
+          limit = {
+            has_country_flag = wet_ngs_earned_D11
+            NOT = {
+              has_country_flag = wet_ngs_reward_D11
+            }
+            wet_ngs_restored = yes
+          }
+          wet_ngs_award_D11 = yes
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 5
+    }
   }
-  ai_will_do = {
-    factor = 5
-  }
-}
   wet_ngs_recover_D12 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_D12_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -5033,15 +4876,13 @@ wet_ngs_recovery = {
     cost = 0
     days_re_enable = 0
     available = {
-      AND = {
-        has_country_flag = wet_ngs_earned_D12
-        NOT = {
-          has_country_flag = wet_ngs_reward_D12
-        }
-        any_country = {
-          wet_ngs_pact_live = yes
-          has_country_flag = wet_ngs_pact_chaos
-        }
+      has_country_flag = wet_ngs_earned_D12
+      NOT = {
+        has_country_flag = wet_ngs_reward_D12
+      }
+      any_country = {
+        wet_ngs_pact_live = yes
+        has_country_flag = wet_ngs_pact_chaos
       }
     }
     complete_effect = {
@@ -5069,7 +4910,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_D14 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_D14_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -5087,15 +4928,13 @@ wet_ngs_recovery = {
       NOT = {
         has_completed_focus = WET_NGS_E00
       }
-      AND = {
-        has_country_flag = wet_ngs_earned_D14
-        NOT = {
-          has_country_flag = wet_ngs_reward_D14
-        }
-        any_country = {
-          wet_ngs_pact_live = yes
-          has_country_flag = wet_ngs_pact_chaos
-        }
+      has_country_flag = wet_ngs_earned_D14
+      NOT = {
+        has_country_flag = wet_ngs_reward_D14
+      }
+      any_country = {
+        wet_ngs_pact_live = yes
+        has_country_flag = wet_ngs_pact_chaos
       }
     }
     complete_effect = {
@@ -5127,54 +4966,52 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_D17 = {
-  desc = wet_decision_no_description
-  icon = generic_political_discourse
-  allowed = {
-    tag = U24
-  }
-  visible = {
-    has_country_flag = wet_ngs_earned_D17
-    NOT = {
-      has_country_flag = wet_ngs_reward_D17
+    desc = wet_ngs_recover_D17_desc
+    icon = generic_political_discourse
+    allowed = {
+      tag = U24
     }
-  }
-  cost = 0
-  days_re_enable = 0
-  available = {
-    custom_trigger_tooltip = {
-      tooltip = wet_ngs_restored_focus_requirement_tt
-      wet_ngs_restored = yes
-    }
-    AND = {
+    visible = {
       has_country_flag = wet_ngs_earned_D17
       NOT = {
         has_country_flag = wet_ngs_reward_D17
       }
     }
-  }
-  complete_effect = {
-    effect_tooltip = {
-      custom_effect_tooltip = WET_NGS_D17_special_tt
-    }
-    hidden_effect = {
-      if = {
-        limit = {
-          has_country_flag = wet_ngs_earned_D17
-          NOT = {
-            has_country_flag = wet_ngs_reward_D17
-          }
-          wet_ngs_restored = yes
-        }
-        wet_ngs_award_D17 = yes
+    cost = 0
+    days_re_enable = 0
+    available = {
+      custom_trigger_tooltip = {
+        tooltip = wet_ngs_restored_focus_requirement_tt
+        wet_ngs_restored = yes
+      }
+      has_country_flag = wet_ngs_earned_D17
+      NOT = {
+        has_country_flag = wet_ngs_reward_D17
       }
     }
+    complete_effect = {
+      effect_tooltip = {
+        custom_effect_tooltip = wet_dr_preview_WET_NGS_D17_special_tt
+      }
+      hidden_effect = {
+        if = {
+          limit = {
+            has_country_flag = wet_ngs_earned_D17
+            NOT = {
+              has_country_flag = wet_ngs_reward_D17
+            }
+            wet_ngs_restored = yes
+          }
+          wet_ngs_award_D17 = yes
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 5
+    }
   }
-  ai_will_do = {
-    factor = 5
-  }
-}
   wet_ngs_recover_V01 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_V01_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -5207,7 +5044,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_V02 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_V02_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -5240,7 +5077,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_V03 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_V03_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -5273,7 +5110,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_V04 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_V04_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -5306,7 +5143,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_V05 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_V05_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -5339,7 +5176,7 @@ wet_ngs_recovery = {
     }
   }
   wet_ngs_recover_V06 = {
-    desc = wet_decision_no_description
+    desc = wet_ngs_recover_V06_desc
     icon = generic_political_discourse
     allowed = {
       tag = U24
@@ -5373,15 +5210,5 @@ wet_ngs_recovery = {
   }
 }
 wet_ngs_foreign = {
-
-
-
-
-
-
-
-
-
-
 
 }

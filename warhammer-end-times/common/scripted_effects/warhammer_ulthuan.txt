@@ -12627,7 +12627,6 @@ wet_ult_send_amends = {
     }
   }
 }
-
 wet_ult_send_pact_B01 = {
   if = {
     limit = {
@@ -13708,9 +13707,11 @@ wet_ult_choose_council = {
     recruit_character = WET_ULT_Council
   }
   promote_character = WET_ULT_Council
-# WET ruler command: promotion
-hidden_effect = { WET_ULT_Council = { wet_ruler_enable_field_marshal = yes } }
-
+  hidden_effect = {
+    WET_ULT_Council = {
+      wet_ruler_enable_field_marshal = yes
+    }
+  }
   set_country_flag = wet_ult_government_council
 }
 wet_ult_choose_tyrion = {
@@ -13730,9 +13731,11 @@ wet_ult_choose_tyrion = {
       }
     }
   }
-# WET ruler command: appointment
-hidden_effect = { WET_ULT_Tyrion = { wet_ruler_enable_field_marshal = yes } }
-
+  hidden_effect = {
+    WET_ULT_Tyrion = {
+      wet_ruler_enable_field_marshal = yes
+    }
+  }
   set_country_flag = wet_ult_government_tyrion
 }
 wet_ult_choose_queen = {
@@ -13752,9 +13755,11 @@ wet_ult_choose_queen = {
       }
     }
   }
-# WET ruler command: appointment
-hidden_effect = { WET_H08_leader = { wet_ruler_enable_field_marshal = yes } }
-
+  hidden_effect = {
+    WET_H08_leader = {
+      wet_ruler_enable_field_marshal = yes
+    }
+  }
   set_country_flag = wet_ult_government_queen
 }
 wet_ult_send_malekith_crown = {
@@ -13894,13 +13899,15 @@ wet_ult_start_schism = {
               }
             }
           }
-# WET ruler command: appointment
-hidden_effect = { WET_H07_leader = { wet_ruler_enable_field_marshal = yes } }
-
+          hidden_effect = {
+            WET_H07_leader = {
+              wet_ruler_enable_field_marshal = yes
+            }
+          }
         }
-
-# WET ruler command: civil-war successor
-hidden_effect = { wet_ruler_current_command = yes }
+        hidden_effect = {
+          wet_ruler_current_command = yes
+        }
       }
     }
     else = {
@@ -13946,13 +13953,15 @@ hidden_effect = { wet_ruler_current_command = yes }
               }
             }
           }
-# WET ruler command: appointment
-hidden_effect = { WET_H07_leader = { wet_ruler_enable_field_marshal = yes } }
-
+          hidden_effect = {
+            WET_H07_leader = {
+              wet_ruler_enable_field_marshal = yes
+            }
+          }
         }
-
-# WET ruler command: civil-war successor
-hidden_effect = { wet_ruler_current_command = yes }
+        hidden_effect = {
+          wet_ruler_current_command = yes
+        }
       }
     }
     add_ideas = wet_ult_schism_cohesion
@@ -14228,9 +14237,16 @@ wet_ult_capture_aliathra = {
     clr_country_flag = wet_ult_capture_operation_succeeded
     set_global_flag = wet_story_aliathra_captured
     set_global_flag = wet_ult_aliathra_captive
-# WET ruler command: captivity set_global_flag
-hidden_effect = { every_country = { limit = { has_character = WET_ULT_Aliathra } WET_ULT_Aliathra = { wet_ruler_suspend_command = yes } } }
-
+    hidden_effect = {
+      every_country = {
+        limit = {
+          has_character = WET_ULT_Aliathra
+        }
+        WET_ULT_Aliathra = {
+          wet_ruler_suspend_command = yes
+        }
+      }
+    }
     set_country_flag = wet_ult_custodian
     H06 = {
       add_to_variable = {
@@ -14280,9 +14296,16 @@ wet_ngs_capture_aliathra = {
     clr_country_flag = wet_ngs_aliathra_operation_succeeded
     set_global_flag = wet_story_aliathra_captured
     set_global_flag = wet_ult_aliathra_captive
-# WET ruler command: captivity set_global_flag
-hidden_effect = { every_country = { limit = { has_character = WET_ULT_Aliathra } WET_ULT_Aliathra = { wet_ruler_suspend_command = yes } } }
-
+    hidden_effect = {
+      every_country = {
+        limit = {
+          has_character = WET_ULT_Aliathra
+        }
+        WET_ULT_Aliathra = {
+          wet_ruler_suspend_command = yes
+        }
+      }
+    }
     set_country_flag = wet_ult_custodian
     H06 = {
       add_to_variable = {
@@ -14400,9 +14423,16 @@ wet_ult_sacrifice_aliathra = {
       clear_array = wet_ult_custodian
       clear_array = wet_ult_prison
       clr_global_flag = wet_ult_aliathra_captive
-# WET ruler command: captivity clr_global_flag
-hidden_effect = { every_country = { limit = { has_character = WET_ULT_Aliathra } WET_ULT_Aliathra = { wet_ruler_restore_command = yes } } }
-
+      hidden_effect = {
+        every_country = {
+          limit = {
+            has_character = WET_ULT_Aliathra
+          }
+          WET_ULT_Aliathra = {
+            wet_ruler_restore_command = yes
+          }
+        }
+      }
       clr_country_flag = wet_ult_prison_located
       add_to_variable = {
         wet_ult_custody_generation = 1
@@ -16849,6 +16879,15 @@ wet_ult_daily = {
           else = {
             add_to_variable = {
               wet_ult_reseal_pause = 1
+            }
+            if = {
+              limit = {
+                has_decision = wet_ult_reseal_sword
+              }
+              add_days_remove = {
+                decision = wet_ult_reseal_sword
+                days = 1
+              }
             }
             if = {
               limit = {

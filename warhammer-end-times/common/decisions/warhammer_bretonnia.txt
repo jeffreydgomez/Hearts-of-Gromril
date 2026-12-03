@@ -1,6 +1,6 @@
 wet_brt_ducal_loyalty = {
   wet_brt_reign_in_artois = {
-    desc = wet_decision_no_description
+    desc = wet_brt_reign_in_artois_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -21,12 +21,10 @@ wet_brt_ducal_loyalty = {
         tooltip = wet_brt_preparation_focus_requirement_tt
         wet_brt_preparation = yes
       }
-      AND = {
-        hidden_trigger = {
-          has_country_flag = wet_brt_artois_negotiations
-          NOT = {
-            has_country_flag = wet_brt_artois_loyal
-          }
+      hidden_trigger = {
+        has_country_flag = wet_brt_artois_negotiations
+        NOT = {
+          has_country_flag = wet_brt_artois_loyal
         }
       }
     }
@@ -53,7 +51,7 @@ wet_brt_ducal_loyalty = {
     }
   }
   wet_brt_reign_in_lyonesse = {
-    desc = wet_decision_no_description
+    desc = wet_brt_reign_in_lyonesse_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -74,12 +72,10 @@ wet_brt_ducal_loyalty = {
         tooltip = wet_brt_preparation_focus_requirement_tt
         wet_brt_preparation = yes
       }
-      AND = {
-        hidden_trigger = {
-          has_country_flag = wet_brt_lyonesse_negotiations
-          NOT = {
-            has_country_flag = wet_brt_lyonesse_loyal
-          }
+      hidden_trigger = {
+        has_country_flag = wet_brt_lyonesse_negotiations
+        NOT = {
+          has_country_flag = wet_brt_lyonesse_loyal
         }
       }
     }
@@ -106,7 +102,7 @@ wet_brt_ducal_loyalty = {
     }
   }
   wet_brt_reign_in_carcassonne = {
-    desc = wet_decision_no_description
+    desc = wet_brt_reign_in_carcassonne_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -127,12 +123,10 @@ wet_brt_ducal_loyalty = {
         tooltip = wet_brt_preparation_focus_requirement_tt
         wet_brt_preparation = yes
       }
-      AND = {
-        hidden_trigger = {
-          has_country_flag = wet_brt_carcassonne_negotiations
-          NOT = {
-            has_country_flag = wet_brt_carcassonne_loyal
-          }
+      hidden_trigger = {
+        has_country_flag = wet_brt_carcassonne_negotiations
+        NOT = {
+          has_country_flag = wet_brt_carcassonne_loyal
         }
       }
     }
@@ -161,7 +155,7 @@ wet_brt_ducal_loyalty = {
 }
 wet_brt_campaigns = {
   wet_brt_cancelled_duel_rally = {
-    desc = wet_decision_no_description
+    desc = wet_brt_cancelled_duel_rally_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -179,9 +173,7 @@ wet_brt_campaigns = {
         tooltip = wet_brt_civil_war_focus_requirement_tt
         wet_brt_civil_war = yes
       }
-      AND = {
-        has_country_flag = wet_brt_duel_cancelled
-      }
+      has_country_flag = wet_brt_duel_cancelled
     }
     complete_effect = {
       effect_tooltip = {
@@ -197,7 +189,7 @@ wet_brt_campaigns = {
     }
   }
   wet_brt_dismantle_krell = {
-    desc = wet_decision_no_description
+    desc = wet_brt_dismantle_krell_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -211,11 +203,9 @@ wet_brt_campaigns = {
     cost = 0
     days_re_enable = 0
     available = {
-      AND = {
-        wet_brt_krell_captive = yes
-        NOT = {
-          has_global_flag = wet_brt_krell_destroyed
-        }
+      wet_brt_krell_captive = yes
+      NOT = {
+        has_global_flag = wet_brt_krell_destroyed
       }
     }
     days_remove = 14
@@ -276,7 +266,7 @@ wet_brt_campaigns = {
     }
   }
   wet_brt_seal_krell = {
-    desc = wet_decision_no_description
+    desc = wet_brt_seal_krell_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -287,10 +277,8 @@ wet_brt_campaigns = {
     cost = 50
     days_re_enable = 90
     available = {
-      AND = {
-        wet_brt_krell_captive = yes
-        has_global_flag = wet_brt_krell_destroyed
-      }
+      wet_brt_krell_captive = yes
+      has_global_flag = wet_brt_krell_destroyed
     }
     days_remove = 30
     complete_effect = {
@@ -379,7 +367,7 @@ wet_brt_campaigns = {
     }
   }
   wet_brt_recover_staff = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_staff_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -390,15 +378,13 @@ wet_brt_campaigns = {
     cost = 0
     days_re_enable = 90
     available = {
-      AND = {
-        NOT = {
-          wet_brt_staff_safe = yes
-        }
-        any_state = {
-          has_state_flag = wet_brt_staff_site
-          is_owned_by = A15
-          is_fully_controlled_by = A15
-        }
+      NOT = {
+        wet_brt_staff_safe = yes
+      }
+      any_state = {
+        has_state_flag = wet_brt_staff_site
+        is_owned_by = A15
+        is_fully_controlled_by = A15
       }
     }
     days_remove = 30
@@ -475,23 +461,33 @@ wet_brt_campaigns = {
     }
   }
   wet_brt_city_relief = {
-    desc = wet_decision_no_description
+    desc = wet_brt_city_relief_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
     }
     visible = {
-      has_completed_focus = WET_BRT_O11
-      NOT = {
-        has_country_flag = wet_brt_city_relief_done
+      OR = {
+        has_decision = wet_brt_city_relief
+        AND = {
+          has_completed_focus = WET_BRT_O11
+          NOT = {
+            has_country_flag = wet_brt_city_relief_done
+          }
+        }
       }
     }
     cost = 0
-    days_re_enable = 120
+    days_re_enable = 0
     target_root_trigger = {
-      has_completed_focus = WET_BRT_O11
-      NOT = {
-        has_country_flag = wet_brt_city_relief_done
+      OR = {
+        has_decision = wet_brt_city_relief
+        AND = {
+          has_completed_focus = WET_BRT_O11
+          NOT = {
+            has_country_flag = wet_brt_city_relief_done
+          }
+        }
       }
     }
     target_trigger = {
@@ -513,16 +509,14 @@ wet_brt_campaigns = {
         tooltip = wet_brt_everchosen_war_focus_requirement_tt
         wet_brt_everchosen_war = yes
       }
-      AND = {
-        FROM = {
-          wet_brt_host = yes
-          is_in_faction_with = A15
-          capital_scope = {
-            is_fully_controlled_by = PREV
-            any_neighbor_state = {
-              controller = {
-                wet_brt_everchosen_belligerent = yes
-              }
+      FROM = {
+        wet_brt_host = yes
+        is_in_faction_with = A15
+        capital_scope = {
+          is_fully_controlled_by = PREV
+          any_neighbor_state = {
+            controller = {
+              wet_brt_everchosen_belligerent = yes
             }
           }
         }
@@ -556,11 +550,20 @@ wet_brt_campaigns = {
     ai_will_do = {
       factor = 5
     }
+    days_remove = 120
+    cancel_if_not_visible = no
+    cancel_trigger = {
+      hidden_trigger = {
+        NOT = {
+          always = yes
+        }
+      }
+    }
   }
 }
 wet_brt_diplomacy = {
   wet_brt_settlement = {
-    desc = wet_decision_no_description
+    desc = wet_brt_settlement_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -571,39 +574,37 @@ wet_brt_diplomacy = {
     cost = 0
     days_re_enable = 0
     available = {
-      AND = {
-        A20 = {
-          tag = A20
-          exists = yes
+      A20 = {
+        tag = A20
+        exists = yes
+        NOT = {
+          has_war_with = A15
+        }
+        A15 = {
+          has_country_flag = wet_brt_crisis_started
+          capital_scope = {
+            is_fully_controlled_by = A15
+          }
+        }
+        NOT = {
+          has_country_flag = wet_brt_offer_settlement
+        }
+        check_variable = {
+          wet_brt_offer_settlement_cooldown
+          <
+          1
+        }
+        NOT = {
+          has_country_flag = wet_brt_offer_settlement_accepted
+        }
+        OR = {
           NOT = {
-            has_war_with = A15
+            has_country_flag = wet_brt_offer_settlement_attempted
           }
           A15 = {
-            has_country_flag = wet_brt_crisis_started
-            capital_scope = {
-              is_fully_controlled_by = A15
-            }
-          }
-          NOT = {
-            has_country_flag = wet_brt_offer_settlement
-          }
-          check_variable = {
-            wet_brt_offer_settlement_cooldown
-            <
-            1
-          }
-          NOT = {
-            has_country_flag = wet_brt_offer_settlement_accepted
-          }
-          OR = {
-            NOT = {
-              has_country_flag = wet_brt_offer_settlement_attempted
-            }
-            A15 = {
-              has_political_power
-              >
-              -1
-            }
+            has_political_power
+            >
+            -1
           }
         }
       }
@@ -673,7 +674,7 @@ wet_brt_diplomacy = {
 }
 wet_brt_recovery = {
   wet_brt_recover_T13 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_T13_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -688,11 +689,9 @@ wet_brt_recovery = {
     days_re_enable = 0
     available = {
       has_completed_focus = WET_BRT_T08
-      AND = {
-        has_country_flag = wet_brt_earned_T13
-        NOT = {
-          has_country_flag = wet_brt_reward_T13
-        }
+      has_country_flag = wet_brt_earned_T13
+      NOT = {
+        has_country_flag = wet_brt_reward_T13
       }
     }
     complete_effect = {
@@ -714,7 +713,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_T14 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_T14_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -729,11 +728,9 @@ wet_brt_recovery = {
     days_re_enable = 0
     available = {
       has_completed_focus = WET_BRT_T09
-      AND = {
-        has_country_flag = wet_brt_earned_T14
-        NOT = {
-          has_country_flag = wet_brt_reward_T14
-        }
+      has_country_flag = wet_brt_earned_T14
+      NOT = {
+        has_country_flag = wet_brt_reward_T14
       }
     }
     complete_effect = {
@@ -755,7 +752,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_T17 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_T17_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -772,11 +769,9 @@ wet_brt_recovery = {
       has_completed_focus = WET_BRT_T13
       has_completed_focus = WET_BRT_T14
       has_completed_focus = WET_BRT_T15
-      AND = {
-        has_country_flag = wet_brt_earned_T17
-        NOT = {
-          has_country_flag = wet_brt_reward_T17
-        }
+      has_country_flag = wet_brt_earned_T17
+      NOT = {
+        has_country_flag = wet_brt_reward_T17
       }
     }
     complete_effect = {
@@ -792,7 +787,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_E01 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_E01_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -807,11 +802,9 @@ wet_brt_recovery = {
     days_re_enable = 0
     available = {
       has_completed_focus = WET_BRT_E00
-      AND = {
-        has_country_flag = wet_brt_earned_E01
-        NOT = {
-          has_country_flag = wet_brt_reward_E01
-        }
+      has_country_flag = wet_brt_earned_E01
+      NOT = {
+        has_country_flag = wet_brt_reward_E01
       }
     }
     complete_effect = {
@@ -823,7 +816,6 @@ wet_brt_recovery = {
             instant_build = yes
           }
         }
-        custom_effect_tooltip = wet_focus_deferred_construction_tt
       }
       hidden_effect = {
         wet_brt_award_E01 = yes
@@ -834,7 +826,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_E04 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_E04_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -849,11 +841,9 @@ wet_brt_recovery = {
     days_re_enable = 0
     available = {
       has_completed_focus = WET_BRT_E00
-      AND = {
-        has_country_flag = wet_brt_earned_E04
-        NOT = {
-          has_country_flag = wet_brt_reward_E04
-        }
+      has_country_flag = wet_brt_earned_E04
+      NOT = {
+        has_country_flag = wet_brt_reward_E04
       }
     }
     complete_effect = {
@@ -865,7 +855,6 @@ wet_brt_recovery = {
             instant_build = yes
           }
         }
-        custom_effect_tooltip = wet_focus_deferred_construction_tt
       }
       hidden_effect = {
         wet_brt_award_E04 = yes
@@ -876,7 +865,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_E19 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_E19_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -891,11 +880,9 @@ wet_brt_recovery = {
     days_re_enable = 0
     available = {
       has_completed_focus = WET_BRT_E16
-      AND = {
-        has_country_flag = wet_brt_earned_E19
-        NOT = {
-          has_country_flag = wet_brt_reward_E19
-        }
+      has_country_flag = wet_brt_earned_E19
+      NOT = {
+        has_country_flag = wet_brt_reward_E19
       }
     }
     complete_effect = {
@@ -911,7 +898,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_P00 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_P00_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -929,11 +916,9 @@ wet_brt_recovery = {
         tooltip = wet_brt_preparation_focus_requirement_tt
         wet_brt_preparation = yes
       }
-      AND = {
-        has_country_flag = wet_brt_earned_P00
-        NOT = {
-          has_country_flag = wet_brt_reward_P00
-        }
+      has_country_flag = wet_brt_earned_P00
+      NOT = {
+        has_country_flag = wet_brt_reward_P00
       }
     }
     complete_effect = {
@@ -949,7 +934,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_P01 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_P01_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -967,11 +952,9 @@ wet_brt_recovery = {
         tooltip = wet_brt_preparation_focus_requirement_tt
         wet_brt_preparation = yes
       }
-      AND = {
-        has_country_flag = wet_brt_earned_P01
-        NOT = {
-          has_country_flag = wet_brt_reward_P01
-        }
+      has_country_flag = wet_brt_earned_P01
+      NOT = {
+        has_country_flag = wet_brt_reward_P01
       }
     }
     complete_effect = {
@@ -992,7 +975,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_P02 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_P02_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -1011,11 +994,9 @@ wet_brt_recovery = {
         tooltip = wet_brt_preparation_focus_requirement_tt
         wet_brt_preparation = yes
       }
-      AND = {
-        has_country_flag = wet_brt_earned_P02
-        NOT = {
-          has_country_flag = wet_brt_reward_P02
-        }
+      has_country_flag = wet_brt_earned_P02
+      NOT = {
+        has_country_flag = wet_brt_reward_P02
       }
     }
     complete_effect = {
@@ -1032,7 +1013,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_P03 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_P03_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -1051,16 +1032,14 @@ wet_brt_recovery = {
         tooltip = wet_brt_preparation_focus_requirement_tt
         wet_brt_preparation = yes
       }
-      AND = {
-        has_country_flag = wet_brt_earned_P03
-        NOT = {
-          has_country_flag = wet_brt_reward_P03
-        }
+      has_country_flag = wet_brt_earned_P03
+      NOT = {
+        has_country_flag = wet_brt_reward_P03
       }
     }
     complete_effect = {
       effect_tooltip = {
-        custom_effect_tooltip = WET_BRT_P03_special_tt
+        custom_effect_tooltip = wet_dr_preview_WET_BRT_P03_special_tt
       }
       hidden_effect = {
         wet_brt_award_P03 = yes
@@ -1071,7 +1050,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_P04 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_P04_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -1089,27 +1068,25 @@ wet_brt_recovery = {
         tooltip = wet_brt_preparation_focus_requirement_tt
         wet_brt_preparation = yes
       }
-      AND = {
-        has_country_flag = wet_brt_earned_P04
+      has_country_flag = wet_brt_earned_P04
+      NOT = {
+        has_country_flag = wet_brt_reward_P04
+      }
+      wet_brt_legal_a20 = yes
+      check_variable = {
+        wet_brt_ultimatum_cooldown
+        <
+        1
+      }
+      A20 = {
         NOT = {
-          has_country_flag = wet_brt_reward_P04
-        }
-        wet_brt_legal_a20 = yes
-        check_variable = {
-          wet_brt_ultimatum_cooldown
-          <
-          1
-        }
-        A20 = {
-          NOT = {
-            has_country_flag = wet_brt_ultimatum_pending
-          }
+          has_country_flag = wet_brt_ultimatum_pending
         }
       }
     }
     complete_effect = {
       effect_tooltip = {
-        custom_effect_tooltip = WET_BRT_P04_special_tt
+        custom_effect_tooltip = wet_dr_preview_WET_BRT_P04_special_tt
       }
       hidden_effect = {
         wet_brt_award_P04 = yes
@@ -1120,7 +1097,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_P05 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_P05_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -1138,11 +1115,9 @@ wet_brt_recovery = {
         tooltip = wet_brt_preparation_focus_requirement_tt
         wet_brt_preparation = yes
       }
-      AND = {
-        has_country_flag = wet_brt_earned_P05
-        NOT = {
-          has_country_flag = wet_brt_reward_P05
-        }
+      has_country_flag = wet_brt_earned_P05
+      NOT = {
+        has_country_flag = wet_brt_reward_P05
       }
     }
     complete_effect = {
@@ -1158,7 +1133,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_P06 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_P06_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -1176,11 +1151,9 @@ wet_brt_recovery = {
         tooltip = wet_brt_preparation_focus_requirement_tt
         wet_brt_preparation = yes
       }
-      AND = {
-        has_country_flag = wet_brt_earned_P06
-        NOT = {
-          has_country_flag = wet_brt_reward_P06
-        }
+      has_country_flag = wet_brt_earned_P06
+      NOT = {
+        has_country_flag = wet_brt_reward_P06
       }
     }
     complete_effect = {
@@ -1196,7 +1169,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_P07 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_P07_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -1214,11 +1187,9 @@ wet_brt_recovery = {
         tooltip = wet_brt_preparation_focus_requirement_tt
         wet_brt_preparation = yes
       }
-      AND = {
-        has_country_flag = wet_brt_earned_P07
-        NOT = {
-          has_country_flag = wet_brt_reward_P07
-        }
+      has_country_flag = wet_brt_earned_P07
+      NOT = {
+        has_country_flag = wet_brt_reward_P07
       }
     }
     complete_effect = {
@@ -1234,7 +1205,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_P08 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_P08_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -1252,11 +1223,9 @@ wet_brt_recovery = {
         tooltip = wet_brt_preparation_focus_requirement_tt
         wet_brt_preparation = yes
       }
-      AND = {
-        has_country_flag = wet_brt_earned_P08
-        NOT = {
-          has_country_flag = wet_brt_reward_P08
-        }
+      has_country_flag = wet_brt_earned_P08
+      NOT = {
+        has_country_flag = wet_brt_reward_P08
       }
     }
     complete_effect = {
@@ -1272,7 +1241,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_P09 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_P09_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -1290,16 +1259,14 @@ wet_brt_recovery = {
         tooltip = wet_brt_preparation_focus_requirement_tt
         wet_brt_preparation = yes
       }
-      AND = {
-        has_country_flag = wet_brt_earned_P09
-        NOT = {
-          has_country_flag = wet_brt_reward_P09
-        }
+      has_country_flag = wet_brt_earned_P09
+      NOT = {
+        has_country_flag = wet_brt_reward_P09
       }
     }
     complete_effect = {
       effect_tooltip = {
-        custom_effect_tooltip = WET_BRT_P09_special_tt
+        custom_effect_tooltip = wet_dr_preview_WET_BRT_P09_special_tt
       }
       hidden_effect = {
         wet_brt_award_P09 = yes
@@ -1310,7 +1277,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_P10 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_P10_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -1328,11 +1295,9 @@ wet_brt_recovery = {
         tooltip = wet_brt_preparation_focus_requirement_tt
         wet_brt_preparation = yes
       }
-      AND = {
-        has_country_flag = wet_brt_earned_P10
-        NOT = {
-          has_country_flag = wet_brt_reward_P10
-        }
+      has_country_flag = wet_brt_earned_P10
+      NOT = {
+        has_country_flag = wet_brt_reward_P10
       }
     }
     complete_effect = {
@@ -1344,7 +1309,6 @@ wet_brt_recovery = {
             instant_build = yes
           }
         }
-        custom_effect_tooltip = wet_focus_deferred_construction_tt
       }
       hidden_effect = {
         wet_brt_award_P10 = yes
@@ -1355,7 +1319,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_P11 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_P11_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -1373,11 +1337,9 @@ wet_brt_recovery = {
         tooltip = wet_brt_preparation_focus_requirement_tt
         wet_brt_preparation = yes
       }
-      AND = {
-        has_country_flag = wet_brt_earned_P11
-        NOT = {
-          has_country_flag = wet_brt_reward_P11
-        }
+      has_country_flag = wet_brt_earned_P11
+      NOT = {
+        has_country_flag = wet_brt_reward_P11
       }
     }
     complete_effect = {
@@ -1399,7 +1361,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_P12 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_P12_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -1417,11 +1379,9 @@ wet_brt_recovery = {
         tooltip = wet_brt_preparation_focus_requirement_tt
         wet_brt_preparation = yes
       }
-      AND = {
-        has_country_flag = wet_brt_earned_P12
-        NOT = {
-          has_country_flag = wet_brt_reward_P12
-        }
+      has_country_flag = wet_brt_earned_P12
+      NOT = {
+        has_country_flag = wet_brt_reward_P12
       }
     }
     complete_effect = {
@@ -1443,7 +1403,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_P13 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_P13_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -1461,11 +1421,9 @@ wet_brt_recovery = {
         tooltip = wet_brt_preparation_focus_requirement_tt
         wet_brt_preparation = yes
       }
-      AND = {
-        has_country_flag = wet_brt_earned_P13
-        NOT = {
-          has_country_flag = wet_brt_reward_P13
-        }
+      has_country_flag = wet_brt_earned_P13
+      NOT = {
+        has_country_flag = wet_brt_reward_P13
       }
     }
     complete_effect = {
@@ -1487,7 +1445,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_P14 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_P14_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -1505,16 +1463,14 @@ wet_brt_recovery = {
         tooltip = wet_brt_preparation_focus_requirement_tt
         wet_brt_preparation = yes
       }
-      AND = {
-        has_country_flag = wet_brt_earned_P14
-        NOT = {
-          has_country_flag = wet_brt_reward_P14
-        }
+      has_country_flag = wet_brt_earned_P14
+      NOT = {
+        has_country_flag = wet_brt_reward_P14
       }
     }
     complete_effect = {
       effect_tooltip = {
-        custom_effect_tooltip = WET_BRT_P14_special_tt
+        custom_effect_tooltip = wet_dr_preview_WET_BRT_P14_special_tt
       }
       hidden_effect = {
         wet_brt_award_P14 = yes
@@ -1525,7 +1481,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_P15 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_P15_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -1543,16 +1499,14 @@ wet_brt_recovery = {
         tooltip = wet_brt_preparation_focus_requirement_tt
         wet_brt_preparation = yes
       }
-      AND = {
-        has_country_flag = wet_brt_earned_P15
-        NOT = {
-          has_country_flag = wet_brt_reward_P15
-        }
+      has_country_flag = wet_brt_earned_P15
+      NOT = {
+        has_country_flag = wet_brt_reward_P15
       }
     }
     complete_effect = {
       effect_tooltip = {
-        custom_effect_tooltip = WET_BRT_P15_special_tt
+        custom_effect_tooltip = wet_dr_preview_WET_BRT_P15_special_tt
       }
       hidden_effect = {
         wet_brt_award_P15 = yes
@@ -1563,7 +1517,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_P16 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_P16_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -1581,11 +1535,9 @@ wet_brt_recovery = {
         tooltip = wet_brt_preparation_focus_requirement_tt
         wet_brt_preparation = yes
       }
-      AND = {
-        has_country_flag = wet_brt_earned_P16
-        NOT = {
-          has_country_flag = wet_brt_reward_P16
-        }
+      has_country_flag = wet_brt_earned_P16
+      NOT = {
+        has_country_flag = wet_brt_reward_P16
       }
     }
     complete_effect = {
@@ -1602,7 +1554,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_P17 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_P17_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -1621,11 +1573,9 @@ wet_brt_recovery = {
         tooltip = wet_brt_preparation_focus_requirement_tt
         wet_brt_preparation = yes
       }
-      AND = {
-        has_country_flag = wet_brt_earned_P17
-        NOT = {
-          has_country_flag = wet_brt_reward_P17
-        }
+      has_country_flag = wet_brt_earned_P17
+      NOT = {
+        has_country_flag = wet_brt_reward_P17
       }
     }
     complete_effect = {
@@ -1641,7 +1591,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_P18 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_P18_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -1659,11 +1609,9 @@ wet_brt_recovery = {
         tooltip = wet_brt_preparation_focus_requirement_tt
         wet_brt_preparation = yes
       }
-      AND = {
-        has_country_flag = wet_brt_earned_P18
-        NOT = {
-          has_country_flag = wet_brt_reward_P18
-        }
+      has_country_flag = wet_brt_earned_P18
+      NOT = {
+        has_country_flag = wet_brt_reward_P18
       }
     }
     complete_effect = {
@@ -1679,7 +1627,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_P19 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_P19_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -1697,16 +1645,14 @@ wet_brt_recovery = {
         tooltip = wet_brt_preparation_focus_requirement_tt
         wet_brt_preparation = yes
       }
-      AND = {
-        has_country_flag = wet_brt_earned_P19
-        NOT = {
-          has_country_flag = wet_brt_reward_P19
-        }
+      has_country_flag = wet_brt_earned_P19
+      NOT = {
+        has_country_flag = wet_brt_reward_P19
       }
     }
     complete_effect = {
       effect_tooltip = {
-        custom_effect_tooltip = WET_BRT_P19_special_tt
+        custom_effect_tooltip = wet_dr_preview_WET_BRT_P19_special_tt
       }
       hidden_effect = {
         wet_brt_award_P19 = yes
@@ -1717,7 +1663,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_P20 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_P20_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -1735,11 +1681,9 @@ wet_brt_recovery = {
         tooltip = wet_brt_preparation_focus_requirement_tt
         wet_brt_preparation = yes
       }
-      AND = {
-        has_country_flag = wet_brt_earned_P20
-        NOT = {
-          has_country_flag = wet_brt_reward_P20
-        }
+      has_country_flag = wet_brt_earned_P20
+      NOT = {
+        has_country_flag = wet_brt_reward_P20
       }
     }
     complete_effect = {
@@ -1755,7 +1699,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_P21 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_P21_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -1775,11 +1719,9 @@ wet_brt_recovery = {
         tooltip = wet_brt_preparation_focus_requirement_tt
         wet_brt_preparation = yes
       }
-      AND = {
-        has_country_flag = wet_brt_earned_P21
-        NOT = {
-          has_country_flag = wet_brt_reward_P21
-        }
+      has_country_flag = wet_brt_earned_P21
+      NOT = {
+        has_country_flag = wet_brt_reward_P21
       }
     }
     complete_effect = {
@@ -1795,7 +1737,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_P22 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_P22_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -1815,11 +1757,9 @@ wet_brt_recovery = {
         tooltip = wet_brt_preparation_focus_requirement_tt
         wet_brt_preparation = yes
       }
-      AND = {
-        has_country_flag = wet_brt_earned_P22
-        NOT = {
-          has_country_flag = wet_brt_reward_P22
-        }
+      has_country_flag = wet_brt_earned_P22
+      NOT = {
+        has_country_flag = wet_brt_reward_P22
       }
     }
     complete_effect = {
@@ -1835,7 +1775,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_P23 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_P23_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -1853,11 +1793,9 @@ wet_brt_recovery = {
         tooltip = wet_brt_preparation_focus_requirement_tt
         wet_brt_preparation = yes
       }
-      AND = {
-        has_country_flag = wet_brt_earned_P23
-        NOT = {
-          has_country_flag = wet_brt_reward_P23
-        }
+      has_country_flag = wet_brt_earned_P23
+      NOT = {
+        has_country_flag = wet_brt_reward_P23
       }
     }
     complete_effect = {
@@ -1873,7 +1811,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_D03 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_D03_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -1888,25 +1826,23 @@ wet_brt_recovery = {
     days_re_enable = 0
     available = {
       always = yes
-      AND = {
-        has_country_flag = wet_brt_earned_D03
-        NOT = {
-          has_country_flag = wet_brt_reward_D03
-        }
-        has_global_flag = wet_inc_bretonnia_warned
-        always = yes
-        NOT = {
-          has_country_flag = wet_brt_emergency_muster_done
-        }
-        OR = {
-          has_country_flag = wet_inc_bretonnia_pending
-          custom_trigger_tooltip = {
-            tooltip = wet_brt_incursion_focus_requirement_tt
-            wet_brt_incursion = yes
-          }
-        }
-        wet_brt_emergency_free = yes
+      has_country_flag = wet_brt_earned_D03
+      NOT = {
+        has_country_flag = wet_brt_reward_D03
       }
+      has_global_flag = wet_inc_bretonnia_warned
+      always = yes
+      NOT = {
+        has_country_flag = wet_brt_emergency_muster_done
+      }
+      OR = {
+        has_country_flag = wet_inc_bretonnia_pending
+        custom_trigger_tooltip = {
+          tooltip = wet_brt_incursion_focus_requirement_tt
+          wet_brt_incursion = yes
+        }
+      }
+      wet_brt_emergency_free = yes
     }
     complete_effect = {
       effect_tooltip = {
@@ -1922,7 +1858,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_D04 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_D04_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -1940,11 +1876,9 @@ wet_brt_recovery = {
         tooltip = wet_brt_incursion_focus_requirement_tt
         wet_brt_incursion = yes
       }
-      AND = {
-        has_country_flag = wet_brt_earned_D04
-        NOT = {
-          has_country_flag = wet_brt_reward_D04
-        }
+      has_country_flag = wet_brt_earned_D04
+      NOT = {
+        has_country_flag = wet_brt_reward_D04
       }
     }
     complete_effect = {
@@ -1960,7 +1894,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_D05 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_D05_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -1978,11 +1912,9 @@ wet_brt_recovery = {
         tooltip = wet_brt_incursion_focus_requirement_tt
         wet_brt_incursion = yes
       }
-      AND = {
-        has_country_flag = wet_brt_earned_D05
-        NOT = {
-          has_country_flag = wet_brt_reward_D05
-        }
+      has_country_flag = wet_brt_earned_D05
+      NOT = {
+        has_country_flag = wet_brt_reward_D05
       }
     }
     complete_effect = {
@@ -1998,7 +1930,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_D06 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_D06_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -2016,11 +1948,9 @@ wet_brt_recovery = {
         tooltip = wet_brt_incursion_focus_requirement_tt
         wet_brt_incursion = yes
       }
-      AND = {
-        has_country_flag = wet_brt_earned_D06
-        NOT = {
-          has_country_flag = wet_brt_reward_D06
-        }
+      has_country_flag = wet_brt_earned_D06
+      NOT = {
+        has_country_flag = wet_brt_reward_D06
       }
     }
     complete_effect = {
@@ -2037,7 +1967,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_D07 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_D07_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -2055,11 +1985,9 @@ wet_brt_recovery = {
         tooltip = wet_brt_incursion_focus_requirement_tt
         wet_brt_incursion = yes
       }
-      AND = {
-        has_country_flag = wet_brt_earned_D07
-        NOT = {
-          has_country_flag = wet_brt_reward_D07
-        }
+      has_country_flag = wet_brt_earned_D07
+      NOT = {
+        has_country_flag = wet_brt_reward_D07
       }
     }
     complete_effect = {
@@ -2075,7 +2003,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_D08 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_D08_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -2090,13 +2018,11 @@ wet_brt_recovery = {
     days_re_enable = 0
     available = {
       has_completed_focus = WET_BRT_D00
-      AND = {
-        has_country_flag = wet_brt_earned_D08
-        NOT = {
-          has_country_flag = wet_brt_reward_D08
-        }
-        wet_brt_incursion_resolved = yes
+      has_country_flag = wet_brt_earned_D08
+      NOT = {
+        has_country_flag = wet_brt_reward_D08
       }
+      wet_brt_incursion_resolved = yes
     }
     complete_effect = {
       effect_tooltip = {
@@ -2111,7 +2037,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_C00 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_C00_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -2125,13 +2051,11 @@ wet_brt_recovery = {
     cost = 0
     days_re_enable = 0
     available = {
-      AND = {
-        has_country_flag = wet_brt_earned_C00
-        NOT = {
-          has_country_flag = wet_brt_reward_C00
-        }
-        has_country_flag = wet_brt_crisis_started
+      has_country_flag = wet_brt_earned_C00
+      NOT = {
+        has_country_flag = wet_brt_reward_C00
       }
+      has_country_flag = wet_brt_crisis_started
     }
     complete_effect = {
       effect_tooltip = {
@@ -2147,7 +2071,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_C01 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_C01_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -2165,11 +2089,9 @@ wet_brt_recovery = {
         tooltip = wet_brt_civil_war_focus_requirement_tt
         wet_brt_civil_war = yes
       }
-      AND = {
-        has_country_flag = wet_brt_earned_C01
-        NOT = {
-          has_country_flag = wet_brt_reward_C01
-        }
+      has_country_flag = wet_brt_earned_C01
+      NOT = {
+        has_country_flag = wet_brt_reward_C01
       }
     }
     complete_effect = {
@@ -2185,7 +2107,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_C02 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_C02_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -2205,17 +2127,15 @@ wet_brt_recovery = {
         wet_brt_civil_war = yes
       }
       has_character = WET_BRT_GreenKnight
-      AND = {
-        has_country_flag = wet_brt_earned_C02
-        NOT = {
-          has_country_flag = wet_brt_reward_C02
-        }
-        NOT = {
-          has_country_flag = wet_brt_green_dead
-        }
-        A20 = {
-          has_country_flag = wet_brt_has_incumbent
-        }
+      has_country_flag = wet_brt_earned_C02
+      NOT = {
+        has_country_flag = wet_brt_reward_C02
+      }
+      NOT = {
+        has_country_flag = wet_brt_green_dead
+      }
+      A20 = {
+        has_country_flag = wet_brt_has_incumbent
       }
     }
     complete_effect = {
@@ -2231,7 +2151,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_C03 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_C03_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -2249,13 +2169,11 @@ wet_brt_recovery = {
         tooltip = wet_brt_civil_war_focus_requirement_tt
         wet_brt_civil_war = yes
       }
-      AND = {
-        has_country_flag = wet_brt_earned_C03
-        NOT = {
-          has_country_flag = wet_brt_reward_C03
-        }
-        has_country_flag = wet_brt_has_incumbent
+      has_country_flag = wet_brt_earned_C03
+      NOT = {
+        has_country_flag = wet_brt_reward_C03
       }
+      has_country_flag = wet_brt_has_incumbent
     }
     complete_effect = {
       effect_tooltip = {
@@ -2270,7 +2188,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_C04 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_C04_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -2289,21 +2207,19 @@ wet_brt_recovery = {
         wet_brt_civil_war = yes
       }
       has_character = WET_BRT_GreenKnight
-      AND = {
-        has_country_flag = wet_brt_earned_C04
-        NOT = {
-          has_country_flag = wet_brt_reward_C04
-        }
-        has_country_flag = wet_brt_green_champion
-        NOT = {
-          has_country_flag = wet_brt_green_dead
-        }
-        NOT = {
-          has_country_flag = wet_brt_duel_resolved
-        }
-        A20 = {
-          has_country_flag = wet_brt_has_incumbent
-        }
+      has_country_flag = wet_brt_earned_C04
+      NOT = {
+        has_country_flag = wet_brt_reward_C04
+      }
+      has_country_flag = wet_brt_green_champion
+      NOT = {
+        has_country_flag = wet_brt_green_dead
+      }
+      NOT = {
+        has_country_flag = wet_brt_duel_resolved
+      }
+      A20 = {
+        has_country_flag = wet_brt_has_incumbent
       }
     }
     complete_effect = {
@@ -2319,7 +2235,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_C05 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_C05_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -2337,11 +2253,9 @@ wet_brt_recovery = {
         tooltip = wet_brt_civil_war_focus_requirement_tt
         wet_brt_civil_war = yes
       }
-      AND = {
-        has_country_flag = wet_brt_earned_C05
-        NOT = {
-          has_country_flag = wet_brt_reward_C05
-        }
+      has_country_flag = wet_brt_earned_C05
+      NOT = {
+        has_country_flag = wet_brt_reward_C05
       }
     }
     complete_effect = {
@@ -2357,7 +2271,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_C06 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_C06_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -2375,11 +2289,9 @@ wet_brt_recovery = {
         tooltip = wet_brt_civil_war_focus_requirement_tt
         wet_brt_civil_war = yes
       }
-      AND = {
-        has_country_flag = wet_brt_earned_C06
-        NOT = {
-          has_country_flag = wet_brt_reward_C06
-        }
+      has_country_flag = wet_brt_earned_C06
+      NOT = {
+        has_country_flag = wet_brt_reward_C06
       }
     }
     complete_effect = {
@@ -2395,7 +2307,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_C07 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_C07_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -2413,11 +2325,9 @@ wet_brt_recovery = {
         tooltip = wet_brt_civil_war_focus_requirement_tt
         wet_brt_civil_war = yes
       }
-      AND = {
-        has_country_flag = wet_brt_earned_C07
-        NOT = {
-          has_country_flag = wet_brt_reward_C07
-        }
+      has_country_flag = wet_brt_earned_C07
+      NOT = {
+        has_country_flag = wet_brt_reward_C07
       }
     }
     complete_effect = {
@@ -2433,7 +2343,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_C08 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_C08_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -2451,11 +2361,9 @@ wet_brt_recovery = {
         tooltip = wet_brt_civil_war_focus_requirement_tt
         wet_brt_civil_war = yes
       }
-      AND = {
-        has_country_flag = wet_brt_earned_C08
-        NOT = {
-          has_country_flag = wet_brt_reward_C08
-        }
+      has_country_flag = wet_brt_earned_C08
+      NOT = {
+        has_country_flag = wet_brt_reward_C08
       }
     }
     complete_effect = {
@@ -2477,7 +2385,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_C09 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_C09_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -2495,11 +2403,9 @@ wet_brt_recovery = {
         tooltip = wet_brt_civil_war_focus_requirement_tt
         wet_brt_civil_war = yes
       }
-      AND = {
-        has_country_flag = wet_brt_earned_C09
-        NOT = {
-          has_country_flag = wet_brt_reward_C09
-        }
+      has_country_flag = wet_brt_earned_C09
+      NOT = {
+        has_country_flag = wet_brt_reward_C09
       }
     }
     complete_effect = {
@@ -2515,7 +2421,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_C10 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_C10_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -2533,11 +2439,9 @@ wet_brt_recovery = {
         tooltip = wet_brt_civil_war_focus_requirement_tt
         wet_brt_civil_war = yes
       }
-      AND = {
-        has_country_flag = wet_brt_earned_C10
-        NOT = {
-          has_country_flag = wet_brt_reward_C10
-        }
+      has_country_flag = wet_brt_earned_C10
+      NOT = {
+        has_country_flag = wet_brt_reward_C10
       }
     }
     complete_effect = {
@@ -2553,7 +2457,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_C11 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_C11_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -2567,13 +2471,11 @@ wet_brt_recovery = {
     cost = 0
     days_re_enable = 0
     available = {
-      AND = {
-        has_country_flag = wet_brt_earned_C11
-        NOT = {
-          has_country_flag = wet_brt_reward_C11
-        }
-        wet_brt_settled = yes
+      has_country_flag = wet_brt_earned_C11
+      NOT = {
+        has_country_flag = wet_brt_reward_C11
       }
+      wet_brt_settled = yes
     }
     complete_effect = {
       effect_tooltip = {
@@ -2588,7 +2490,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_C12 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_C12_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -2603,16 +2505,14 @@ wet_brt_recovery = {
     days_re_enable = 0
     available = {
       has_character = WET_BRT_GreenKnight
-      AND = {
-        has_country_flag = wet_brt_earned_C12
-        NOT = {
-          has_country_flag = wet_brt_reward_C12
-        }
-        wet_brt_settled = yes
-        has_country_flag = wet_brt_duel_green_won
-        NOT = {
-          has_country_flag = wet_brt_green_dead
-        }
+      has_country_flag = wet_brt_earned_C12
+      NOT = {
+        has_country_flag = wet_brt_reward_C12
+      }
+      wet_brt_settled = yes
+      has_country_flag = wet_brt_duel_green_won
+      NOT = {
+        has_country_flag = wet_brt_green_dead
       }
     }
     complete_effect = {
@@ -2628,7 +2528,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_C13 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_C13_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -2642,19 +2542,17 @@ wet_brt_recovery = {
     cost = 0
     days_re_enable = 0
     available = {
-      AND = {
-        has_country_flag = wet_brt_earned_C13
-        NOT = {
-          has_country_flag = wet_brt_reward_C13
-        }
-        wet_brt_settled = yes
-        NOT = {
-          AND = {
-            has_country_flag = wet_brt_duel_green_won
-            has_character = WET_BRT_GreenKnight
-            NOT = {
-              has_country_flag = wet_brt_green_dead
-            }
+      has_country_flag = wet_brt_earned_C13
+      NOT = {
+        has_country_flag = wet_brt_reward_C13
+      }
+      wet_brt_settled = yes
+      NOT = {
+        AND = {
+          has_country_flag = wet_brt_duel_green_won
+          has_character = WET_BRT_GreenKnight
+          NOT = {
+            has_country_flag = wet_brt_green_dead
           }
         }
       }
@@ -2673,7 +2571,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_C15 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_C15_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -2688,11 +2586,9 @@ wet_brt_recovery = {
     days_re_enable = 0
     available = {
       has_completed_focus = WET_BRT_C11
-      AND = {
-        has_country_flag = wet_brt_earned_C15
-        NOT = {
-          has_country_flag = wet_brt_reward_C15
-        }
+      has_country_flag = wet_brt_earned_C15
+      NOT = {
+        has_country_flag = wet_brt_reward_C15
       }
       any_owned_state = {
         is_owned_by = A15
@@ -2721,7 +2617,6 @@ wet_brt_recovery = {
             instant_build = yes
           }
         }
-        custom_effect_tooltip = wet_focus_deferred_construction_tt
       }
       hidden_effect = {
         wet_brt_award_C15 = yes
@@ -2732,7 +2627,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_C17 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_C17_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -2747,11 +2642,9 @@ wet_brt_recovery = {
     days_re_enable = 0
     available = {
       has_completed_focus = WET_BRT_C15
-      AND = {
-        has_country_flag = wet_brt_earned_C17
-        NOT = {
-          has_country_flag = wet_brt_reward_C17
-        }
+      has_country_flag = wet_brt_earned_C17
+      NOT = {
+        has_country_flag = wet_brt_reward_C17
       }
     }
     complete_effect = {
@@ -2773,7 +2666,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_K01 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_K01_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -2788,13 +2681,11 @@ wet_brt_recovery = {
     days_re_enable = 0
     available = {
       has_completed_focus = WET_BRT_K00
-      AND = {
-        has_country_flag = wet_brt_earned_K01
-        NOT = {
-          has_country_flag = wet_brt_reward_K01
-        }
-        wet_brt_legal_a74 = yes
+      has_country_flag = wet_brt_earned_K01
+      NOT = {
+        has_country_flag = wet_brt_reward_K01
       }
+      wet_brt_legal_a74 = yes
     }
     complete_effect = {
       effect_tooltip = {
@@ -2809,7 +2700,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_K06 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_K06_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -2827,11 +2718,9 @@ wet_brt_recovery = {
         is_owned_by = A15
         is_fully_controlled_by = A15
       }
-      AND = {
-        has_country_flag = wet_brt_earned_K06
-        NOT = {
-          has_country_flag = wet_brt_reward_K06
-        }
+      has_country_flag = wet_brt_earned_K06
+      NOT = {
+        has_country_flag = wet_brt_reward_K06
       }
     }
     complete_effect = {
@@ -2848,7 +2737,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_K07 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_K07_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -2866,18 +2755,16 @@ wet_brt_recovery = {
         has_completed_focus = WET_BRT_K02
         has_completed_focus = WET_BRT_K03
       }
-      AND = {
-        has_country_flag = wet_brt_earned_K07
-        NOT = {
-          has_country_flag = wet_brt_reward_K07
-        }
-        wet_brt_barrow_campaign = yes
-        has_country_flag = wet_brt_a74_aggression
+      has_country_flag = wet_brt_earned_K07
+      NOT = {
+        has_country_flag = wet_brt_reward_K07
       }
+      wet_brt_barrow_campaign = yes
+      has_country_flag = wet_brt_a74_aggression
     }
     complete_effect = {
       effect_tooltip = {
-        custom_effect_tooltip = WET_BRT_K07_special_tt
+        custom_effect_tooltip = wet_dr_preview_WET_BRT_K07_special_tt
       }
       hidden_effect = {
         wet_brt_award_K07 = yes
@@ -2888,7 +2775,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_K08 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_K08_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -2902,13 +2789,11 @@ wet_brt_recovery = {
     cost = 0
     days_re_enable = 0
     available = {
-      AND = {
-        has_country_flag = wet_brt_earned_K08
-        NOT = {
-          has_country_flag = wet_brt_reward_K08
-        }
-        wet_brt_barrow_campaign = yes
+      has_country_flag = wet_brt_earned_K08
+      NOT = {
+        has_country_flag = wet_brt_reward_K08
       }
+      wet_brt_barrow_campaign = yes
     }
     complete_effect = {
       effect_tooltip = {
@@ -2924,7 +2809,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_K09 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_K09_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -2938,13 +2823,11 @@ wet_brt_recovery = {
     cost = 0
     days_re_enable = 0
     available = {
-      AND = {
-        has_country_flag = wet_brt_earned_K09
-        NOT = {
-          has_country_flag = wet_brt_reward_K09
-        }
-        wet_brt_barrow_resolved = yes
+      has_country_flag = wet_brt_earned_K09
+      NOT = {
+        has_country_flag = wet_brt_reward_K09
       }
+      wet_brt_barrow_resolved = yes
     }
     complete_effect = {
       effect_tooltip = {
@@ -2964,7 +2847,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_K12 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_K12_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -2982,14 +2865,12 @@ wet_brt_recovery = {
         has_completed_focus = WET_BRT_K06
         has_completed_focus = WET_BRT_K09
       }
-      AND = {
-        has_country_flag = wet_brt_earned_K12
-        NOT = {
-          has_country_flag = wet_brt_reward_K12
-        }
-        has_country_flag = wet_brt_staff_defended
-        wet_brt_staff_safe = yes
+      has_country_flag = wet_brt_earned_K12
+      NOT = {
+        has_country_flag = wet_brt_reward_K12
       }
+      has_country_flag = wet_brt_staff_defended
+      wet_brt_staff_safe = yes
     }
     complete_effect = {
       effect_tooltip = {
@@ -3009,7 +2890,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_O06 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_O06_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -3027,11 +2908,9 @@ wet_brt_recovery = {
         tooltip = wet_brt_commitment_focus_requirement_tt
         wet_brt_commitment = yes
       }
-      AND = {
-        has_country_flag = wet_brt_earned_O06
-        NOT = {
-          has_country_flag = wet_brt_reward_O06
-        }
+      has_country_flag = wet_brt_earned_O06
+      NOT = {
+        has_country_flag = wet_brt_reward_O06
       }
     }
     complete_effect = {
@@ -3047,7 +2926,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_O07 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_O07_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -3067,17 +2946,15 @@ wet_brt_recovery = {
         wet_brt_everchosen_war = yes
       }
       always = yes
-      AND = {
-        has_country_flag = wet_brt_earned_O07
-        NOT = {
-          has_country_flag = wet_brt_reward_O07
-        }
-        always = yes
-        NOT = {
-          has_country_flag = wet_brt_errentry_effort_done
-        }
-        wet_brt_emergency_free = yes
+      has_country_flag = wet_brt_earned_O07
+      NOT = {
+        has_country_flag = wet_brt_reward_O07
       }
+      always = yes
+      NOT = {
+        has_country_flag = wet_brt_errentry_effort_done
+      }
+      wet_brt_emergency_free = yes
     }
     complete_effect = {
       effect_tooltip = {
@@ -3092,7 +2969,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_O08 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_O08_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -3107,13 +2984,11 @@ wet_brt_recovery = {
     days_re_enable = 0
     available = {
       has_completed_focus = WET_BRT_O06
-      AND = {
-        has_country_flag = wet_brt_earned_O08
-        NOT = {
-          has_country_flag = wet_brt_reward_O08
-        }
-        wet_brt_grand_member = yes
+      has_country_flag = wet_brt_earned_O08
+      NOT = {
+        has_country_flag = wet_brt_reward_O08
       }
+      wet_brt_grand_member = yes
     }
     complete_effect = {
       effect_tooltip = {
@@ -3128,7 +3003,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_O09 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_O09_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -3142,13 +3017,11 @@ wet_brt_recovery = {
     cost = 0
     days_re_enable = 0
     available = {
-      AND = {
-        has_country_flag = wet_brt_earned_O09
-        NOT = {
-          has_country_flag = wet_brt_reward_O09
-        }
-        wet_brt_expedition_ready = yes
+      has_country_flag = wet_brt_earned_O09
+      NOT = {
+        has_country_flag = wet_brt_reward_O09
       }
+      wet_brt_expedition_ready = yes
     }
     complete_effect = {
       effect_tooltip = {
@@ -3163,7 +3036,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_O14 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_O14_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -3178,11 +3051,9 @@ wet_brt_recovery = {
     days_re_enable = 0
     available = {
       has_completed_focus = WET_BRT_O12
-      AND = {
-        has_country_flag = wet_brt_earned_O14
-        NOT = {
-          has_country_flag = wet_brt_reward_O14
-        }
+      has_country_flag = wet_brt_earned_O14
+      NOT = {
+        has_country_flag = wet_brt_reward_O14
       }
     }
     complete_effect = {
@@ -3204,7 +3075,7 @@ wet_brt_recovery = {
     }
   }
   wet_brt_recover_O15 = {
-    desc = wet_decision_no_description
+    desc = wet_brt_recover_O15_desc
     icon = generic_political_discourse
     allowed = {
       tag = A15
@@ -3232,11 +3103,9 @@ wet_brt_recovery = {
           wet_brt_everchosen_defeated = yes
         }
       }
-      AND = {
-        has_country_flag = wet_brt_earned_O15
-        NOT = {
-          has_country_flag = wet_brt_reward_O15
-        }
+      has_country_flag = wet_brt_earned_O15
+      NOT = {
+        has_country_flag = wet_brt_reward_O15
       }
     }
     complete_effect = {

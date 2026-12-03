@@ -1,0 +1,150 @@
+# Native continuous faction manifests with Warhammer identities.
+wet_ncns_manifest_order = {
+  is_manifest = yes
+  ratio_progress = {
+    completed_amount_collection = {
+      input = game:scope
+      operators = {
+        faction_members
+      }
+      name = COLLECTION_FACTION_MEMBERS
+    }
+    scale = {
+      trade_opinion_factor = 0.20
+    }
+    progress_sections = {
+      manifest_fulfilled = {
+        modifier = {
+          political_power_factor = 0.1
+        }
+        min = 0.75
+      }
+    }
+    total_amount = 10
+  }
+  name = wet_ncns_manifest_order
+  description = wet_ncns_manifest_order_desc
+}
+wet_ncns_manifest_chaos = {
+  is_manifest = yes
+  ratio_progress = {
+    total_amount_collection = collection:faction_owned_core_states
+    completed_amount_collection = collection:faction_controlled_non_core_states
+    range = {
+      max = 1
+    }
+    scale = {
+      offensive_war_stability_factor = 0.15
+      justify_war_goal_time = -0.25
+    }
+    progress_sections = {
+      manifest_fulfilled = {
+        modifier = {
+          non_core_manpower = 0.03
+          generate_wargoal_tension = -0.25
+        }
+        min = 0.75
+      }
+    }
+  }
+  name = wet_ncns_manifest_chaos
+  description = wet_ncns_manifest_chaos_desc
+}
+wet_ncns_manifest_skaven = {
+  is_manifest = yes
+  ratio_progress = {
+    completed_amount_custom_tooltip = FACTION_RESOURCE_EXTRACTED_TOTAL_DESC
+    total_amount_custom_tooltip = GLOBAL_RESOURCE_EXTRACTED_TOTAL_DESC
+    total_amount = global.global_resource_extracted_total
+    completed_amount = faction_resource_extracted_total
+    range = {
+      max = 0.30
+    }
+    scale = {
+      industrial_capacity_dockyard = 0.1
+      industrial_capacity_factory = 0.1
+    }
+    progress_sections = {
+      manifest_fulfilled = {
+        modifier = {
+          production_speed_buildings_factor = 0.1
+        }
+        min = 0.75
+      }
+    }
+  }
+  name = wet_ncns_manifest_skaven
+  description = wet_ncns_manifest_skaven_desc
+}
+wet_ncns_manifest_waaagh = {
+  is_manifest = yes
+  ratio_progress = {
+    total_amount_collection = collection:faction_owned_core_states
+    completed_amount_collection = collection:faction_controlled_non_core_states
+    range = {
+      max = 1
+    }
+    scale = {
+      offensive_war_stability_factor = 0.15
+      justify_war_goal_time = -0.25
+    }
+    progress_sections = {
+      manifest_fulfilled = {
+        modifier = {
+          non_core_manpower = 0.03
+          generate_wargoal_tension = -0.25
+        }
+        min = 0.75
+      }
+    }
+  }
+  name = wet_ncns_manifest_waaagh
+  description = wet_ncns_manifest_waaagh_desc
+}
+wet_ncns_manifest_nagash = {
+  is_manifest = yes
+  ratio_progress = {
+    range = {
+      max = 1
+    }
+    scale = {
+      communism_drift = 0.1
+    }
+    progress_sections = {
+      manifest_fulfilled = {
+        modifier = {
+          conscription_factor = 0.05
+          party_popularity_stability_factor = 0.1
+        }
+        min = 0.75
+      }
+    }
+    total_amount_collection = {
+      input = game:all_countries
+      operators = {
+        limit = {
+          exists = yes
+          NOT = {
+            tag = WST
+          }
+        }
+      }
+      name = wet_ncns_living_realms
+    }
+    completed_amount_collection = {
+      input = game:all_countries
+      operators = {
+        limit = {
+          exists = yes
+          NOT = {
+            tag = WST
+          }
+          has_government = communism
+        }
+      }
+      name = wet_ncns_nagashi_realms
+    }
+  }
+  name = wet_ncns_manifest_nagash
+  description = wet_ncns_manifest_nagash_desc
+}
