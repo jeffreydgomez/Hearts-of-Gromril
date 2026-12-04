@@ -6,13 +6,173 @@ change_leader_rule_influence = {
 }
 wet_joining_rule_open = {
   type = joining_rules
-  can_remove = {
-    always = no
-  }
   trigger = {
     hidden_trigger = {
       wet_can_join_faction = yes
       wet_cultural_faction_eligible = yes
+    }
+    if = {
+      limit = {
+        FROM = {
+          is_faction_leader = yes
+        }
+      }
+      if = {
+        limit = {
+          FROM = {
+            wet_faction_is_skaven_host = yes
+          }
+        }
+        custom_trigger_tooltip = {
+          tooltip = wet_faction_policy_skaven_tt
+          always = yes
+        }
+      }
+      else_if = {
+        limit = {
+          FROM = {
+            wet_faction_is_greenskin_host = yes
+            tag = G24
+          }
+        }
+        custom_trigger_tooltip = {
+          tooltip = wet_faction_policy_grimgor_tt
+          always = yes
+        }
+      }
+      else_if = {
+        limit = {
+          FROM = {
+            wet_faction_is_greenskin_host = yes
+          }
+        }
+        custom_trigger_tooltip = {
+          tooltip = wet_faction_policy_greenskins_tt
+          always = yes
+        }
+      }
+      else_if = {
+        limit = {
+          FROM = {
+            wet_faction_is_dwarf_host = yes
+          }
+        }
+        custom_trigger_tooltip = {
+          tooltip = wet_faction_policy_dwarf_tt
+          always = yes
+        }
+      }
+      else = {
+        custom_trigger_tooltip = {
+          tooltip = wet_faction_policy_general_tt
+          always = yes
+        }
+      }
+    }
+    else_if = {
+      limit = {
+        is_in_faction = yes
+      }
+      if = {
+        limit = {
+          faction_leader = {
+            wet_faction_is_skaven_host = yes
+          }
+        }
+        custom_trigger_tooltip = {
+          tooltip = wet_faction_policy_skaven_tt
+          always = yes
+        }
+      }
+      else_if = {
+        limit = {
+          faction_leader = {
+            wet_faction_is_greenskin_host = yes
+            tag = G24
+          }
+        }
+        custom_trigger_tooltip = {
+          tooltip = wet_faction_policy_grimgor_tt
+          always = yes
+        }
+      }
+      else_if = {
+        limit = {
+          faction_leader = {
+            wet_faction_is_greenskin_host = yes
+          }
+        }
+        custom_trigger_tooltip = {
+          tooltip = wet_faction_policy_greenskins_tt
+          always = yes
+        }
+      }
+      else_if = {
+        limit = {
+          faction_leader = {
+            wet_faction_is_dwarf_host = yes
+          }
+        }
+        custom_trigger_tooltip = {
+          tooltip = wet_faction_policy_dwarf_tt
+          always = yes
+        }
+      }
+      else = {
+        custom_trigger_tooltip = {
+          tooltip = wet_faction_policy_general_tt
+          always = yes
+        }
+      }
+    }
+    else = {
+      if = {
+        limit = {
+          wet_faction_is_skaven_host = yes
+        }
+        custom_trigger_tooltip = {
+          tooltip = wet_faction_policy_skaven_tt
+          always = yes
+        }
+      }
+      else_if = {
+        limit = {
+          wet_faction_is_greenskin_host = yes
+          tag = G24
+        }
+        custom_trigger_tooltip = {
+          tooltip = wet_faction_policy_grimgor_tt
+          always = yes
+        }
+      }
+      else_if = {
+        limit = {
+          wet_faction_is_greenskin_host = yes
+        }
+        custom_trigger_tooltip = {
+          tooltip = wet_faction_policy_greenskins_tt
+          always = yes
+        }
+      }
+      else_if = {
+        limit = {
+          wet_faction_is_dwarf_host = yes
+        }
+        custom_trigger_tooltip = {
+          tooltip = wet_faction_policy_dwarf_tt
+          always = yes
+        }
+      }
+      else = {
+        custom_trigger_tooltip = {
+          tooltip = wet_faction_policy_general_tt
+          always = yes
+        }
+      }
+    }
+    custom_trigger_tooltip = {
+      tooltip = wet_faction_policy_order_tt
+      always = yes
     }
     if = {
       limit = {
@@ -146,6 +306,35 @@ wet_joining_rule_open = {
       if = {
         limit = {
           FROM = {
+            wet_faction_is_dwarf_host = yes
+          }
+          NOT = {
+            wet_name_is_dwarf = yes
+          }
+        }
+        custom_trigger_tooltip = {
+          tooltip = wet_faction_entry_dwarf_tt
+          always = no
+        }
+      }
+      if = {
+        limit = {
+          wet_karaz_sealed_realm = yes
+          wet_karaz_entry_allowed = yes
+          NOT = {
+            FROM = {
+              wet_faction_is_dwarf_host = yes
+            }
+          }
+        }
+        custom_trigger_tooltip = {
+          tooltip = wet_faction_entry_sealed_holds_tt
+          always = no
+        }
+      }
+      if = {
+        limit = {
+          FROM = {
             wet_faction_is_greenskin_host = yes
           }
           NOT = {
@@ -179,6 +368,12 @@ wet_joining_rule_open = {
           }
         }
       }
+    }
+  }
+  can_remove = {
+    custom_trigger_tooltip = {
+      tooltip = wet_faction_policy_locked_tt
+      always = no
     }
   }
 }

@@ -17692,6 +17692,9 @@ wet_grn_final_wars = {
       NOT = {
         has_country_flag = wet_grn_reward_F06
       }
+      NOT = {
+        has_country_flag = wet_grn_goal_issued_F06
+      }
     }
     cost = 0
     days_re_enable = 0
@@ -17719,7 +17722,7 @@ wet_grn_final_wars = {
         OR = {
           threat
           <
-          1
+          0.95
         }
       }
       FROM = {
@@ -17739,48 +17742,67 @@ wet_grn_final_wars = {
       NOT = {
         has_country_flag = wet_grn_reward_F06
       }
+      NOT = {
+        has_country_flag = wet_grn_goal_issued_F06
+      }
     }
     complete_effect = {
       custom_effect_tooltip = wet_grn_select_F06_outcome_tt
       hidden_effect = {
+        FROM = {
+          wet_grn_assess_target = yes
+        }
         if = {
           limit = {
-            NOT = {
-              OR = {
-                threat
-                <
-                1
+            OR = {
+              is_ai = no
+              FROM = {
+                OR = {
+                  has_country_flag = wet_grn_ai_ready
+                  has_war_with = G24
+                }
               }
             }
-            FROM = {
-              wet_grn_faction_F06 = yes
-              wet_grn_war_legal = yes
-              wet_grn_unused_faction = yes
-              OR = {
-                G24 = {
-                  is_ai = no
-                }
-                G24 = {
-                  has_war = no
-                }
-                has_war_with = G24
-              }
-            }
-            NOT = {
-              has_country_flag = wet_grn_reward_F06
-            }
-          }
-          clear_array = wet_grn_choice_F06
-          add_to_array = {
-            wet_grn_choice_F06 = FROM
           }
           if = {
             limit = {
-              has_completed_focus = WET_GRN_F06
+              NOT = {
+                OR = {
+                  threat
+                  <
+                  0.95
+                }
+              }
+              FROM = {
+                wet_grn_faction_F06 = yes
+                wet_grn_war_legal = yes
+                wet_grn_unused_faction = yes
+                OR = {
+                  G24 = {
+                    is_ai = no
+                  }
+                  G24 = {
+                    has_war = no
+                  }
+                  has_war_with = G24
+                }
+              }
+              NOT = {
+                has_country_flag = wet_grn_reward_F06
+              }
             }
-            clear_array = wet_grn_bound_F06
+            clear_array = wet_grn_choice_F06
             add_to_array = {
-              wet_grn_bound_F06 = FROM
+              wet_grn_choice_F06 = FROM
+            }
+            if = {
+              limit = {
+                has_completed_focus = WET_GRN_F06
+              }
+              clear_array = wet_grn_bound_F06
+              add_to_array = {
+                wet_grn_bound_F06 = FROM
+              }
             }
           }
         }
@@ -17839,25 +17861,42 @@ wet_grn_final_wars = {
         OR = {
           threat
           <
-          1
+          0.95
         }
       }
-      check_variable = {
-        wet_grn_days_F06
-        <
-        1
+      NOT = {
+        has_country_flag = wet_grn_faction_effort_cooldown
       }
       NOT = {
         has_country_flag = wet_grn_another_faction_active
+      }
+      NOT = {
+        has_country_flag = wet_grn_goal_issued_F06
       }
     }
     days_remove = 14
     complete_effect = {
       hidden_effect = {
-        set_country_flag = wet_grn_another_faction_active
-        clear_array = wet_grn_bound_F06
-        add_to_array = {
-          wet_grn_bound_F06 = FROM
+        FROM = {
+          wet_grn_assess_target = yes
+        }
+        if = {
+          limit = {
+            OR = {
+              is_ai = no
+              FROM = {
+                OR = {
+                  has_country_flag = wet_grn_ai_ready
+                  has_war_with = G24
+                }
+              }
+            }
+          }
+          set_country_flag = wet_grn_another_faction_active
+          clear_array = wet_grn_bound_F06
+          add_to_array = {
+            wet_grn_bound_F06 = FROM
+          }
         }
       }
     }
@@ -17881,13 +17920,14 @@ wet_grn_final_wars = {
                 OR = {
                   threat
                   <
-                  1
+                  0.95
                 }
               }
-              check_variable = {
-                wet_grn_days_F06
-                <
-                1
+              NOT = {
+                has_country_flag = wet_grn_faction_effort_cooldown
+              }
+              NOT = {
+                has_country_flag = wet_grn_goal_issued_F06
               }
             }
             wet_grn_war_another_faction = yes
@@ -17911,13 +17951,14 @@ wet_grn_final_wars = {
             OR = {
               threat
               <
-              1
+              0.95
             }
           }
-          check_variable = {
-            wet_grn_days_F06
-            <
-            1
+          NOT = {
+            has_country_flag = wet_grn_faction_effort_cooldown
+          }
+          NOT = {
+            has_country_flag = wet_grn_goal_issued_F06
           }
         }
       }
@@ -17975,9 +18016,7 @@ wet_grn_final_wars = {
       NOT = {
         has_country_flag = wet_grn_reward_F00
       }
-      NOT = {
-
-      }
+      threat = 0.95
     }
     complete_effect = {
       effect_tooltip = {
@@ -17993,9 +18032,7 @@ wet_grn_final_wars = {
               has_country_flag = wet_grn_reward_F00
             }
             wet_grn_opening_done = yes
-            NOT = {
-
-            }
+            threat = 0.95
           }
           wet_grn_award_F00 = yes
         }
@@ -18072,6 +18109,9 @@ wet_grn_final_wars = {
       NOT = {
         has_country_flag = wet_grn_reward_F01
       }
+      NOT = {
+        has_country_flag = wet_grn_goal_issued_F01
+      }
     }
     cost = 0
     days_re_enable = 0
@@ -18084,9 +18124,7 @@ wet_grn_final_wars = {
       NOT = {
         has_country_flag = wet_grn_reward_F01
       }
-      NOT = {
-
-      }
+      threat = 0.95
       any_of_scopes = {
         array = wet_grn_bound_F01
         wet_grn_faction_F01 = yes
@@ -18100,7 +18138,14 @@ wet_grn_final_wars = {
             has_war = no
           }
           has_war_with = G24
+          G24 = {
+            is_ai = yes
+            is_historical_focus_on = yes
+          }
         }
+      }
+      NOT = {
+        has_country_flag = wet_grn_goal_issued_F01
       }
     }
     complete_effect = {
@@ -18115,9 +18160,7 @@ wet_grn_final_wars = {
               has_country_flag = wet_grn_reward_F01
             }
             wet_grn_opening_done = yes
-            NOT = {
-
-            }
+            threat = 0.95
             any_of_scopes = {
               array = wet_grn_bound_F01
               wet_grn_faction_F01 = yes
@@ -18131,6 +18174,10 @@ wet_grn_final_wars = {
                   has_war = no
                 }
                 has_war_with = G24
+                G24 = {
+                  is_ai = yes
+                  is_historical_focus_on = yes
+                }
               }
             }
           }
@@ -18154,6 +18201,9 @@ wet_grn_final_wars = {
       NOT = {
         has_country_flag = wet_grn_reward_F02
       }
+      NOT = {
+        has_country_flag = wet_grn_goal_issued_F02
+      }
     }
     cost = 0
     days_re_enable = 0
@@ -18166,9 +18216,7 @@ wet_grn_final_wars = {
       NOT = {
         has_country_flag = wet_grn_reward_F02
       }
-      NOT = {
-
-      }
+      threat = 0.95
       any_of_scopes = {
         array = wet_grn_bound_F02
         wet_grn_faction_F02 = yes
@@ -18184,6 +18232,9 @@ wet_grn_final_wars = {
           has_war_with = G24
         }
       }
+      NOT = {
+        has_country_flag = wet_grn_goal_issued_F02
+      }
     }
     complete_effect = {
       effect_tooltip = {
@@ -18197,9 +18248,7 @@ wet_grn_final_wars = {
               has_country_flag = wet_grn_reward_F02
             }
             wet_grn_opening_done = yes
-            NOT = {
-
-            }
+            threat = 0.95
             any_of_scopes = {
               array = wet_grn_bound_F02
               wet_grn_faction_F02 = yes
@@ -18236,6 +18285,9 @@ wet_grn_final_wars = {
       NOT = {
         has_country_flag = wet_grn_reward_F03
       }
+      NOT = {
+        has_country_flag = wet_grn_goal_issued_F03
+      }
     }
     cost = 0
     days_re_enable = 0
@@ -18248,9 +18300,7 @@ wet_grn_final_wars = {
       NOT = {
         has_country_flag = wet_grn_reward_F03
       }
-      NOT = {
-
-      }
+      threat = 0.95
       any_of_scopes = {
         array = wet_grn_bound_F03
         wet_grn_faction_F03 = yes
@@ -18264,7 +18314,14 @@ wet_grn_final_wars = {
             has_war = no
           }
           has_war_with = G24
+          G24 = {
+            is_ai = yes
+            is_historical_focus_on = yes
+          }
         }
+      }
+      NOT = {
+        has_country_flag = wet_grn_goal_issued_F03
       }
     }
     complete_effect = {
@@ -18279,9 +18336,7 @@ wet_grn_final_wars = {
               has_country_flag = wet_grn_reward_F03
             }
             wet_grn_opening_done = yes
-            NOT = {
-
-            }
+            threat = 0.95
             any_of_scopes = {
               array = wet_grn_bound_F03
               wet_grn_faction_F03 = yes
@@ -18295,6 +18350,10 @@ wet_grn_final_wars = {
                   has_war = no
                 }
                 has_war_with = G24
+                G24 = {
+                  is_ai = yes
+                  is_historical_focus_on = yes
+                }
               }
             }
           }
@@ -18318,6 +18377,9 @@ wet_grn_final_wars = {
       NOT = {
         has_country_flag = wet_grn_reward_F04
       }
+      NOT = {
+        has_country_flag = wet_grn_goal_issued_F04
+      }
     }
     cost = 0
     days_re_enable = 0
@@ -18330,9 +18392,7 @@ wet_grn_final_wars = {
       NOT = {
         has_country_flag = wet_grn_reward_F04
       }
-      NOT = {
-
-      }
+      threat = 0.95
       any_of_scopes = {
         array = wet_grn_bound_F04
         wet_grn_faction_F04 = yes
@@ -18348,6 +18408,9 @@ wet_grn_final_wars = {
           has_war_with = G24
         }
       }
+      NOT = {
+        has_country_flag = wet_grn_goal_issued_F04
+      }
     }
     complete_effect = {
       effect_tooltip = {
@@ -18361,9 +18424,7 @@ wet_grn_final_wars = {
               has_country_flag = wet_grn_reward_F04
             }
             wet_grn_opening_done = yes
-            NOT = {
-
-            }
+            threat = 0.95
             any_of_scopes = {
               array = wet_grn_bound_F04
               wet_grn_faction_F04 = yes
@@ -18400,6 +18461,9 @@ wet_grn_final_wars = {
       NOT = {
         has_country_flag = wet_grn_reward_F05
       }
+      NOT = {
+        has_country_flag = wet_grn_goal_issued_F05
+      }
     }
     cost = 0
     days_re_enable = 0
@@ -18412,9 +18476,7 @@ wet_grn_final_wars = {
       NOT = {
         has_country_flag = wet_grn_reward_F05
       }
-      NOT = {
-
-      }
+      threat = 0.95
       any_of_scopes = {
         array = wet_grn_bound_F05
         wet_grn_faction_F05 = yes
@@ -18430,6 +18492,9 @@ wet_grn_final_wars = {
           has_war_with = G24
         }
       }
+      NOT = {
+        has_country_flag = wet_grn_goal_issued_F05
+      }
     }
     complete_effect = {
       effect_tooltip = {
@@ -18443,9 +18508,7 @@ wet_grn_final_wars = {
               has_country_flag = wet_grn_reward_F05
             }
             wet_grn_opening_done = yes
-            NOT = {
-
-            }
+            threat = 0.95
             any_of_scopes = {
               array = wet_grn_bound_F05
               wet_grn_faction_F05 = yes
@@ -18482,6 +18545,9 @@ wet_grn_final_wars = {
       NOT = {
         has_country_flag = wet_grn_reward_F06
       }
+      NOT = {
+        has_country_flag = wet_grn_goal_issued_F06
+      }
     }
     cost = 0
     days_re_enable = 0
@@ -18494,9 +18560,7 @@ wet_grn_final_wars = {
       NOT = {
         has_country_flag = wet_grn_reward_F06
       }
-      NOT = {
-
-      }
+      threat = 0.95
       any_of_scopes = {
         array = wet_grn_bound_F06
         wet_grn_faction_F06 = yes
@@ -18512,6 +18576,9 @@ wet_grn_final_wars = {
           has_war_with = G24
         }
       }
+      NOT = {
+        has_country_flag = wet_grn_goal_issued_F06
+      }
     }
     complete_effect = {
       effect_tooltip = {
@@ -18526,9 +18593,7 @@ wet_grn_final_wars = {
               has_country_flag = wet_grn_reward_F06
             }
             wet_grn_opening_done = yes
-            NOT = {
-
-            }
+            threat = 0.95
             any_of_scopes = {
               array = wet_grn_bound_F06
               wet_grn_faction_F06 = yes
@@ -24146,7 +24211,7 @@ wet_grn_construction = {
     }
     complete_effect = {
       effect_tooltip = {
-        add_research_slot = 1
+        add_tech_bonus = { name = WET_GRN_B10 bonus = 0.5 uses = 2 category = industry category = electronics category = wet_rr_research }
       }
       hidden_effect = {
         if = {

@@ -78,8 +78,21 @@ on_actions = {
   }
   on_state_control_changed = {
     effect = {
-      A15 = {
-        wet_brt_refresh_prisons = yes
+      if = {
+        limit = {
+          A15 = {
+            has_country_flag = wet_brt_barrow_location
+          }
+          FROM.FROM = {
+            OR = {
+              has_state_flag = wet_brt_kemmler_prison
+              has_state_flag = wet_brt_krell_prison
+            }
+          }
+        }
+        FROM.FROM = {
+          wet_brt_refresh_prison_state = yes
+        }
       }
     }
   }
@@ -93,6 +106,13 @@ on_actions = {
           has_country_flag = wet_brt_enabled
         }
         wet_brt_rebel_cleanup = yes
+      }
+    }
+  }
+  on_weekly_A15 = {
+    effect = {
+      A15 = {
+        wet_brt_refresh_prisons = yes
       }
     }
   }

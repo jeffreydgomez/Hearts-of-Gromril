@@ -55,16 +55,8 @@ focus_tree = {
       focus = WET_SYL_V00
     }
     available = {
-      has_idea = wet_deathless_hosts
-      NOT = {
-        has_country_flag = wet_syl_human_path
-      }
       any_owned_state = {
         is_fully_controlled_by = A13
-      }
-      OR = {
-        has_completed_focus = WET_SYL_M00
-        has_completed_focus = WET_SYL_V00
       }
     }
     cancel_if_invalid = no
@@ -100,16 +92,8 @@ focus_tree = {
       focus = WET_SYL_V00
     }
     available = {
-      has_idea = wet_deathless_hosts
-      NOT = {
-        has_country_flag = wet_syl_human_path
-      }
       any_owned_state = {
         is_fully_controlled_by = A13
-      }
-      OR = {
-        has_completed_focus = WET_SYL_M00
-        has_completed_focus = WET_SYL_V00
       }
     }
     cancel_if_invalid = no
@@ -149,12 +133,6 @@ focus_tree = {
     }
     prerequisite = {
       focus = WET_SYL_C02
-    }
-    available = {
-      has_idea = wet_deathless_hosts
-      NOT = {
-        has_country_flag = wet_syl_human_path
-      }
     }
     cancel_if_invalid = no
     continue_if_invalid = yes
@@ -238,12 +216,6 @@ focus_tree = {
     prerequisite = {
       focus = WET_SYL_M00
     }
-    available = {
-      has_country_leader = {
-        character = WET_A13_leader
-        ruling_only = yes
-      }
-    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
@@ -285,12 +257,6 @@ focus_tree = {
     prerequisite = {
       focus = WET_SYL_M01
     }
-    available = {
-      has_country_leader = {
-        character = WET_A13_leader
-        ruling_only = yes
-      }
-    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
@@ -323,7 +289,30 @@ focus_tree = {
       focus = WET_SYL_M00
     }
     available = {
-      wet_syl_marriage_legal = yes
+      is_subject = no
+      U18 = {
+        exists = yes
+        has_country_leader = {
+          character = WET_U18_leader
+          ruling_only = yes
+        }
+        OR = {
+          is_subject = no
+          is_subject_of = A13
+        }
+        OR = {
+          is_in_faction = no
+          is_in_faction_with = A13
+        }
+        NOT = {
+          has_war_with = A13
+        }
+        NOT = {
+          any_enemy_country = {
+            is_in_faction_with = A13
+          }
+        }
+      }
     }
     cancel_if_invalid = no
     continue_if_invalid = yes
@@ -333,7 +322,7 @@ focus_tree = {
         add_opinion_modifier = {
           target = A13
           modifier = wet_syl_friendship
-          years = 5
+          days = 1825
         }
       }
       add_political_power = 25
@@ -344,7 +333,7 @@ focus_tree = {
           add_opinion_modifier = {
             target = A13
             modifier = wet_syl_friendship
-            years = 5
+            days = 1825
           }
         }
         add_political_power = 25
@@ -369,9 +358,6 @@ focus_tree = {
     cost = 5
     prerequisite = {
       focus = WET_SYL_M03
-    }
-    available = {
-      wet_syl_marriage_legal = yes
     }
     bypass = {
       wet_syl_married = yes
@@ -443,12 +429,6 @@ focus_tree = {
     prerequisite = {
       focus = WET_SYL_M02
     }
-    available = {
-      has_country_leader = {
-        character = WET_A13_leader
-        ruling_only = yes
-      }
-    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
@@ -480,12 +460,6 @@ focus_tree = {
     cost = 6
     prerequisite = {
       focus = WET_SYL_M06
-    }
-    available = {
-      has_country_leader = {
-        character = WET_A13_leader
-        ruling_only = yes
-      }
     }
     cancel_if_invalid = no
     continue_if_invalid = yes
@@ -700,14 +674,7 @@ focus_tree = {
       focus = WET_SYL_V03
     }
     available = {
-      has_country_leader = {
-        character = WET_SYL_Vlad
-        ruling_only = yes
-      }
       has_character = WET_SYL_Isabella
-      NOT = {
-        has_global_flag = wet_syl_isabella_restored
-      }
     }
     cancel_if_invalid = no
     continue_if_invalid = yes
@@ -741,12 +708,6 @@ focus_tree = {
     prerequisite = {
       focus = WET_SYL_V01
     }
-    available = {
-      has_country_leader = {
-        character = WET_SYL_Vlad
-        ruling_only = yes
-      }
-    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
@@ -779,12 +740,6 @@ focus_tree = {
     cost = 5
     prerequisite = {
       focus = WET_SYL_V01
-    }
-    available = {
-      has_country_leader = {
-        character = WET_SYL_Vlad
-        ruling_only = yes
-      }
     }
     cancel_if_invalid = no
     continue_if_invalid = yes
@@ -821,11 +776,6 @@ focus_tree = {
       focus = WET_SYL_V05
     }
     available = {
-      has_country_leader = {
-        character = WET_SYL_Vlad
-        ruling_only = yes
-      }
-      has_character = WET_SYL_Isabella
       has_global_flag = wet_syl_isabella_restored
     }
     cancel_if_invalid = no
@@ -897,9 +847,6 @@ focus_tree = {
     prerequisite = {
       focus = WET_SYL_D00
     }
-    available = {
-      is_subject = no
-    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
@@ -936,7 +883,23 @@ focus_tree = {
       focus = WET_SYL_D01
     }
     available = {
-      wet_syl_covenant_legal = yes
+      has_idea = wet_deathless_hosts
+      NOT = {
+        has_country_flag = wet_syl_human_path
+      }
+      NOT = {
+        OR = {
+          has_country_flag = wet_syl_route_empire
+          has_country_flag = wet_syl_route_concord
+        }
+      }
+      U24 = {
+        exists = yes
+      }
+      NOT = {
+        has_war_with = U24
+      }
+      wet_syl_vampire_court = yes
     }
     bypass = {
       has_idea = wet_ngs_covenant
@@ -1138,9 +1101,6 @@ focus_tree = {
     prerequisite = {
       focus = WET_SYL_N02
     }
-    available = {
-      wet_syl_nagash_active = yes
-    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
@@ -1296,7 +1256,6 @@ focus_tree = {
       focus = WET_SYL_N06
     }
     available = {
-      wet_syl_nagash_active = yes
       any_enemy_country = {
         has_government = fascism
       }
@@ -1309,7 +1268,10 @@ focus_tree = {
     }
     completion_reward = {
       effect_tooltip = {
-        custom_effect_tooltip = WET_SYL_N08_effect_tt
+        add_timed_idea = {
+          idea = wet_syl_campaign_n08
+          days = 180
+        }
       }
       hidden_effect = {
         set_country_flag = wet_syl_earned_N08
@@ -1334,9 +1296,6 @@ focus_tree = {
     }
     prerequisite = {
       focus = WET_SYL_N07
-    }
-    available = {
-      wet_syl_nagash_active = yes
     }
     cancel_if_invalid = no
     continue_if_invalid = yes
@@ -1387,7 +1346,33 @@ focus_tree = {
       focus = WET_SYL_F00
     }
     available = {
-      wet_syl_empire_admission_legal = yes
+      tag = A13
+      exists = yes
+      NOT = {
+        OR = {
+          has_country_flag = wet_syl_route_nagash
+          has_country_flag = wet_syl_route_empire
+          has_country_flag = wet_syl_route_concord
+        }
+      }
+      OR = {
+        NOT = {
+          has_country_flag = wet_syl_human_path
+        }
+        has_country_flag = wet_syl_uprising
+        has_government = democratic
+        NOT = {
+          has_idea = wet_deathless_hosts
+        }
+      }
+      A01 = {
+        exists = yes
+        is_subject = no
+      }
+      OR = {
+        is_in_faction = no
+        is_in_faction_with = A01
+      }
       NOT = {
         has_country_flag = wet_syl_admission_pending
       }
@@ -1473,9 +1458,6 @@ focus_tree = {
     prerequisite = {
       focus = WET_SYL_E01
     }
-    available = {
-      wet_syl_empire_active = yes
-    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
@@ -1506,9 +1488,6 @@ focus_tree = {
     cost = 3
     prerequisite = {
       focus = WET_SYL_E01
-    }
-    available = {
-      wet_syl_empire_active = yes
     }
     cancel_if_invalid = no
     continue_if_invalid = yes
@@ -1542,7 +1521,6 @@ focus_tree = {
       focus = WET_SYL_E02
     }
     available = {
-      wet_syl_empire_active = yes
       any_owned_state = {
         is_owned_by = A13
         is_fully_controlled_by = A13
@@ -1551,7 +1529,7 @@ focus_tree = {
           OR = {
             arms_factory
             >
-            4
+            9
           }
         }
         free_building_slots = {
@@ -1568,7 +1546,9 @@ focus_tree = {
     available_if_capitulated = no
     complete_tooltip = {
       random_owned_controlled_state = {
-        prioritize = { 691 }
+        prioritize = {
+          691
+        }
         limit = {
           is_owned_by = A13
           is_fully_controlled_by = A13
@@ -1577,7 +1557,7 @@ focus_tree = {
             OR = {
               arms_factory
               >
-              4
+              9
             }
           }
           free_building_slots = {
@@ -1598,7 +1578,9 @@ focus_tree = {
     completion_reward = {
       effect_tooltip = {
         random_owned_controlled_state = {
-          prioritize = { 691 }
+          prioritize = {
+            691
+          }
           limit = {
             is_owned_by = A13
             is_fully_controlled_by = A13
@@ -1607,7 +1589,7 @@ focus_tree = {
               OR = {
                 arms_factory
                 >
-                4
+                9
               }
             }
             free_building_slots = {
@@ -1645,9 +1627,6 @@ focus_tree = {
     cost = 5
     prerequisite = {
       focus = WET_SYL_E03
-    }
-    available = {
-      wet_syl_empire_active = yes
     }
     cancel_if_invalid = no
     continue_if_invalid = yes
@@ -1690,9 +1669,6 @@ focus_tree = {
     prerequisite = {
       focus = WET_SYL_E05
     }
-    available = {
-      wet_syl_empire_active = yes
-    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
@@ -1701,7 +1677,10 @@ focus_tree = {
     }
     completion_reward = {
       effect_tooltip = {
-        custom_effect_tooltip = WET_SYL_E06_effect_tt
+        add_timed_idea = {
+          idea = wet_syl_campaign_e06
+          days = 180
+        }
       }
       hidden_effect = {
         set_country_flag = wet_syl_earned_E06
@@ -1725,7 +1704,6 @@ focus_tree = {
       focus = WET_SYL_E04
     }
     available = {
-      wet_syl_empire_active = yes
       any_owned_state = {
         is_owned_by = A13
         is_fully_controlled_by = A13
@@ -1744,7 +1722,9 @@ focus_tree = {
     available_if_capitulated = no
     complete_tooltip = {
       random_owned_controlled_state = {
-        prioritize = { 691 }
+        prioritize = {
+          691
+        }
         limit = {
           is_owned_by = A13
           is_fully_controlled_by = A13
@@ -1767,7 +1747,9 @@ focus_tree = {
     completion_reward = {
       effect_tooltip = {
         random_owned_controlled_state = {
-          prioritize = { 691 }
+          prioritize = {
+            691
+          }
           limit = {
             is_owned_by = A13
             is_fully_controlled_by = A13
@@ -1808,9 +1790,6 @@ focus_tree = {
     prerequisite = {
       focus = WET_SYL_E05
     }
-    available = {
-      wet_syl_empire_active = yes
-    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
@@ -1845,9 +1824,6 @@ focus_tree = {
     prerequisite = {
       focus = WET_SYL_E06
       focus = WET_SYL_E08
-    }
-    available = {
-      wet_syl_empire_active = yes
     }
     cancel_if_invalid = no
     continue_if_invalid = yes
@@ -1890,7 +1866,6 @@ focus_tree = {
       NOT = {
         has_country_flag = wet_syl_human_path
       }
-      is_subject = no
       is_in_faction = no
       NOT = {
         OR = {
@@ -1948,7 +1923,8 @@ focus_tree = {
       focus = WET_SYL_F00
     }
     available = {
-      wet_syl_concord_active = yes
+      has_country_flag = wet_syl_route_concord
+      is_faction_leader = yes
     }
     cancel_if_invalid = no
     continue_if_invalid = yes
@@ -1983,7 +1959,6 @@ focus_tree = {
       focus = WET_SYL_F01
     }
     available = {
-      wet_syl_concord_active = yes
       check_variable = {
         wet_syl_members
         >
@@ -2023,7 +1998,6 @@ focus_tree = {
       focus = WET_SYL_F02
     }
     available = {
-      wet_syl_concord_active = yes
       check_variable = {
         wet_syl_members
         >
@@ -2064,8 +2038,9 @@ focus_tree = {
     }
     available = {
       custom_trigger_tooltip = {
-        tooltip = wet_syl_concord_leader_tt
-        wet_syl_concord_active = yes
+        tooltip = wet_focus_gate_wet_syl_f10_1e8c0f38
+        has_country_flag = wet_syl_route_concord
+        is_faction_leader = yes
       }
       A76 = {
         exists = yes
@@ -2109,7 +2084,7 @@ focus_tree = {
         add_opinion_modifier = {
           target = A13
           modifier = wet_syl_friendship
-          years = 5
+          days = 1825
         }
       }
     }
@@ -2119,7 +2094,7 @@ focus_tree = {
           add_opinion_modifier = {
             target = A13
             modifier = wet_syl_friendship
-            years = 5
+            days = 1825
           }
         }
       }
@@ -2144,45 +2119,6 @@ focus_tree = {
     prerequisite = {
       focus = WET_SYL_F10
     }
-    available = {
-      custom_trigger_tooltip = {
-        tooltip = wet_syl_concord_leader_tt
-        wet_syl_concord_active = yes
-      }
-      A76 = {
-        exists = yes
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_vampire_realm_tt
-          wet_rr_vampires_access = yes
-          has_idea = wet_deathless_hosts
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_subject_tt
-          OR = {
-            is_subject = no
-            is_subject_of = A13
-          }
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_faction_tt
-          OR = {
-            is_in_faction = no
-            is_in_faction_with = A13
-          }
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_peace_tt
-          NOT = {
-            has_war_with = A13
-          }
-          NOT = {
-            any_enemy_country = {
-              is_in_faction_with = A13
-            }
-          }
-        }
-      }
-    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
@@ -2192,7 +2128,7 @@ focus_tree = {
         add_opinion_modifier = {
           target = A13
           modifier = wet_syl_goodwill
-          years = 5
+          days = 1825
         }
       }
     }
@@ -2203,7 +2139,7 @@ focus_tree = {
           add_opinion_modifier = {
             target = A13
             modifier = wet_syl_goodwill
-            years = 5
+            days = 1825
           }
         }
       }
@@ -2228,54 +2164,6 @@ focus_tree = {
     cost = 3
     prerequisite = {
       focus = WET_SYL_F11
-    }
-    available = {
-      custom_trigger_tooltip = {
-        tooltip = wet_syl_concord_leader_tt
-        wet_syl_concord_active = yes
-      }
-      A76 = {
-        exists = yes
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_vampire_realm_tt
-          wet_rr_vampires_access = yes
-          has_idea = wet_deathless_hosts
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_subject_tt
-          OR = {
-            is_subject = no
-            is_subject_of = A13
-          }
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_faction_tt
-          OR = {
-            is_in_faction = no
-            is_in_faction_with = A13
-          }
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_peace_tt
-          NOT = {
-            has_war_with = A13
-          }
-          NOT = {
-            any_enemy_country = {
-              is_in_faction_with = A13
-            }
-          }
-        }
-      }
-      custom_trigger_tooltip = {
-        tooltip = wet_syl_invitation_tension_tt
-        OR = {
-          is_ai = no
-          threat
-          >
-          0.999
-        }
-      }
     }
     bypass = {
       is_in_faction_with = A76
@@ -2315,8 +2203,9 @@ focus_tree = {
     }
     available = {
       custom_trigger_tooltip = {
-        tooltip = wet_syl_concord_leader_tt
-        wet_syl_concord_active = yes
+        tooltip = wet_focus_gate_wet_syl_f20_1e8c0f38
+        has_country_flag = wet_syl_route_concord
+        is_faction_leader = yes
       }
       A20 = {
         exists = yes
@@ -2360,7 +2249,7 @@ focus_tree = {
         add_opinion_modifier = {
           target = A13
           modifier = wet_syl_friendship
-          years = 5
+          days = 1825
         }
       }
     }
@@ -2370,7 +2259,7 @@ focus_tree = {
           add_opinion_modifier = {
             target = A13
             modifier = wet_syl_friendship
-            years = 5
+            days = 1825
           }
         }
       }
@@ -2395,45 +2284,6 @@ focus_tree = {
     prerequisite = {
       focus = WET_SYL_F20
     }
-    available = {
-      custom_trigger_tooltip = {
-        tooltip = wet_syl_concord_leader_tt
-        wet_syl_concord_active = yes
-      }
-      A20 = {
-        exists = yes
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_vampire_realm_tt
-          wet_rr_vampires_access = yes
-          has_idea = wet_deathless_hosts
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_subject_tt
-          OR = {
-            is_subject = no
-            is_subject_of = A13
-          }
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_faction_tt
-          OR = {
-            is_in_faction = no
-            is_in_faction_with = A13
-          }
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_peace_tt
-          NOT = {
-            has_war_with = A13
-          }
-          NOT = {
-            any_enemy_country = {
-              is_in_faction_with = A13
-            }
-          }
-        }
-      }
-    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
@@ -2443,7 +2293,7 @@ focus_tree = {
         add_opinion_modifier = {
           target = A13
           modifier = wet_syl_goodwill
-          years = 5
+          days = 1825
         }
       }
     }
@@ -2454,7 +2304,7 @@ focus_tree = {
           add_opinion_modifier = {
             target = A13
             modifier = wet_syl_goodwill
-            years = 5
+            days = 1825
           }
         }
       }
@@ -2479,54 +2329,6 @@ focus_tree = {
     cost = 3
     prerequisite = {
       focus = WET_SYL_F21
-    }
-    available = {
-      custom_trigger_tooltip = {
-        tooltip = wet_syl_concord_leader_tt
-        wet_syl_concord_active = yes
-      }
-      A20 = {
-        exists = yes
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_vampire_realm_tt
-          wet_rr_vampires_access = yes
-          has_idea = wet_deathless_hosts
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_subject_tt
-          OR = {
-            is_subject = no
-            is_subject_of = A13
-          }
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_faction_tt
-          OR = {
-            is_in_faction = no
-            is_in_faction_with = A13
-          }
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_peace_tt
-          NOT = {
-            has_war_with = A13
-          }
-          NOT = {
-            any_enemy_country = {
-              is_in_faction_with = A13
-            }
-          }
-        }
-      }
-      custom_trigger_tooltip = {
-        tooltip = wet_syl_invitation_tension_tt
-        OR = {
-          is_ai = no
-          threat
-          >
-          0.999
-        }
-      }
     }
     bypass = {
       is_in_faction_with = A20
@@ -2566,8 +2368,9 @@ focus_tree = {
     }
     available = {
       custom_trigger_tooltip = {
-        tooltip = wet_syl_concord_leader_tt
-        wet_syl_concord_active = yes
+        tooltip = wet_focus_gate_wet_syl_f30_1e8c0f38
+        has_country_flag = wet_syl_route_concord
+        is_faction_leader = yes
       }
       B16 = {
         exists = yes
@@ -2611,7 +2414,7 @@ focus_tree = {
         add_opinion_modifier = {
           target = A13
           modifier = wet_syl_friendship
-          years = 5
+          days = 1825
         }
       }
     }
@@ -2621,7 +2424,7 @@ focus_tree = {
           add_opinion_modifier = {
             target = A13
             modifier = wet_syl_friendship
-            years = 5
+            days = 1825
           }
         }
       }
@@ -2646,45 +2449,6 @@ focus_tree = {
     prerequisite = {
       focus = WET_SYL_F30
     }
-    available = {
-      custom_trigger_tooltip = {
-        tooltip = wet_syl_concord_leader_tt
-        wet_syl_concord_active = yes
-      }
-      B16 = {
-        exists = yes
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_vampire_realm_tt
-          wet_rr_vampires_access = yes
-          has_idea = wet_deathless_hosts
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_subject_tt
-          OR = {
-            is_subject = no
-            is_subject_of = A13
-          }
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_faction_tt
-          OR = {
-            is_in_faction = no
-            is_in_faction_with = A13
-          }
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_peace_tt
-          NOT = {
-            has_war_with = A13
-          }
-          NOT = {
-            any_enemy_country = {
-              is_in_faction_with = A13
-            }
-          }
-        }
-      }
-    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
@@ -2694,7 +2458,7 @@ focus_tree = {
         add_opinion_modifier = {
           target = A13
           modifier = wet_syl_goodwill
-          years = 5
+          days = 1825
         }
       }
     }
@@ -2705,7 +2469,7 @@ focus_tree = {
           add_opinion_modifier = {
             target = A13
             modifier = wet_syl_goodwill
-            years = 5
+            days = 1825
           }
         }
       }
@@ -2730,54 +2494,6 @@ focus_tree = {
     cost = 3
     prerequisite = {
       focus = WET_SYL_F31
-    }
-    available = {
-      custom_trigger_tooltip = {
-        tooltip = wet_syl_concord_leader_tt
-        wet_syl_concord_active = yes
-      }
-      B16 = {
-        exists = yes
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_vampire_realm_tt
-          wet_rr_vampires_access = yes
-          has_idea = wet_deathless_hosts
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_subject_tt
-          OR = {
-            is_subject = no
-            is_subject_of = A13
-          }
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_faction_tt
-          OR = {
-            is_in_faction = no
-            is_in_faction_with = A13
-          }
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_peace_tt
-          NOT = {
-            has_war_with = A13
-          }
-          NOT = {
-            any_enemy_country = {
-              is_in_faction_with = A13
-            }
-          }
-        }
-      }
-      custom_trigger_tooltip = {
-        tooltip = wet_syl_invitation_tension_tt
-        OR = {
-          is_ai = no
-          threat
-          >
-          0.999
-        }
-      }
     }
     bypass = {
       is_in_faction_with = B16
@@ -2817,8 +2533,9 @@ focus_tree = {
     }
     available = {
       custom_trigger_tooltip = {
-        tooltip = wet_syl_concord_leader_tt
-        wet_syl_concord_active = yes
+        tooltip = wet_focus_gate_wet_syl_f40_1e8c0f38
+        has_country_flag = wet_syl_route_concord
+        is_faction_leader = yes
       }
       B27 = {
         exists = yes
@@ -2862,7 +2579,7 @@ focus_tree = {
         add_opinion_modifier = {
           target = A13
           modifier = wet_syl_friendship
-          years = 5
+          days = 1825
         }
       }
     }
@@ -2872,7 +2589,7 @@ focus_tree = {
           add_opinion_modifier = {
             target = A13
             modifier = wet_syl_friendship
-            years = 5
+            days = 1825
           }
         }
       }
@@ -2897,45 +2614,6 @@ focus_tree = {
     prerequisite = {
       focus = WET_SYL_F40
     }
-    available = {
-      custom_trigger_tooltip = {
-        tooltip = wet_syl_concord_leader_tt
-        wet_syl_concord_active = yes
-      }
-      B27 = {
-        exists = yes
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_vampire_realm_tt
-          wet_rr_vampires_access = yes
-          has_idea = wet_deathless_hosts
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_subject_tt
-          OR = {
-            is_subject = no
-            is_subject_of = A13
-          }
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_faction_tt
-          OR = {
-            is_in_faction = no
-            is_in_faction_with = A13
-          }
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_peace_tt
-          NOT = {
-            has_war_with = A13
-          }
-          NOT = {
-            any_enemy_country = {
-              is_in_faction_with = A13
-            }
-          }
-        }
-      }
-    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
@@ -2945,7 +2623,7 @@ focus_tree = {
         add_opinion_modifier = {
           target = A13
           modifier = wet_syl_goodwill
-          years = 5
+          days = 1825
         }
       }
     }
@@ -2956,7 +2634,7 @@ focus_tree = {
           add_opinion_modifier = {
             target = A13
             modifier = wet_syl_goodwill
-            years = 5
+            days = 1825
           }
         }
       }
@@ -2981,54 +2659,6 @@ focus_tree = {
     cost = 3
     prerequisite = {
       focus = WET_SYL_F41
-    }
-    available = {
-      custom_trigger_tooltip = {
-        tooltip = wet_syl_concord_leader_tt
-        wet_syl_concord_active = yes
-      }
-      B27 = {
-        exists = yes
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_vampire_realm_tt
-          wet_rr_vampires_access = yes
-          has_idea = wet_deathless_hosts
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_subject_tt
-          OR = {
-            is_subject = no
-            is_subject_of = A13
-          }
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_faction_tt
-          OR = {
-            is_in_faction = no
-            is_in_faction_with = A13
-          }
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_peace_tt
-          NOT = {
-            has_war_with = A13
-          }
-          NOT = {
-            any_enemy_country = {
-              is_in_faction_with = A13
-            }
-          }
-        }
-      }
-      custom_trigger_tooltip = {
-        tooltip = wet_syl_invitation_tension_tt
-        OR = {
-          is_ai = no
-          threat
-          >
-          0.999
-        }
-      }
     }
     bypass = {
       is_in_faction_with = B27
@@ -3068,8 +2698,9 @@ focus_tree = {
     }
     available = {
       custom_trigger_tooltip = {
-        tooltip = wet_syl_concord_leader_tt
-        wet_syl_concord_active = yes
+        tooltip = wet_focus_gate_wet_syl_f50_1e8c0f38
+        has_country_flag = wet_syl_route_concord
+        is_faction_leader = yes
       }
       U18 = {
         exists = yes
@@ -3113,7 +2744,7 @@ focus_tree = {
         add_opinion_modifier = {
           target = A13
           modifier = wet_syl_friendship
-          years = 5
+          days = 1825
         }
       }
     }
@@ -3123,7 +2754,7 @@ focus_tree = {
           add_opinion_modifier = {
             target = A13
             modifier = wet_syl_friendship
-            years = 5
+            days = 1825
           }
         }
       }
@@ -3148,45 +2779,6 @@ focus_tree = {
     prerequisite = {
       focus = WET_SYL_F50
     }
-    available = {
-      custom_trigger_tooltip = {
-        tooltip = wet_syl_concord_leader_tt
-        wet_syl_concord_active = yes
-      }
-      U18 = {
-        exists = yes
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_vampire_realm_tt
-          wet_rr_vampires_access = yes
-          has_idea = wet_deathless_hosts
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_subject_tt
-          OR = {
-            is_subject = no
-            is_subject_of = A13
-          }
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_faction_tt
-          OR = {
-            is_in_faction = no
-            is_in_faction_with = A13
-          }
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_peace_tt
-          NOT = {
-            has_war_with = A13
-          }
-          NOT = {
-            any_enemy_country = {
-              is_in_faction_with = A13
-            }
-          }
-        }
-      }
-    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
@@ -3196,7 +2788,7 @@ focus_tree = {
         add_opinion_modifier = {
           target = A13
           modifier = wet_syl_goodwill
-          years = 5
+          days = 1825
         }
       }
     }
@@ -3207,7 +2799,7 @@ focus_tree = {
           add_opinion_modifier = {
             target = A13
             modifier = wet_syl_goodwill
-            years = 5
+            days = 1825
           }
         }
       }
@@ -3232,54 +2824,6 @@ focus_tree = {
     cost = 3
     prerequisite = {
       focus = WET_SYL_F51
-    }
-    available = {
-      custom_trigger_tooltip = {
-        tooltip = wet_syl_concord_leader_tt
-        wet_syl_concord_active = yes
-      }
-      U18 = {
-        exists = yes
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_vampire_realm_tt
-          wet_rr_vampires_access = yes
-          has_idea = wet_deathless_hosts
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_subject_tt
-          OR = {
-            is_subject = no
-            is_subject_of = A13
-          }
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_faction_tt
-          OR = {
-            is_in_faction = no
-            is_in_faction_with = A13
-          }
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_peace_tt
-          NOT = {
-            has_war_with = A13
-          }
-          NOT = {
-            any_enemy_country = {
-              is_in_faction_with = A13
-            }
-          }
-        }
-      }
-      custom_trigger_tooltip = {
-        tooltip = wet_syl_invitation_tension_tt
-        OR = {
-          is_ai = no
-          threat
-          >
-          0.999
-        }
-      }
     }
     bypass = {
       is_in_faction_with = U18
@@ -3319,8 +2863,9 @@ focus_tree = {
     }
     available = {
       custom_trigger_tooltip = {
-        tooltip = wet_syl_concord_leader_tt
-        wet_syl_concord_active = yes
+        tooltip = wet_focus_gate_wet_syl_f60_1e8c0f38
+        has_country_flag = wet_syl_route_concord
+        is_faction_leader = yes
       }
       V01 = {
         exists = yes
@@ -3364,7 +2909,7 @@ focus_tree = {
         add_opinion_modifier = {
           target = A13
           modifier = wet_syl_friendship
-          years = 5
+          days = 1825
         }
       }
     }
@@ -3374,7 +2919,7 @@ focus_tree = {
           add_opinion_modifier = {
             target = A13
             modifier = wet_syl_friendship
-            years = 5
+            days = 1825
           }
         }
       }
@@ -3399,45 +2944,6 @@ focus_tree = {
     prerequisite = {
       focus = WET_SYL_F60
     }
-    available = {
-      custom_trigger_tooltip = {
-        tooltip = wet_syl_concord_leader_tt
-        wet_syl_concord_active = yes
-      }
-      V01 = {
-        exists = yes
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_vampire_realm_tt
-          wet_rr_vampires_access = yes
-          has_idea = wet_deathless_hosts
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_subject_tt
-          OR = {
-            is_subject = no
-            is_subject_of = A13
-          }
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_faction_tt
-          OR = {
-            is_in_faction = no
-            is_in_faction_with = A13
-          }
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_peace_tt
-          NOT = {
-            has_war_with = A13
-          }
-          NOT = {
-            any_enemy_country = {
-              is_in_faction_with = A13
-            }
-          }
-        }
-      }
-    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
@@ -3447,7 +2953,7 @@ focus_tree = {
         add_opinion_modifier = {
           target = A13
           modifier = wet_syl_goodwill
-          years = 5
+          days = 1825
         }
       }
     }
@@ -3458,7 +2964,7 @@ focus_tree = {
           add_opinion_modifier = {
             target = A13
             modifier = wet_syl_goodwill
-            years = 5
+            days = 1825
           }
         }
       }
@@ -3482,54 +2988,6 @@ focus_tree = {
     cost = 3
     prerequisite = {
       focus = WET_SYL_F61
-    }
-    available = {
-      custom_trigger_tooltip = {
-        tooltip = wet_syl_concord_leader_tt
-        wet_syl_concord_active = yes
-      }
-      V01 = {
-        exists = yes
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_vampire_realm_tt
-          wet_rr_vampires_access = yes
-          has_idea = wet_deathless_hosts
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_subject_tt
-          OR = {
-            is_subject = no
-            is_subject_of = A13
-          }
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_faction_tt
-          OR = {
-            is_in_faction = no
-            is_in_faction_with = A13
-          }
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_peace_tt
-          NOT = {
-            has_war_with = A13
-          }
-          NOT = {
-            any_enemy_country = {
-              is_in_faction_with = A13
-            }
-          }
-        }
-      }
-      custom_trigger_tooltip = {
-        tooltip = wet_syl_invitation_tension_tt
-        OR = {
-          is_ai = no
-          threat
-          >
-          0.999
-        }
-      }
     }
     bypass = {
       is_in_faction_with = V01
@@ -3569,8 +3027,9 @@ focus_tree = {
     }
     available = {
       custom_trigger_tooltip = {
-        tooltip = wet_syl_concord_leader_tt
-        wet_syl_concord_active = yes
+        tooltip = wet_focus_gate_wet_syl_f70_1e8c0f38
+        has_country_flag = wet_syl_route_concord
+        is_faction_leader = yes
       }
       V19 = {
         exists = yes
@@ -3614,7 +3073,7 @@ focus_tree = {
         add_opinion_modifier = {
           target = A13
           modifier = wet_syl_friendship
-          years = 5
+          days = 1825
         }
       }
     }
@@ -3624,7 +3083,7 @@ focus_tree = {
           add_opinion_modifier = {
             target = A13
             modifier = wet_syl_friendship
-            years = 5
+            days = 1825
           }
         }
       }
@@ -3649,45 +3108,6 @@ focus_tree = {
     prerequisite = {
       focus = WET_SYL_F70
     }
-    available = {
-      custom_trigger_tooltip = {
-        tooltip = wet_syl_concord_leader_tt
-        wet_syl_concord_active = yes
-      }
-      V19 = {
-        exists = yes
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_vampire_realm_tt
-          wet_rr_vampires_access = yes
-          has_idea = wet_deathless_hosts
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_subject_tt
-          OR = {
-            is_subject = no
-            is_subject_of = A13
-          }
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_faction_tt
-          OR = {
-            is_in_faction = no
-            is_in_faction_with = A13
-          }
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_peace_tt
-          NOT = {
-            has_war_with = A13
-          }
-          NOT = {
-            any_enemy_country = {
-              is_in_faction_with = A13
-            }
-          }
-        }
-      }
-    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
@@ -3697,7 +3117,7 @@ focus_tree = {
         add_opinion_modifier = {
           target = A13
           modifier = wet_syl_goodwill
-          years = 5
+          days = 1825
         }
       }
     }
@@ -3708,7 +3128,7 @@ focus_tree = {
           add_opinion_modifier = {
             target = A13
             modifier = wet_syl_goodwill
-            years = 5
+            days = 1825
           }
         }
       }
@@ -3732,54 +3152,6 @@ focus_tree = {
     cost = 3
     prerequisite = {
       focus = WET_SYL_F71
-    }
-    available = {
-      custom_trigger_tooltip = {
-        tooltip = wet_syl_concord_leader_tt
-        wet_syl_concord_active = yes
-      }
-      V19 = {
-        exists = yes
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_vampire_realm_tt
-          wet_rr_vampires_access = yes
-          has_idea = wet_deathless_hosts
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_subject_tt
-          OR = {
-            is_subject = no
-            is_subject_of = A13
-          }
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_faction_tt
-          OR = {
-            is_in_faction = no
-            is_in_faction_with = A13
-          }
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_peace_tt
-          NOT = {
-            has_war_with = A13
-          }
-          NOT = {
-            any_enemy_country = {
-              is_in_faction_with = A13
-            }
-          }
-        }
-      }
-      custom_trigger_tooltip = {
-        tooltip = wet_syl_invitation_tension_tt
-        OR = {
-          is_ai = no
-          threat
-          >
-          0.999
-        }
-      }
     }
     bypass = {
       is_in_faction_with = V19
@@ -3819,8 +3191,9 @@ focus_tree = {
     }
     available = {
       custom_trigger_tooltip = {
-        tooltip = wet_syl_concord_leader_tt
-        wet_syl_concord_active = yes
+        tooltip = wet_focus_gate_wet_syl_f80_1e8c0f38
+        has_country_flag = wet_syl_route_concord
+        is_faction_leader = yes
       }
       I33 = {
         exists = yes
@@ -3864,7 +3237,7 @@ focus_tree = {
         add_opinion_modifier = {
           target = A13
           modifier = wet_syl_friendship
-          years = 5
+          days = 1825
         }
       }
     }
@@ -3874,7 +3247,7 @@ focus_tree = {
           add_opinion_modifier = {
             target = A13
             modifier = wet_syl_friendship
-            years = 5
+            days = 1825
           }
         }
       }
@@ -3900,43 +3273,6 @@ focus_tree = {
       focus = WET_SYL_F80
     }
     available = {
-      custom_trigger_tooltip = {
-        tooltip = wet_syl_concord_leader_tt
-        wet_syl_concord_active = yes
-      }
-      I33 = {
-        exists = yes
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_vampire_realm_tt
-          wet_rr_vampires_access = yes
-          has_idea = wet_deathless_hosts
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_subject_tt
-          OR = {
-            is_subject = no
-            is_subject_of = A13
-          }
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_faction_tt
-          OR = {
-            is_in_faction = no
-            is_in_faction_with = A13
-          }
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_peace_tt
-          NOT = {
-            has_war_with = A13
-          }
-          NOT = {
-            any_enemy_country = {
-              is_in_faction_with = A13
-            }
-          }
-        }
-      }
       any_owned_state = {
         is_owned_by = A13
         is_fully_controlled_by = A13
@@ -3945,7 +3281,7 @@ focus_tree = {
           OR = {
             industrial_complex
             >
-            4
+            9
           }
         }
         free_building_slots = {
@@ -3962,7 +3298,9 @@ focus_tree = {
     available_if_capitulated = no
     complete_tooltip = {
       random_owned_controlled_state = {
-        prioritize = { 691 }
+        prioritize = {
+          691
+        }
         limit = {
           is_owned_by = A13
           is_fully_controlled_by = A13
@@ -3971,7 +3309,7 @@ focus_tree = {
             OR = {
               industrial_complex
               >
-              4
+              9
             }
           }
           free_building_slots = {
@@ -3992,14 +3330,16 @@ focus_tree = {
         add_opinion_modifier = {
           target = A13
           modifier = wet_syl_goodwill
-          years = 5
+          days = 1825
         }
       }
     }
     completion_reward = {
       effect_tooltip = {
         random_owned_controlled_state = {
-          prioritize = { 691 }
+          prioritize = {
+            691
+          }
           limit = {
             is_owned_by = A13
             is_fully_controlled_by = A13
@@ -4008,7 +3348,7 @@ focus_tree = {
               OR = {
                 industrial_complex
                 >
-                4
+                9
               }
             }
             free_building_slots = {
@@ -4029,7 +3369,7 @@ focus_tree = {
           add_opinion_modifier = {
             target = A13
             modifier = wet_syl_goodwill
-            years = 5
+            days = 1825
           }
         }
       }
@@ -4054,54 +3394,6 @@ focus_tree = {
     cost = 3
     prerequisite = {
       focus = WET_SYL_F81
-    }
-    available = {
-      custom_trigger_tooltip = {
-        tooltip = wet_syl_concord_leader_tt
-        wet_syl_concord_active = yes
-      }
-      I33 = {
-        exists = yes
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_vampire_realm_tt
-          wet_rr_vampires_access = yes
-          has_idea = wet_deathless_hosts
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_subject_tt
-          OR = {
-            is_subject = no
-            is_subject_of = A13
-          }
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_faction_tt
-          OR = {
-            is_in_faction = no
-            is_in_faction_with = A13
-          }
-        }
-        custom_trigger_tooltip = {
-          tooltip = wet_syl_outreach_peace_tt
-          NOT = {
-            has_war_with = A13
-          }
-          NOT = {
-            any_enemy_country = {
-              is_in_faction_with = A13
-            }
-          }
-        }
-      }
-      custom_trigger_tooltip = {
-        tooltip = wet_syl_invitation_tension_tt
-        OR = {
-          is_ai = no
-          threat
-          >
-          0.999
-        }
-      }
     }
     bypass = {
       is_in_faction_with = I33
@@ -4145,7 +3437,7 @@ focus_tree = {
           OR = {
             industrial_complex
             >
-            4
+            9
           }
         }
         free_building_slots = {
@@ -4162,7 +3454,9 @@ focus_tree = {
     available_if_capitulated = no
     complete_tooltip = {
       random_owned_controlled_state = {
-        prioritize = { 691 }
+        prioritize = {
+          691
+        }
         limit = {
           is_owned_by = A13
           is_fully_controlled_by = A13
@@ -4171,7 +3465,7 @@ focus_tree = {
             OR = {
               industrial_complex
               >
-              4
+              9
             }
           }
           free_building_slots = {
@@ -4192,7 +3486,9 @@ focus_tree = {
     completion_reward = {
       effect_tooltip = {
         random_owned_controlled_state = {
-          prioritize = { 691 }
+          prioritize = {
+            691
+          }
           limit = {
             is_owned_by = A13
             is_fully_controlled_by = A13
@@ -4201,7 +3497,7 @@ focus_tree = {
               OR = {
                 industrial_complex
                 >
-                4
+                9
               }
             }
             free_building_slots = {
@@ -4240,33 +3536,14 @@ focus_tree = {
     prerequisite = {
       focus = WET_SYL_I00
     }
-    available = {
-      any_owned_state = {
-        is_owned_by = A13
-        is_fully_controlled_by = A13
-        impassable = no
-        NOT = {
-          OR = {
-            industrial_complex
-            >
-            4
-          }
-        }
-        free_building_slots = {
-          building = industrial_complex
-          size
-          >
-          0
-          include_locked = no
-        }
-      }
-    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
     complete_tooltip = {
       random_owned_controlled_state = {
-        prioritize = { 237 }
+        prioritize = {
+          237
+        }
         limit = {
           is_owned_by = A13
           is_fully_controlled_by = A13
@@ -4275,7 +3552,7 @@ focus_tree = {
             OR = {
               industrial_complex
               >
-              4
+              9
             }
           }
           free_building_slots = {
@@ -4296,7 +3573,9 @@ focus_tree = {
     completion_reward = {
       effect_tooltip = {
         random_owned_controlled_state = {
-          prioritize = { 237 }
+          prioritize = {
+            237
+          }
           limit = {
             is_owned_by = A13
             is_fully_controlled_by = A13
@@ -4305,7 +3584,7 @@ focus_tree = {
               OR = {
                 industrial_complex
                 >
-                4
+                9
               }
             }
             free_building_slots = {
@@ -4353,7 +3632,7 @@ focus_tree = {
           OR = {
             arms_factory
             >
-            4
+            9
           }
         }
         free_building_slots = {
@@ -4370,7 +3649,9 @@ focus_tree = {
     available_if_capitulated = no
     complete_tooltip = {
       random_owned_controlled_state = {
-        prioritize = { 691 }
+        prioritize = {
+          691
+        }
         limit = {
           is_owned_by = A13
           is_fully_controlled_by = A13
@@ -4379,7 +3660,7 @@ focus_tree = {
             OR = {
               arms_factory
               >
-              4
+              9
             }
           }
           free_building_slots = {
@@ -4400,7 +3681,9 @@ focus_tree = {
     completion_reward = {
       effect_tooltip = {
         random_owned_controlled_state = {
-          prioritize = { 691 }
+          prioritize = {
+            691
+          }
           limit = {
             is_owned_by = A13
             is_fully_controlled_by = A13
@@ -4409,7 +3692,7 @@ focus_tree = {
               OR = {
                 arms_factory
                 >
-                4
+                9
               }
             }
             free_building_slots = {
@@ -4843,7 +4126,9 @@ focus_tree = {
     available_if_capitulated = no
     complete_tooltip = {
       random_owned_controlled_state = {
-        prioritize = { 691 }
+        prioritize = {
+          691
+        }
         limit = {
           is_owned_by = A13
           is_fully_controlled_by = A13
@@ -4866,7 +4151,9 @@ focus_tree = {
     completion_reward = {
       effect_tooltip = {
         random_owned_controlled_state = {
-          prioritize = { 691 }
+          prioritize = {
+            691
+          }
           limit = {
             is_owned_by = A13
             is_fully_controlled_by = A13
@@ -4907,26 +4194,14 @@ focus_tree = {
     prerequisite = {
       focus = WET_SYL_I11
     }
-    available = {
-      any_owned_state = {
-        is_owned_by = A13
-        is_fully_controlled_by = A13
-        impassable = no
-        NOT = {
-          OR = {
-            infrastructure
-            >
-            4
-          }
-        }
-      }
-    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
     complete_tooltip = {
       random_owned_controlled_state = {
-        prioritize = { 237 }
+        prioritize = {
+          237
+        }
         limit = {
           is_owned_by = A13
           is_fully_controlled_by = A13
@@ -4949,7 +4224,9 @@ focus_tree = {
     completion_reward = {
       effect_tooltip = {
         random_owned_controlled_state = {
-          prioritize = { 237 }
+          prioritize = {
+            237
+          }
           limit = {
             is_owned_by = A13
             is_fully_controlled_by = A13
@@ -4990,33 +4267,14 @@ focus_tree = {
     prerequisite = {
       focus = WET_SYL_I02
     }
-    available = {
-      any_owned_state = {
-        is_owned_by = A13
-        is_fully_controlled_by = A13
-        impassable = no
-        NOT = {
-          OR = {
-            arms_factory
-            >
-            4
-          }
-        }
-        free_building_slots = {
-          building = arms_factory
-          size
-          >
-          0
-          include_locked = no
-        }
-      }
-    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
     complete_tooltip = {
       random_owned_controlled_state = {
-        prioritize = { 237 }
+        prioritize = {
+          237
+        }
         limit = {
           is_owned_by = A13
           is_fully_controlled_by = A13
@@ -5025,7 +4283,7 @@ focus_tree = {
             OR = {
               arms_factory
               >
-              4
+              9
             }
           }
           free_building_slots = {
@@ -5046,7 +4304,9 @@ focus_tree = {
     completion_reward = {
       effect_tooltip = {
         random_owned_controlled_state = {
-          prioritize = { 237 }
+          prioritize = {
+            237
+          }
           limit = {
             is_owned_by = A13
             is_fully_controlled_by = A13
@@ -5055,7 +4315,7 @@ focus_tree = {
               OR = {
                 arms_factory
                 >
-                4
+                9
               }
             }
             free_building_slots = {
@@ -5133,11 +4393,6 @@ focus_tree = {
     prerequisite = {
       focus = WET_SYL_I14
     }
-    available = {
-      any_owned_state = {
-        is_fully_controlled_by = A13
-      }
-    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
@@ -5173,21 +4428,29 @@ focus_tree = {
       focus = WET_SYL_I05
       focus = WET_SYL_I07
     }
-    available = {
-      237 = {
-        is_owned_by = A13
-        is_fully_controlled_by = A13
-      }
-    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
     complete_tooltip = {
-      add_research_slot = 1
+      add_tech_bonus = {
+        name = WET_SYL_I16
+        bonus = 0.5
+        uses = 2
+        category = industry
+        category = electronics
+        category = wet_rr_research
+      }
     }
     completion_reward = {
       effect_tooltip = {
-        add_research_slot = 1
+        add_tech_bonus = {
+          name = WET_SYL_I16
+          bonus = 0.5
+          uses = 2
+          category = industry
+          category = electronics
+          category = wet_rr_research
+        }
       }
       hidden_effect = {
         set_country_flag = wet_syl_earned_I16
@@ -5213,52 +4476,14 @@ focus_tree = {
     prerequisite = {
       focus = WET_SYL_I15
     }
-    available = {
-      any_owned_state = {
-        is_owned_by = A13
-        is_fully_controlled_by = A13
-        impassable = no
-        NOT = {
-          OR = {
-            industrial_complex
-            >
-            4
-          }
-        }
-        free_building_slots = {
-          building = industrial_complex
-          size
-          >
-          0
-          include_locked = no
-        }
-      }
-      any_owned_state = {
-        is_owned_by = A13
-        is_fully_controlled_by = A13
-        impassable = no
-        NOT = {
-          OR = {
-            arms_factory
-            >
-            4
-          }
-        }
-        free_building_slots = {
-          building = arms_factory
-          size
-          >
-          0
-          include_locked = no
-        }
-      }
-    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
     complete_tooltip = {
       random_owned_controlled_state = {
-        prioritize = { 691 }
+        prioritize = {
+          691
+        }
         limit = {
           is_owned_by = A13
           is_fully_controlled_by = A13
@@ -5267,7 +4492,7 @@ focus_tree = {
             OR = {
               industrial_complex
               >
-              4
+              9
             }
           }
           free_building_slots = {
@@ -5285,7 +4510,9 @@ focus_tree = {
         }
       }
       random_owned_controlled_state = {
-        prioritize = { 691 }
+        prioritize = {
+          691
+        }
         limit = {
           is_owned_by = A13
           is_fully_controlled_by = A13
@@ -5294,7 +4521,7 @@ focus_tree = {
             OR = {
               arms_factory
               >
-              4
+              9
             }
           }
           free_building_slots = {
@@ -5315,7 +4542,9 @@ focus_tree = {
     completion_reward = {
       effect_tooltip = {
         random_owned_controlled_state = {
-          prioritize = { 691 }
+          prioritize = {
+            691
+          }
           limit = {
             is_owned_by = A13
             is_fully_controlled_by = A13
@@ -5324,7 +4553,7 @@ focus_tree = {
               OR = {
                 industrial_complex
                 >
-                4
+                9
               }
             }
             free_building_slots = {
@@ -5342,7 +4571,9 @@ focus_tree = {
           }
         }
         random_owned_controlled_state = {
-          prioritize = { 691 }
+          prioritize = {
+            691
+          }
           limit = {
             is_owned_by = A13
             is_fully_controlled_by = A13
@@ -5351,7 +4582,7 @@ focus_tree = {
               OR = {
                 arms_factory
                 >
-                4
+                9
               }
             }
             free_building_slots = {
@@ -5431,16 +4662,6 @@ focus_tree = {
       focus = WET_SYL_A00
     }
     available = {
-      OR = {
-        NOT = {
-          has_country_flag = wet_syl_human_path
-        }
-        has_country_flag = wet_syl_uprising
-        has_government = democratic
-        NOT = {
-          has_idea = wet_deathless_hosts
-        }
-      }
       any_owned_state = {
         is_fully_controlled_by = A13
       }
@@ -5477,21 +4698,6 @@ focus_tree = {
     prerequisite = {
       focus = WET_SYL_A01
     }
-    available = {
-      OR = {
-        NOT = {
-          has_country_flag = wet_syl_human_path
-        }
-        has_country_flag = wet_syl_uprising
-        has_government = democratic
-        NOT = {
-          has_idea = wet_deathless_hosts
-        }
-      }
-      any_owned_state = {
-        is_fully_controlled_by = A13
-      }
-    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
@@ -5523,21 +4729,6 @@ focus_tree = {
     cost = 5
     prerequisite = {
       focus = WET_SYL_A02
-    }
-    available = {
-      OR = {
-        NOT = {
-          has_country_flag = wet_syl_human_path
-        }
-        has_country_flag = wet_syl_uprising
-        has_government = democratic
-        NOT = {
-          has_idea = wet_deathless_hosts
-        }
-      }
-      any_owned_state = {
-        is_fully_controlled_by = A13
-      }
     }
     cancel_if_invalid = no
     continue_if_invalid = yes
@@ -5571,18 +4762,6 @@ focus_tree = {
     prerequisite = {
       focus = WET_SYL_A03
     }
-    available = {
-      OR = {
-        NOT = {
-          has_country_flag = wet_syl_human_path
-        }
-        has_country_flag = wet_syl_uprising
-        has_government = democratic
-        NOT = {
-          has_idea = wet_deathless_hosts
-        }
-      }
-    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
@@ -5613,18 +4792,6 @@ focus_tree = {
     cost = 4
     prerequisite = {
       focus = WET_SYL_A00
-    }
-    available = {
-      OR = {
-        NOT = {
-          has_country_flag = wet_syl_human_path
-        }
-        has_country_flag = wet_syl_uprising
-        has_government = democratic
-        NOT = {
-          has_idea = wet_deathless_hosts
-        }
-      }
     }
     cancel_if_invalid = no
     continue_if_invalid = yes
@@ -5660,18 +4827,6 @@ focus_tree = {
     prerequisite = {
       focus = WET_SYL_A05
     }
-    available = {
-      OR = {
-        NOT = {
-          has_country_flag = wet_syl_human_path
-        }
-        has_country_flag = wet_syl_uprising
-        has_government = democratic
-        NOT = {
-          has_idea = wet_deathless_hosts
-        }
-      }
-    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
@@ -5702,18 +4857,6 @@ focus_tree = {
     cost = 5
     prerequisite = {
       focus = WET_SYL_A05
-    }
-    available = {
-      OR = {
-        NOT = {
-          has_country_flag = wet_syl_human_path
-        }
-        has_country_flag = wet_syl_uprising
-        has_government = democratic
-        NOT = {
-          has_idea = wet_deathless_hosts
-        }
-      }
     }
     cancel_if_invalid = no
     continue_if_invalid = yes
@@ -5749,18 +4892,6 @@ focus_tree = {
     prerequisite = {
       focus = WET_SYL_A07
     }
-    available = {
-      OR = {
-        NOT = {
-          has_country_flag = wet_syl_human_path
-        }
-        has_country_flag = wet_syl_uprising
-        has_government = democratic
-        NOT = {
-          has_idea = wet_deathless_hosts
-        }
-      }
-    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
@@ -5791,18 +4922,6 @@ focus_tree = {
     cost = 4
     prerequisite = {
       focus = WET_SYL_A00
-    }
-    available = {
-      OR = {
-        NOT = {
-          has_country_flag = wet_syl_human_path
-        }
-        has_country_flag = wet_syl_uprising
-        has_government = democratic
-        NOT = {
-          has_idea = wet_deathless_hosts
-        }
-      }
     }
     cancel_if_invalid = no
     continue_if_invalid = yes
@@ -5848,18 +4967,6 @@ focus_tree = {
     prerequisite = {
       focus = WET_SYL_A09
     }
-    available = {
-      OR = {
-        NOT = {
-          has_country_flag = wet_syl_human_path
-        }
-        has_country_flag = wet_syl_uprising
-        has_government = democratic
-        NOT = {
-          has_idea = wet_deathless_hosts
-        }
-      }
-    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
@@ -5891,18 +4998,6 @@ focus_tree = {
     prerequisite = {
       focus = WET_SYL_A00
     }
-    available = {
-      OR = {
-        NOT = {
-          has_country_flag = wet_syl_human_path
-        }
-        has_country_flag = wet_syl_uprising
-        has_government = democratic
-        NOT = {
-          has_idea = wet_deathless_hosts
-        }
-      }
-    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
@@ -5933,18 +5028,6 @@ focus_tree = {
     cost = 5
     prerequisite = {
       focus = WET_SYL_A11
-    }
-    available = {
-      OR = {
-        NOT = {
-          has_country_flag = wet_syl_human_path
-        }
-        has_country_flag = wet_syl_uprising
-        has_government = democratic
-        NOT = {
-          has_idea = wet_deathless_hosts
-        }
-      }
     }
     cancel_if_invalid = no
     continue_if_invalid = yes
@@ -5979,16 +5062,6 @@ focus_tree = {
       focus = WET_SYL_A11
     }
     available = {
-      OR = {
-        NOT = {
-          has_country_flag = wet_syl_human_path
-        }
-        has_country_flag = wet_syl_uprising
-        has_government = democratic
-        NOT = {
-          has_idea = wet_deathless_hosts
-        }
-      }
       any_owned_state = {
         is_fully_controlled_by = A13
       }
@@ -6040,18 +5113,6 @@ focus_tree = {
     }
     prerequisite = {
       focus = WET_SYL_A12
-    }
-    available = {
-      OR = {
-        NOT = {
-          has_country_flag = wet_syl_human_path
-        }
-        has_country_flag = wet_syl_uprising
-        has_government = democratic
-        NOT = {
-          has_idea = wet_deathless_hosts
-        }
-      }
     }
     cancel_if_invalid = no
     continue_if_invalid = yes
@@ -6145,12 +5206,6 @@ focus_tree = {
     prerequisite = {
       focus = WET_SYL_A15
     }
-    available = {
-      has_idea = wet_deathless_hosts
-      NOT = {
-        has_country_flag = wet_syl_human_path
-      }
-    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
@@ -6181,12 +5236,6 @@ focus_tree = {
     cost = 5
     prerequisite = {
       focus = WET_SYL_A15
-    }
-    available = {
-      has_idea = wet_deathless_hosts
-      NOT = {
-        has_country_flag = wet_syl_human_path
-      }
     }
     cancel_if_invalid = no
     continue_if_invalid = yes
@@ -6232,12 +5281,6 @@ focus_tree = {
     prerequisite = {
       focus = WET_SYL_A16
     }
-    available = {
-      has_idea = wet_deathless_hosts
-      NOT = {
-        has_country_flag = wet_syl_human_path
-      }
-    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
@@ -6282,18 +5325,6 @@ focus_tree = {
     prerequisite = {
       focus = WET_SYL_A00
     }
-    available = {
-      OR = {
-        NOT = {
-          has_country_flag = wet_syl_human_path
-        }
-        has_country_flag = wet_syl_uprising
-        has_government = democratic
-        NOT = {
-          has_idea = wet_deathless_hosts
-        }
-      }
-    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
@@ -6324,18 +5355,6 @@ focus_tree = {
     cost = 4
     prerequisite = {
       focus = WET_SYL_A19
-    }
-    available = {
-      OR = {
-        NOT = {
-          has_country_flag = wet_syl_human_path
-        }
-        has_country_flag = wet_syl_uprising
-        has_government = democratic
-        NOT = {
-          has_idea = wet_deathless_hosts
-        }
-      }
     }
     cancel_if_invalid = no
     continue_if_invalid = yes
@@ -6372,18 +5391,6 @@ focus_tree = {
       focus = WET_SYL_A08
       focus = WET_SYL_A14
       focus = WET_SYL_A18
-    }
-    available = {
-      OR = {
-        NOT = {
-          has_country_flag = wet_syl_human_path
-        }
-        has_country_flag = wet_syl_uprising
-        has_government = democratic
-        NOT = {
-          has_idea = wet_deathless_hosts
-        }
-      }
     }
     cancel_if_invalid = no
     continue_if_invalid = yes
@@ -6455,12 +5462,6 @@ focus_tree = {
     prerequisite = {
       focus = WET_SYL_L00
     }
-    available = {
-      has_idea = wet_deathless_hosts
-      NOT = {
-        has_country_flag = wet_syl_human_path
-      }
-    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
@@ -6497,12 +5498,6 @@ focus_tree = {
     cost = 4
     prerequisite = {
       focus = WET_SYL_L01
-    }
-    available = {
-      has_idea = wet_deathless_hosts
-      NOT = {
-        has_country_flag = wet_syl_human_path
-      }
     }
     cancel_if_invalid = no
     continue_if_invalid = yes
@@ -6541,12 +5536,6 @@ focus_tree = {
     prerequisite = {
       focus = WET_SYL_L01
     }
-    available = {
-      has_idea = wet_deathless_hosts
-      NOT = {
-        has_country_flag = wet_syl_human_path
-      }
-    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
@@ -6584,12 +5573,6 @@ focus_tree = {
     prerequisite = {
       focus = WET_SYL_L01
     }
-    available = {
-      has_idea = wet_deathless_hosts
-      NOT = {
-        has_country_flag = wet_syl_human_path
-      }
-    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
@@ -6626,12 +5609,6 @@ focus_tree = {
     cost = 4
     prerequisite = {
       focus = WET_SYL_L01
-    }
-    available = {
-      has_idea = wet_deathless_hosts
-      NOT = {
-        has_country_flag = wet_syl_human_path
-      }
     }
     cancel_if_invalid = no
     continue_if_invalid = yes
@@ -6671,12 +5648,6 @@ focus_tree = {
       focus = WET_SYL_L02
       focus = WET_SYL_L03
     }
-    available = {
-      has_idea = wet_deathless_hosts
-      NOT = {
-        has_country_flag = wet_syl_human_path
-      }
-    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
@@ -6708,12 +5679,6 @@ focus_tree = {
     prerequisite = {
       focus = WET_SYL_L04
       focus = WET_SYL_L05
-    }
-    available = {
-      has_idea = wet_deathless_hosts
-      NOT = {
-        has_country_flag = wet_syl_human_path
-      }
     }
     cancel_if_invalid = no
     continue_if_invalid = yes
@@ -6749,12 +5714,6 @@ focus_tree = {
     prerequisite = {
       focus = WET_SYL_L07
     }
-    available = {
-      has_idea = wet_deathless_hosts
-      NOT = {
-        has_country_flag = wet_syl_human_path
-      }
-    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
@@ -6785,12 +5744,6 @@ focus_tree = {
     cost = 7
     prerequisite = {
       focus = WET_SYL_L08
-    }
-    available = {
-      has_idea = wet_deathless_hosts
-      NOT = {
-        has_country_flag = wet_syl_human_path
-      }
     }
     cancel_if_invalid = no
     continue_if_invalid = yes
@@ -6964,12 +5917,6 @@ focus_tree = {
     prerequisite = {
       focus = WET_SYL_H02
     }
-    available = {
-      has_country_flag = wet_syl_human_path
-      NOT = {
-        has_country_flag = wet_syl_uprising
-      }
-    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
@@ -7007,10 +5954,6 @@ focus_tree = {
       focus = WET_SYL_H03
     }
     available = {
-      has_country_flag = wet_syl_human_path
-      NOT = {
-        has_country_flag = wet_syl_uprising
-      }
       237 = {
         is_owned_by = A13
         is_fully_controlled_by = A13
@@ -7093,7 +6036,17 @@ focus_tree = {
       focus = WET_SYL_H04
     }
     available = {
-      wet_syl_human_victory = yes
+      has_country_flag = wet_syl_uprising
+      has_government = democratic
+      NOT = {
+        has_idea = wet_deathless_hosts
+      }
+      NOT = {
+        any_country = {
+          has_country_flag = wet_syl_vampire_revolter
+          exists = yes
+        }
+      }
     }
     cancel_if_invalid = no
     continue_if_invalid = yes
@@ -7131,13 +6084,6 @@ focus_tree = {
     prerequisite = {
       focus = WET_SYL_H06
     }
-    available = {
-      has_country_flag = wet_syl_uprising
-      has_government = democratic
-      NOT = {
-        has_idea = wet_deathless_hosts
-      }
-    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
@@ -7168,13 +6114,6 @@ focus_tree = {
     cost = 4
     prerequisite = {
       focus = WET_SYL_H07
-    }
-    available = {
-      has_country_flag = wet_syl_uprising
-      has_government = democratic
-      NOT = {
-        has_idea = wet_deathless_hosts
-      }
     }
     cancel_if_invalid = no
     continue_if_invalid = yes
@@ -7220,13 +6159,6 @@ focus_tree = {
     prerequisite = {
       focus = WET_SYL_H08
     }
-    available = {
-      has_country_flag = wet_syl_uprising
-      has_government = democratic
-      NOT = {
-        has_idea = wet_deathless_hosts
-      }
-    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
@@ -7236,8 +6168,11 @@ focus_tree = {
     }
     completion_reward = {
       effect_tooltip = {
-        custom_effect_tooltip = WET_SYL_H09_effect_tt
         add_stability = 0.05
+        add_timed_idea = {
+          idea = wet_syl_campaign_h09
+          days = 180
+        }
       }
       hidden_effect = {
         set_country_flag = wet_syl_earned_H09
@@ -7260,13 +6195,6 @@ focus_tree = {
     cost = 4
     prerequisite = {
       focus = WET_SYL_H06
-    }
-    available = {
-      has_country_flag = wet_syl_uprising
-      has_government = democratic
-      NOT = {
-        has_idea = wet_deathless_hosts
-      }
     }
     cancel_if_invalid = no
     continue_if_invalid = yes
@@ -7312,13 +6240,6 @@ focus_tree = {
     prerequisite = {
       focus = WET_SYL_H10
     }
-    available = {
-      has_country_flag = wet_syl_uprising
-      has_government = democratic
-      NOT = {
-        has_idea = wet_deathless_hosts
-      }
-    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
@@ -7363,13 +6284,6 @@ focus_tree = {
     prerequisite = {
       focus = WET_SYL_H06
     }
-    available = {
-      has_country_flag = wet_syl_uprising
-      has_government = democratic
-      NOT = {
-        has_idea = wet_deathless_hosts
-      }
-    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
@@ -7400,13 +6314,6 @@ focus_tree = {
     cost = 5
     prerequisite = {
       focus = WET_SYL_H12
-    }
-    available = {
-      has_country_flag = wet_syl_uprising
-      has_government = democratic
-      NOT = {
-        has_idea = wet_deathless_hosts
-      }
     }
     cancel_if_invalid = no
     continue_if_invalid = yes
@@ -7439,13 +6346,6 @@ focus_tree = {
     prerequisite = {
       focus = WET_SYL_H06
     }
-    available = {
-      has_country_flag = wet_syl_uprising
-      has_government = democratic
-      NOT = {
-        has_idea = wet_deathless_hosts
-      }
-    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
@@ -7460,7 +6360,7 @@ focus_tree = {
           add_opinion_modifier = {
             target = A13
             modifier = wet_syl_friendship
-            years = 5
+            days = 1825
           }
         }
       }
@@ -7477,7 +6377,7 @@ focus_tree = {
             add_opinion_modifier = {
               target = A13
               modifier = wet_syl_friendship
-              years = 5
+              days = 1825
             }
           }
         }
@@ -7505,11 +6405,6 @@ focus_tree = {
       focus = WET_SYL_H14
     }
     available = {
-      has_country_flag = wet_syl_uprising
-      has_government = democratic
-      NOT = {
-        has_idea = wet_deathless_hosts
-      }
       A05 = {
         tag = A05
         exists = yes
@@ -7563,14 +6458,22 @@ focus_tree = {
       focus = WET_SYL_H12
     }
     available = {
-      has_country_flag = wet_syl_uprising
-      has_government = democratic
+      tag = A13
+      exists = yes
       NOT = {
-        has_idea = wet_deathless_hosts
+        OR = {
+          has_country_flag = wet_syl_route_nagash
+          has_country_flag = wet_syl_route_empire
+          has_country_flag = wet_syl_route_concord
+        }
       }
-      wet_syl_empire_admission_legal = yes
-      NOT = {
-        has_country_flag = wet_syl_admission_pending
+      A01 = {
+        exists = yes
+        is_subject = no
+      }
+      OR = {
+        is_in_faction = no
+        is_in_faction_with = A01
       }
       OR = {
         is_ai = no
@@ -7621,21 +6524,6 @@ focus_tree = {
     }
     prerequisite = {
       focus = WET_SYL_H13
-    }
-    available = {
-      has_country_flag = wet_syl_uprising
-      has_government = democratic
-      NOT = {
-        has_idea = wet_deathless_hosts
-      }
-      237 = {
-        is_owned_by = A13
-        is_fully_controlled_by = A13
-      }
-      691 = {
-        is_owned_by = A13
-        is_fully_controlled_by = A13
-      }
     }
     cancel_if_invalid = no
     continue_if_invalid = yes

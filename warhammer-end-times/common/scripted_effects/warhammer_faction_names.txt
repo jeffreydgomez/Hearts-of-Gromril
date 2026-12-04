@@ -1,4 +1,47 @@
-wet_enforce_cultural_member = { if = { limit = { is_in_faction = yes is_faction_leader = no  OR = { AND = { NOT = { wet_name_is_skaven = yes }  faction_leader = { wet_faction_is_skaven_host = yes } } AND = { NOT = { wet_name_is_greenskin = yes } NOT = { AND = { wet_rei_waaagh_exception = yes faction_leader = { tag = G24 } } } faction_leader = { wet_faction_is_greenskin_host = yes } } } } log = "WET_FACTION_RACE_REJECT country=[THIS.GetTag]" leave_faction = yes } }
+wet_enforce_cultural_member = {
+  if = {
+    limit = {
+      is_in_faction = yes
+      is_faction_leader = no
+      OR = {
+        AND = {
+          NOT = {
+            wet_name_is_skaven = yes
+          }
+          faction_leader = {
+            wet_faction_is_skaven_host = yes
+          }
+        }
+        AND = {
+          NOT = {
+            wet_name_is_greenskin = yes
+          }
+          NOT = {
+            AND = {
+              wet_rei_waaagh_exception = yes
+              faction_leader = {
+                tag = G24
+              }
+            }
+          }
+          faction_leader = {
+            wet_faction_is_greenskin_host = yes
+          }
+        }
+        AND = {
+          NOT = {
+            wet_name_is_dwarf = yes
+          }
+          faction_leader = {
+            wet_faction_is_dwarf_host = yes
+          }
+        }
+      }
+    }
+    log = "WET_FACTION_RACE_REJECT country=[THIS.GetTag]"
+    leave_faction = yes
+  }
+}
 wet_enforce_cultural_faction = { every_other_country = { limit = { is_in_faction_with = PREV } wet_enforce_cultural_member = yes } }
 wet_choose_order_faction_name = { if = { limit = { OR = { NOT = { has_global_flag = wet_faction_name_used_order_1 } NOT = { has_global_flag = wet_faction_name_used_order_2 } NOT = { has_global_flag = wet_faction_name_used_order_3 } NOT = { has_global_flag = wet_faction_name_used_order_4 } NOT = { has_global_flag = wet_faction_name_used_order_5 } NOT = { has_global_flag = wet_faction_name_used_order_6 } NOT = { has_global_flag = wet_faction_name_used_order_7 } NOT = { has_global_flag = wet_faction_name_used_order_8 } } } random_list = { 10 = { modifier = { factor = 0 has_global_flag = wet_faction_name_used_order_1 } set_global_flag = wet_faction_name_used_order_1 set_faction_name = WET_FACTION_ORDER_1 set_country_flag = wet_faction_auto_named set_country_flag = wet_faction_name_context_order set_country_flag = wet_faction_grand_alliance } 10 = { modifier = { factor = 0 has_global_flag = wet_faction_name_used_order_2 } modifier = { factor = 0 NOT = { has_global_flag = wet_faction_name_used_order_1 } } set_global_flag = wet_faction_name_used_order_2 set_faction_name = WET_FACTION_ORDER_2 set_country_flag = wet_faction_auto_named set_country_flag = wet_faction_name_context_order } 10 = { modifier = { factor = 0 has_global_flag = wet_faction_name_used_order_3 } modifier = { factor = 0 NOT = { has_global_flag = wet_faction_name_used_order_1 } } set_global_flag = wet_faction_name_used_order_3 set_faction_name = WET_FACTION_ORDER_3 set_country_flag = wet_faction_auto_named set_country_flag = wet_faction_name_context_order } 10 = { modifier = { factor = 0 has_global_flag = wet_faction_name_used_order_4 } modifier = { factor = 0 NOT = { has_global_flag = wet_faction_name_used_order_1 } } set_global_flag = wet_faction_name_used_order_4 set_faction_name = WET_FACTION_ORDER_4 set_country_flag = wet_faction_auto_named set_country_flag = wet_faction_name_context_order } 10 = { modifier = { factor = 0 has_global_flag = wet_faction_name_used_order_5 } modifier = { factor = 0 NOT = { has_global_flag = wet_faction_name_used_order_1 } } set_global_flag = wet_faction_name_used_order_5 set_faction_name = WET_FACTION_ORDER_5 set_country_flag = wet_faction_auto_named set_country_flag = wet_faction_name_context_order } 10 = { modifier = { factor = 0 has_global_flag = wet_faction_name_used_order_6 } modifier = { factor = 0 NOT = { has_global_flag = wet_faction_name_used_order_1 } } set_global_flag = wet_faction_name_used_order_6 set_faction_name = WET_FACTION_ORDER_6 set_country_flag = wet_faction_auto_named set_country_flag = wet_faction_name_context_order } 10 = { modifier = { factor = 0 has_global_flag = wet_faction_name_used_order_7 } modifier = { factor = 0 NOT = { has_global_flag = wet_faction_name_used_order_1 } } set_global_flag = wet_faction_name_used_order_7 set_faction_name = WET_FACTION_ORDER_7 set_country_flag = wet_faction_auto_named set_country_flag = wet_faction_name_context_order } 10 = { modifier = { factor = 0 has_global_flag = wet_faction_name_used_order_8 } modifier = { factor = 0 NOT = { has_global_flag = wet_faction_name_used_order_1 } } set_global_flag = wet_faction_name_used_order_8 set_faction_name = WET_FACTION_ORDER_8 set_country_flag = wet_faction_auto_named set_country_flag = wet_faction_name_context_order } } } else = { wet_choose_fallback_faction_name = yes set_country_flag = wet_faction_name_context_order } }
 wet_choose_chaos_faction_name = { if = { limit = { OR = { NOT = { has_global_flag = wet_faction_name_used_chaos_1 } NOT = { has_global_flag = wet_faction_name_used_chaos_2 } NOT = { has_global_flag = wet_faction_name_used_chaos_3 } NOT = { has_global_flag = wet_faction_name_used_chaos_4 } NOT = { has_global_flag = wet_faction_name_used_chaos_5 } NOT = { has_global_flag = wet_faction_name_used_chaos_6 } NOT = { has_global_flag = wet_faction_name_used_chaos_7 } NOT = { has_global_flag = wet_faction_name_used_chaos_8 } } } random_list = { 10 = { modifier = { factor = 0 has_global_flag = wet_faction_name_used_chaos_1 } set_global_flag = wet_faction_name_used_chaos_1 set_faction_name = WET_FACTION_CHAOS_1 set_country_flag = wet_faction_auto_named set_country_flag = wet_faction_name_context_chaos } 10 = { modifier = { factor = 0 has_global_flag = wet_faction_name_used_chaos_2 } set_global_flag = wet_faction_name_used_chaos_2 set_faction_name = WET_FACTION_CHAOS_2 set_country_flag = wet_faction_auto_named set_country_flag = wet_faction_name_context_chaos } 10 = { modifier = { factor = 0 has_global_flag = wet_faction_name_used_chaos_3 } set_global_flag = wet_faction_name_used_chaos_3 set_faction_name = WET_FACTION_CHAOS_3 set_country_flag = wet_faction_auto_named set_country_flag = wet_faction_name_context_chaos } 10 = { modifier = { factor = 0 has_global_flag = wet_faction_name_used_chaos_4 } set_global_flag = wet_faction_name_used_chaos_4 set_faction_name = WET_FACTION_CHAOS_4 set_country_flag = wet_faction_auto_named set_country_flag = wet_faction_name_context_chaos } 10 = { modifier = { factor = 0 has_global_flag = wet_faction_name_used_chaos_5 } set_global_flag = wet_faction_name_used_chaos_5 set_faction_name = WET_FACTION_CHAOS_5 set_country_flag = wet_faction_auto_named set_country_flag = wet_faction_name_context_chaos } 10 = { modifier = { factor = 0 has_global_flag = wet_faction_name_used_chaos_6 } set_global_flag = wet_faction_name_used_chaos_6 set_faction_name = WET_FACTION_CHAOS_6 set_country_flag = wet_faction_auto_named set_country_flag = wet_faction_name_context_chaos } 10 = { modifier = { factor = 0 has_global_flag = wet_faction_name_used_chaos_7 } set_global_flag = wet_faction_name_used_chaos_7 set_faction_name = WET_FACTION_CHAOS_7 set_country_flag = wet_faction_auto_named set_country_flag = wet_faction_name_context_chaos } 10 = { modifier = { factor = 0 has_global_flag = wet_faction_name_used_chaos_8 } set_global_flag = wet_faction_name_used_chaos_8 set_faction_name = WET_FACTION_CHAOS_8 set_country_flag = wet_faction_auto_named set_country_flag = wet_faction_name_context_chaos } } } else = { wet_choose_fallback_faction_name = yes set_country_flag = wet_faction_name_context_chaos } }
@@ -155,6 +198,9 @@ wet_update_faction_name = {
       NOT = {
         has_country_flag = wet_syl_named_concord
       }
+      NOT = {
+        has_faction_template = wet_karaz_dwarfen_holds
+      }
     }
     if = {
       limit = {
@@ -195,35 +241,6 @@ wet_update_faction_name = {
             }
           }
           wet_assign_faction_name = yes
-        }
-        else_if = {
-          limit = {
-            has_country_flag = wet_faction_auto_named
-            wet_name_context_tri_elven = yes
-            NOT = {
-              has_country_flag = wet_faction_name_context_tri_elven
-            }
-            NOT = {
-              has_country_flag = wet_faction_grand_alliance
-            }
-          }
-          clr_country_flag = wet_faction_nagash
-          clr_country_flag = wet_faction_grand_alliance
-          clr_country_flag = wet_faction_name_context_order
-          clr_country_flag = wet_faction_name_context_chaos
-          clr_country_flag = wet_faction_name_context_undead
-          clr_country_flag = wet_faction_name_context_waaagh
-          clr_country_flag = wet_faction_name_context_horned_rat
-          clr_country_flag = wet_faction_name_context_unaligned
-          clr_country_flag = wet_faction_name_context_tri_elven
-          clr_country_flag = wet_faction_name_context_elven
-          clr_country_flag = wet_faction_name_context_dwarf
-          clr_country_flag = wet_faction_name_context_skaven
-          clr_country_flag = wet_faction_name_context_greenskin
-          clr_country_flag = wet_faction_name_context_imperial
-          clr_country_flag = wet_faction_name_context_mixed
-          clr_country_flag = wet_faction_name_context_crusade
-          wet_choose_tri_elven_faction_name = yes
         }
       }
     }

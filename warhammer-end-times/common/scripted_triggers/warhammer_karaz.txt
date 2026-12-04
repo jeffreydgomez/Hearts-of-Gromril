@@ -4,18 +4,22 @@ wet_karaz_sealed_active = {
   has_country_flag = wet_karaz_sealed
 }
 wet_karaz_entry_allowed = {
-  NOT = {
-    AND = {
-      tag = U04
-      has_country_flag = wet_karaz_sealed
+  OR = {
+    NOT = {
+      wet_karaz_sealed_realm = yes
     }
-  }
-  NOT = {
     AND = {
-      is_subject_of = U04
+      wet_name_is_dwarf = yes
       U04 = {
-        has_country_flag = wet_karaz_sealed
+        wet_faction_is_dwarf_host = yes
       }
+    }
+    AND = {
+      wet_name_is_dwarf = yes
+      is_in_faction = yes
+      AND = { is_in_faction = yes if = { limit = { is_in_faction = yes } faction_leader = {
+        wet_faction_is_dwarf_host = yes
+      } } }
     }
   }
 }
@@ -23,9 +27,9 @@ wet_karaz_order_member = {
   exists = yes
   has_government = democratic
   is_in_faction = yes
-  faction_leader = {
+  AND = { is_in_faction = yes if = { limit = { is_in_faction = yes } faction_leader = {
     has_government = democratic
-  }
+  } } }
   any_other_country = {
     exists = yes
     is_in_faction_with = U04
@@ -15520,7 +15524,10 @@ wet_karaz_vassal_eligible = {
       is_in_faction = no
       wet_can_join_faction = yes
       U04 = {
-        wet_karaz_order_member = yes
+        OR = {
+          wet_karaz_order_member = yes
+          wet_faction_is_dwarf_host = yes
+        }
       }
     }
   }
@@ -155163,5 +155170,20 @@ wet_karaz_project_valid = {
     array = wet_karaz_project_owner
     wet_karaz_peaceful_ally = yes
     gives_military_access_to = U04
+  }
+}
+
+wet_karaz_sealed_realm = {
+  OR = {
+    AND = {
+      tag = U04
+      has_country_flag = wet_karaz_sealed
+    }
+    AND = {
+      is_subject_of = U04
+      U04 = {
+        has_country_flag = wet_karaz_sealed
+      }
+    }
   }
 }

@@ -487,22 +487,22 @@ wet_review_announce_pact = {
   if = {
     limit = {
       is_faction_leader = yes
-      $PARTNER$ = {
+      event_target:wet_review_pact_partner = {
         exists = yes
         is_faction_leader = yes
       }
-      has_non_aggression_pact_with = $PARTNER$
+      has_non_aggression_pact_with = event_target:wet_review_pact_partner
       NOT = {
-        is_in_faction_with = $PARTNER$
+        is_in_faction_with = event_target:wet_review_pact_partner
       }
       NOT = {
         is_in_array = {
-          wet_review_pact_partners = $PARTNER$
+          wet_review_pact_partners = event_target:wet_review_pact_partner
         }
       }
     }
     save_event_target_as = wet_review_pact_source
-    $PARTNER$ = {
+    event_target:wet_review_pact_partner = {
       save_event_target_as = wet_review_pact_partner
     }
     add_to_array = {

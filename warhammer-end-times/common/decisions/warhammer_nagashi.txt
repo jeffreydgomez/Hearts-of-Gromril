@@ -1,96 +1,5 @@
 wet_ngs_campaigns = {
-  wet_ngs_muster = {
-    desc = wet_ngs_muster_desc
-    icon = generic_army_support
-    allowed = {
-      tag = U24
-    }
-    visible = {
-      has_completed_focus = WET_NGS_E05
-    }
-    state_target = yes
-    target_root_trigger = {
-      has_completed_focus = WET_NGS_E05
-    }
-    target_trigger = {
-      FROM = {
-        has_state_flag = wet_ngs_muster_recorded
-      }
-    }
-    available = {
-      has_completed_focus = WET_NGS_E05
-      check_variable = {
-        wet_ngs_musters
-        <
-        5
-      }
-      hidden_trigger = {
-        NOT = {
-          has_country_flag = wet_ngs_muster_cooldown
-        }
-      }
-      FROM = {
-        has_state_flag = wet_ngs_muster_baseline
-        has_state_flag = wet_ngs_muster_recorded
-        NOT = {
-          has_state_flag = wet_ngs_muster_used
-        }
-        is_fully_controlled_by = U24
-        owner = {
-          wet_ngs_everchosen_enemy = yes
-        }
-      }
-    }
-    cost = 50
-    complete_effect = {
-      custom_effect_tooltip = wet_dr_wet_ngs_muster_effects_tt
-      effect_tooltip = {
-        FROM = {
-          add_manpower = var:wet_ngs_muster_amount
-        }
-      }
-      hidden_effect = {
-        if = {
-          limit = {
-            has_completed_focus = WET_NGS_E05
-            check_variable = {
-              wet_ngs_musters
-              <
-              5
-            }
-            NOT = {
-              has_country_flag = wet_ngs_muster_cooldown
-            }
-            FROM = {
-              has_state_flag = wet_ngs_muster_baseline
-              has_state_flag = wet_ngs_muster_recorded
-              NOT = {
-                has_state_flag = wet_ngs_muster_used
-              }
-              is_fully_controlled_by = U24
-              owner = {
-                wet_ngs_everchosen_enemy = yes
-              }
-            }
-          }
-          add_to_variable = {
-            wet_ngs_musters = 1
-          }
-          set_country_flag = {
-            flag = wet_ngs_muster_cooldown
-            days = 180
-          }
-          FROM = {
-            set_state_flag = wet_ngs_muster_used
-            add_manpower = var:wet_ngs_muster_amount
-          }
-        }
-      }
-    }
-    ai_will_do = {
-      factor = 20
-    }
-  }
+
 }
 wet_ngs_courts = {
 
@@ -3444,14 +3353,8 @@ wet_ngs_recovery = {
         has_country_flag = wet_ngs_reward_N01
       }
       always = yes
-      NOT = {
-        has_country_flag = wet_ngs_activate_south_effort_done
-      }
       any_enemy_country = {
         wet_ngs_south_enemy = yes
-      }
-      NOT = {
-        has_country_flag = wet_ngs_effort_south_used
       }
     }
     complete_effect = {
@@ -3467,14 +3370,8 @@ wet_ngs_recovery = {
             }
             has_completed_focus = WET_NGS_N00
             always = yes
-            NOT = {
-              has_country_flag = wet_ngs_activate_south_effort_done
-            }
             any_enemy_country = {
               wet_ngs_south_enemy = yes
-            }
-            NOT = {
-              has_country_flag = wet_ngs_effort_south_used
             }
           }
           wet_ngs_award_N01 = yes
@@ -3815,7 +3712,14 @@ wet_ngs_recovery = {
     }
     complete_effect = {
       effect_tooltip = {
-        add_research_slot = 1
+        add_tech_bonus = {
+          name = WET_NGS_N15
+          bonus = 0.5
+          uses = 2
+          category = industry
+          category = electronics
+          category = wet_rr_research
+        }
         show_ideas_tooltip = wet_focus_preview_wet_ngs_n15
       }
       hidden_effect = {
@@ -3850,28 +3754,13 @@ wet_ngs_recovery = {
     }
     cost = 0
     days_re_enable = 0
-    available = {
-      has_completed_focus = WET_NGS_R09
-      has_country_flag = wet_ngs_earned_E00
-      NOT = {
-        has_country_flag = wet_ngs_reward_E00
-      }
-      NOT = {
-        any_country = {
-          wet_ngs_pact_live = yes
-          has_country_flag = wet_ngs_pact_chaos
-        }
-      }
-      NOT = {
-        has_country_flag = wet_ngs_policy_chaos
-      }
-    }
     complete_effect = {
       effect_tooltip = {
         custom_effect_tooltip = WET_NGS_E00_special_tt
       }
       hidden_effect = {
         if = {
+          wet_ngs_award_E00 = yes
           limit = {
             has_country_flag = wet_ngs_earned_E00
             NOT = {
@@ -3887,13 +3776,68 @@ wet_ngs_recovery = {
             NOT = {
               has_country_flag = wet_ngs_policy_chaos
             }
+            any_other_country = {
+              exists = yes
+              wet_is_everchosen_leader = yes
+              OR = {
+                has_war_with = U24
+                AND = {
+                  wet_ngs_goal_legal = yes
+                  OR = {
+                    any_owned_state = {
+                      impassable = no
+                    }
+                    any_subject_country = {
+                      any_owned_state = {
+                        impassable = no
+                      }
+                    }
+                  }
+                }
+              }
+            }
           }
-          wet_ngs_award_E00 = yes
         }
       }
     }
     ai_will_do = {
       factor = 5
+    }
+    available = {
+      has_country_flag = wet_ngs_earned_E00
+      NOT = {
+        has_country_flag = wet_ngs_reward_E00
+      }
+      has_completed_focus = WET_NGS_R09
+      NOT = {
+        any_country = {
+          wet_ngs_pact_live = yes
+          has_country_flag = wet_ngs_pact_chaos
+        }
+      }
+      NOT = {
+        has_country_flag = wet_ngs_policy_chaos
+      }
+      any_other_country = {
+        exists = yes
+        wet_is_everchosen_leader = yes
+        OR = {
+          has_war_with = U24
+          AND = {
+            wet_ngs_goal_legal = yes
+            OR = {
+              any_owned_state = {
+                impassable = no
+              }
+              any_subject_country = {
+                any_owned_state = {
+                  impassable = no
+                }
+              }
+            }
+          }
+        }
+      }
     }
   }
   wet_ngs_recover_E03 = {
@@ -3919,14 +3863,8 @@ wet_ngs_recovery = {
         wet_ngs_everchosen_enemy = yes
       }
       always = yes
-      NOT = {
-        has_country_flag = wet_ngs_activate_north_effort_done
-      }
       any_enemy_country = {
         wet_ngs_everchosen_enemy = yes
-      }
-      NOT = {
-        has_country_flag = wet_ngs_effort_north_used
       }
     }
     complete_effect = {
@@ -3944,14 +3882,8 @@ wet_ngs_recovery = {
               wet_ngs_everchosen_enemy = yes
             }
             always = yes
-            NOT = {
-              has_country_flag = wet_ngs_activate_north_effort_done
-            }
             any_enemy_country = {
               wet_ngs_everchosen_enemy = yes
-            }
-            NOT = {
-              has_country_flag = wet_ngs_effort_north_used
             }
           }
           wet_ngs_award_E03 = yes
@@ -3976,23 +3908,13 @@ wet_ngs_recovery = {
     }
     cost = 0
     days_re_enable = 0
-    available = {
-      has_country_flag = wet_ngs_earned_E04
-      NOT = {
-        has_country_flag = wet_ngs_reward_E04
-      }
-      any_of_scopes = {
-        array = wet_ngs_north_target
-        wet_is_everchosen_leader = yes
-        wet_ngs_goal_legal = yes
-      }
-    }
     complete_effect = {
       effect_tooltip = {
         custom_effect_tooltip = WET_NGS_E04_special_tt
       }
       hidden_effect = {
         if = {
+          wet_ngs_award_E04 = yes
           limit = {
             has_country_flag = wet_ngs_earned_E04
             NOT = {
@@ -4000,16 +3922,34 @@ wet_ngs_recovery = {
             }
             any_of_scopes = {
               array = wet_ngs_north_target
+              exists = yes
               wet_is_everchosen_leader = yes
-              wet_ngs_goal_legal = yes
+              OR = {
+                has_war_with = U24
+                wet_ngs_goal_legal = yes
+              }
             }
           }
-          wet_ngs_award_E04 = yes
         }
       }
     }
     ai_will_do = {
       factor = 5
+    }
+    available = {
+      has_country_flag = wet_ngs_earned_E04
+      NOT = {
+        has_country_flag = wet_ngs_reward_E04
+      }
+      any_of_scopes = {
+        array = wet_ngs_north_target
+        exists = yes
+        wet_is_everchosen_leader = yes
+        OR = {
+          has_war_with = U24
+          wet_ngs_goal_legal = yes
+        }
+      }
     }
   }
   wet_ngs_recover_E05 = {
@@ -5206,6 +5146,57 @@ wet_ngs_recovery = {
     }
     ai_will_do = {
       factor = 5
+    }
+  }
+  wet_ngs_recover_E01 = {
+    desc = wet_ngs_recover_E01_desc
+    icon = generic_political_discourse
+    allowed = {
+      tag = U24
+    }
+    visible = {
+      has_country_flag = wet_ngs_earned_E01
+      NOT = {
+        has_country_flag = wet_ngs_reward_E01
+      }
+    }
+    cost = 0
+    days_re_enable = 0
+    complete_effect = {
+      effect_tooltip = {
+        army_experience = 25
+        custom_effect_tooltip = WET_NGS_E01_special_tt
+      }
+      hidden_effect = {
+        if = {
+          wet_ngs_award_E01 = yes
+          limit = {
+            has_country_flag = wet_ngs_earned_E01
+            NOT = {
+              has_country_flag = wet_ngs_reward_E01
+            }
+            any_other_country = {
+              exists = yes
+              wet_is_everchosen_leader = yes
+              has_war_with = U24
+            }
+          }
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 5
+    }
+    available = {
+      has_country_flag = wet_ngs_earned_E01
+      NOT = {
+        has_country_flag = wet_ngs_reward_E01
+      }
+      any_other_country = {
+        exists = yes
+        wet_is_everchosen_leader = yes
+        has_war_with = U24
+      }
     }
   }
 }

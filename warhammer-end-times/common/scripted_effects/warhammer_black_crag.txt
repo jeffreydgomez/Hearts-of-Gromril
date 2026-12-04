@@ -125,38 +125,7 @@ wet_grn_assess_factions = {
           is_neighbor_of = G24
         }
       }
-      clr_country_flag = wet_grn_ai_ready
-      set_variable = {
-        wet_grn_defending_strength = deployed_army_manpower_k
-      }
-      every_other_country = {
-        limit = {
-          exists = yes
-          OR = {
-            is_in_faction_with = PREV
-            is_subject_of = PREV
-            has_guaranteed = PREV
-          }
-        }
-        PREV = {
-          add_to_variable = {
-            wet_grn_defending_strength = PREV.deployed_army_manpower_k
-          }
-        }
-      }
-      multiply_variable = {
-        wet_grn_defending_strength = 1.25
-      }
-      if = {
-        limit = {
-          check_variable = {
-            wet_grn_defending_strength
-            <
-            G24.deployed_army_manpower_k
-          }
-        }
-        set_country_flag = wet_grn_ai_ready
-      }
+      wet_grn_assess_target = yes
     }
   }
 }
@@ -181,66 +150,30 @@ wet_grn_war_another_faction = {
         if = {
           limit = {
             NOT = {
-              has_war_with = PREV
+              has_country_flag = wet_grn_goal_issued_F06
             }
           }
-          create_wargoal = {
-            type = wet_grn_final_war
-            target = PREV
-            expire = 180
+          PREV = {
+            wet_grn_assess_target = yes
           }
-          declare_war_on = {
-            target = PREV
-            type = wet_grn_final_war
-          }
-        }
-      }
-      if = {
-        limit = {
-          has_war_with = G24
-        }
-        every_country = {
-          limit = {
-            has_country_flag = wet_grn_bloc_F06
-          }
-          clr_country_flag = wet_grn_bloc_F06
-        }
-        set_country_flag = wet_grn_final_consumed
-        set_country_flag = wet_grn_bloc_F06
-        every_other_country = {
-          limit = {
-            is_in_faction_with = PREV
-          }
-          every_country = {
+          if = {
             limit = {
-              has_country_flag = wet_grn_bloc_F06
+              NOT = {
+                has_war_with = PREV
+              }
             }
-            clr_country_flag = wet_grn_bloc_F06
-          }
-          set_country_flag = wet_grn_final_consumed
-          set_country_flag = wet_grn_bloc_F06
-        }
-        capital_scope = {
-          G24 = {
-            clear_array = wet_grn_capital_F06
-            add_to_array = {
-              wet_grn_capital_F06 = PREV
+            create_wargoal = {
+              type = wet_grn_final_war
+              target = PREV
+              expire = 180
             }
           }
-        }
-        G24 = {
-          set_country_flag = wet_grn_reward_F06
-          set_variable = {
-            wet_grn_days_F06 = 180
-          }
-          country_event = {
-            id = wet_grn.50
-          }
+          set_country_flag = wet_grn_goal_issued_F06
         }
       }
     }
   }
-  wet_grn_refresh_efforts = yes
+  wet_grn_resolve_faction_F06 = yes
 }
 wet_grn_goal_W02 = {
   every_country = {
@@ -617,7 +550,7 @@ wet_grn_spend_U05_arms_factory = {
         NOT = {
           arms_factory
           >
-          4
+          9
         }
         free_building_slots = {
           building = arms_factory
@@ -646,7 +579,7 @@ wet_grn_spend_U05_arms_factory = {
         NOT = {
           arms_factory
           >
-          4
+          9
         }
         free_building_slots = {
           building = arms_factory
@@ -675,7 +608,7 @@ wet_grn_spend_U05_arms_factory = {
         NOT = {
           arms_factory
           >
-          4
+          9
         }
         free_building_slots = {
           building = arms_factory
@@ -704,7 +637,7 @@ wet_grn_spend_U05_arms_factory = {
         NOT = {
           arms_factory
           >
-          4
+          9
         }
         free_building_slots = {
           building = arms_factory
@@ -733,7 +666,7 @@ wet_grn_spend_U05_arms_factory = {
         NOT = {
           arms_factory
           >
-          4
+          9
         }
         free_building_slots = {
           building = arms_factory
@@ -762,7 +695,7 @@ wet_grn_spend_U05_arms_factory = {
         NOT = {
           arms_factory
           >
-          4
+          9
         }
         free_building_slots = {
           building = arms_factory
@@ -791,7 +724,7 @@ wet_grn_spend_U05_arms_factory = {
         NOT = {
           arms_factory
           >
-          4
+          9
         }
         free_building_slots = {
           building = arms_factory
@@ -822,7 +755,7 @@ wet_grn_spend_U05_arms_factory = {
         NOT = {
           arms_factory
           >
-          4
+          9
         }
         free_building_slots = {
           building = arms_factory
@@ -923,7 +856,7 @@ wet_grn_spend_W04_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -955,7 +888,7 @@ wet_grn_spend_W04_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -985,7 +918,7 @@ wet_grn_spend_W06_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -1014,7 +947,7 @@ wet_grn_spend_W06_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -1043,7 +976,7 @@ wet_grn_spend_W06_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -1072,7 +1005,7 @@ wet_grn_spend_W06_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -1101,7 +1034,7 @@ wet_grn_spend_W06_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -1130,7 +1063,7 @@ wet_grn_spend_W06_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -1159,7 +1092,7 @@ wet_grn_spend_W06_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -1188,7 +1121,7 @@ wet_grn_spend_W06_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -1217,7 +1150,7 @@ wet_grn_spend_W06_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -1246,7 +1179,7 @@ wet_grn_spend_W06_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -1275,7 +1208,7 @@ wet_grn_spend_W06_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -1304,7 +1237,7 @@ wet_grn_spend_W06_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -1333,7 +1266,7 @@ wet_grn_spend_W06_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -1362,7 +1295,7 @@ wet_grn_spend_W06_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -1391,7 +1324,7 @@ wet_grn_spend_W06_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -1420,7 +1353,7 @@ wet_grn_spend_W06_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -1449,7 +1382,7 @@ wet_grn_spend_W06_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -1478,7 +1411,7 @@ wet_grn_spend_W06_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -1507,7 +1440,7 @@ wet_grn_spend_W06_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -1536,7 +1469,7 @@ wet_grn_spend_W06_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -1565,7 +1498,7 @@ wet_grn_spend_W06_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -1594,7 +1527,7 @@ wet_grn_spend_W06_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -1623,7 +1556,7 @@ wet_grn_spend_W06_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -1652,7 +1585,7 @@ wet_grn_spend_W06_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -1681,7 +1614,7 @@ wet_grn_spend_W06_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -1710,7 +1643,7 @@ wet_grn_spend_W06_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -1739,7 +1672,7 @@ wet_grn_spend_W06_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -1768,7 +1701,7 @@ wet_grn_spend_W06_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -1799,7 +1732,7 @@ wet_grn_spend_W06_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -1828,7 +1761,7 @@ wet_grn_spend_W14_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -1857,7 +1790,7 @@ wet_grn_spend_W14_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -1886,7 +1819,7 @@ wet_grn_spend_W14_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -1915,7 +1848,7 @@ wet_grn_spend_W14_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -1944,7 +1877,7 @@ wet_grn_spend_W14_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -1973,7 +1906,7 @@ wet_grn_spend_W14_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -2002,7 +1935,7 @@ wet_grn_spend_W14_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -2031,7 +1964,7 @@ wet_grn_spend_W14_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -2060,7 +1993,7 @@ wet_grn_spend_W14_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -2089,7 +2022,7 @@ wet_grn_spend_W14_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -2120,7 +2053,7 @@ wet_grn_spend_W14_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -2149,7 +2082,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -2179,7 +2112,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -2209,7 +2142,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -2239,7 +2172,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -2269,7 +2202,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -2299,7 +2232,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -2329,7 +2262,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -2359,7 +2292,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -2389,7 +2322,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -2419,7 +2352,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -2449,7 +2382,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -2479,7 +2412,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -2509,7 +2442,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -2539,7 +2472,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -2569,7 +2502,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -2599,7 +2532,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -2629,7 +2562,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -2659,7 +2592,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -2689,7 +2622,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -2719,7 +2652,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -2749,7 +2682,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -2779,7 +2712,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -2809,7 +2742,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -2839,7 +2772,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -2869,7 +2802,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -2899,7 +2832,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -2929,7 +2862,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -2959,7 +2892,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -2989,7 +2922,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -3019,7 +2952,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -3049,7 +2982,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -3079,7 +3012,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -3109,7 +3042,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -3139,7 +3072,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -3169,7 +3102,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -3199,7 +3132,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -3229,7 +3162,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -3259,7 +3192,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -3289,7 +3222,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -3319,7 +3252,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -3349,7 +3282,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -3379,7 +3312,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -3409,7 +3342,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -3439,7 +3372,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -3469,7 +3402,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -3499,7 +3432,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -3529,7 +3462,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -3559,7 +3492,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -3589,7 +3522,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -3619,7 +3552,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -3649,7 +3582,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -3679,7 +3612,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -3709,7 +3642,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -3739,7 +3672,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -3769,7 +3702,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -3799,7 +3732,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -3829,7 +3762,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -3859,7 +3792,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -3889,7 +3822,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -3919,7 +3852,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -3949,7 +3882,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -3979,7 +3912,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -4009,7 +3942,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -4039,7 +3972,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -4069,7 +4002,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -4099,7 +4032,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -4129,7 +4062,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -4159,7 +4092,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -4189,7 +4122,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -4219,7 +4152,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -4249,7 +4182,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -4279,7 +4212,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -4309,7 +4242,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -4339,7 +4272,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -4369,7 +4302,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -4399,7 +4332,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -4429,7 +4362,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -4459,7 +4392,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -4489,7 +4422,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -4519,7 +4452,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -4549,7 +4482,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -4579,7 +4512,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -4609,7 +4542,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -4639,7 +4572,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -4669,7 +4602,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -4699,7 +4632,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -4729,7 +4662,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -4759,7 +4692,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -4789,7 +4722,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -4819,7 +4752,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -4849,7 +4782,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -4879,7 +4812,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -4909,7 +4842,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -4939,7 +4872,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -4969,7 +4902,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -4999,7 +4932,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -5029,7 +4962,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -5059,7 +4992,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -5089,7 +5022,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -5119,7 +5052,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -5149,7 +5082,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -5179,7 +5112,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -5209,7 +5142,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -5239,7 +5172,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -5269,7 +5202,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -5299,7 +5232,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -5329,7 +5262,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -5359,7 +5292,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -5389,7 +5322,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -5419,7 +5352,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -5449,7 +5382,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -5479,7 +5412,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -5509,7 +5442,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -5539,7 +5472,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -5569,7 +5502,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -5599,7 +5532,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -5629,7 +5562,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -5659,7 +5592,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -5689,7 +5622,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -5719,7 +5652,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -5749,7 +5682,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -5779,7 +5712,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -5809,7 +5742,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -5839,7 +5772,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -5869,7 +5802,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -5899,7 +5832,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -5929,7 +5862,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -5959,7 +5892,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -5989,7 +5922,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -6019,7 +5952,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -6049,7 +5982,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -6079,7 +6012,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -6109,7 +6042,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -6139,7 +6072,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -6169,7 +6102,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -6199,7 +6132,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -6229,7 +6162,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -6259,7 +6192,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -6289,7 +6222,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -6319,7 +6252,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -6349,7 +6282,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -6379,7 +6312,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -6409,7 +6342,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -6439,7 +6372,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -6469,7 +6402,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -6499,7 +6432,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -6529,7 +6462,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -6559,7 +6492,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -6589,7 +6522,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -6619,7 +6552,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -6649,7 +6582,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -6679,7 +6612,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -6709,7 +6642,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -6739,7 +6672,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -6769,7 +6702,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -6799,7 +6732,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -6829,7 +6762,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -6859,7 +6792,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -6889,7 +6822,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -6919,7 +6852,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -6949,7 +6882,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -6979,7 +6912,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -7009,7 +6942,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -7039,7 +6972,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -7069,7 +7002,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -7099,7 +7032,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -7129,7 +7062,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -7159,7 +7092,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -7189,7 +7122,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -7219,7 +7152,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -7249,7 +7182,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -7279,7 +7212,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -7309,7 +7242,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -7339,7 +7272,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -7369,7 +7302,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -7399,7 +7332,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -7429,7 +7362,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -7459,7 +7392,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -7489,7 +7422,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -7519,7 +7452,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -7549,7 +7482,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -7579,7 +7512,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -7609,7 +7542,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -7639,7 +7572,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -7669,7 +7602,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -7699,7 +7632,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -7729,7 +7662,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -7759,7 +7692,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -7789,7 +7722,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -7819,7 +7752,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -7849,7 +7782,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -7879,7 +7812,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -7909,7 +7842,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -7939,7 +7872,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -7969,7 +7902,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -7999,7 +7932,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -8029,7 +7962,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -8059,7 +7992,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -8089,7 +8022,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -8119,7 +8052,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -8149,7 +8082,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -8179,7 +8112,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -8209,7 +8142,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -8239,7 +8172,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -8269,7 +8202,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -8299,7 +8232,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -8329,7 +8262,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -8359,7 +8292,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -8389,7 +8322,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -8419,7 +8352,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -8449,7 +8382,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -8479,7 +8412,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -8509,7 +8442,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -8539,7 +8472,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -8569,7 +8502,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -8599,7 +8532,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -8629,7 +8562,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -8659,7 +8592,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -8689,7 +8622,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -8719,7 +8652,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -8749,7 +8682,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -8779,7 +8712,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -8809,7 +8742,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -8839,7 +8772,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -8869,7 +8802,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -8899,7 +8832,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -8929,7 +8862,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -8959,7 +8892,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -8989,7 +8922,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -9019,7 +8952,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -9049,7 +8982,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -9079,7 +9012,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -9109,7 +9042,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -9139,7 +9072,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -9169,7 +9102,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -9199,7 +9132,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -9229,7 +9162,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -9259,7 +9192,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -9289,7 +9222,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -9319,7 +9252,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -9349,7 +9282,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -9379,7 +9312,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -9409,7 +9342,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -9439,7 +9372,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -9469,7 +9402,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -9499,7 +9432,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -9529,7 +9462,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -9559,7 +9492,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -9589,7 +9522,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -9619,7 +9552,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -9649,7 +9582,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -9679,7 +9612,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -9709,7 +9642,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -9739,7 +9672,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -9769,7 +9702,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -9799,7 +9732,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -9829,7 +9762,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -9859,7 +9792,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -9889,7 +9822,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -9919,7 +9852,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -9949,7 +9882,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -9979,7 +9912,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -10009,7 +9942,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -10039,7 +9972,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -10069,7 +10002,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -10099,7 +10032,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -10129,7 +10062,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -10159,7 +10092,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -10189,7 +10122,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -10219,7 +10152,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -10249,7 +10182,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -10279,7 +10212,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -10309,7 +10242,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -10339,7 +10272,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -10369,7 +10302,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -10399,7 +10332,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -10429,7 +10362,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -10459,7 +10392,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -10489,7 +10422,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -10519,7 +10452,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -10549,7 +10482,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -10579,7 +10512,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -10609,7 +10542,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -10639,7 +10572,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -10669,7 +10602,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -10699,7 +10632,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -10729,7 +10662,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -10759,7 +10692,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -10789,7 +10722,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -10819,7 +10752,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -10849,7 +10782,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -10879,7 +10812,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -10909,7 +10842,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -10939,7 +10872,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -10969,7 +10902,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -10999,7 +10932,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -11029,7 +10962,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -11059,7 +10992,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -11089,7 +11022,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -11119,7 +11052,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -11149,7 +11082,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -11179,7 +11112,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -11209,7 +11142,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -11239,7 +11172,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -11269,7 +11202,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -11299,7 +11232,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -11329,7 +11262,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -11359,7 +11292,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -11389,7 +11322,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -11419,7 +11352,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -11449,7 +11382,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -11479,7 +11412,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -11509,7 +11442,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -11539,7 +11472,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -11569,7 +11502,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -11599,7 +11532,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -11629,7 +11562,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -11659,7 +11592,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -11689,7 +11622,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -11719,7 +11652,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -11749,7 +11682,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -11779,7 +11712,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -11809,7 +11742,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -11839,7 +11772,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -11869,7 +11802,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -11899,7 +11832,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -11929,7 +11862,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -11959,7 +11892,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -11989,7 +11922,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -12019,7 +11952,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -12049,7 +11982,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -12079,7 +12012,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -12109,7 +12042,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -12139,7 +12072,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -12169,7 +12102,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -12199,7 +12132,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -12229,7 +12162,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -12259,7 +12192,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -12289,7 +12222,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -12319,7 +12252,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -12349,7 +12282,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -12379,7 +12312,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -12409,7 +12342,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -12439,7 +12372,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -12469,7 +12402,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -12499,7 +12432,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -12529,7 +12462,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -12559,7 +12492,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -12589,7 +12522,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -12619,7 +12552,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -12649,7 +12582,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -12679,7 +12612,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -12709,7 +12642,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -12739,7 +12672,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -12769,7 +12702,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -12799,7 +12732,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -12829,7 +12762,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -12859,7 +12792,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -12889,7 +12822,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -12919,7 +12852,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -12949,7 +12882,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -12979,7 +12912,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -13009,7 +12942,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -13039,7 +12972,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -13069,7 +13002,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -13099,7 +13032,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -13129,7 +13062,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -13159,7 +13092,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -13189,7 +13122,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -13219,7 +13152,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -13249,7 +13182,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -13279,7 +13212,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -13309,7 +13242,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -13339,7 +13272,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -13369,7 +13302,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -13399,7 +13332,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -13429,7 +13362,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -13459,7 +13392,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -13489,7 +13422,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -13519,7 +13452,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -13549,7 +13482,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -13579,7 +13512,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -13609,7 +13542,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -13639,7 +13572,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -13669,7 +13602,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -13699,7 +13632,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -13729,7 +13662,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -13759,7 +13692,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -13789,7 +13722,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -13819,7 +13752,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -13849,7 +13782,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -13879,7 +13812,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -13909,7 +13842,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -13939,7 +13872,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -13969,7 +13902,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -13999,7 +13932,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -14029,7 +13962,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -14059,7 +13992,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -14089,7 +14022,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -14119,7 +14052,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -14149,7 +14082,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -14179,7 +14112,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -14209,7 +14142,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -14239,7 +14172,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -14269,7 +14202,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -14299,7 +14232,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -14329,7 +14262,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -14359,7 +14292,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -14389,7 +14322,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -14419,7 +14352,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -14449,7 +14382,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -14479,7 +14412,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -14509,7 +14442,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -14539,7 +14472,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -14569,7 +14502,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -14599,7 +14532,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -14629,7 +14562,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -14659,7 +14592,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -14689,7 +14622,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -14719,7 +14652,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -14749,7 +14682,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -14779,7 +14712,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -14809,7 +14742,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -14839,7 +14772,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -14869,7 +14802,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -14899,7 +14832,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -14929,7 +14862,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -14959,7 +14892,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -14989,7 +14922,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -15019,7 +14952,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -15049,7 +14982,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -15079,7 +15012,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -15109,7 +15042,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -15141,7 +15074,7 @@ wet_grn_spend_W16_dockyard = {
         NOT = {
           dockyard
           >
-          4
+          9
         }
         free_building_slots = {
           building = dockyard
@@ -15459,7 +15392,7 @@ wet_grn_spend_N07_arms_factory = {
         NOT = {
           arms_factory
           >
-          4
+          9
         }
         free_building_slots = {
           building = arms_factory
@@ -15490,7 +15423,7 @@ wet_grn_spend_N07_arms_factory = {
         NOT = {
           arms_factory
           >
-          4
+          9
         }
         free_building_slots = {
           building = arms_factory
@@ -15565,7 +15498,7 @@ wet_grn_spend_B01_arms_factory = {
         NOT = {
           arms_factory
           >
-          4
+          9
         }
         free_building_slots = {
           building = arms_factory
@@ -15596,7 +15529,7 @@ wet_grn_spend_B01_arms_factory = {
         NOT = {
           arms_factory
           >
-          4
+          9
         }
         free_building_slots = {
           building = arms_factory
@@ -15625,7 +15558,7 @@ wet_grn_spend_B07_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -15654,7 +15587,7 @@ wet_grn_spend_B07_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -15683,7 +15616,7 @@ wet_grn_spend_B07_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -15712,7 +15645,7 @@ wet_grn_spend_B07_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -15741,7 +15674,7 @@ wet_grn_spend_B07_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -15770,7 +15703,7 @@ wet_grn_spend_B07_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -15799,7 +15732,7 @@ wet_grn_spend_B07_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -15830,7 +15763,7 @@ wet_grn_spend_B07_industrial_complex = {
         NOT = {
           industrial_complex
           >
-          4
+          9
         }
         free_building_slots = {
           building = industrial_complex
@@ -15859,7 +15792,7 @@ wet_grn_spend_B11_arms_factory = {
         NOT = {
           arms_factory
           >
-          4
+          9
         }
         free_building_slots = {
           building = arms_factory
@@ -15888,7 +15821,7 @@ wet_grn_spend_B11_arms_factory = {
         NOT = {
           arms_factory
           >
-          4
+          9
         }
         free_building_slots = {
           building = arms_factory
@@ -15917,7 +15850,7 @@ wet_grn_spend_B11_arms_factory = {
         NOT = {
           arms_factory
           >
-          4
+          9
         }
         free_building_slots = {
           building = arms_factory
@@ -15946,7 +15879,7 @@ wet_grn_spend_B11_arms_factory = {
         NOT = {
           arms_factory
           >
-          4
+          9
         }
         free_building_slots = {
           building = arms_factory
@@ -15975,7 +15908,7 @@ wet_grn_spend_B11_arms_factory = {
         NOT = {
           arms_factory
           >
-          4
+          9
         }
         free_building_slots = {
           building = arms_factory
@@ -16004,7 +15937,7 @@ wet_grn_spend_B11_arms_factory = {
         NOT = {
           arms_factory
           >
-          4
+          9
         }
         free_building_slots = {
           building = arms_factory
@@ -16033,7 +15966,7 @@ wet_grn_spend_B11_arms_factory = {
         NOT = {
           arms_factory
           >
-          4
+          9
         }
         free_building_slots = {
           building = arms_factory
@@ -16064,7 +15997,7 @@ wet_grn_spend_B11_arms_factory = {
         NOT = {
           arms_factory
           >
-          4
+          9
         }
         free_building_slots = {
           building = arms_factory
@@ -16075,432 +16008,6 @@ wet_grn_spend_B11_arms_factory = {
         }
       }
       wet_grn_spend_B11_arms_factory_at_site = yes
-    }
-  }
-}
-wet_grn_refresh_efforts = {
-  for_each_scope_loop = {
-    array = wet_grn_bonus_enemies
-    clr_country_flag = wet_grn_bonus_assigned
-    G24 = {
-      remove_dynamic_modifier = {
-        modifier = wet_grn_effort_F01
-        scope = PREV
-      }
-      remove_dynamic_modifier = {
-        modifier = wet_grn_effort_F02
-        scope = PREV
-      }
-      remove_dynamic_modifier = {
-        modifier = wet_grn_effort_F03
-        scope = PREV
-      }
-      remove_dynamic_modifier = {
-        modifier = wet_grn_effort_F04
-        scope = PREV
-      }
-      remove_dynamic_modifier = {
-        modifier = wet_grn_effort_F05
-        scope = PREV
-      }
-      remove_dynamic_modifier = {
-        modifier = wet_grn_effort_F06
-        scope = PREV
-      }
-      remove_dynamic_modifier = {
-        modifier = wet_grn_effort_E04
-        scope = PREV
-      }
-      remove_dynamic_modifier = {
-        modifier = wet_grn_effort_E10
-        scope = PREV
-      }
-      remove_dynamic_modifier = {
-        modifier = wet_grn_effort_E16
-        scope = PREV
-      }
-      remove_dynamic_modifier = {
-        modifier = wet_grn_effort_N05
-        scope = PREV
-      }
-      remove_dynamic_modifier = {
-        modifier = wet_grn_effort_W09
-        scope = PREV
-      }
-    }
-  }
-  clear_array = wet_grn_bonus_enemies
-  for_each_scope_loop = {
-    array = wet_grn_rival_enemies
-    G24 = {
-      remove_dynamic_modifier = {
-        modifier = wet_grn_G03_rivals
-        scope = PREV
-      }
-    }
-  }
-  for_each_scope_loop = {
-    array = wet_grn_rival_enemies
-    G24 = {
-      remove_dynamic_modifier = {
-        modifier = wet_grn_K02_rivals
-        scope = PREV
-      }
-    }
-  }
-  clear_array = wet_grn_rival_enemies
-  every_enemy_country = {
-    G24 = {
-      add_to_array = {
-        wet_grn_bonus_enemies = PREV
-      }
-      add_to_array = {
-        wet_grn_rival_enemies = PREV
-      }
-    }
-    if = {
-      limit = {
-        G24 = {
-          check_variable = {
-            wet_grn_days_F01
-            >
-            0
-          }
-        }
-        NOT = {
-          has_country_flag = wet_grn_bonus_assigned
-        }
-        OR = {
-          has_country_flag = wet_grn_bloc_F01
-          any_country = {
-            has_country_flag = wet_grn_bloc_F01
-            is_in_faction_with = PREV
-          }
-        }
-      }
-      set_country_flag = wet_grn_bonus_assigned
-      G24 = {
-        add_dynamic_modifier = {
-          modifier = wet_grn_effort_F01
-          scope = PREV
-        }
-      }
-    }
-    if = {
-      limit = {
-        G24 = {
-          check_variable = {
-            wet_grn_days_F02
-            >
-            0
-          }
-        }
-        NOT = {
-          has_country_flag = wet_grn_bonus_assigned
-        }
-        OR = {
-          has_country_flag = wet_grn_bloc_F02
-          any_country = {
-            has_country_flag = wet_grn_bloc_F02
-            is_in_faction_with = PREV
-          }
-        }
-      }
-      set_country_flag = wet_grn_bonus_assigned
-      G24 = {
-        add_dynamic_modifier = {
-          modifier = wet_grn_effort_F02
-          scope = PREV
-        }
-      }
-    }
-    if = {
-      limit = {
-        G24 = {
-          check_variable = {
-            wet_grn_days_F03
-            >
-            0
-          }
-        }
-        NOT = {
-          has_country_flag = wet_grn_bonus_assigned
-        }
-        OR = {
-          has_country_flag = wet_grn_bloc_F03
-          any_country = {
-            has_country_flag = wet_grn_bloc_F03
-            is_in_faction_with = PREV
-          }
-        }
-      }
-      set_country_flag = wet_grn_bonus_assigned
-      G24 = {
-        add_dynamic_modifier = {
-          modifier = wet_grn_effort_F03
-          scope = PREV
-        }
-      }
-    }
-    if = {
-      limit = {
-        G24 = {
-          check_variable = {
-            wet_grn_days_F04
-            >
-            0
-          }
-        }
-        NOT = {
-          has_country_flag = wet_grn_bonus_assigned
-        }
-        OR = {
-          has_country_flag = wet_grn_bloc_F04
-          any_country = {
-            has_country_flag = wet_grn_bloc_F04
-            is_in_faction_with = PREV
-          }
-        }
-      }
-      set_country_flag = wet_grn_bonus_assigned
-      G24 = {
-        add_dynamic_modifier = {
-          modifier = wet_grn_effort_F04
-          scope = PREV
-        }
-      }
-    }
-    if = {
-      limit = {
-        G24 = {
-          check_variable = {
-            wet_grn_days_F05
-            >
-            0
-          }
-        }
-        NOT = {
-          has_country_flag = wet_grn_bonus_assigned
-        }
-        OR = {
-          has_country_flag = wet_grn_bloc_F05
-          any_country = {
-            has_country_flag = wet_grn_bloc_F05
-            is_in_faction_with = PREV
-          }
-        }
-      }
-      set_country_flag = wet_grn_bonus_assigned
-      G24 = {
-        add_dynamic_modifier = {
-          modifier = wet_grn_effort_F05
-          scope = PREV
-        }
-      }
-    }
-    if = {
-      limit = {
-        G24 = {
-          check_variable = {
-            wet_grn_days_F06
-            >
-            0
-          }
-        }
-        NOT = {
-          has_country_flag = wet_grn_bonus_assigned
-        }
-        OR = {
-          has_country_flag = wet_grn_bloc_F06
-          any_country = {
-            has_country_flag = wet_grn_bloc_F06
-            is_in_faction_with = PREV
-          }
-        }
-      }
-      set_country_flag = wet_grn_bonus_assigned
-      G24 = {
-        add_dynamic_modifier = {
-          modifier = wet_grn_effort_F06
-          scope = PREV
-        }
-      }
-    }
-    if = {
-      limit = {
-        G24 = {
-          check_variable = {
-            wet_grn_days_E04
-            >
-            0
-          }
-        }
-        NOT = {
-          has_country_flag = wet_grn_bonus_assigned
-        }
-        any_of_scopes = {
-          array = G24.wet_grn_bound_E04
-          OR = {
-            tag = PREV
-            is_in_faction_with = PREV
-          }
-        }
-      }
-      set_country_flag = wet_grn_bonus_assigned
-      G24 = {
-        add_dynamic_modifier = {
-          modifier = wet_grn_effort_E04
-          scope = PREV
-        }
-      }
-    }
-    if = {
-      limit = {
-        G24 = {
-          check_variable = {
-            wet_grn_days_E10
-            >
-            0
-          }
-        }
-        NOT = {
-          has_country_flag = wet_grn_bonus_assigned
-        }
-        any_of_scopes = {
-          array = G24.wet_grn_bound_E10
-          OR = {
-            tag = PREV
-            is_in_faction_with = PREV
-          }
-        }
-      }
-      set_country_flag = wet_grn_bonus_assigned
-      G24 = {
-        add_dynamic_modifier = {
-          modifier = wet_grn_effort_E10
-          scope = PREV
-        }
-      }
-    }
-    if = {
-      limit = {
-        G24 = {
-          check_variable = {
-            wet_grn_days_E16
-            >
-            0
-          }
-        }
-        NOT = {
-          has_country_flag = wet_grn_bonus_assigned
-        }
-        any_of_scopes = {
-          array = G24.wet_grn_bound_E16
-          OR = {
-            tag = PREV
-            is_in_faction_with = PREV
-          }
-        }
-      }
-      set_country_flag = wet_grn_bonus_assigned
-      G24 = {
-        add_dynamic_modifier = {
-          modifier = wet_grn_effort_E16
-          scope = PREV
-        }
-      }
-    }
-    if = {
-      limit = {
-        G24 = {
-          check_variable = {
-            wet_grn_days_N05
-            >
-            0
-          }
-        }
-        NOT = {
-          has_country_flag = wet_grn_bonus_assigned
-        }
-        any_of_scopes = {
-          array = G24.wet_grn_bound_N05
-          OR = {
-            tag = PREV
-            is_in_faction_with = PREV
-          }
-        }
-      }
-      set_country_flag = wet_grn_bonus_assigned
-      G24 = {
-        add_dynamic_modifier = {
-          modifier = wet_grn_effort_N05
-          scope = PREV
-        }
-      }
-    }
-    if = {
-      limit = {
-        G24 = {
-          check_variable = {
-            wet_grn_days_W09
-            >
-            0
-          }
-        }
-        NOT = {
-          has_country_flag = wet_grn_bonus_assigned
-        }
-        any_of_scopes = {
-          array = G24.wet_grn_bound_W09
-          OR = {
-            tag = PREV
-            is_in_faction_with = PREV
-          }
-        }
-      }
-      set_country_flag = wet_grn_bonus_assigned
-      G24 = {
-        add_dynamic_modifier = {
-          modifier = wet_grn_effort_W09
-          scope = PREV
-        }
-      }
-    }
-    if = {
-      limit = {
-        wet_name_is_greenskin = yes
-        G24 = {
-          has_completed_focus = WET_GRN_G03
-          has_country_leader = {
-            character = WET_G24_leader
-            ruling_only = yes
-          }
-        }
-      }
-      G24 = {
-        add_dynamic_modifier = {
-          modifier = wet_grn_G03_rivals
-          scope = PREV
-        }
-      }
-    }
-    if = {
-      limit = {
-        wet_name_is_greenskin = yes
-        G24 = {
-          has_completed_focus = WET_GRN_K02
-          has_country_leader = {
-            character = WET_U38_leader
-            ruling_only = yes
-          }
-        }
-      }
-      G24 = {
-        add_dynamic_modifier = {
-          modifier = wet_grn_K02_rivals
-          scope = PREV
-        }
-      }
     }
   }
 }
@@ -16709,7 +16216,6 @@ hidden_effect = { WET_G24_commander_marshal = { wet_ruler_enable_field_marshal =
   wet_grn_refresh_programmes = yes
 }
 wet_grn_daily = {
-  wet_grn_assess_factions = yes
   if = {
     limit = {
       check_variable = {
@@ -16916,18 +16422,9 @@ wet_grn_daily = {
   }
   if = {
     limit = {
-      check_variable = {
-        wet_grn_days_F01
-        >
-        0
+      NOT = {
+        has_country_flag = wet_grn_final_victory
       }
-    }
-    subtract_from_variable = {
-      wet_grn_days_F01 = 1
-    }
-  }
-  if = {
-    limit = {
       has_country_flag = wet_grn_reward_F01
       any_of_scopes = {
         array = wet_grn_bound_F01
@@ -16945,18 +16442,9 @@ wet_grn_daily = {
   }
   if = {
     limit = {
-      check_variable = {
-        wet_grn_days_F02
-        >
-        0
+      NOT = {
+        has_country_flag = wet_grn_final_victory
       }
-    }
-    subtract_from_variable = {
-      wet_grn_days_F02 = 1
-    }
-  }
-  if = {
-    limit = {
       has_country_flag = wet_grn_reward_F02
       any_of_scopes = {
         array = wet_grn_bound_F02
@@ -16974,18 +16462,9 @@ wet_grn_daily = {
   }
   if = {
     limit = {
-      check_variable = {
-        wet_grn_days_F03
-        >
-        0
+      NOT = {
+        has_country_flag = wet_grn_final_victory
       }
-    }
-    subtract_from_variable = {
-      wet_grn_days_F03 = 1
-    }
-  }
-  if = {
-    limit = {
       has_country_flag = wet_grn_reward_F03
       any_of_scopes = {
         array = wet_grn_bound_F03
@@ -17003,18 +16482,9 @@ wet_grn_daily = {
   }
   if = {
     limit = {
-      check_variable = {
-        wet_grn_days_F04
-        >
-        0
+      NOT = {
+        has_country_flag = wet_grn_final_victory
       }
-    }
-    subtract_from_variable = {
-      wet_grn_days_F04 = 1
-    }
-  }
-  if = {
-    limit = {
       has_country_flag = wet_grn_reward_F04
       any_of_scopes = {
         array = wet_grn_bound_F04
@@ -17032,18 +16502,9 @@ wet_grn_daily = {
   }
   if = {
     limit = {
-      check_variable = {
-        wet_grn_days_F05
-        >
-        0
+      NOT = {
+        has_country_flag = wet_grn_final_victory
       }
-    }
-    subtract_from_variable = {
-      wet_grn_days_F05 = 1
-    }
-  }
-  if = {
-    limit = {
       has_country_flag = wet_grn_reward_F05
       any_of_scopes = {
         array = wet_grn_bound_F05
@@ -17061,18 +16522,9 @@ wet_grn_daily = {
   }
   if = {
     limit = {
-      check_variable = {
-        wet_grn_days_F06
-        >
-        0
+      NOT = {
+        has_country_flag = wet_grn_final_victory
       }
-    }
-    subtract_from_variable = {
-      wet_grn_days_F06 = 1
-    }
-  }
-  if = {
-    limit = {
       has_country_flag = wet_grn_reward_F06
       any_of_scopes = {
         array = wet_grn_bound_F06
@@ -17088,122 +16540,17 @@ wet_grn_daily = {
     }
     set_country_flag = wet_grn_final_victory
   }
-  if = {
-    limit = {
-      check_variable = {
-        wet_grn_days_E04
-        >
-        0
-      }
-    }
-    subtract_from_variable = {
-      wet_grn_days_E04 = 1
-    }
-  }
-  if = {
-    limit = {
-      check_variable = {
-        wet_grn_days_E10
-        >
-        0
-      }
-    }
-    subtract_from_variable = {
-      wet_grn_days_E10 = 1
-    }
-  }
-  if = {
-    limit = {
-      check_variable = {
-        wet_grn_days_E16
-        >
-        0
-      }
-    }
-    subtract_from_variable = {
-      wet_grn_days_E16 = 1
-    }
-  }
-  if = {
-    limit = {
-      check_variable = {
-        wet_grn_days_N05
-        >
-        0
-      }
-    }
-    subtract_from_variable = {
-      wet_grn_days_N05 = 1
-    }
-  }
-  if = {
-    limit = {
-      check_variable = {
-        wet_grn_days_W09
-        >
-        0
-      }
-    }
-    subtract_from_variable = {
-      wet_grn_days_W09 = 1
-    }
-  }
-  wet_grn_refresh_efforts = yes
+  wet_grn_resolve_faction_F01 = yes
+  wet_grn_resolve_faction_F02 = yes
+  wet_grn_resolve_faction_F03 = yes
+  wet_grn_resolve_faction_F04 = yes
+  wet_grn_resolve_faction_F05 = yes
+  wet_grn_resolve_faction_F06 = yes
 }
 wet_grn_monthly = {
   wet_grn_succession = yes
 }
 wet_focus_actions_black_crag = {
-  if = {
-    limit = {
-      has_country_flag = wet_grn_effort_W09_focus_pending
-    }
-    random_other_country = {
-      limit = {
-        exists = yes
-        has_war_with = G24
-        tag = Z01
-      }
-      save_event_target_as = wet_focus_recipient
-      G24 = {
-        if = {
-          limit = {
-            has_completed_focus = WET_GRN_W09
-            event_target:wet_focus_recipient = {
-              exists = yes
-              has_war_with = G24
-              tag = Z01
-            }
-            NOT = {
-              has_country_flag = wet_grn_used_W09
-            }
-          }
-          if = {
-            limit = {
-              event_target:wet_focus_recipient = {
-                exists = yes
-                has_war_with = G24
-                tag = Z01
-              }
-              NOT = {
-                has_country_flag = wet_grn_used_W09
-              }
-            }
-            set_country_flag = wet_grn_used_W09
-            set_variable = {
-              wet_grn_days_W09 = 120
-            }
-            clear_array = wet_grn_bound_W09
-            add_to_array = {
-              wet_grn_bound_W09 = event_target:wet_focus_recipient
-            }
-            wet_grn_refresh_efforts = yes
-          }
-          clr_country_flag = wet_grn_effort_W09_focus_pending
-        }
-      }
-    }
-  }
   if = {
     limit = {
       has_country_flag = wet_grn_recognize_W11_focus_pending
@@ -17236,156 +16583,6 @@ wet_focus_actions_black_crag = {
   }
   if = {
     limit = {
-      has_country_flag = wet_grn_effort_E04_focus_pending
-    }
-    random_other_country = {
-      limit = {
-        exists = yes
-        has_war_with = G24
-        tag = B17
-      }
-      save_event_target_as = wet_focus_recipient
-      G24 = {
-        if = {
-          limit = {
-            has_completed_focus = WET_GRN_E04
-            event_target:wet_focus_recipient = {
-              exists = yes
-              has_war_with = G24
-              tag = B17
-            }
-            NOT = {
-              has_country_flag = wet_grn_used_E04
-            }
-          }
-          if = {
-            limit = {
-              event_target:wet_focus_recipient = {
-                exists = yes
-                has_war_with = G24
-                tag = B17
-              }
-              NOT = {
-                has_country_flag = wet_grn_used_E04
-              }
-            }
-            set_country_flag = wet_grn_used_E04
-            set_variable = {
-              wet_grn_days_E04 = 120
-            }
-            clear_array = wet_grn_bound_E04
-            add_to_array = {
-              wet_grn_bound_E04 = event_target:wet_focus_recipient
-            }
-            wet_grn_refresh_efforts = yes
-          }
-          clr_country_flag = wet_grn_effort_E04_focus_pending
-        }
-      }
-    }
-  }
-  if = {
-    limit = {
-      has_country_flag = wet_grn_effort_E10_focus_pending
-    }
-    random_other_country = {
-      limit = {
-        exists = yes
-        has_war_with = G24
-        tag = I01
-      }
-      save_event_target_as = wet_focus_recipient
-      G24 = {
-        if = {
-          limit = {
-            has_completed_focus = WET_GRN_E10
-            event_target:wet_focus_recipient = {
-              exists = yes
-              has_war_with = G24
-              tag = I01
-            }
-            NOT = {
-              has_country_flag = wet_grn_used_E10
-            }
-          }
-          if = {
-            limit = {
-              event_target:wet_focus_recipient = {
-                exists = yes
-                has_war_with = G24
-                tag = I01
-              }
-              NOT = {
-                has_country_flag = wet_grn_used_E10
-              }
-            }
-            set_country_flag = wet_grn_used_E10
-            set_variable = {
-              wet_grn_days_E10 = 120
-            }
-            clear_array = wet_grn_bound_E10
-            add_to_array = {
-              wet_grn_bound_E10 = event_target:wet_focus_recipient
-            }
-            wet_grn_refresh_efforts = yes
-          }
-          clr_country_flag = wet_grn_effort_E10_focus_pending
-        }
-      }
-    }
-  }
-  if = {
-    limit = {
-      has_country_flag = wet_grn_effort_E16_focus_pending
-    }
-    random_other_country = {
-      limit = {
-        exists = yes
-        has_war_with = G24
-        owns_state = 325
-      }
-      save_event_target_as = wet_focus_recipient
-      G24 = {
-        if = {
-          limit = {
-            has_completed_focus = WET_GRN_E16
-            event_target:wet_focus_recipient = {
-              exists = yes
-              has_war_with = G24
-              owns_state = 325
-            }
-            NOT = {
-              has_country_flag = wet_grn_used_E16
-            }
-          }
-          if = {
-            limit = {
-              event_target:wet_focus_recipient = {
-                exists = yes
-                has_war_with = G24
-                owns_state = 325
-              }
-              NOT = {
-                has_country_flag = wet_grn_used_E16
-              }
-            }
-            set_country_flag = wet_grn_used_E16
-            set_variable = {
-              wet_grn_days_E16 = 120
-            }
-            clear_array = wet_grn_bound_E16
-            add_to_array = {
-              wet_grn_bound_E16 = event_target:wet_focus_recipient
-            }
-            wet_grn_refresh_efforts = yes
-          }
-          clr_country_flag = wet_grn_effort_E16_focus_pending
-        }
-      }
-    }
-  }
-  if = {
-    limit = {
       has_country_flag = wet_grn_recognize_N04_focus_pending
       has_completed_focus = WET_GRN_N04
       NOT = {
@@ -17411,56 +16608,6 @@ wet_focus_actions_black_crag = {
         category = excavation_tech
       }
       set_country_flag = wet_grn_recognize_N04_done
-    }
-  }
-  if = {
-    limit = {
-      has_country_flag = wet_grn_effort_N05_focus_pending
-    }
-    random_other_country = {
-      limit = {
-        exists = yes
-        has_war_with = G24
-        owns_state = 412
-      }
-      save_event_target_as = wet_focus_recipient
-      G24 = {
-        if = {
-          limit = {
-            has_completed_focus = WET_GRN_N05
-            event_target:wet_focus_recipient = {
-              exists = yes
-              has_war_with = G24
-              owns_state = 412
-            }
-            NOT = {
-              has_country_flag = wet_grn_used_N05
-            }
-          }
-          if = {
-            limit = {
-              event_target:wet_focus_recipient = {
-                exists = yes
-                has_war_with = G24
-                owns_state = 412
-              }
-              NOT = {
-                has_country_flag = wet_grn_used_N05
-              }
-            }
-            set_country_flag = wet_grn_used_N05
-            set_variable = {
-              wet_grn_days_N05 = 120
-            }
-            clear_array = wet_grn_bound_N05
-            add_to_array = {
-              wet_grn_bound_N05 = event_target:wet_focus_recipient
-            }
-            wet_grn_refresh_efforts = yes
-          }
-          clr_country_flag = wet_grn_effort_N05_focus_pending
-        }
-      }
     }
   }
   if = {
@@ -17874,7 +17021,10 @@ wet_grn_award_G03 = {
       }
     }
     set_country_flag = wet_grn_reward_G03
-    wet_grn_refresh_efforts = yes
+    add_timed_idea = {
+      idea = wet_grn_campaign_g03
+      days = 120
+    }
   }
 }
 wet_grn_award_G04 = {
@@ -18085,7 +17235,10 @@ wet_grn_award_K02 = {
       }
     }
     set_country_flag = wet_grn_reward_K02
-    wet_grn_refresh_efforts = yes
+    add_timed_idea = {
+      idea = wet_grn_campaign_k02
+      days = 120
+    }
   }
 }
 wet_grn_award_K03 = {
@@ -18592,57 +17745,9 @@ wet_grn_award_W09 = {
       wet_grn_opening_done = yes
     }
     set_country_flag = wet_grn_reward_W09
-    set_country_flag = wet_grn_armed_W09
-    set_country_flag = wet_grn_effort_W09_focus_pending
-    if = {
-      limit = {
-        has_country_flag = wet_grn_effort_W09_focus_pending
-      }
-      random_other_country = {
-        limit = {
-          exists = yes
-          has_war_with = G24
-          tag = Z01
-        }
-        save_event_target_as = wet_focus_recipient
-        G24 = {
-          if = {
-            limit = {
-              has_completed_focus = WET_GRN_W09
-              event_target:wet_focus_recipient = {
-                exists = yes
-                has_war_with = G24
-                tag = Z01
-              }
-              NOT = {
-                has_country_flag = wet_grn_used_W09
-              }
-            }
-            if = {
-              limit = {
-                event_target:wet_focus_recipient = {
-                  exists = yes
-                  has_war_with = G24
-                  tag = Z01
-                }
-                NOT = {
-                  has_country_flag = wet_grn_used_W09
-                }
-              }
-              set_country_flag = wet_grn_used_W09
-              set_variable = {
-                wet_grn_days_W09 = 120
-              }
-              clear_array = wet_grn_bound_W09
-              add_to_array = {
-                wet_grn_bound_W09 = event_target:wet_focus_recipient
-              }
-              wet_grn_refresh_efforts = yes
-            }
-            clr_country_flag = wet_grn_effort_W09_focus_pending
-          }
-        }
-      }
+    add_timed_idea = {
+      idea = wet_grn_campaign_w09
+      days = 120
     }
   }
 }
@@ -19004,57 +18109,9 @@ wet_grn_award_E04 = {
       wet_grn_opening_done = yes
     }
     set_country_flag = wet_grn_reward_E04
-    set_country_flag = wet_grn_armed_E04
-    set_country_flag = wet_grn_effort_E04_focus_pending
-    if = {
-      limit = {
-        has_country_flag = wet_grn_effort_E04_focus_pending
-      }
-      random_other_country = {
-        limit = {
-          exists = yes
-          has_war_with = G24
-          tag = B17
-        }
-        save_event_target_as = wet_focus_recipient
-        G24 = {
-          if = {
-            limit = {
-              has_completed_focus = WET_GRN_E04
-              event_target:wet_focus_recipient = {
-                exists = yes
-                has_war_with = G24
-                tag = B17
-              }
-              NOT = {
-                has_country_flag = wet_grn_used_E04
-              }
-            }
-            if = {
-              limit = {
-                event_target:wet_focus_recipient = {
-                  exists = yes
-                  has_war_with = G24
-                  tag = B17
-                }
-                NOT = {
-                  has_country_flag = wet_grn_used_E04
-                }
-              }
-              set_country_flag = wet_grn_used_E04
-              set_variable = {
-                wet_grn_days_E04 = 120
-              }
-              clear_array = wet_grn_bound_E04
-              add_to_array = {
-                wet_grn_bound_E04 = event_target:wet_focus_recipient
-              }
-              wet_grn_refresh_efforts = yes
-            }
-            clr_country_flag = wet_grn_effort_E04_focus_pending
-          }
-        }
-      }
+    add_timed_idea = {
+      idea = wet_grn_campaign_e04
+      days = 120
     }
   }
 }
@@ -19153,57 +18210,9 @@ wet_grn_award_E10 = {
       wet_grn_opening_done = yes
     }
     set_country_flag = wet_grn_reward_E10
-    set_country_flag = wet_grn_armed_E10
-    set_country_flag = wet_grn_effort_E10_focus_pending
-    if = {
-      limit = {
-        has_country_flag = wet_grn_effort_E10_focus_pending
-      }
-      random_other_country = {
-        limit = {
-          exists = yes
-          has_war_with = G24
-          tag = I01
-        }
-        save_event_target_as = wet_focus_recipient
-        G24 = {
-          if = {
-            limit = {
-              has_completed_focus = WET_GRN_E10
-              event_target:wet_focus_recipient = {
-                exists = yes
-                has_war_with = G24
-                tag = I01
-              }
-              NOT = {
-                has_country_flag = wet_grn_used_E10
-              }
-            }
-            if = {
-              limit = {
-                event_target:wet_focus_recipient = {
-                  exists = yes
-                  has_war_with = G24
-                  tag = I01
-                }
-                NOT = {
-                  has_country_flag = wet_grn_used_E10
-                }
-              }
-              set_country_flag = wet_grn_used_E10
-              set_variable = {
-                wet_grn_days_E10 = 120
-              }
-              clear_array = wet_grn_bound_E10
-              add_to_array = {
-                wet_grn_bound_E10 = event_target:wet_focus_recipient
-              }
-              wet_grn_refresh_efforts = yes
-            }
-            clr_country_flag = wet_grn_effort_E10_focus_pending
-          }
-        }
-      }
+    add_timed_idea = {
+      idea = wet_grn_campaign_e10
+      days = 120
     }
   }
 }
@@ -19293,57 +18302,9 @@ wet_grn_award_E16 = {
       wet_grn_opening_done = yes
     }
     set_country_flag = wet_grn_reward_E16
-    set_country_flag = wet_grn_armed_E16
-    set_country_flag = wet_grn_effort_E16_focus_pending
-    if = {
-      limit = {
-        has_country_flag = wet_grn_effort_E16_focus_pending
-      }
-      random_other_country = {
-        limit = {
-          exists = yes
-          has_war_with = G24
-          owns_state = 325
-        }
-        save_event_target_as = wet_focus_recipient
-        G24 = {
-          if = {
-            limit = {
-              has_completed_focus = WET_GRN_E16
-              event_target:wet_focus_recipient = {
-                exists = yes
-                has_war_with = G24
-                owns_state = 325
-              }
-              NOT = {
-                has_country_flag = wet_grn_used_E16
-              }
-            }
-            if = {
-              limit = {
-                event_target:wet_focus_recipient = {
-                  exists = yes
-                  has_war_with = G24
-                  owns_state = 325
-                }
-                NOT = {
-                  has_country_flag = wet_grn_used_E16
-                }
-              }
-              set_country_flag = wet_grn_used_E16
-              set_variable = {
-                wet_grn_days_E16 = 120
-              }
-              clear_array = wet_grn_bound_E16
-              add_to_array = {
-                wet_grn_bound_E16 = event_target:wet_focus_recipient
-              }
-              wet_grn_refresh_efforts = yes
-            }
-            clr_country_flag = wet_grn_effort_E16_focus_pending
-          }
-        }
-      }
+    add_timed_idea = {
+      idea = wet_grn_campaign_e16
+      days = 120
     }
   }
 }
@@ -19554,57 +18515,9 @@ wet_grn_award_N05 = {
     }
     set_country_flag = wet_grn_reward_N05
     wet_grn_goal_N05 = yes
-    set_country_flag = wet_grn_armed_N05
-    set_country_flag = wet_grn_effort_N05_focus_pending
-    if = {
-      limit = {
-        has_country_flag = wet_grn_effort_N05_focus_pending
-      }
-      random_other_country = {
-        limit = {
-          exists = yes
-          has_war_with = G24
-          owns_state = 412
-        }
-        save_event_target_as = wet_focus_recipient
-        G24 = {
-          if = {
-            limit = {
-              has_completed_focus = WET_GRN_N05
-              event_target:wet_focus_recipient = {
-                exists = yes
-                has_war_with = G24
-                owns_state = 412
-              }
-              NOT = {
-                has_country_flag = wet_grn_used_N05
-              }
-            }
-            if = {
-              limit = {
-                event_target:wet_focus_recipient = {
-                  exists = yes
-                  has_war_with = G24
-                  owns_state = 412
-                }
-                NOT = {
-                  has_country_flag = wet_grn_used_N05
-                }
-              }
-              set_country_flag = wet_grn_used_N05
-              set_variable = {
-                wet_grn_days_N05 = 120
-              }
-              clear_array = wet_grn_bound_N05
-              add_to_array = {
-                wet_grn_bound_N05 = event_target:wet_focus_recipient
-              }
-              wet_grn_refresh_efforts = yes
-            }
-            clr_country_flag = wet_grn_effort_N05_focus_pending
-          }
-        }
-      }
+    add_timed_idea = {
+      idea = wet_grn_campaign_n05
+      days = 120
     }
   }
 }
@@ -20228,7 +19141,7 @@ wet_grn_award_B10 = {
       wet_grn_opening_done = yes
     }
     set_country_flag = wet_grn_reward_B10
-    add_research_slot = 1
+    add_tech_bonus = { name = WET_GRN_B10 bonus = 0.5 uses = 2 category = industry category = electronics category = wet_rr_research }
   }
 }
 wet_grn_award_B11 = {
@@ -20253,6 +19166,7 @@ wet_grn_award_B11 = {
     wet_grn_refresh_programmes = yes
   }
 }
+
 wet_grn_award_F00 = {
   if = {
     limit = {
@@ -20260,9 +19174,7 @@ wet_grn_award_F00 = {
         has_country_flag = wet_grn_reward_F00
       }
       wet_grn_opening_done = yes
-      NOT = {
-
-      }
+      threat = 0.95
     }
     set_country_flag = wet_grn_reward_F00
     set_country_flag = wet_grn_final_ledger
@@ -20291,6 +19203,7 @@ wet_grn_award_F21 = {
     add_war_support = 0.08
   }
 }
+
 wet_grn_award_F01 = {
   if = {
     limit = {
@@ -20298,9 +19211,7 @@ wet_grn_award_F01 = {
         has_country_flag = wet_grn_reward_F01
       }
       wet_grn_opening_done = yes
-      NOT = {
-
-      }
+      threat = 0.95
       any_of_scopes = {
         array = wet_grn_bound_F01
         wet_grn_faction_F01 = yes
@@ -20314,6 +19225,10 @@ wet_grn_award_F01 = {
             has_war = no
           }
           has_war_with = G24
+          G24 = {
+            is_ai = yes
+            is_historical_focus_on = yes
+          }
         }
       }
     }
@@ -20325,6 +19240,10 @@ wet_grn_award_F01 = {
           wet_grn_war_legal = yes
           wet_grn_unused_faction = yes
           OR = {
+            G24 = {
+              is_ai = yes
+              is_historical_focus_on = yes
+            }
             G24 = {
               is_ai = no
             }
@@ -20338,56 +19257,33 @@ wet_grn_award_F01 = {
           if = {
             limit = {
               NOT = {
-                has_war_with = PREV
+                has_country_flag = wet_grn_goal_issued_F01
               }
             }
-            create_wargoal = {
-              type = wet_grn_final_war
-              target = PREV
-              expire = 180
+            PREV = {
+              wet_grn_assess_target = yes
             }
-            declare_war_on = {
-              target = PREV
-              type = wet_grn_final_war
-            }
-          }
-        }
-        if = {
-          limit = {
-            has_war_with = G24
-          }
-          set_country_flag = wet_grn_final_consumed
-          set_country_flag = wet_grn_bloc_F01
-          every_other_country = {
-            limit = {
-              is_in_faction_with = PREV
-            }
-            set_country_flag = wet_grn_final_consumed
-            set_country_flag = wet_grn_bloc_F01
-          }
-          capital_scope = {
-            G24 = {
-              clear_array = wet_grn_capital_F01
-              add_to_array = {
-                wet_grn_capital_F01 = PREV
+            if = {
+              limit = {
+                NOT = {
+                  has_war_with = PREV
+                }
+              }
+              create_wargoal = {
+                type = wet_grn_final_war
+                target = PREV
+                expire = 180
               }
             }
-          }
-          G24 = {
-            set_country_flag = wet_grn_reward_F01
-            set_variable = {
-              wet_grn_days_F01 = 180
-            }
-            country_event = {
-              id = wet_grn.50
-            }
+            set_country_flag = wet_grn_goal_issued_F01
           }
         }
       }
     }
-    wet_grn_refresh_efforts = yes
+    wet_grn_resolve_faction_F01 = yes
   }
 }
+
 wet_grn_award_F02 = {
   if = {
     limit = {
@@ -20395,9 +19291,7 @@ wet_grn_award_F02 = {
         has_country_flag = wet_grn_reward_F02
       }
       wet_grn_opening_done = yes
-      NOT = {
-
-      }
+      threat = 0.95
       any_of_scopes = {
         array = wet_grn_bound_F02
         wet_grn_faction_F02 = yes
@@ -20435,56 +19329,33 @@ wet_grn_award_F02 = {
           if = {
             limit = {
               NOT = {
-                has_war_with = PREV
+                has_country_flag = wet_grn_goal_issued_F02
               }
             }
-            create_wargoal = {
-              type = wet_grn_final_war
-              target = PREV
-              expire = 180
+            PREV = {
+              wet_grn_assess_target = yes
             }
-            declare_war_on = {
-              target = PREV
-              type = wet_grn_final_war
-            }
-          }
-        }
-        if = {
-          limit = {
-            has_war_with = G24
-          }
-          set_country_flag = wet_grn_final_consumed
-          set_country_flag = wet_grn_bloc_F02
-          every_other_country = {
-            limit = {
-              is_in_faction_with = PREV
-            }
-            set_country_flag = wet_grn_final_consumed
-            set_country_flag = wet_grn_bloc_F02
-          }
-          capital_scope = {
-            G24 = {
-              clear_array = wet_grn_capital_F02
-              add_to_array = {
-                wet_grn_capital_F02 = PREV
+            if = {
+              limit = {
+                NOT = {
+                  has_war_with = PREV
+                }
+              }
+              create_wargoal = {
+                type = wet_grn_final_war
+                target = PREV
+                expire = 180
               }
             }
-          }
-          G24 = {
-            set_country_flag = wet_grn_reward_F02
-            set_variable = {
-              wet_grn_days_F02 = 180
-            }
-            country_event = {
-              id = wet_grn.50
-            }
+            set_country_flag = wet_grn_goal_issued_F02
           }
         }
       }
     }
-    wet_grn_refresh_efforts = yes
+    wet_grn_resolve_faction_F02 = yes
   }
 }
+
 wet_grn_award_F03 = {
   if = {
     limit = {
@@ -20492,9 +19363,7 @@ wet_grn_award_F03 = {
         has_country_flag = wet_grn_reward_F03
       }
       wet_grn_opening_done = yes
-      NOT = {
-
-      }
+      threat = 0.95
       any_of_scopes = {
         array = wet_grn_bound_F03
         wet_grn_faction_F03 = yes
@@ -20508,6 +19377,10 @@ wet_grn_award_F03 = {
             has_war = no
           }
           has_war_with = G24
+          G24 = {
+            is_ai = yes
+            is_historical_focus_on = yes
+          }
         }
       }
     }
@@ -20519,6 +19392,10 @@ wet_grn_award_F03 = {
           wet_grn_war_legal = yes
           wet_grn_unused_faction = yes
           OR = {
+            G24 = {
+              is_ai = yes
+              is_historical_focus_on = yes
+            }
             G24 = {
               is_ai = no
             }
@@ -20532,56 +19409,33 @@ wet_grn_award_F03 = {
           if = {
             limit = {
               NOT = {
-                has_war_with = PREV
+                has_country_flag = wet_grn_goal_issued_F03
               }
             }
-            create_wargoal = {
-              type = wet_grn_final_war
-              target = PREV
-              expire = 180
+            PREV = {
+              wet_grn_assess_target = yes
             }
-            declare_war_on = {
-              target = PREV
-              type = wet_grn_final_war
-            }
-          }
-        }
-        if = {
-          limit = {
-            has_war_with = G24
-          }
-          set_country_flag = wet_grn_final_consumed
-          set_country_flag = wet_grn_bloc_F03
-          every_other_country = {
-            limit = {
-              is_in_faction_with = PREV
-            }
-            set_country_flag = wet_grn_final_consumed
-            set_country_flag = wet_grn_bloc_F03
-          }
-          capital_scope = {
-            G24 = {
-              clear_array = wet_grn_capital_F03
-              add_to_array = {
-                wet_grn_capital_F03 = PREV
+            if = {
+              limit = {
+                NOT = {
+                  has_war_with = PREV
+                }
+              }
+              create_wargoal = {
+                type = wet_grn_final_war
+                target = PREV
+                expire = 180
               }
             }
-          }
-          G24 = {
-            set_country_flag = wet_grn_reward_F03
-            set_variable = {
-              wet_grn_days_F03 = 180
-            }
-            country_event = {
-              id = wet_grn.50
-            }
+            set_country_flag = wet_grn_goal_issued_F03
           }
         }
       }
     }
-    wet_grn_refresh_efforts = yes
+    wet_grn_resolve_faction_F03 = yes
   }
 }
+
 wet_grn_award_F04 = {
   if = {
     limit = {
@@ -20589,9 +19443,7 @@ wet_grn_award_F04 = {
         has_country_flag = wet_grn_reward_F04
       }
       wet_grn_opening_done = yes
-      NOT = {
-
-      }
+      threat = 0.95
       any_of_scopes = {
         array = wet_grn_bound_F04
         wet_grn_faction_F04 = yes
@@ -20629,56 +19481,33 @@ wet_grn_award_F04 = {
           if = {
             limit = {
               NOT = {
-                has_war_with = PREV
+                has_country_flag = wet_grn_goal_issued_F04
               }
             }
-            create_wargoal = {
-              type = wet_grn_final_war
-              target = PREV
-              expire = 180
+            PREV = {
+              wet_grn_assess_target = yes
             }
-            declare_war_on = {
-              target = PREV
-              type = wet_grn_final_war
-            }
-          }
-        }
-        if = {
-          limit = {
-            has_war_with = G24
-          }
-          set_country_flag = wet_grn_final_consumed
-          set_country_flag = wet_grn_bloc_F04
-          every_other_country = {
-            limit = {
-              is_in_faction_with = PREV
-            }
-            set_country_flag = wet_grn_final_consumed
-            set_country_flag = wet_grn_bloc_F04
-          }
-          capital_scope = {
-            G24 = {
-              clear_array = wet_grn_capital_F04
-              add_to_array = {
-                wet_grn_capital_F04 = PREV
+            if = {
+              limit = {
+                NOT = {
+                  has_war_with = PREV
+                }
+              }
+              create_wargoal = {
+                type = wet_grn_final_war
+                target = PREV
+                expire = 180
               }
             }
-          }
-          G24 = {
-            set_country_flag = wet_grn_reward_F04
-            set_variable = {
-              wet_grn_days_F04 = 180
-            }
-            country_event = {
-              id = wet_grn.50
-            }
+            set_country_flag = wet_grn_goal_issued_F04
           }
         }
       }
     }
-    wet_grn_refresh_efforts = yes
+    wet_grn_resolve_faction_F04 = yes
   }
 }
+
 wet_grn_award_F05 = {
   if = {
     limit = {
@@ -20686,9 +19515,7 @@ wet_grn_award_F05 = {
         has_country_flag = wet_grn_reward_F05
       }
       wet_grn_opening_done = yes
-      NOT = {
-
-      }
+      threat = 0.95
       any_of_scopes = {
         array = wet_grn_bound_F05
         wet_grn_faction_F05 = yes
@@ -20726,56 +19553,33 @@ wet_grn_award_F05 = {
           if = {
             limit = {
               NOT = {
-                has_war_with = PREV
+                has_country_flag = wet_grn_goal_issued_F05
               }
             }
-            create_wargoal = {
-              type = wet_grn_final_war
-              target = PREV
-              expire = 180
+            PREV = {
+              wet_grn_assess_target = yes
             }
-            declare_war_on = {
-              target = PREV
-              type = wet_grn_final_war
-            }
-          }
-        }
-        if = {
-          limit = {
-            has_war_with = G24
-          }
-          set_country_flag = wet_grn_final_consumed
-          set_country_flag = wet_grn_bloc_F05
-          every_other_country = {
-            limit = {
-              is_in_faction_with = PREV
-            }
-            set_country_flag = wet_grn_final_consumed
-            set_country_flag = wet_grn_bloc_F05
-          }
-          capital_scope = {
-            G24 = {
-              clear_array = wet_grn_capital_F05
-              add_to_array = {
-                wet_grn_capital_F05 = PREV
+            if = {
+              limit = {
+                NOT = {
+                  has_war_with = PREV
+                }
+              }
+              create_wargoal = {
+                type = wet_grn_final_war
+                target = PREV
+                expire = 180
               }
             }
-          }
-          G24 = {
-            set_country_flag = wet_grn_reward_F05
-            set_variable = {
-              wet_grn_days_F05 = 180
-            }
-            country_event = {
-              id = wet_grn.50
-            }
+            set_country_flag = wet_grn_goal_issued_F05
           }
         }
       }
     }
-    wet_grn_refresh_efforts = yes
+    wet_grn_resolve_faction_F05 = yes
   }
 }
+
 wet_grn_award_F06 = {
   if = {
     limit = {
@@ -20783,9 +19587,7 @@ wet_grn_award_F06 = {
         has_country_flag = wet_grn_reward_F06
       }
       wet_grn_opening_done = yes
-      NOT = {
-
-      }
+      threat = 0.95
       any_of_scopes = {
         array = wet_grn_bound_F06
         wet_grn_faction_F06 = yes
@@ -20823,54 +19625,30 @@ wet_grn_award_F06 = {
           if = {
             limit = {
               NOT = {
-                has_war_with = PREV
+                has_country_flag = wet_grn_goal_issued_F06
               }
             }
-            create_wargoal = {
-              type = wet_grn_final_war
-              target = PREV
-              expire = 180
+            PREV = {
+              wet_grn_assess_target = yes
             }
-            declare_war_on = {
-              target = PREV
-              type = wet_grn_final_war
-            }
-          }
-        }
-        if = {
-          limit = {
-            has_war_with = G24
-          }
-          set_country_flag = wet_grn_final_consumed
-          set_country_flag = wet_grn_bloc_F06
-          every_other_country = {
-            limit = {
-              is_in_faction_with = PREV
-            }
-            set_country_flag = wet_grn_final_consumed
-            set_country_flag = wet_grn_bloc_F06
-          }
-          capital_scope = {
-            G24 = {
-              clear_array = wet_grn_capital_F06
-              add_to_array = {
-                wet_grn_capital_F06 = PREV
+            if = {
+              limit = {
+                NOT = {
+                  has_war_with = PREV
+                }
+              }
+              create_wargoal = {
+                type = wet_grn_final_war
+                target = PREV
+                expire = 180
               }
             }
-          }
-          G24 = {
-            set_country_flag = wet_grn_reward_F06
-            set_variable = {
-              wet_grn_days_F06 = 180
-            }
-            country_event = {
-              id = wet_grn.50
-            }
+            set_country_flag = wet_grn_goal_issued_F06
           }
         }
       }
     }
-    wet_grn_refresh_efforts = yes
+    wet_grn_resolve_faction_F06 = yes
   }
 }
 wet_grn_spend_U05_arms_factory_at_site = {
@@ -20889,7 +19667,7 @@ wet_grn_spend_U05_arms_factory_at_site = {
       NOT = {
         arms_factory
         >
-        4
+        9
       }
       free_building_slots = {
         building = arms_factory
@@ -20925,7 +19703,7 @@ wet_grn_spend_U05_arms_factory_at_site = {
       NOT = {
         arms_factory
         >
-        4
+        9
       }
       free_building_slots = {
         building = arms_factory
@@ -20961,7 +19739,7 @@ wet_grn_spend_U05_arms_factory_at_site = {
       NOT = {
         arms_factory
         >
-        4
+        9
       }
       free_building_slots = {
         building = arms_factory
@@ -20997,7 +19775,7 @@ wet_grn_spend_U05_arms_factory_at_site = {
       NOT = {
         arms_factory
         >
-        4
+        9
       }
       free_building_slots = {
         building = arms_factory
@@ -21033,7 +19811,7 @@ wet_grn_spend_U05_arms_factory_at_site = {
       NOT = {
         arms_factory
         >
-        4
+        9
       }
       free_building_slots = {
         building = arms_factory
@@ -21071,7 +19849,7 @@ wet_grn_spend_W04_dockyard_at_site = {
       NOT = {
         dockyard
         >
-        4
+        9
       }
       free_building_slots = {
         building = dockyard
@@ -21108,7 +19886,7 @@ wet_grn_spend_W04_dockyard_at_site = {
       NOT = {
         dockyard
         >
-        4
+        9
       }
       free_building_slots = {
         building = dockyard
@@ -21145,7 +19923,7 @@ wet_grn_spend_W04_dockyard_at_site = {
       NOT = {
         dockyard
         >
-        4
+        9
       }
       free_building_slots = {
         building = dockyard
@@ -21182,7 +19960,7 @@ wet_grn_spend_W04_dockyard_at_site = {
       NOT = {
         dockyard
         >
-        4
+        9
       }
       free_building_slots = {
         building = dockyard
@@ -21219,7 +19997,7 @@ wet_grn_spend_W04_dockyard_at_site = {
       NOT = {
         dockyard
         >
-        4
+        9
       }
       free_building_slots = {
         building = dockyard
@@ -21258,7 +20036,7 @@ wet_grn_spend_W06_industrial_complex_at_site = {
       NOT = {
         industrial_complex
         >
-        4
+        9
       }
       free_building_slots = {
         building = industrial_complex
@@ -21294,7 +20072,7 @@ wet_grn_spend_W06_industrial_complex_at_site = {
       NOT = {
         industrial_complex
         >
-        4
+        9
       }
       free_building_slots = {
         building = industrial_complex
@@ -21330,7 +20108,7 @@ wet_grn_spend_W06_industrial_complex_at_site = {
       NOT = {
         industrial_complex
         >
-        4
+        9
       }
       free_building_slots = {
         building = industrial_complex
@@ -21366,7 +20144,7 @@ wet_grn_spend_W06_industrial_complex_at_site = {
       NOT = {
         industrial_complex
         >
-        4
+        9
       }
       free_building_slots = {
         building = industrial_complex
@@ -21402,7 +20180,7 @@ wet_grn_spend_W06_industrial_complex_at_site = {
       NOT = {
         industrial_complex
         >
-        4
+        9
       }
       free_building_slots = {
         building = industrial_complex
@@ -21440,7 +20218,7 @@ wet_grn_spend_W14_industrial_complex_at_site = {
       NOT = {
         industrial_complex
         >
-        4
+        9
       }
       free_building_slots = {
         building = industrial_complex
@@ -21476,7 +20254,7 @@ wet_grn_spend_W14_industrial_complex_at_site = {
       NOT = {
         industrial_complex
         >
-        4
+        9
       }
       free_building_slots = {
         building = industrial_complex
@@ -21512,7 +20290,7 @@ wet_grn_spend_W14_industrial_complex_at_site = {
       NOT = {
         industrial_complex
         >
-        4
+        9
       }
       free_building_slots = {
         building = industrial_complex
@@ -21548,7 +20326,7 @@ wet_grn_spend_W14_industrial_complex_at_site = {
       NOT = {
         industrial_complex
         >
-        4
+        9
       }
       free_building_slots = {
         building = industrial_complex
@@ -21584,7 +20362,7 @@ wet_grn_spend_W14_industrial_complex_at_site = {
       NOT = {
         industrial_complex
         >
-        4
+        9
       }
       free_building_slots = {
         building = industrial_complex
@@ -21622,7 +20400,7 @@ wet_grn_spend_W16_dockyard_at_site = {
       NOT = {
         dockyard
         >
-        4
+        9
       }
       free_building_slots = {
         building = dockyard
@@ -21659,7 +20437,7 @@ wet_grn_spend_W16_dockyard_at_site = {
       NOT = {
         dockyard
         >
-        4
+        9
       }
       free_building_slots = {
         building = dockyard
@@ -21696,7 +20474,7 @@ wet_grn_spend_W16_dockyard_at_site = {
       NOT = {
         dockyard
         >
-        4
+        9
       }
       free_building_slots = {
         building = dockyard
@@ -21733,7 +20511,7 @@ wet_grn_spend_W16_dockyard_at_site = {
       NOT = {
         dockyard
         >
-        4
+        9
       }
       free_building_slots = {
         building = dockyard
@@ -21770,7 +20548,7 @@ wet_grn_spend_W16_dockyard_at_site = {
       NOT = {
         dockyard
         >
-        4
+        9
       }
       free_building_slots = {
         building = dockyard
@@ -21956,7 +20734,7 @@ wet_grn_spend_N07_arms_factory_at_site = {
       NOT = {
         arms_factory
         >
-        4
+        9
       }
       free_building_slots = {
         building = arms_factory
@@ -21992,7 +20770,7 @@ wet_grn_spend_N07_arms_factory_at_site = {
       NOT = {
         arms_factory
         >
-        4
+        9
       }
       free_building_slots = {
         building = arms_factory
@@ -22028,7 +20806,7 @@ wet_grn_spend_N07_arms_factory_at_site = {
       NOT = {
         arms_factory
         >
-        4
+        9
       }
       free_building_slots = {
         building = arms_factory
@@ -22064,7 +20842,7 @@ wet_grn_spend_N07_arms_factory_at_site = {
       NOT = {
         arms_factory
         >
-        4
+        9
       }
       free_building_slots = {
         building = arms_factory
@@ -22100,7 +20878,7 @@ wet_grn_spend_N07_arms_factory_at_site = {
       NOT = {
         arms_factory
         >
-        4
+        9
       }
       free_building_slots = {
         building = arms_factory
@@ -22285,7 +21063,7 @@ wet_grn_spend_B01_arms_factory_at_site = {
       NOT = {
         arms_factory
         >
-        4
+        9
       }
       free_building_slots = {
         building = arms_factory
@@ -22321,7 +21099,7 @@ wet_grn_spend_B01_arms_factory_at_site = {
       NOT = {
         arms_factory
         >
-        4
+        9
       }
       free_building_slots = {
         building = arms_factory
@@ -22357,7 +21135,7 @@ wet_grn_spend_B01_arms_factory_at_site = {
       NOT = {
         arms_factory
         >
-        4
+        9
       }
       free_building_slots = {
         building = arms_factory
@@ -22393,7 +21171,7 @@ wet_grn_spend_B01_arms_factory_at_site = {
       NOT = {
         arms_factory
         >
-        4
+        9
       }
       free_building_slots = {
         building = arms_factory
@@ -22429,7 +21207,7 @@ wet_grn_spend_B01_arms_factory_at_site = {
       NOT = {
         arms_factory
         >
-        4
+        9
       }
       free_building_slots = {
         building = arms_factory
@@ -22467,7 +21245,7 @@ wet_grn_spend_B07_industrial_complex_at_site = {
       NOT = {
         industrial_complex
         >
-        4
+        9
       }
       free_building_slots = {
         building = industrial_complex
@@ -22503,7 +21281,7 @@ wet_grn_spend_B07_industrial_complex_at_site = {
       NOT = {
         industrial_complex
         >
-        4
+        9
       }
       free_building_slots = {
         building = industrial_complex
@@ -22539,7 +21317,7 @@ wet_grn_spend_B07_industrial_complex_at_site = {
       NOT = {
         industrial_complex
         >
-        4
+        9
       }
       free_building_slots = {
         building = industrial_complex
@@ -22575,7 +21353,7 @@ wet_grn_spend_B07_industrial_complex_at_site = {
       NOT = {
         industrial_complex
         >
-        4
+        9
       }
       free_building_slots = {
         building = industrial_complex
@@ -22611,7 +21389,7 @@ wet_grn_spend_B07_industrial_complex_at_site = {
       NOT = {
         industrial_complex
         >
-        4
+        9
       }
       free_building_slots = {
         building = industrial_complex
@@ -22649,7 +21427,7 @@ wet_grn_spend_B11_arms_factory_at_site = {
       NOT = {
         arms_factory
         >
-        4
+        9
       }
       free_building_slots = {
         building = arms_factory
@@ -22685,7 +21463,7 @@ wet_grn_spend_B11_arms_factory_at_site = {
       NOT = {
         arms_factory
         >
-        4
+        9
       }
       free_building_slots = {
         building = arms_factory
@@ -22721,7 +21499,7 @@ wet_grn_spend_B11_arms_factory_at_site = {
       NOT = {
         arms_factory
         >
-        4
+        9
       }
       free_building_slots = {
         building = arms_factory
@@ -22757,7 +21535,7 @@ wet_grn_spend_B11_arms_factory_at_site = {
       NOT = {
         arms_factory
         >
-        4
+        9
       }
       free_building_slots = {
         building = arms_factory
@@ -22793,7 +21571,7 @@ wet_grn_spend_B11_arms_factory_at_site = {
       NOT = {
         arms_factory
         >
-        4
+        9
       }
       free_building_slots = {
         building = arms_factory
@@ -22812,6 +21590,485 @@ wet_grn_spend_B11_arms_factory_at_site = {
       subtract_from_variable = {
         wet_grn_claim_B11_arms_factory = 1
       }
+    }
+  }
+}
+
+wet_grn_resolve_faction_F01 = {
+  if = {
+    limit = {
+      has_country_flag = wet_grn_goal_issued_F01
+    }
+    for_each_scope_loop = {
+      array = wet_grn_bound_F01
+      if = {
+        limit = {
+          has_war_with = G24
+          wet_grn_unused_faction = yes
+        }
+        set_country_flag = wet_grn_final_consumed
+        set_country_flag = wet_grn_bloc_F01
+        every_other_country = {
+          limit = {
+            is_in_faction_with = PREV
+          }
+          set_country_flag = wet_grn_final_consumed
+          set_country_flag = wet_grn_bloc_F01
+        }
+        capital_scope = {
+          G24 = {
+            clear_array = wet_grn_capital_F01
+            add_to_array = {
+              wet_grn_capital_F01 = PREV
+            }
+          }
+        }
+        G24 = {
+          set_country_flag = wet_grn_reward_F01
+          if = {
+            limit = {
+              NOT = {
+                has_idea = wet_grn_last_waaagh
+              }
+            }
+            add_timed_idea = {
+              idea = wet_grn_last_waaagh
+              days = 180
+            }
+          }
+          country_event = {
+            id = wet_grn.50
+          }
+          clr_country_flag = wet_grn_goal_issued_F01
+        }
+      }
+      else_if = {
+        limit = {
+          OR = {
+            exists = no
+            G24 = {
+              NOT = {
+                has_wargoal_against = {
+                  target = PREV
+                  type = wet_grn_final_war
+                }
+              }
+            }
+          }
+        }
+        G24 = {
+          clr_country_flag = wet_grn_goal_issued_F01
+        }
+      }
+    }
+  }
+}
+
+wet_grn_resolve_faction_F02 = {
+  if = {
+    limit = {
+      has_country_flag = wet_grn_goal_issued_F02
+    }
+    for_each_scope_loop = {
+      array = wet_grn_bound_F02
+      if = {
+        limit = {
+          has_war_with = G24
+          wet_grn_unused_faction = yes
+        }
+        set_country_flag = wet_grn_final_consumed
+        set_country_flag = wet_grn_bloc_F02
+        every_other_country = {
+          limit = {
+            is_in_faction_with = PREV
+          }
+          set_country_flag = wet_grn_final_consumed
+          set_country_flag = wet_grn_bloc_F02
+        }
+        capital_scope = {
+          G24 = {
+            clear_array = wet_grn_capital_F02
+            add_to_array = {
+              wet_grn_capital_F02 = PREV
+            }
+          }
+        }
+        G24 = {
+          set_country_flag = wet_grn_reward_F02
+          if = {
+            limit = {
+              NOT = {
+                has_idea = wet_grn_last_waaagh
+              }
+            }
+            add_timed_idea = {
+              idea = wet_grn_last_waaagh
+              days = 180
+            }
+          }
+          country_event = {
+            id = wet_grn.50
+          }
+          clr_country_flag = wet_grn_goal_issued_F02
+        }
+      }
+      else_if = {
+        limit = {
+          OR = {
+            exists = no
+            G24 = {
+              NOT = {
+                has_wargoal_against = {
+                  target = PREV
+                  type = wet_grn_final_war
+                }
+              }
+            }
+          }
+        }
+        G24 = {
+          clr_country_flag = wet_grn_goal_issued_F02
+        }
+      }
+    }
+  }
+}
+
+wet_grn_resolve_faction_F03 = {
+  if = {
+    limit = {
+      has_country_flag = wet_grn_goal_issued_F03
+    }
+    for_each_scope_loop = {
+      array = wet_grn_bound_F03
+      if = {
+        limit = {
+          has_war_with = G24
+          wet_grn_unused_faction = yes
+        }
+        set_country_flag = wet_grn_final_consumed
+        set_country_flag = wet_grn_bloc_F03
+        every_other_country = {
+          limit = {
+            is_in_faction_with = PREV
+          }
+          set_country_flag = wet_grn_final_consumed
+          set_country_flag = wet_grn_bloc_F03
+        }
+        capital_scope = {
+          G24 = {
+            clear_array = wet_grn_capital_F03
+            add_to_array = {
+              wet_grn_capital_F03 = PREV
+            }
+          }
+        }
+        G24 = {
+          set_country_flag = wet_grn_reward_F03
+          if = {
+            limit = {
+              NOT = {
+                has_idea = wet_grn_last_waaagh
+              }
+            }
+            add_timed_idea = {
+              idea = wet_grn_last_waaagh
+              days = 180
+            }
+          }
+          country_event = {
+            id = wet_grn.50
+          }
+          clr_country_flag = wet_grn_goal_issued_F03
+        }
+      }
+      else_if = {
+        limit = {
+          OR = {
+            exists = no
+            G24 = {
+              NOT = {
+                has_wargoal_against = {
+                  target = PREV
+                  type = wet_grn_final_war
+                }
+              }
+            }
+          }
+        }
+        G24 = {
+          clr_country_flag = wet_grn_goal_issued_F03
+        }
+      }
+    }
+  }
+}
+
+wet_grn_resolve_faction_F04 = {
+  if = {
+    limit = {
+      has_country_flag = wet_grn_goal_issued_F04
+    }
+    for_each_scope_loop = {
+      array = wet_grn_bound_F04
+      if = {
+        limit = {
+          has_war_with = G24
+          wet_grn_unused_faction = yes
+        }
+        set_country_flag = wet_grn_final_consumed
+        set_country_flag = wet_grn_bloc_F04
+        every_other_country = {
+          limit = {
+            is_in_faction_with = PREV
+          }
+          set_country_flag = wet_grn_final_consumed
+          set_country_flag = wet_grn_bloc_F04
+        }
+        capital_scope = {
+          G24 = {
+            clear_array = wet_grn_capital_F04
+            add_to_array = {
+              wet_grn_capital_F04 = PREV
+            }
+          }
+        }
+        G24 = {
+          set_country_flag = wet_grn_reward_F04
+          if = {
+            limit = {
+              NOT = {
+                has_idea = wet_grn_last_waaagh
+              }
+            }
+            add_timed_idea = {
+              idea = wet_grn_last_waaagh
+              days = 180
+            }
+          }
+          country_event = {
+            id = wet_grn.50
+          }
+          clr_country_flag = wet_grn_goal_issued_F04
+        }
+      }
+      else_if = {
+        limit = {
+          OR = {
+            exists = no
+            G24 = {
+              NOT = {
+                has_wargoal_against = {
+                  target = PREV
+                  type = wet_grn_final_war
+                }
+              }
+            }
+          }
+        }
+        G24 = {
+          clr_country_flag = wet_grn_goal_issued_F04
+        }
+      }
+    }
+  }
+}
+
+wet_grn_resolve_faction_F05 = {
+  if = {
+    limit = {
+      has_country_flag = wet_grn_goal_issued_F05
+    }
+    for_each_scope_loop = {
+      array = wet_grn_bound_F05
+      if = {
+        limit = {
+          has_war_with = G24
+          wet_grn_unused_faction = yes
+        }
+        set_country_flag = wet_grn_final_consumed
+        set_country_flag = wet_grn_bloc_F05
+        every_other_country = {
+          limit = {
+            is_in_faction_with = PREV
+          }
+          set_country_flag = wet_grn_final_consumed
+          set_country_flag = wet_grn_bloc_F05
+        }
+        capital_scope = {
+          G24 = {
+            clear_array = wet_grn_capital_F05
+            add_to_array = {
+              wet_grn_capital_F05 = PREV
+            }
+          }
+        }
+        G24 = {
+          set_country_flag = wet_grn_reward_F05
+          if = {
+            limit = {
+              NOT = {
+                has_idea = wet_grn_last_waaagh
+              }
+            }
+            add_timed_idea = {
+              idea = wet_grn_last_waaagh
+              days = 180
+            }
+          }
+          country_event = {
+            id = wet_grn.50
+          }
+          clr_country_flag = wet_grn_goal_issued_F05
+        }
+      }
+      else_if = {
+        limit = {
+          OR = {
+            exists = no
+            G24 = {
+              NOT = {
+                has_wargoal_against = {
+                  target = PREV
+                  type = wet_grn_final_war
+                }
+              }
+            }
+          }
+        }
+        G24 = {
+          clr_country_flag = wet_grn_goal_issued_F05
+        }
+      }
+    }
+  }
+}
+
+wet_grn_resolve_faction_F06 = {
+  if = {
+    limit = {
+      has_country_flag = wet_grn_goal_issued_F06
+    }
+    for_each_scope_loop = {
+      array = wet_grn_bound_F06
+      if = {
+        limit = {
+          has_war_with = G24
+          wet_grn_unused_faction = yes
+        }
+        every_country = {
+          limit = {
+            has_country_flag = wet_grn_bloc_F06
+          }
+          clr_country_flag = wet_grn_bloc_F06
+        }
+        set_country_flag = wet_grn_final_consumed
+        set_country_flag = wet_grn_bloc_F06
+        every_other_country = {
+          limit = {
+            is_in_faction_with = PREV
+          }
+          set_country_flag = wet_grn_final_consumed
+          set_country_flag = wet_grn_bloc_F06
+        }
+        capital_scope = {
+          G24 = {
+            clear_array = wet_grn_capital_F06
+            add_to_array = {
+              wet_grn_capital_F06 = PREV
+            }
+          }
+        }
+        G24 = {
+          set_country_flag = wet_grn_reward_F06
+          if = {
+            limit = {
+              NOT = {
+                has_idea = wet_grn_last_waaagh
+              }
+            }
+            add_timed_idea = {
+              idea = wet_grn_last_waaagh
+              days = 180
+            }
+          }
+          set_country_flag = {
+            flag = wet_grn_faction_effort_cooldown
+            days = 180
+          }
+          country_event = {
+            id = wet_grn.50
+          }
+          clr_country_flag = wet_grn_goal_issued_F06
+        }
+      }
+      else_if = {
+        limit = {
+          OR = {
+            exists = no
+            G24 = {
+              NOT = {
+                has_wargoal_against = {
+                  target = PREV
+                  type = wet_grn_final_war
+                }
+              }
+            }
+          }
+        }
+        G24 = {
+          clr_country_flag = wet_grn_goal_issued_F06
+        }
+      }
+    }
+  }
+}
+wet_grn_assess_target = {
+  if = {
+    limit = {
+      G24 = {
+        is_ai = yes
+      }
+      exists = yes
+      NOT = {
+        tag = G24
+      }
+      OR = {
+        is_faction_leader = yes
+        is_neighbor_of = G24
+      }
+    }
+    clr_country_flag = wet_grn_ai_ready
+    set_variable = {
+      wet_grn_defending_strength = deployed_army_manpower_k
+    }
+    every_other_country = {
+      limit = {
+        exists = yes
+        OR = {
+          is_in_faction_with = PREV
+          is_subject_of = PREV
+          has_guaranteed = PREV
+        }
+      }
+      PREV = {
+        add_to_variable = {
+          wet_grn_defending_strength = PREV.deployed_army_manpower_k
+        }
+      }
+    }
+    multiply_variable = {
+      wet_grn_defending_strength = 1.25
+    }
+    if = {
+      limit = {
+        check_variable = {
+          wet_grn_defending_strength
+          <
+          G24.deployed_army_manpower_k
+        }
+      }
+      set_country_flag = wet_grn_ai_ready
     }
   }
 }

@@ -7,19 +7,21 @@ Bretonnia, Archaon, Nagash
 
 #### URGENT / QUICK #####
 
-	If the everchosen is at war with the grand alliance, and bordering kisleve, they should prepare and then declare on Kislev.
+	Kislev should basically always join the grand alliance at 100% world tension.
+
+	Custom mechanic for convincing Red Fang to declare on a faction leader.
+
+	Red fangs should attack the strongest person?
+
+	Start Black Crag and Swords of Chaos already bigger, so their ability isn't so disorienting.
 
 	Naggaroth needs a way of successfully invading Ulthuan.
-
-	Keep Nagash and Red Fangs from Clashing as much?
 
 	Redo racial bonuses
 
 	Make sure the tech bonuses are for that whole tech type, not just for a specific tech
 
 	Better intro loading images & background image
-
-	Make call to chaos and spread the waaagh automatic and every 30 or 45 days?
 
 	Make sure the Everchosen's autonomy change is working correctly
 
@@ -33,11 +35,12 @@ Bretonnia, Archaon, Nagash
 
 	Winds of Magic Stuff?
 
-	Archaon still gets a million decisions from his missoins
+	See if Archaon still gets a million decisions from his missoion
+		Generally, see if anybody gets something that opens up a huge list of potential targets.
 
 	Can skaven get more out of Warpstone than other people? A decision to ... eat it?
 
-	No surrender faction stuff
+	See resources where almost every country runs a surplus, and globally reduce those.
 
 ### Confirm ####
 
@@ -46,6 +49,8 @@ Bretonnia, Archaon, Nagash
 	Get better portraits for chaos tribes.
 
 	Make sure everybody gets an event when Nagash returns, and make it longer and more flavorful
+
+	No surrender faction stuff
 
 	Add a decision to destroy the great vortex if you control it.
 		this has a variety of effects, including mostly sinking Ulthuan - putting a -25% factory output and instantly killing 25% of all population in every Ulthuan state.
