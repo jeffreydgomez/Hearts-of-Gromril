@@ -2905,24 +2905,8 @@ wet_ult_sword = {
         is_fully_controlled_by = H06
       }
       has_character = WET_ULT_Tyrion
-      wet_ult_sword_crisis = yes
       NOT = {
         has_country_flag = wet_story_tyrion_drew_widowmaker
-      }
-    }
-    complete_effect = {
-      custom_effect_tooltip = wet_ult_draw_sword_outcome_tt
-      hidden_effect = {
-        set_country_flag = wet_story_tyrion_drew_widowmaker
-        set_global_flag = wet_story_tyrion_drew_widowmaker
-        set_country_flag = wet_ult_sword_live
-        set_variable = {
-          wet_ult_sword_days = 0
-        }
-        set_variable = {
-          wet_ult_sword_week = 0
-        }
-        set_country_flag = wet_ult_draw_sword_done
       }
     }
     ai_will_do = {
@@ -2936,6 +2920,14 @@ wet_ult_sword = {
         0.39
       }
     }
+    complete_effect = {
+      add_ideas = wet_ult_widowmaker
+      hidden_effect = {
+        set_country_flag = wet_story_tyrion_drew_widowmaker
+        set_global_flag = wet_story_tyrion_drew_widowmaker
+        set_country_flag = wet_ult_draw_sword_done
+      }
+    }
   }
   wet_ult_reseal_sword = {
     desc = wet_ult_reseal_sword_desc
@@ -2943,52 +2935,28 @@ wet_ult_sword = {
     allowed = {
       tag = H06
     }
-    visible = {
-      OR = {
-        has_decision = wet_ult_reseal_sword
-        AND = {
-          has_country_flag = wet_ult_sword_live
-        }
-      }
-    }
     cost = 100
     days_re_enable = 0
+    visible = {
+      has_idea = wet_ult_widowmaker
+    }
     available = {
+      has_idea = wet_ult_widowmaker
       386 = {
         is_fully_controlled_by = H06
       }
-      has_country_flag = wet_ult_sword_live
-      check_variable = {
-        wet_ult_sword_days
-        >
-        89
-      }
-      NOT = {
-        has_country_flag = wet_ult_resealing
-      }
     }
     complete_effect = {
-      custom_effect_tooltip = wet_ult_reseal_sword_outcome_tt
-      hidden_effect = {
-        set_country_flag = wet_ult_resealing
-        set_variable = {
-          wet_ult_reseal_days = 30
-        }
-        set_variable = {
-          wet_ult_reseal_pause = 0
-        }
-      }
+      remove_ideas = wet_ult_widowmaker
     }
     ai_will_do = {
-      factor = 5
-    }
-    days_remove = 30
-    cancel_if_not_visible = no
-    cancel_trigger = {
-      hidden_trigger = {
-        NOT = {
-          has_country_flag = wet_ult_resealing
-        }
+      factor = 0
+      modifier = {
+        add = 10
+        has_war = no
+        has_stability
+        <
+        0.4
       }
     }
   }

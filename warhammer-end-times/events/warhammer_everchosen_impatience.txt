@@ -1,0 +1,204 @@
+add_namespace = wet_ev_impatient
+country_event = {
+  id = wet_ev_impatient.1
+  title = wet_ev_impatient.t
+  desc = wet_ev_impatient.war_d
+  picture = GFX_wet_event_chaos_coronation
+  is_triggered_only = yes
+  option = {
+    name = wet_ev_impatient.declare_0
+    trigger = {
+      wet_ev_impatient_actor = yes
+      any_of_scopes = {
+        array = wet_ev_impatient_slot_0
+        wet_ev_impatient_goal_target = yes
+      }
+    }
+    ai_chance = {
+      factor = 100
+    }
+    custom_effect_tooltip = wet_ev_impatient.declare_0_tt
+    hidden_effect = {
+      if = {
+        limit = {
+          wet_ev_impatient_actor = yes
+        }
+        for_each_scope_loop = {
+          array = wet_ev_impatient_slot_0
+          wet_ev_impatient_declare = yes
+        }
+      }
+      wet_ev_impatient_close = yes
+    }
+  }
+  option = {
+    name = wet_ev_impatient.declare_1
+    trigger = {
+      wet_ev_impatient_actor = yes
+      any_of_scopes = {
+        array = wet_ev_impatient_slot_1
+        wet_ev_impatient_goal_target = yes
+      }
+    }
+    ai_chance = {
+      factor = 100
+    }
+    custom_effect_tooltip = wet_ev_impatient.declare_1_tt
+    hidden_effect = {
+      if = {
+        limit = {
+          wet_ev_impatient_actor = yes
+        }
+        for_each_scope_loop = {
+          array = wet_ev_impatient_slot_1
+          wet_ev_impatient_declare = yes
+        }
+      }
+      wet_ev_impatient_close = yes
+    }
+  }
+  option = {
+    name = wet_ev_impatient.declare_2
+    trigger = {
+      wet_ev_impatient_actor = yes
+      any_of_scopes = {
+        array = wet_ev_impatient_slot_2
+        wet_ev_impatient_goal_target = yes
+      }
+    }
+    ai_chance = {
+      factor = 100
+    }
+    custom_effect_tooltip = wet_ev_impatient.declare_2_tt
+    hidden_effect = {
+      if = {
+        limit = {
+          wet_ev_impatient_actor = yes
+        }
+        for_each_scope_loop = {
+          array = wet_ev_impatient_slot_2
+          wet_ev_impatient_declare = yes
+        }
+      }
+      wet_ev_impatient_close = yes
+    }
+  }
+  option = {
+    name = wet_ev_impatient.refuse
+    trigger = {
+      is_ai = no
+      wet_ev_impatient_actor = yes
+      any_of_scopes = {
+        array = wet_ev_impatient_targets
+        wet_ev_impatient_goal_target = yes
+      }
+    }
+    ai_chance = {
+      factor = 0
+    }
+    custom_effect_tooltip = wet_ev_impatient.refuse_tt
+    hidden_effect = {
+      if = {
+        limit = {
+          is_ai = no
+          wet_ev_impatient_actor = yes
+          any_of_scopes = {
+            array = wet_ev_impatient_targets
+            wet_ev_impatient_goal_target = yes
+          }
+        }
+        add_stability = -0.03
+      }
+      wet_ev_impatient_close = yes
+    }
+  }
+  option = {
+    name = wet_ev_impatient.lapsed
+    trigger = {
+      OR = {
+        wet_ev_impatient_actor = no
+        NOT = {
+          any_of_scopes = {
+            array = wet_ev_impatient_targets
+            wet_ev_impatient_goal_target = yes
+          }
+        }
+      }
+    }
+    ai_chance = {
+      factor = 100
+    }
+    custom_effect_tooltip = wet_ev_impatient.lapsed_tt
+    hidden_effect = {
+      wet_ev_impatient_close = yes
+    }
+  }
+}
+country_event = {
+  id = wet_ev_impatient.2
+  title = wet_ev_impatient.t
+  desc = wet_ev_impatient.goal_d
+  picture = GFX_wet_event_chaos_coronation
+  is_triggered_only = yes
+  option = {
+    name = wet_ev_impatient.claim
+    trigger = {
+      wet_ev_impatient_actor = yes
+      wet_ev_impatient_has_goals = no
+      any_of_scopes = {
+        array = wet_ev_impatient_slot_0
+        wet_ev_impatient_new_target = yes
+      }
+    }
+    ai_chance = {
+      factor = 100
+    }
+    custom_effect_tooltip = wet_ev_impatient.claim_tt
+    hidden_effect = {
+      if = {
+        limit = {
+          wet_ev_impatient_actor = yes
+          wet_ev_impatient_has_goals = no
+        }
+        for_each_scope_loop = {
+          array = wet_ev_impatient_slot_0
+          if = {
+            limit = {
+              wet_ev_impatient_new_target = yes
+            }
+            ROOT = {
+              create_wargoal = {
+                type = wet_everchosen_conquest
+                target = PREV
+                expire = 0
+              }
+            }
+          }
+        }
+      }
+      wet_ev_impatient_close = yes
+    }
+  }
+  option = {
+    name = wet_ev_impatient.lapsed
+    trigger = {
+      OR = {
+        wet_ev_impatient_actor = no
+        wet_ev_impatient_has_goals = yes
+        NOT = {
+          any_of_scopes = {
+            array = wet_ev_impatient_slot_0
+            wet_ev_impatient_new_target = yes
+          }
+        }
+      }
+    }
+    ai_chance = {
+      factor = 100
+    }
+    custom_effect_tooltip = wet_ev_impatient.lapsed_tt
+    hidden_effect = {
+      wet_ev_impatient_close = yes
+    }
+  }
+}

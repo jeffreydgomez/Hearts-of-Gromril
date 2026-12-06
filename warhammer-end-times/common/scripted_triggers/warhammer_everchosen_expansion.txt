@@ -1,0 +1,107 @@
+wet_ev_impatient_actor = {
+  exists = yes
+  wet_is_everchosen_leader = yes
+  is_subject = no
+  has_capitulated = no
+  NOT = {
+    date
+    <
+    2522.1.1
+  }
+}
+wet_ev_impatient_has_goals = {
+  any_other_country = {
+    ROOT = {
+      has_wargoal_against = PREV
+    }
+  }
+}
+wet_ev_impatient_lawful_target = {
+  exists = yes
+  NOT = {
+    tag = WST
+  }
+  NOT = {
+    tag = ROOT
+  }
+  has_capitulated = no
+  check_variable = {
+    num_owned_states
+    >
+    0
+  }
+  NOT = {
+    is_in_faction_with = ROOT
+  }
+  NOT = {
+    has_war_with = ROOT
+  }
+  NOT = {
+    is_subject_of = ROOT
+  }
+  NOT = {
+    has_non_aggression_pact_with = ROOT
+  }
+  NOT = {
+    has_truce_with = ROOT
+  }
+  ROOT = {
+    NOT = {
+      is_subject_of = PREV
+    }
+    can_declare_war_on = PREV
+  }
+}
+wet_ev_impatient_goal_target = {
+  wet_ev_impatient_lawful_target = yes
+  ROOT = {
+    has_wargoal_against = PREV
+  }
+}
+wet_ev_impatient_new_target = {
+  wet_ev_impatient_lawful_target = yes
+  OR = {
+    AND = {
+      B99 = {
+        exists = yes
+      }
+      is_neighbor_of = B99
+    }
+    any_neighbor_country = {
+      exists = yes
+      is_in_faction_with = ROOT
+    }
+  }
+}
+wet_ev_impatient_tier_1 = {
+  wet_ev_impatient_new_target = yes
+  is_in_faction = no
+  B99 = {
+    exists = yes
+  }
+  is_neighbor_of = B99
+}
+wet_ev_impatient_tier_2 = {
+  wet_ev_impatient_new_target = yes
+  is_in_faction = no
+  any_neighbor_country = {
+    exists = yes
+    is_in_faction_with = ROOT
+  }
+}
+wet_ev_impatient_tier_3 = {
+  wet_ev_impatient_new_target = yes
+  is_in_faction = yes
+  B99 = {
+    exists = yes
+  }
+  is_neighbor_of = B99
+}
+wet_ev_impatient_tier_4 = {
+  wet_ev_impatient_new_target = yes
+  is_in_faction = yes
+  any_neighbor_country = {
+    exists = yes
+    is_in_faction_with = ROOT
+  }
+}

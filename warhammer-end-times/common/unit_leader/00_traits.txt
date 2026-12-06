@@ -1305,39 +1305,37 @@ leader_traits = {
 		gui_row = 7
 	}
 
-	adaptable = { 
-		type = corps_commander
-		gain_xp = {
-			always = no # not gainable
-		}
-		cost = 1000
-		modifier = {
-			terrain_penalty_reduction = 0.30
-			acclimatization_cold_climate_gain_factor = 0.1
-			acclimatization_hot_climate_gain_factor = 0.1
-		}
-		
-		ai_will_do = {
-			factor = 1
-		}
-		
-		trait_type = assignable_terrain_trait
-		gui_row = 3
-				
-		parent = {
-			traits = {
-				desert_fox
-				swamp_fox
-				trait_mountaineer
-				hill_fighter
-				jungle_rat
-				ranger
-				urban_assault_specialist
-				winter_specialist
-			}
-			num_parents_needed = 2
-		} 
-	}
+	adaptable = {
+  type = corps_commander
+  gain_xp = {
+    always = no
+  }
+  cost = 1000
+  modifier = {
+    terrain_penalty_reduction = 0.30
+    acclimatization_cold_climate_gain_factor = 0.1
+    acclimatization_hot_climate_gain_factor = 0.1
+  }
+  ai_will_do = {
+    factor = 1
+  }
+  trait_type = assignable_terrain_trait
+  gui_row = 3
+  parent = {
+    traits = {
+      desert_fox
+      swamp_fox
+      trait_mountaineer
+      hill_fighter
+      jungle_rat
+      ranger
+      urban_assault_specialist
+      winter_specialist
+      wet_underway_fighter
+    }
+    num_parents_needed = 2
+  }
+}
 
 	winter_expert = { 
 		type = corps_commander
@@ -1579,26 +1577,33 @@ leader_traits = {
 		gui_row = 5
 	}
 
-	urban_assault_specialist = { 
-		type = corps_commander
-		gain_xp = {
-			is_fighting_in_terrain = urban
-		}
-		cost = 500
-		modifier = {
-			urban = {
-				movement = 0.05
-				attack = 0.1
-				defence = 0.1
-			}
-		}
-		
-		ai_will_do = {
-			factor = 1
-		}
-		trait_type = basic_terrain_trait
-		gui_row = 4
-	}
+	urban_assault_specialist = {
+  type = corps_commander
+  gain_xp = {
+    OR = {
+      is_fighting_in_terrain = urban
+      is_fighting_in_terrain = dwarf_karak
+    }
+  }
+  cost = 500
+  modifier = {
+    urban = {
+      movement = 0.05
+      attack = 0.1
+      defence = 0.1
+    }
+    dwarf_karak = {
+      movement = 0.05
+      attack = 0.1
+      defence = 0.1
+    }
+  }
+  ai_will_do = {
+    factor = 1
+  }
+  trait_type = basic_terrain_trait
+  gui_row = 4
+}
 
 	
 	naval_invader = {
@@ -4236,4 +4241,32 @@ leader_traits = {
 		}
 	}
 
+
+wet_underway_fighter = {
+  type = corps_commander
+  trait_type = basic_terrain_trait
+  gui_row = 8
+  gain_xp = {
+    OR = {
+      is_fighting_in_terrain = underway
+      is_fighting_in_terrain = cavern
+    }
+  }
+  cost = 700
+  modifier = {
+    underway = {
+      movement = 0.05
+      attack = 0.1
+      defence = 0.1
+    }
+    cavern = {
+      movement = 0.05
+      attack = 0.1
+      defence = 0.1
+    }
+  }
+  ai_will_do = {
+    factor = 1
+  }
+}
 }

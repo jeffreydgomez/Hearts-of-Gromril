@@ -94,6 +94,11 @@ wet_can_join_faction = {
           }
         }
         has_country_flag = wet_inc_faction_transaction
+        NOT = {
+          threat
+          <
+          1.0
+        }
       }
       wet_karaz_entry_allowed = yes
       OR = {
@@ -153,6 +158,62 @@ wet_can_create_faction = {
         }
       }
       wet_can_join_faction = yes
+    }
+    AND = {
+      OR = {
+        tag = Z01
+        tag = U24
+      }
+      has_country_flag = wet_neh_faction_transaction
+    }
+    AND = {
+      tag = U04
+      has_country_flag = wet_karaz_faction_transaction
+    }
+  }
+  NOT = {
+    AND = {
+      tag = B01
+      has_country_flag = wet_ath_haven_committed
+    }
+  }
+  NOT = {
+    has_country_flag = wet_ath_wildwood_rebels
+  }
+}
+wet_faction_membership_permitted = {
+  OR = {
+    has_country_flag = wet_syl_faction_transaction
+    AND = {
+      NOT = {
+        tag = WST
+      }
+      OR = {
+        NOT = {
+          OR = {
+            tag = R07
+            tag = R08
+            tag = R09
+            tag = R10
+            tag = R11
+            tag = R12
+            tag = R13
+          }
+        }
+        has_country_flag = wet_inc_faction_transaction
+        NOT = {
+          threat
+          <
+          1.0
+        }
+      }
+      wet_karaz_entry_allowed = yes
+      OR = {
+        NOT = {
+          has_idea = wet_rei_disunity
+        }
+        wet_rei_coalition_transaction = yes
+      }
     }
     AND = {
       OR = {

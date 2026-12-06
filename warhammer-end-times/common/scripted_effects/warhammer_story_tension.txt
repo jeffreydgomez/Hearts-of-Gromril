@@ -1,0 +1,84 @@
+wet_story_nagash_tension = {
+  if = {
+    limit = {
+      tag = U24
+      has_global_flag = wet_story_nagash_resurrected
+      NOT = {
+        has_global_flag = wet_story_nagash_tension_applied
+      }
+    }
+    set_global_flag = wet_story_nagash_tension_applied
+    set_temp_variable = {
+      wet_story_wt_before = global.threat
+    }
+    set_temp_variable = {
+      wet_story_wt_target = global.threat
+    }
+    add_to_temp_variable = {
+      wet_story_wt_target = 0.05
+    }
+    clamp_temp_variable = {
+      var = wet_story_wt_target
+      min = 0
+      max = 1
+    }
+    set_temp_variable = {
+      wet_story_wt_request = wet_story_wt_target
+    }
+    subtract_from_temp_variable = {
+      wet_story_wt_request = wet_story_wt_before
+    }
+    multiply_temp_variable = {
+      wet_story_wt_request = 100
+    }
+    if = {
+      limit = {
+        check_variable = {
+          wet_story_wt_request
+          >
+          0
+        }
+      }
+      add_threat = var:wet_story_wt_request
+      set_temp_variable = {
+        wet_story_wt_observed = global.threat
+      }
+      subtract_from_temp_variable = {
+        wet_story_wt_observed = wet_story_wt_before
+      }
+      multiply_temp_variable = {
+        wet_story_wt_observed = 100
+      }
+      if = {
+        limit = {
+          check_variable = {
+            wet_story_wt_observed
+            >
+            0.00001
+          }
+          check_variable = {
+            var = global.threat
+            value = wet_story_wt_target
+            compare = less_than
+          }
+        }
+        set_temp_variable = {
+          wet_story_wt_remaining = wet_story_wt_target
+        }
+        subtract_from_temp_variable = {
+          wet_story_wt_remaining = global.threat
+        }
+        multiply_temp_variable = {
+          wet_story_wt_remaining = 100
+        }
+        multiply_temp_variable = {
+          wet_story_wt_remaining = wet_story_wt_request
+        }
+        divide_temp_variable = {
+          wet_story_wt_remaining = wet_story_wt_observed
+        }
+        add_threat = var:wet_story_wt_remaining
+      }
+    }
+  }
+}

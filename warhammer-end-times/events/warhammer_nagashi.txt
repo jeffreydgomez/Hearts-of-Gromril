@@ -3,7 +3,7 @@ country_event = {
   id = wet_nagashi.100
   title = wet_nagashi.100.t
   desc = wet_nagashi.100.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_undead_court
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -162,7 +162,7 @@ country_event = {
   id = wet_nagashi.101
   title = wet_nagashi.101.t
   desc = wet_nagashi.101.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_undead_court
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -186,7 +186,7 @@ country_event = {
   id = wet_nagashi.102
   title = wet_nagashi.102.t
   desc = wet_nagashi.102.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_arcane_research
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -321,7 +321,7 @@ country_event = {
   id = wet_nagashi.103
   title = wet_nagashi.103.t
   desc = wet_nagashi.103.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_forbidden_ritual
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -347,7 +347,7 @@ country_event = {
   id = wet_nagashi.104
   title = wet_nagashi.104.t
   desc = wet_nagashi.104.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_undead_court
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -362,9 +362,22 @@ country_event = {
   id = wet_nagashi.105
   title = wet_nagashi.105.t
   desc = wet_nagashi.105.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_covert_mission
   is_triggered_only = yes
   timeout_days = 30
+  trigger = {
+    tag = A80
+    U24 = {
+      tag = U24
+      has_country_flag = wet_ngs_abduct_volkmar_active
+      NOT = {
+        has_country_flag = wet_ngs_abduct_volkmar_resolution_pending
+      }
+      NOT = {
+        has_country_flag = wet_ngs_restored
+      }
+    }
+  }
   option = {
     name = wet_nagashi.105.0
     ai_chance = {
@@ -374,14 +387,20 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
+          tag = A80
           U24 = {
+            tag = U24
+            has_country_flag = wet_ngs_abduct_volkmar_active
+            NOT = {
+              has_country_flag = wet_ngs_abduct_volkmar_resolution_pending
+            }
             NOT = {
               has_country_flag = wet_ngs_restored
             }
           }
         }
         U24 = {
-          wet_ngs_resolve_abduction_volkmar = yes
+          wet_ngs_schedule_abduction_volkmar = yes
         }
       }
     }
@@ -392,38 +411,43 @@ country_event = {
       factor = 0
     }
     trigger = {
-      has_political_power
-      >
-      49
-      has_equipment = {
-        infantry_equipment
-        >
-        999
+      tag = A80
+      U24 = {
+        tag = U24
+        has_country_flag = wet_ngs_abduct_volkmar_active
+        NOT = {
+          has_country_flag = wet_ngs_abduct_volkmar_resolution_pending
+        }
+        NOT = {
+          has_country_flag = wet_ngs_restored
+        }
       }
       NOT = {
         has_country_flag = wet_ngs_guard_volkmar
       }
       U24 = {
-        has_country_flag = wet_ngs_abduct_volkmar_active
         wet_ngs_can_seize_volkmar = yes
       }
-      U24 = {
-        NOT = {
-          has_country_flag = wet_ngs_restored
-        }
+      NOT = {
+        has_political_power
+        <
+        100
       }
     }
     effect_tooltip = {
-      add_political_power = -50
-      add_equipment_to_stockpile = {
-        type = infantry_equipment
-        amount = -1000
-      }
+      add_political_power = -100
     }
+    custom_effect_tooltip = wet_ngs_abduction_guarded_tt
     hidden_effect = {
       if = {
         limit = {
+          tag = A80
           U24 = {
+            tag = U24
+            has_country_flag = wet_ngs_abduct_volkmar_active
+            NOT = {
+              has_country_flag = wet_ngs_abduct_volkmar_resolution_pending
+            }
             NOT = {
               has_country_flag = wet_ngs_restored
             }
@@ -431,26 +455,120 @@ country_event = {
         }
         if = {
           limit = {
-            has_political_power
-            >
-            49
-            has_equipment = {
-              infantry_equipment
-              >
-              999
+            tag = A80
+            U24 = {
+              tag = U24
+              has_country_flag = wet_ngs_abduct_volkmar_active
+              NOT = {
+                has_country_flag = wet_ngs_abduct_volkmar_resolution_pending
+              }
+              NOT = {
+                has_country_flag = wet_ngs_restored
+              }
             }
             NOT = {
               has_country_flag = wet_ngs_guard_volkmar
             }
             U24 = {
-              has_country_flag = wet_ngs_abduct_volkmar_active
               wet_ngs_can_seize_volkmar = yes
             }
+            NOT = {
+              has_political_power
+              <
+              100
+            }
           }
-          add_political_power = -50
+          add_political_power = -100
+          set_country_flag = {
+            flag = wet_ngs_guard_volkmar
+            days = 120
+          }
+        }
+        U24 = {
+          wet_ngs_schedule_abduction_volkmar = yes
+        }
+      }
+    }
+  }
+  option = {
+    name = wet_nagashi.105.2
+    ai_chance = {
+      factor = 0
+    }
+    trigger = {
+      tag = A80
+      U24 = {
+        tag = U24
+        has_country_flag = wet_ngs_abduct_volkmar_active
+        NOT = {
+          has_country_flag = wet_ngs_abduct_volkmar_resolution_pending
+        }
+        NOT = {
+          has_country_flag = wet_ngs_restored
+        }
+      }
+      NOT = {
+        has_country_flag = wet_ngs_guard_volkmar
+      }
+      U24 = {
+        wet_ngs_can_seize_volkmar = yes
+      }
+      has_equipment = {
+        infantry_equipment
+        >
+        4999
+      }
+    }
+    effect_tooltip = {
+      add_equipment_to_stockpile = {
+        type = infantry_equipment
+        amount = -5000
+      }
+    }
+    custom_effect_tooltip = wet_ngs_abduction_guarded_tt
+    hidden_effect = {
+      if = {
+        limit = {
+          tag = A80
+          U24 = {
+            tag = U24
+            has_country_flag = wet_ngs_abduct_volkmar_active
+            NOT = {
+              has_country_flag = wet_ngs_abduct_volkmar_resolution_pending
+            }
+            NOT = {
+              has_country_flag = wet_ngs_restored
+            }
+          }
+        }
+        if = {
+          limit = {
+            tag = A80
+            U24 = {
+              tag = U24
+              has_country_flag = wet_ngs_abduct_volkmar_active
+              NOT = {
+                has_country_flag = wet_ngs_abduct_volkmar_resolution_pending
+              }
+              NOT = {
+                has_country_flag = wet_ngs_restored
+              }
+            }
+            NOT = {
+              has_country_flag = wet_ngs_guard_volkmar
+            }
+            U24 = {
+              wet_ngs_can_seize_volkmar = yes
+            }
+            has_equipment = {
+              infantry_equipment
+              >
+              4999
+            }
+          }
           add_equipment_to_stockpile = {
             type = infantry_equipment
-            amount = -1000
+            amount = -5000
           }
           set_country_flag = {
             flag = wet_ngs_guard_volkmar
@@ -458,20 +576,93 @@ country_event = {
           }
         }
         U24 = {
-          wet_ngs_resolve_abduction_volkmar = yes
+          wet_ngs_schedule_abduction_volkmar = yes
         }
       }
     }
-    custom_effect_tooltip = wet_ngs_abduction_guarded_tt
   }
-  trigger = {
-    tag = A80
-    U24 = {
-      has_country_flag = wet_ngs_abduct_volkmar_active
+  option = {
+    name = wet_nagashi.105.3
+    ai_chance = {
+      factor = 0
     }
-    U24 = {
+    trigger = {
+      tag = A80
+      U24 = {
+        tag = U24
+        has_country_flag = wet_ngs_abduct_volkmar_active
+        NOT = {
+          has_country_flag = wet_ngs_abduct_volkmar_resolution_pending
+        }
+        NOT = {
+          has_country_flag = wet_ngs_restored
+        }
+      }
       NOT = {
-        has_country_flag = wet_ngs_restored
+        has_country_flag = wet_ngs_guard_volkmar
+      }
+      U24 = {
+        wet_ngs_can_seize_volkmar = yes
+      }
+      NOT = {
+        has_war_support
+        <
+        0.05
+      }
+    }
+    effect_tooltip = {
+      add_war_support = -0.05
+    }
+    custom_effect_tooltip = wet_ngs_abduction_guarded_tt
+    hidden_effect = {
+      if = {
+        limit = {
+          tag = A80
+          U24 = {
+            tag = U24
+            has_country_flag = wet_ngs_abduct_volkmar_active
+            NOT = {
+              has_country_flag = wet_ngs_abduct_volkmar_resolution_pending
+            }
+            NOT = {
+              has_country_flag = wet_ngs_restored
+            }
+          }
+        }
+        if = {
+          limit = {
+            tag = A80
+            U24 = {
+              tag = U24
+              has_country_flag = wet_ngs_abduct_volkmar_active
+              NOT = {
+                has_country_flag = wet_ngs_abduct_volkmar_resolution_pending
+              }
+              NOT = {
+                has_country_flag = wet_ngs_restored
+              }
+            }
+            NOT = {
+              has_country_flag = wet_ngs_guard_volkmar
+            }
+            U24 = {
+              wet_ngs_can_seize_volkmar = yes
+            }
+            NOT = {
+              has_war_support
+              <
+              0.05
+            }
+          }
+          add_war_support = -0.05
+          set_country_flag = {
+            flag = wet_ngs_guard_volkmar
+            days = 120
+          }
+        }
+        U24 = {
+          wet_ngs_schedule_abduction_volkmar = yes
+        }
       }
     }
   }
@@ -480,7 +671,7 @@ country_event = {
   id = wet_nagashi.106
   title = wet_nagashi.106.t
   desc = wet_nagashi.106.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_captive_chamber
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -495,7 +686,7 @@ country_event = {
   id = wet_nagashi.107
   title = wet_nagashi.107.t
   desc = wet_nagashi.107.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_rescue_return
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -510,7 +701,7 @@ country_event = {
   id = wet_nagashi.108
   title = wet_nagashi.108.t
   desc = wet_nagashi.108.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_captive_chamber
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -839,7 +1030,7 @@ country_event = {
   id = wet_nagashi.109
   title = wet_nagashi.109.t
   desc = wet_nagashi.109.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_captive_chamber
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -892,9 +1083,22 @@ country_event = {
   id = wet_nagashi.110
   title = wet_nagashi.110.t
   desc = wet_nagashi.110.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_covert_mission
   is_triggered_only = yes
   timeout_days = 30
+  trigger = {
+    tag = A15
+    U24 = {
+      tag = U24
+      has_country_flag = wet_ngs_abduct_morgiana_active
+      NOT = {
+        has_country_flag = wet_ngs_abduct_morgiana_resolution_pending
+      }
+      NOT = {
+        has_country_flag = wet_ngs_restored
+      }
+    }
+  }
   option = {
     name = wet_nagashi.110.0
     ai_chance = {
@@ -904,14 +1108,20 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
+          tag = A15
           U24 = {
+            tag = U24
+            has_country_flag = wet_ngs_abduct_morgiana_active
+            NOT = {
+              has_country_flag = wet_ngs_abduct_morgiana_resolution_pending
+            }
             NOT = {
               has_country_flag = wet_ngs_restored
             }
           }
         }
         U24 = {
-          wet_ngs_resolve_abduction_morgiana = yes
+          wet_ngs_schedule_abduction_morgiana = yes
         }
       }
     }
@@ -922,39 +1132,43 @@ country_event = {
       factor = 0
     }
     trigger = {
-      has_political_power
-      >
-      49
-      has_equipment = {
-        infantry_equipment
-        >
-        999
+      tag = A15
+      U24 = {
+        tag = U24
+        has_country_flag = wet_ngs_abduct_morgiana_active
+        NOT = {
+          has_country_flag = wet_ngs_abduct_morgiana_resolution_pending
+        }
+        NOT = {
+          has_country_flag = wet_ngs_restored
+        }
       }
       NOT = {
         has_country_flag = wet_ngs_guard_morgiana
       }
       U24 = {
-        has_country_flag = wet_ngs_abduct_morgiana_active
         wet_ngs_can_seize_morgiana = yes
       }
-      U24 = {
-        NOT = {
-          has_country_flag = wet_ngs_restored
-        }
+      NOT = {
+        has_political_power
+        <
+        100
       }
     }
     effect_tooltip = {
-      add_political_power = -50
-      add_equipment_to_stockpile = {
-        type = infantry_equipment
-        amount = -1000
-      }
+      add_political_power = -100
     }
     custom_effect_tooltip = wet_ngs_abduction_guarded_tt
     hidden_effect = {
       if = {
         limit = {
+          tag = A15
           U24 = {
+            tag = U24
+            has_country_flag = wet_ngs_abduct_morgiana_active
+            NOT = {
+              has_country_flag = wet_ngs_abduct_morgiana_resolution_pending
+            }
             NOT = {
               has_country_flag = wet_ngs_restored
             }
@@ -962,26 +1176,120 @@ country_event = {
         }
         if = {
           limit = {
-            has_political_power
-            >
-            49
-            has_equipment = {
-              infantry_equipment
-              >
-              999
+            tag = A15
+            U24 = {
+              tag = U24
+              has_country_flag = wet_ngs_abduct_morgiana_active
+              NOT = {
+                has_country_flag = wet_ngs_abduct_morgiana_resolution_pending
+              }
+              NOT = {
+                has_country_flag = wet_ngs_restored
+              }
             }
             NOT = {
               has_country_flag = wet_ngs_guard_morgiana
             }
             U24 = {
-              has_country_flag = wet_ngs_abduct_morgiana_active
               wet_ngs_can_seize_morgiana = yes
             }
+            NOT = {
+              has_political_power
+              <
+              100
+            }
           }
-          add_political_power = -50
+          add_political_power = -100
+          set_country_flag = {
+            flag = wet_ngs_guard_morgiana
+            days = 120
+          }
+        }
+        U24 = {
+          wet_ngs_schedule_abduction_morgiana = yes
+        }
+      }
+    }
+  }
+  option = {
+    name = wet_nagashi.110.2
+    ai_chance = {
+      factor = 0
+    }
+    trigger = {
+      tag = A15
+      U24 = {
+        tag = U24
+        has_country_flag = wet_ngs_abduct_morgiana_active
+        NOT = {
+          has_country_flag = wet_ngs_abduct_morgiana_resolution_pending
+        }
+        NOT = {
+          has_country_flag = wet_ngs_restored
+        }
+      }
+      NOT = {
+        has_country_flag = wet_ngs_guard_morgiana
+      }
+      U24 = {
+        wet_ngs_can_seize_morgiana = yes
+      }
+      has_equipment = {
+        infantry_equipment
+        >
+        4999
+      }
+    }
+    effect_tooltip = {
+      add_equipment_to_stockpile = {
+        type = infantry_equipment
+        amount = -5000
+      }
+    }
+    custom_effect_tooltip = wet_ngs_abduction_guarded_tt
+    hidden_effect = {
+      if = {
+        limit = {
+          tag = A15
+          U24 = {
+            tag = U24
+            has_country_flag = wet_ngs_abduct_morgiana_active
+            NOT = {
+              has_country_flag = wet_ngs_abduct_morgiana_resolution_pending
+            }
+            NOT = {
+              has_country_flag = wet_ngs_restored
+            }
+          }
+        }
+        if = {
+          limit = {
+            tag = A15
+            U24 = {
+              tag = U24
+              has_country_flag = wet_ngs_abduct_morgiana_active
+              NOT = {
+                has_country_flag = wet_ngs_abduct_morgiana_resolution_pending
+              }
+              NOT = {
+                has_country_flag = wet_ngs_restored
+              }
+            }
+            NOT = {
+              has_country_flag = wet_ngs_guard_morgiana
+            }
+            U24 = {
+              wet_ngs_can_seize_morgiana = yes
+            }
+            has_equipment = {
+              infantry_equipment
+              >
+              4999
+            }
+          }
           add_equipment_to_stockpile = {
             type = infantry_equipment
-            amount = -1000
+            amount = -5000
           }
           set_country_flag = {
             flag = wet_ngs_guard_morgiana
@@ -989,19 +1297,93 @@ country_event = {
           }
         }
         U24 = {
-          wet_ngs_resolve_abduction_morgiana = yes
+          wet_ngs_schedule_abduction_morgiana = yes
         }
       }
     }
   }
-  trigger = {
-    tag = A15
-    U24 = {
-      has_country_flag = wet_ngs_abduct_morgiana_active
+  option = {
+    name = wet_nagashi.110.3
+    ai_chance = {
+      factor = 0
     }
-    U24 = {
+    trigger = {
+      tag = A15
+      U24 = {
+        tag = U24
+        has_country_flag = wet_ngs_abduct_morgiana_active
+        NOT = {
+          has_country_flag = wet_ngs_abduct_morgiana_resolution_pending
+        }
+        NOT = {
+          has_country_flag = wet_ngs_restored
+        }
+      }
       NOT = {
-        has_country_flag = wet_ngs_restored
+        has_country_flag = wet_ngs_guard_morgiana
+      }
+      U24 = {
+        wet_ngs_can_seize_morgiana = yes
+      }
+      NOT = {
+        has_war_support
+        <
+        0.05
+      }
+    }
+    effect_tooltip = {
+      add_war_support = -0.05
+    }
+    custom_effect_tooltip = wet_ngs_abduction_guarded_tt
+    hidden_effect = {
+      if = {
+        limit = {
+          tag = A15
+          U24 = {
+            tag = U24
+            has_country_flag = wet_ngs_abduct_morgiana_active
+            NOT = {
+              has_country_flag = wet_ngs_abduct_morgiana_resolution_pending
+            }
+            NOT = {
+              has_country_flag = wet_ngs_restored
+            }
+          }
+        }
+        if = {
+          limit = {
+            tag = A15
+            U24 = {
+              tag = U24
+              has_country_flag = wet_ngs_abduct_morgiana_active
+              NOT = {
+                has_country_flag = wet_ngs_abduct_morgiana_resolution_pending
+              }
+              NOT = {
+                has_country_flag = wet_ngs_restored
+              }
+            }
+            NOT = {
+              has_country_flag = wet_ngs_guard_morgiana
+            }
+            U24 = {
+              wet_ngs_can_seize_morgiana = yes
+            }
+            NOT = {
+              has_war_support
+              <
+              0.05
+            }
+          }
+          add_war_support = -0.05
+          set_country_flag = {
+            flag = wet_ngs_guard_morgiana
+            days = 120
+          }
+        }
+        U24 = {
+          wet_ngs_schedule_abduction_morgiana = yes
+        }
       }
     }
   }
@@ -1010,7 +1392,7 @@ country_event = {
   id = wet_nagashi.111
   title = wet_nagashi.111.t
   desc = wet_nagashi.111.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_captive_chamber
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -1025,7 +1407,7 @@ country_event = {
   id = wet_nagashi.112
   title = wet_nagashi.112.t
   desc = wet_nagashi.112.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_rescue_return
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -1040,7 +1422,7 @@ country_event = {
   id = wet_nagashi.113
   title = wet_nagashi.113.t
   desc = wet_nagashi.113.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_captive_chamber
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -1093,9 +1475,22 @@ country_event = {
   id = wet_nagashi.114
   title = wet_nagashi.114.t
   desc = wet_nagashi.114.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_covert_mission
   is_triggered_only = yes
   timeout_days = 30
+  trigger = {
+    tag = H06
+    U24 = {
+      tag = U24
+      has_country_flag = wet_ngs_abduct_aliathra_active
+      NOT = {
+        has_country_flag = wet_ngs_abduct_aliathra_resolution_pending
+      }
+      NOT = {
+        has_country_flag = wet_ngs_restored
+      }
+    }
+  }
   option = {
     name = wet_nagashi.114.0
     ai_chance = {
@@ -1105,14 +1500,20 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
+          tag = H06
           U24 = {
+            tag = U24
+            has_country_flag = wet_ngs_abduct_aliathra_active
+            NOT = {
+              has_country_flag = wet_ngs_abduct_aliathra_resolution_pending
+            }
             NOT = {
               has_country_flag = wet_ngs_restored
             }
           }
         }
         U24 = {
-          wet_ngs_resolve_abduction_aliathra = yes
+          wet_ngs_schedule_abduction_aliathra = yes
         }
       }
     }
@@ -1123,38 +1524,43 @@ country_event = {
       factor = 0
     }
     trigger = {
-      has_political_power
-      >
-      49
-      has_equipment = {
-        infantry_equipment
-        >
-        999
+      tag = H06
+      U24 = {
+        tag = U24
+        has_country_flag = wet_ngs_abduct_aliathra_active
+        NOT = {
+          has_country_flag = wet_ngs_abduct_aliathra_resolution_pending
+        }
+        NOT = {
+          has_country_flag = wet_ngs_restored
+        }
       }
       NOT = {
         has_country_flag = wet_ngs_guard_aliathra
       }
       U24 = {
-        has_country_flag = wet_ngs_abduct_aliathra_active
         wet_ngs_can_seize_aliathra = yes
       }
-      U24 = {
-        NOT = {
-          has_country_flag = wet_ngs_restored
-        }
+      NOT = {
+        has_political_power
+        <
+        100
       }
     }
     effect_tooltip = {
-      add_political_power = -50
-      add_equipment_to_stockpile = {
-        type = infantry_equipment
-        amount = -1000
-      }
+      add_political_power = -100
     }
+    custom_effect_tooltip = wet_ngs_abduction_guarded_tt
     hidden_effect = {
       if = {
         limit = {
+          tag = H06
           U24 = {
+            tag = U24
+            has_country_flag = wet_ngs_abduct_aliathra_active
+            NOT = {
+              has_country_flag = wet_ngs_abduct_aliathra_resolution_pending
+            }
             NOT = {
               has_country_flag = wet_ngs_restored
             }
@@ -1162,26 +1568,120 @@ country_event = {
         }
         if = {
           limit = {
-            has_political_power
-            >
-            49
-            has_equipment = {
-              infantry_equipment
-              >
-              999
+            tag = H06
+            U24 = {
+              tag = U24
+              has_country_flag = wet_ngs_abduct_aliathra_active
+              NOT = {
+                has_country_flag = wet_ngs_abduct_aliathra_resolution_pending
+              }
+              NOT = {
+                has_country_flag = wet_ngs_restored
+              }
             }
             NOT = {
               has_country_flag = wet_ngs_guard_aliathra
             }
             U24 = {
-              has_country_flag = wet_ngs_abduct_aliathra_active
               wet_ngs_can_seize_aliathra = yes
             }
+            NOT = {
+              has_political_power
+              <
+              100
+            }
           }
-          add_political_power = -50
+          add_political_power = -100
+          set_country_flag = {
+            flag = wet_ngs_guard_aliathra
+            days = 120
+          }
+        }
+        U24 = {
+          wet_ngs_schedule_abduction_aliathra = yes
+        }
+      }
+    }
+  }
+  option = {
+    name = wet_nagashi.114.2
+    ai_chance = {
+      factor = 0
+    }
+    trigger = {
+      tag = H06
+      U24 = {
+        tag = U24
+        has_country_flag = wet_ngs_abduct_aliathra_active
+        NOT = {
+          has_country_flag = wet_ngs_abduct_aliathra_resolution_pending
+        }
+        NOT = {
+          has_country_flag = wet_ngs_restored
+        }
+      }
+      NOT = {
+        has_country_flag = wet_ngs_guard_aliathra
+      }
+      U24 = {
+        wet_ngs_can_seize_aliathra = yes
+      }
+      has_equipment = {
+        infantry_equipment
+        >
+        4999
+      }
+    }
+    effect_tooltip = {
+      add_equipment_to_stockpile = {
+        type = infantry_equipment
+        amount = -5000
+      }
+    }
+    custom_effect_tooltip = wet_ngs_abduction_guarded_tt
+    hidden_effect = {
+      if = {
+        limit = {
+          tag = H06
+          U24 = {
+            tag = U24
+            has_country_flag = wet_ngs_abduct_aliathra_active
+            NOT = {
+              has_country_flag = wet_ngs_abduct_aliathra_resolution_pending
+            }
+            NOT = {
+              has_country_flag = wet_ngs_restored
+            }
+          }
+        }
+        if = {
+          limit = {
+            tag = H06
+            U24 = {
+              tag = U24
+              has_country_flag = wet_ngs_abduct_aliathra_active
+              NOT = {
+                has_country_flag = wet_ngs_abduct_aliathra_resolution_pending
+              }
+              NOT = {
+                has_country_flag = wet_ngs_restored
+              }
+            }
+            NOT = {
+              has_country_flag = wet_ngs_guard_aliathra
+            }
+            U24 = {
+              wet_ngs_can_seize_aliathra = yes
+            }
+            has_equipment = {
+              infantry_equipment
+              >
+              4999
+            }
+          }
           add_equipment_to_stockpile = {
             type = infantry_equipment
-            amount = -1000
+            amount = -5000
           }
           set_country_flag = {
             flag = wet_ngs_guard_aliathra
@@ -1189,20 +1689,93 @@ country_event = {
           }
         }
         U24 = {
-          wet_ngs_resolve_abduction_aliathra = yes
+          wet_ngs_schedule_abduction_aliathra = yes
         }
       }
     }
-    custom_effect_tooltip = wet_ngs_abduction_guarded_tt
   }
-  trigger = {
-    tag = H06
-    U24 = {
-      has_country_flag = wet_ngs_abduct_aliathra_active
+  option = {
+    name = wet_nagashi.114.3
+    ai_chance = {
+      factor = 0
     }
-    U24 = {
+    trigger = {
+      tag = H06
+      U24 = {
+        tag = U24
+        has_country_flag = wet_ngs_abduct_aliathra_active
+        NOT = {
+          has_country_flag = wet_ngs_abduct_aliathra_resolution_pending
+        }
+        NOT = {
+          has_country_flag = wet_ngs_restored
+        }
+      }
       NOT = {
-        has_country_flag = wet_ngs_restored
+        has_country_flag = wet_ngs_guard_aliathra
+      }
+      U24 = {
+        wet_ngs_can_seize_aliathra = yes
+      }
+      NOT = {
+        has_war_support
+        <
+        0.05
+      }
+    }
+    effect_tooltip = {
+      add_war_support = -0.05
+    }
+    custom_effect_tooltip = wet_ngs_abduction_guarded_tt
+    hidden_effect = {
+      if = {
+        limit = {
+          tag = H06
+          U24 = {
+            tag = U24
+            has_country_flag = wet_ngs_abduct_aliathra_active
+            NOT = {
+              has_country_flag = wet_ngs_abduct_aliathra_resolution_pending
+            }
+            NOT = {
+              has_country_flag = wet_ngs_restored
+            }
+          }
+        }
+        if = {
+          limit = {
+            tag = H06
+            U24 = {
+              tag = U24
+              has_country_flag = wet_ngs_abduct_aliathra_active
+              NOT = {
+                has_country_flag = wet_ngs_abduct_aliathra_resolution_pending
+              }
+              NOT = {
+                has_country_flag = wet_ngs_restored
+              }
+            }
+            NOT = {
+              has_country_flag = wet_ngs_guard_aliathra
+            }
+            U24 = {
+              wet_ngs_can_seize_aliathra = yes
+            }
+            NOT = {
+              has_war_support
+              <
+              0.05
+            }
+          }
+          add_war_support = -0.05
+          set_country_flag = {
+            flag = wet_ngs_guard_aliathra
+            days = 120
+          }
+        }
+        U24 = {
+          wet_ngs_schedule_abduction_aliathra = yes
+        }
       }
     }
   }
@@ -1211,7 +1784,7 @@ country_event = {
   id = wet_nagashi.115
   title = wet_nagashi.115.t
   desc = wet_nagashi.115.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_captive_chamber
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -1226,7 +1799,7 @@ country_event = {
   id = wet_nagashi.116
   title = wet_nagashi.116.t
   desc = wet_nagashi.116.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_rescue_return
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -1241,7 +1814,7 @@ country_event = {
   id = wet_nagashi.117
   title = wet_nagashi.117.t
   desc = wet_nagashi.117.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_forbidden_ritual
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -1461,9 +2034,22 @@ country_event = {
   id = wet_nagashi.118
   title = wet_nagashi.118.t
   desc = wet_nagashi.118.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_covert_mission
   is_triggered_only = yes
   timeout_days = 30
+  trigger = {
+    tag = A82
+    U24 = {
+      tag = U24
+      has_country_flag = wet_ngs_abduct_emil_active
+      NOT = {
+        has_country_flag = wet_ngs_abduct_emil_resolution_pending
+      }
+      NOT = {
+        has_country_flag = wet_ngs_restored
+      }
+    }
+  }
   option = {
     name = wet_nagashi.118.0
     ai_chance = {
@@ -1473,14 +2059,20 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
+          tag = A82
           U24 = {
+            tag = U24
+            has_country_flag = wet_ngs_abduct_emil_active
+            NOT = {
+              has_country_flag = wet_ngs_abduct_emil_resolution_pending
+            }
             NOT = {
               has_country_flag = wet_ngs_restored
             }
           }
         }
         U24 = {
-          wet_ngs_resolve_abduction_emil = yes
+          wet_ngs_schedule_abduction_emil = yes
         }
       }
     }
@@ -1491,38 +2083,43 @@ country_event = {
       factor = 0
     }
     trigger = {
-      has_political_power
-      >
-      49
-      has_equipment = {
-        infantry_equipment
-        >
-        999
+      tag = A82
+      U24 = {
+        tag = U24
+        has_country_flag = wet_ngs_abduct_emil_active
+        NOT = {
+          has_country_flag = wet_ngs_abduct_emil_resolution_pending
+        }
+        NOT = {
+          has_country_flag = wet_ngs_restored
+        }
       }
       NOT = {
         has_country_flag = wet_ngs_guard_emil
       }
       U24 = {
-        has_country_flag = wet_ngs_abduct_emil_active
         wet_ngs_can_seize_emil = yes
       }
-      U24 = {
-        NOT = {
-          has_country_flag = wet_ngs_restored
-        }
+      NOT = {
+        has_political_power
+        <
+        100
       }
     }
     effect_tooltip = {
-      add_political_power = -50
-      add_equipment_to_stockpile = {
-        type = infantry_equipment
-        amount = -1000
-      }
+      add_political_power = -100
     }
+    custom_effect_tooltip = wet_ngs_abduction_guarded_tt
     hidden_effect = {
       if = {
         limit = {
+          tag = A82
           U24 = {
+            tag = U24
+            has_country_flag = wet_ngs_abduct_emil_active
+            NOT = {
+              has_country_flag = wet_ngs_abduct_emil_resolution_pending
+            }
             NOT = {
               has_country_flag = wet_ngs_restored
             }
@@ -1530,26 +2127,120 @@ country_event = {
         }
         if = {
           limit = {
-            has_political_power
-            >
-            49
-            has_equipment = {
-              infantry_equipment
-              >
-              999
+            tag = A82
+            U24 = {
+              tag = U24
+              has_country_flag = wet_ngs_abduct_emil_active
+              NOT = {
+                has_country_flag = wet_ngs_abduct_emil_resolution_pending
+              }
+              NOT = {
+                has_country_flag = wet_ngs_restored
+              }
             }
             NOT = {
               has_country_flag = wet_ngs_guard_emil
             }
             U24 = {
-              has_country_flag = wet_ngs_abduct_emil_active
               wet_ngs_can_seize_emil = yes
             }
+            NOT = {
+              has_political_power
+              <
+              100
+            }
           }
-          add_political_power = -50
+          add_political_power = -100
+          set_country_flag = {
+            flag = wet_ngs_guard_emil
+            days = 120
+          }
+        }
+        U24 = {
+          wet_ngs_schedule_abduction_emil = yes
+        }
+      }
+    }
+  }
+  option = {
+    name = wet_nagashi.118.2
+    ai_chance = {
+      factor = 0
+    }
+    trigger = {
+      tag = A82
+      U24 = {
+        tag = U24
+        has_country_flag = wet_ngs_abduct_emil_active
+        NOT = {
+          has_country_flag = wet_ngs_abduct_emil_resolution_pending
+        }
+        NOT = {
+          has_country_flag = wet_ngs_restored
+        }
+      }
+      NOT = {
+        has_country_flag = wet_ngs_guard_emil
+      }
+      U24 = {
+        wet_ngs_can_seize_emil = yes
+      }
+      has_equipment = {
+        infantry_equipment
+        >
+        4999
+      }
+    }
+    effect_tooltip = {
+      add_equipment_to_stockpile = {
+        type = infantry_equipment
+        amount = -5000
+      }
+    }
+    custom_effect_tooltip = wet_ngs_abduction_guarded_tt
+    hidden_effect = {
+      if = {
+        limit = {
+          tag = A82
+          U24 = {
+            tag = U24
+            has_country_flag = wet_ngs_abduct_emil_active
+            NOT = {
+              has_country_flag = wet_ngs_abduct_emil_resolution_pending
+            }
+            NOT = {
+              has_country_flag = wet_ngs_restored
+            }
+          }
+        }
+        if = {
+          limit = {
+            tag = A82
+            U24 = {
+              tag = U24
+              has_country_flag = wet_ngs_abduct_emil_active
+              NOT = {
+                has_country_flag = wet_ngs_abduct_emil_resolution_pending
+              }
+              NOT = {
+                has_country_flag = wet_ngs_restored
+              }
+            }
+            NOT = {
+              has_country_flag = wet_ngs_guard_emil
+            }
+            U24 = {
+              wet_ngs_can_seize_emil = yes
+            }
+            has_equipment = {
+              infantry_equipment
+              >
+              4999
+            }
+          }
           add_equipment_to_stockpile = {
             type = infantry_equipment
-            amount = -1000
+            amount = -5000
           }
           set_country_flag = {
             flag = wet_ngs_guard_emil
@@ -1557,20 +2248,93 @@ country_event = {
           }
         }
         U24 = {
-          wet_ngs_resolve_abduction_emil = yes
+          wet_ngs_schedule_abduction_emil = yes
         }
       }
     }
-    custom_effect_tooltip = wet_ngs_abduction_guarded_tt
   }
-  trigger = {
-    tag = A82
-    U24 = {
-      has_country_flag = wet_ngs_abduct_emil_active
+  option = {
+    name = wet_nagashi.118.3
+    ai_chance = {
+      factor = 0
     }
-    U24 = {
+    trigger = {
+      tag = A82
+      U24 = {
+        tag = U24
+        has_country_flag = wet_ngs_abduct_emil_active
+        NOT = {
+          has_country_flag = wet_ngs_abduct_emil_resolution_pending
+        }
+        NOT = {
+          has_country_flag = wet_ngs_restored
+        }
+      }
       NOT = {
-        has_country_flag = wet_ngs_restored
+        has_country_flag = wet_ngs_guard_emil
+      }
+      U24 = {
+        wet_ngs_can_seize_emil = yes
+      }
+      NOT = {
+        has_war_support
+        <
+        0.05
+      }
+    }
+    effect_tooltip = {
+      add_war_support = -0.05
+    }
+    custom_effect_tooltip = wet_ngs_abduction_guarded_tt
+    hidden_effect = {
+      if = {
+        limit = {
+          tag = A82
+          U24 = {
+            tag = U24
+            has_country_flag = wet_ngs_abduct_emil_active
+            NOT = {
+              has_country_flag = wet_ngs_abduct_emil_resolution_pending
+            }
+            NOT = {
+              has_country_flag = wet_ngs_restored
+            }
+          }
+        }
+        if = {
+          limit = {
+            tag = A82
+            U24 = {
+              tag = U24
+              has_country_flag = wet_ngs_abduct_emil_active
+              NOT = {
+                has_country_flag = wet_ngs_abduct_emil_resolution_pending
+              }
+              NOT = {
+                has_country_flag = wet_ngs_restored
+              }
+            }
+            NOT = {
+              has_country_flag = wet_ngs_guard_emil
+            }
+            U24 = {
+              wet_ngs_can_seize_emil = yes
+            }
+            NOT = {
+              has_war_support
+              <
+              0.05
+            }
+          }
+          add_war_support = -0.05
+          set_country_flag = {
+            flag = wet_ngs_guard_emil
+            days = 120
+          }
+        }
+        U24 = {
+          wet_ngs_schedule_abduction_emil = yes
+        }
       }
     }
   }
@@ -1579,7 +2343,7 @@ country_event = {
   id = wet_nagashi.119
   title = wet_nagashi.119.t
   desc = wet_nagashi.119.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_captive_chamber
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -1594,7 +2358,7 @@ country_event = {
   id = wet_nagashi.120
   title = wet_nagashi.120.t
   desc = wet_nagashi.120.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_rescue_return
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -1609,7 +2373,7 @@ country_event = {
   id = wet_nagashi.121
   title = wet_nagashi.121.t
   desc = wet_nagashi.121.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_captive_chamber
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -1662,9 +2426,22 @@ country_event = {
   id = wet_nagashi.122
   title = wet_nagashi.122.t
   desc = wet_nagashi.122.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_covert_mission
   is_triggered_only = yes
   timeout_days = 30
+  trigger = {
+    tag = H06
+    U24 = {
+      tag = U24
+      has_country_flag = wet_ngs_abduct_alarielle_active
+      NOT = {
+        has_country_flag = wet_ngs_abduct_alarielle_resolution_pending
+      }
+      NOT = {
+        has_country_flag = wet_ngs_restored
+      }
+    }
+  }
   option = {
     name = wet_nagashi.122.0
     ai_chance = {
@@ -1674,14 +2451,20 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
+          tag = H06
           U24 = {
+            tag = U24
+            has_country_flag = wet_ngs_abduct_alarielle_active
+            NOT = {
+              has_country_flag = wet_ngs_abduct_alarielle_resolution_pending
+            }
             NOT = {
               has_country_flag = wet_ngs_restored
             }
           }
         }
         U24 = {
-          wet_ngs_resolve_abduction_alarielle = yes
+          wet_ngs_schedule_abduction_alarielle = yes
         }
       }
     }
@@ -1692,38 +2475,43 @@ country_event = {
       factor = 0
     }
     trigger = {
-      has_political_power
-      >
-      49
-      has_equipment = {
-        infantry_equipment
-        >
-        999
+      tag = H06
+      U24 = {
+        tag = U24
+        has_country_flag = wet_ngs_abduct_alarielle_active
+        NOT = {
+          has_country_flag = wet_ngs_abduct_alarielle_resolution_pending
+        }
+        NOT = {
+          has_country_flag = wet_ngs_restored
+        }
       }
       NOT = {
         has_country_flag = wet_ngs_guard_alarielle
       }
       U24 = {
-        has_country_flag = wet_ngs_abduct_alarielle_active
         wet_ngs_can_seize_alarielle = yes
       }
-      U24 = {
-        NOT = {
-          has_country_flag = wet_ngs_restored
-        }
+      NOT = {
+        has_political_power
+        <
+        100
       }
     }
     effect_tooltip = {
-      add_political_power = -50
-      add_equipment_to_stockpile = {
-        type = infantry_equipment
-        amount = -1000
-      }
+      add_political_power = -100
     }
+    custom_effect_tooltip = wet_ngs_abduction_guarded_tt
     hidden_effect = {
       if = {
         limit = {
+          tag = H06
           U24 = {
+            tag = U24
+            has_country_flag = wet_ngs_abduct_alarielle_active
+            NOT = {
+              has_country_flag = wet_ngs_abduct_alarielle_resolution_pending
+            }
             NOT = {
               has_country_flag = wet_ngs_restored
             }
@@ -1731,26 +2519,120 @@ country_event = {
         }
         if = {
           limit = {
-            has_political_power
-            >
-            49
-            has_equipment = {
-              infantry_equipment
-              >
-              999
+            tag = H06
+            U24 = {
+              tag = U24
+              has_country_flag = wet_ngs_abduct_alarielle_active
+              NOT = {
+                has_country_flag = wet_ngs_abduct_alarielle_resolution_pending
+              }
+              NOT = {
+                has_country_flag = wet_ngs_restored
+              }
             }
             NOT = {
               has_country_flag = wet_ngs_guard_alarielle
             }
             U24 = {
-              has_country_flag = wet_ngs_abduct_alarielle_active
               wet_ngs_can_seize_alarielle = yes
             }
+            NOT = {
+              has_political_power
+              <
+              100
+            }
           }
-          add_political_power = -50
+          add_political_power = -100
+          set_country_flag = {
+            flag = wet_ngs_guard_alarielle
+            days = 120
+          }
+        }
+        U24 = {
+          wet_ngs_schedule_abduction_alarielle = yes
+        }
+      }
+    }
+  }
+  option = {
+    name = wet_nagashi.122.2
+    ai_chance = {
+      factor = 0
+    }
+    trigger = {
+      tag = H06
+      U24 = {
+        tag = U24
+        has_country_flag = wet_ngs_abduct_alarielle_active
+        NOT = {
+          has_country_flag = wet_ngs_abduct_alarielle_resolution_pending
+        }
+        NOT = {
+          has_country_flag = wet_ngs_restored
+        }
+      }
+      NOT = {
+        has_country_flag = wet_ngs_guard_alarielle
+      }
+      U24 = {
+        wet_ngs_can_seize_alarielle = yes
+      }
+      has_equipment = {
+        infantry_equipment
+        >
+        4999
+      }
+    }
+    effect_tooltip = {
+      add_equipment_to_stockpile = {
+        type = infantry_equipment
+        amount = -5000
+      }
+    }
+    custom_effect_tooltip = wet_ngs_abduction_guarded_tt
+    hidden_effect = {
+      if = {
+        limit = {
+          tag = H06
+          U24 = {
+            tag = U24
+            has_country_flag = wet_ngs_abduct_alarielle_active
+            NOT = {
+              has_country_flag = wet_ngs_abduct_alarielle_resolution_pending
+            }
+            NOT = {
+              has_country_flag = wet_ngs_restored
+            }
+          }
+        }
+        if = {
+          limit = {
+            tag = H06
+            U24 = {
+              tag = U24
+              has_country_flag = wet_ngs_abduct_alarielle_active
+              NOT = {
+                has_country_flag = wet_ngs_abduct_alarielle_resolution_pending
+              }
+              NOT = {
+                has_country_flag = wet_ngs_restored
+              }
+            }
+            NOT = {
+              has_country_flag = wet_ngs_guard_alarielle
+            }
+            U24 = {
+              wet_ngs_can_seize_alarielle = yes
+            }
+            has_equipment = {
+              infantry_equipment
+              >
+              4999
+            }
+          }
           add_equipment_to_stockpile = {
             type = infantry_equipment
-            amount = -1000
+            amount = -5000
           }
           set_country_flag = {
             flag = wet_ngs_guard_alarielle
@@ -1758,20 +2640,93 @@ country_event = {
           }
         }
         U24 = {
-          wet_ngs_resolve_abduction_alarielle = yes
+          wet_ngs_schedule_abduction_alarielle = yes
         }
       }
     }
-    custom_effect_tooltip = wet_ngs_abduction_guarded_tt
   }
-  trigger = {
-    tag = H06
-    U24 = {
-      has_country_flag = wet_ngs_abduct_alarielle_active
+  option = {
+    name = wet_nagashi.122.3
+    ai_chance = {
+      factor = 0
     }
-    U24 = {
+    trigger = {
+      tag = H06
+      U24 = {
+        tag = U24
+        has_country_flag = wet_ngs_abduct_alarielle_active
+        NOT = {
+          has_country_flag = wet_ngs_abduct_alarielle_resolution_pending
+        }
+        NOT = {
+          has_country_flag = wet_ngs_restored
+        }
+      }
       NOT = {
-        has_country_flag = wet_ngs_restored
+        has_country_flag = wet_ngs_guard_alarielle
+      }
+      U24 = {
+        wet_ngs_can_seize_alarielle = yes
+      }
+      NOT = {
+        has_war_support
+        <
+        0.05
+      }
+    }
+    effect_tooltip = {
+      add_war_support = -0.05
+    }
+    custom_effect_tooltip = wet_ngs_abduction_guarded_tt
+    hidden_effect = {
+      if = {
+        limit = {
+          tag = H06
+          U24 = {
+            tag = U24
+            has_country_flag = wet_ngs_abduct_alarielle_active
+            NOT = {
+              has_country_flag = wet_ngs_abduct_alarielle_resolution_pending
+            }
+            NOT = {
+              has_country_flag = wet_ngs_restored
+            }
+          }
+        }
+        if = {
+          limit = {
+            tag = H06
+            U24 = {
+              tag = U24
+              has_country_flag = wet_ngs_abduct_alarielle_active
+              NOT = {
+                has_country_flag = wet_ngs_abduct_alarielle_resolution_pending
+              }
+              NOT = {
+                has_country_flag = wet_ngs_restored
+              }
+            }
+            NOT = {
+              has_country_flag = wet_ngs_guard_alarielle
+            }
+            U24 = {
+              wet_ngs_can_seize_alarielle = yes
+            }
+            NOT = {
+              has_war_support
+              <
+              0.05
+            }
+          }
+          add_war_support = -0.05
+          set_country_flag = {
+            flag = wet_ngs_guard_alarielle
+            days = 120
+          }
+        }
+        U24 = {
+          wet_ngs_schedule_abduction_alarielle = yes
+        }
       }
     }
   }
@@ -1780,7 +2735,7 @@ country_event = {
   id = wet_nagashi.123
   title = wet_nagashi.123.t
   desc = wet_nagashi.123.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_captive_chamber
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -1795,7 +2750,7 @@ country_event = {
   id = wet_nagashi.124
   title = wet_nagashi.124.t
   desc = wet_nagashi.124.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_rescue_return
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -1810,7 +2765,7 @@ country_event = {
   id = wet_nagashi.125
   title = wet_nagashi.125.t
   desc = wet_nagashi.125.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_captive_chamber
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -1863,9 +2818,22 @@ country_event = {
   id = wet_nagashi.126
   title = wet_nagashi.126.t
   desc = wet_nagashi.126.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_temple_reliquary
   is_triggered_only = yes
   timeout_days = 30
+  trigger = {
+    tag = V04
+    U24 = {
+      tag = U24
+      has_country_flag = wet_ngs_abduct_kroak_active
+      NOT = {
+        has_country_flag = wet_ngs_abduct_kroak_resolution_pending
+      }
+      NOT = {
+        has_country_flag = wet_ngs_restored
+      }
+    }
+  }
   option = {
     name = wet_nagashi.126.0
     ai_chance = {
@@ -1875,14 +2843,20 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
+          tag = V04
           U24 = {
+            tag = U24
+            has_country_flag = wet_ngs_abduct_kroak_active
+            NOT = {
+              has_country_flag = wet_ngs_abduct_kroak_resolution_pending
+            }
             NOT = {
               has_country_flag = wet_ngs_restored
             }
           }
         }
         U24 = {
-          wet_ngs_resolve_abduction_kroak = yes
+          wet_ngs_schedule_abduction_kroak = yes
         }
       }
     }
@@ -1893,38 +2867,43 @@ country_event = {
       factor = 0
     }
     trigger = {
-      has_political_power
-      >
-      49
-      has_equipment = {
-        infantry_equipment
-        >
-        999
+      tag = V04
+      U24 = {
+        tag = U24
+        has_country_flag = wet_ngs_abduct_kroak_active
+        NOT = {
+          has_country_flag = wet_ngs_abduct_kroak_resolution_pending
+        }
+        NOT = {
+          has_country_flag = wet_ngs_restored
+        }
       }
       NOT = {
         has_country_flag = wet_ngs_guard_kroak
       }
       U24 = {
-        has_country_flag = wet_ngs_abduct_kroak_active
         wet_ngs_can_seize_kroak = yes
       }
-      U24 = {
-        NOT = {
-          has_country_flag = wet_ngs_restored
-        }
+      NOT = {
+        has_political_power
+        <
+        100
       }
     }
     effect_tooltip = {
-      add_political_power = -50
-      add_equipment_to_stockpile = {
-        type = infantry_equipment
-        amount = -1000
-      }
+      add_political_power = -100
     }
+    custom_effect_tooltip = wet_ngs_abduction_guarded_tt
     hidden_effect = {
       if = {
         limit = {
+          tag = V04
           U24 = {
+            tag = U24
+            has_country_flag = wet_ngs_abduct_kroak_active
+            NOT = {
+              has_country_flag = wet_ngs_abduct_kroak_resolution_pending
+            }
             NOT = {
               has_country_flag = wet_ngs_restored
             }
@@ -1932,26 +2911,120 @@ country_event = {
         }
         if = {
           limit = {
-            has_political_power
-            >
-            49
-            has_equipment = {
-              infantry_equipment
-              >
-              999
+            tag = V04
+            U24 = {
+              tag = U24
+              has_country_flag = wet_ngs_abduct_kroak_active
+              NOT = {
+                has_country_flag = wet_ngs_abduct_kroak_resolution_pending
+              }
+              NOT = {
+                has_country_flag = wet_ngs_restored
+              }
             }
             NOT = {
               has_country_flag = wet_ngs_guard_kroak
             }
             U24 = {
-              has_country_flag = wet_ngs_abduct_kroak_active
               wet_ngs_can_seize_kroak = yes
             }
+            NOT = {
+              has_political_power
+              <
+              100
+            }
           }
-          add_political_power = -50
+          add_political_power = -100
+          set_country_flag = {
+            flag = wet_ngs_guard_kroak
+            days = 120
+          }
+        }
+        U24 = {
+          wet_ngs_schedule_abduction_kroak = yes
+        }
+      }
+    }
+  }
+  option = {
+    name = wet_nagashi.126.2
+    ai_chance = {
+      factor = 0
+    }
+    trigger = {
+      tag = V04
+      U24 = {
+        tag = U24
+        has_country_flag = wet_ngs_abduct_kroak_active
+        NOT = {
+          has_country_flag = wet_ngs_abduct_kroak_resolution_pending
+        }
+        NOT = {
+          has_country_flag = wet_ngs_restored
+        }
+      }
+      NOT = {
+        has_country_flag = wet_ngs_guard_kroak
+      }
+      U24 = {
+        wet_ngs_can_seize_kroak = yes
+      }
+      has_equipment = {
+        infantry_equipment
+        >
+        4999
+      }
+    }
+    effect_tooltip = {
+      add_equipment_to_stockpile = {
+        type = infantry_equipment
+        amount = -5000
+      }
+    }
+    custom_effect_tooltip = wet_ngs_abduction_guarded_tt
+    hidden_effect = {
+      if = {
+        limit = {
+          tag = V04
+          U24 = {
+            tag = U24
+            has_country_flag = wet_ngs_abduct_kroak_active
+            NOT = {
+              has_country_flag = wet_ngs_abduct_kroak_resolution_pending
+            }
+            NOT = {
+              has_country_flag = wet_ngs_restored
+            }
+          }
+        }
+        if = {
+          limit = {
+            tag = V04
+            U24 = {
+              tag = U24
+              has_country_flag = wet_ngs_abduct_kroak_active
+              NOT = {
+                has_country_flag = wet_ngs_abduct_kroak_resolution_pending
+              }
+              NOT = {
+                has_country_flag = wet_ngs_restored
+              }
+            }
+            NOT = {
+              has_country_flag = wet_ngs_guard_kroak
+            }
+            U24 = {
+              wet_ngs_can_seize_kroak = yes
+            }
+            has_equipment = {
+              infantry_equipment
+              >
+              4999
+            }
+          }
           add_equipment_to_stockpile = {
             type = infantry_equipment
-            amount = -1000
+            amount = -5000
           }
           set_country_flag = {
             flag = wet_ngs_guard_kroak
@@ -1959,20 +3032,93 @@ country_event = {
           }
         }
         U24 = {
-          wet_ngs_resolve_abduction_kroak = yes
+          wet_ngs_schedule_abduction_kroak = yes
         }
       }
     }
-    custom_effect_tooltip = wet_ngs_abduction_guarded_tt
   }
-  trigger = {
-    tag = V04
-    U24 = {
-      has_country_flag = wet_ngs_abduct_kroak_active
+  option = {
+    name = wet_nagashi.126.3
+    ai_chance = {
+      factor = 0
     }
-    U24 = {
+    trigger = {
+      tag = V04
+      U24 = {
+        tag = U24
+        has_country_flag = wet_ngs_abduct_kroak_active
+        NOT = {
+          has_country_flag = wet_ngs_abduct_kroak_resolution_pending
+        }
+        NOT = {
+          has_country_flag = wet_ngs_restored
+        }
+      }
       NOT = {
-        has_country_flag = wet_ngs_restored
+        has_country_flag = wet_ngs_guard_kroak
+      }
+      U24 = {
+        wet_ngs_can_seize_kroak = yes
+      }
+      NOT = {
+        has_war_support
+        <
+        0.05
+      }
+    }
+    effect_tooltip = {
+      add_war_support = -0.05
+    }
+    custom_effect_tooltip = wet_ngs_abduction_guarded_tt
+    hidden_effect = {
+      if = {
+        limit = {
+          tag = V04
+          U24 = {
+            tag = U24
+            has_country_flag = wet_ngs_abduct_kroak_active
+            NOT = {
+              has_country_flag = wet_ngs_abduct_kroak_resolution_pending
+            }
+            NOT = {
+              has_country_flag = wet_ngs_restored
+            }
+          }
+        }
+        if = {
+          limit = {
+            tag = V04
+            U24 = {
+              tag = U24
+              has_country_flag = wet_ngs_abduct_kroak_active
+              NOT = {
+                has_country_flag = wet_ngs_abduct_kroak_resolution_pending
+              }
+              NOT = {
+                has_country_flag = wet_ngs_restored
+              }
+            }
+            NOT = {
+              has_country_flag = wet_ngs_guard_kroak
+            }
+            U24 = {
+              wet_ngs_can_seize_kroak = yes
+            }
+            NOT = {
+              has_war_support
+              <
+              0.05
+            }
+          }
+          add_war_support = -0.05
+          set_country_flag = {
+            flag = wet_ngs_guard_kroak
+            days = 120
+          }
+        }
+        U24 = {
+          wet_ngs_schedule_abduction_kroak = yes
+        }
       }
     }
   }
@@ -1981,7 +3127,7 @@ country_event = {
   id = wet_nagashi.127
   title = wet_nagashi.127.t
   desc = wet_nagashi.127.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_temple_reliquary
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -1996,7 +3142,7 @@ country_event = {
   id = wet_nagashi.128
   title = wet_nagashi.128.t
   desc = wet_nagashi.128.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_temple_reliquary
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -2011,7 +3157,7 @@ country_event = {
   id = wet_nagashi.129
   title = wet_nagashi.129.t
   desc = wet_nagashi.129.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_temple_reliquary
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -2064,7 +3210,7 @@ country_event = {
   id = wet_nagashi.130
   title = wet_nagashi.130.t
   desc = wet_nagashi.130.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_dwarf_gates
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -2157,11 +3303,11 @@ country_event = {
     }
   }
 }
-country_event = {
+news_event = {
   id = wet_nagashi.132
   title = wet_nagashi.132.t
   desc = wet_nagashi.132.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_news_nagash_return
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -2176,21 +3322,50 @@ country_event = {
     tag = U24
   }
   immediate = {
-    set_country_flag = wet_ngs_return_notice_received
+    hidden_effect = {
+      set_country_flag = wet_ngs_return_notice_received
+      if = {
+        limit = {
+          NOT = {
+            AND = {
+              is_in_faction = yes
+              wet_ncns_is_nagash = yes
+            }
+          }
+        }
+        set_country_flag = wet_ngs_return_stability_lost
+        add_stability = -0.10
+      }
+    }
   }
   option = {
     name = wet_nagashi.132.0
-    custom_effect_tooltip = wet_event_close_report_tt
     ai_chance = {
       factor = 1
     }
+    trigger = {
+      has_country_flag = wet_ngs_return_stability_lost
+    }
+    custom_effect_tooltip = wet_ngs_return_stability_loss_tt
+  }
+  option = {
+    name = wet_nagashi.132.0
+    ai_chance = {
+      factor = 1
+    }
+    trigger = {
+      NOT = {
+        has_country_flag = wet_ngs_return_stability_lost
+      }
+    }
+    custom_effect_tooltip = wet_ngs_return_faction_exempt_tt
   }
 }
 country_event = {
   id = wet_nagashi.133
   title = wet_nagashi.133.t
   desc = wet_nagashi.133.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_nehekharan_court
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -2208,7 +3383,7 @@ country_event = {
   id = wet_nagashi.134
   title = wet_nagashi.134.t
   desc = wet_nagashi.134.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_nehekharan_court
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -2229,7 +3404,7 @@ country_event = {
   id = wet_nagashi.135
   title = wet_nagashi.135.t
   desc = wet_nagashi.135.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_nehekharan_court
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -2295,7 +3470,7 @@ country_event = {
   id = wet_nagashi.136
   title = wet_nagashi.136.t
   desc = wet_nagashi.136.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_undead_court
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -2429,7 +3604,7 @@ country_event = {
   id = wet_nagashi.137
   title = wet_nagashi.137.t
   desc = wet_nagashi.137.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_src_council
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -2577,7 +3752,7 @@ country_event = {
   id = wet_nagashi.138
   title = wet_nagashi.138.t
   desc = wet_nagashi.138.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_undead_court
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -2711,7 +3886,7 @@ country_event = {
   id = wet_nagashi.139
   title = wet_nagashi.139.t
   desc = wet_nagashi.139.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_undead_court
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -2824,7 +3999,7 @@ country_event = {
   id = wet_nagashi.140
   title = wet_nagashi.140.t
   desc = wet_nagashi.140.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_undead_court
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -2950,7 +4125,7 @@ country_event = {
   id = wet_nagashi.141
   title = wet_nagashi.141.t
   desc = wet_nagashi.141.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_undead_court
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -3080,7 +4255,7 @@ country_event = {
   id = wet_nagashi.142
   title = wet_nagashi.142.t
   desc = wet_nagashi.142.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_src_vampire_coast
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -3173,7 +4348,7 @@ country_event = {
   id = wet_nagashi.143
   title = wet_nagashi.143.t
   desc = wet_nagashi.143.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_supplies_caravan
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -3302,7 +4477,7 @@ country_event = {
   id = wet_nagashi.144
   title = wet_nagashi.144.t
   desc = wet_nagashi.144.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_supplies_caravan
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -3431,7 +4606,7 @@ country_event = {
   id = wet_nagashi.145
   title = wet_nagashi.145.t
   desc = wet_nagashi.145.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_src_skaventech
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -3560,7 +4735,7 @@ country_event = {
   id = wet_nagashi.147
   title = wet_nagashi.147.t
   desc = wet_nagashi.147.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_supplies_caravan
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -3707,7 +4882,7 @@ country_event = {
   id = wet_nagashi.148
   title = wet_nagashi.148.t
   desc = wet_nagashi.148.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_undead_court
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -3722,7 +4897,7 @@ country_event = {
   id = wet_nagashi.149
   title = wet_nagashi.149.t
   desc = wet_nagashi.149.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_undead_court
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -3843,7 +5018,7 @@ country_event = {
   id = wet_nagashi.150
   title = wet_nagashi.150.t
   desc = wet_nagashi.150.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_undead_court
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -4105,7 +5280,7 @@ country_event = {
   id = wet_nagashi.151
   title = wet_nagashi.151.t
   desc = wet_nagashi.151.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_undead_court
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -4246,7 +5421,7 @@ country_event = {
   id = wet_nagashi.152
   title = wet_nagashi.152.t
   desc = wet_nagashi.152.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_undead_court
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -4420,7 +5595,7 @@ country_event = {
   id = wet_nagashi.153
   title = wet_nagashi.153.t
   desc = wet_nagashi.153.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_src_council
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -4594,7 +5769,7 @@ country_event = {
   id = wet_nagashi.154
   title = wet_nagashi.154.t
   desc = wet_nagashi.154.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_nehekharan_court
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -4712,7 +5887,7 @@ country_event = {
   id = wet_nagashi.155
   title = wet_nagashi.155.t
   desc = wet_nagashi.155.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_arcane_research
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -4852,7 +6027,7 @@ country_event = {
   id = wet_nagashi.156
   title = wet_nagashi.156.t
   desc = wet_nagashi.156.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_forbidden_ritual
   is_triggered_only = yes
   timeout_days = 30
   option = {
@@ -4932,7 +6107,7 @@ country_event = {
   id = wet_nagashi.157
   title = wet_nagashi.157.t
   desc = wet_nagashi.157.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_forbidden_ritual
   is_triggered_only = yes
   trigger = {
     tag = U24
@@ -4953,7 +6128,7 @@ country_event = {
   id = wet_nagashi.900
   title = wet_nagashi.900.t
   desc = wet_nagashi.900.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_undead_court
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -4971,7 +6146,7 @@ country_event = {
   id = wet_nagashi.901
   title = wet_nagashi.901.t
   desc = wet_nagashi.901.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_undead_court
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -4989,7 +6164,7 @@ country_event = {
   id = wet_nagashi.902
   title = wet_nagashi.902.t
   desc = wet_nagashi.902.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_undead_court
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5007,7 +6182,7 @@ country_event = {
   id = wet_nagashi.903
   title = wet_nagashi.903.t
   desc = wet_nagashi.903.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_undead_court
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5025,7 +6200,7 @@ country_event = {
   id = wet_nagashi.904
   title = wet_nagashi.904.t
   desc = wet_nagashi.904.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_undead_court
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5043,7 +6218,7 @@ country_event = {
   id = wet_nagashi.905
   title = wet_nagashi.905.t
   desc = wet_nagashi.905.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_undead_court
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5061,7 +6236,7 @@ country_event = {
   id = wet_nagashi.906
   title = wet_nagashi.906.t
   desc = wet_nagashi.906.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_undead_court
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5079,7 +6254,7 @@ country_event = {
   id = wet_nagashi.907
   title = wet_nagashi.907.t
   desc = wet_nagashi.907.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_undead_court
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5097,7 +6272,7 @@ country_event = {
   id = wet_nagashi.908
   title = wet_nagashi.908.t
   desc = wet_nagashi.908.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_undead_court
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5115,7 +6290,7 @@ country_event = {
   id = wet_nagashi.909
   title = wet_nagashi.909.t
   desc = wet_nagashi.909.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_undead_court
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5133,7 +6308,7 @@ country_event = {
   id = wet_nagashi.910
   title = wet_nagashi.910.t
   desc = wet_nagashi.910.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_undead_court
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5151,7 +6326,7 @@ country_event = {
   id = wet_nagashi.911
   title = wet_nagashi.911.t
   desc = wet_nagashi.911.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_undead_court
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5169,7 +6344,7 @@ country_event = {
   id = wet_nagashi.912
   title = wet_nagashi.912.t
   desc = wet_nagashi.912.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_undead_court
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5187,7 +6362,7 @@ country_event = {
   id = wet_nagashi.913
   title = wet_nagashi.913.t
   desc = wet_nagashi.913.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_undead_court
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5205,7 +6380,7 @@ country_event = {
   id = wet_nagashi.914
   title = wet_nagashi.914.t
   desc = wet_nagashi.914.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_undead_court
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5223,7 +6398,7 @@ country_event = {
   id = wet_nagashi.915
   title = wet_nagashi.915.t
   desc = wet_nagashi.915.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_src_vampire_coast
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5241,7 +6416,7 @@ country_event = {
   id = wet_nagashi.916
   title = wet_nagashi.916.t
   desc = wet_nagashi.916.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_src_vampire_coast
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5259,7 +6434,7 @@ country_event = {
   id = wet_nagashi.917
   title = wet_nagashi.917.t
   desc = wet_nagashi.917.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_src_vampire_coast
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5277,7 +6452,7 @@ country_event = {
   id = wet_nagashi.918
   title = wet_nagashi.918.t
   desc = wet_nagashi.918.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_undead_court
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5295,7 +6470,7 @@ country_event = {
   id = wet_nagashi.919
   title = wet_nagashi.919.t
   desc = wet_nagashi.919.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_undead_court
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5313,7 +6488,7 @@ country_event = {
   id = wet_nagashi.920
   title = wet_nagashi.920.t
   desc = wet_nagashi.920.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_undead_court
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5331,7 +6506,7 @@ country_event = {
   id = wet_nagashi.921
   title = wet_nagashi.921.t
   desc = wet_nagashi.921.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_undead_court
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5349,7 +6524,7 @@ country_event = {
   id = wet_nagashi.922
   title = wet_nagashi.922.t
   desc = wet_nagashi.922.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_undead_court
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5367,7 +6542,7 @@ country_event = {
   id = wet_nagashi.923
   title = wet_nagashi.923.t
   desc = wet_nagashi.923.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_undead_court
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5385,7 +6560,7 @@ country_event = {
   id = wet_nagashi.930
   title = wet_nagashi.930.t
   desc = wet_nagashi.930.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_covert_mission
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5403,7 +6578,7 @@ country_event = {
   id = wet_nagashi.931
   title = wet_nagashi.931.t
   desc = wet_nagashi.931.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_captive_chamber
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5421,7 +6596,7 @@ country_event = {
   id = wet_nagashi.932
   title = wet_nagashi.932.t
   desc = wet_nagashi.932.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_covert_mission
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5439,7 +6614,7 @@ country_event = {
   id = wet_nagashi.933
   title = wet_nagashi.933.t
   desc = wet_nagashi.933.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_covert_mission
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5457,7 +6632,7 @@ country_event = {
   id = wet_nagashi.934
   title = wet_nagashi.934.t
   desc = wet_nagashi.934.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_covert_mission
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5475,7 +6650,7 @@ country_event = {
   id = wet_nagashi.935
   title = wet_nagashi.935.t
   desc = wet_nagashi.935.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_captive_chamber
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5493,7 +6668,7 @@ country_event = {
   id = wet_nagashi.936
   title = wet_nagashi.936.t
   desc = wet_nagashi.936.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_covert_mission
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5511,7 +6686,7 @@ country_event = {
   id = wet_nagashi.937
   title = wet_nagashi.937.t
   desc = wet_nagashi.937.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_covert_mission
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5529,7 +6704,7 @@ country_event = {
   id = wet_nagashi.938
   title = wet_nagashi.938.t
   desc = wet_nagashi.938.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_covert_mission
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5547,7 +6722,7 @@ country_event = {
   id = wet_nagashi.939
   title = wet_nagashi.939.t
   desc = wet_nagashi.939.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_captive_chamber
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5565,7 +6740,7 @@ country_event = {
   id = wet_nagashi.940
   title = wet_nagashi.940.t
   desc = wet_nagashi.940.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_covert_mission
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5583,7 +6758,7 @@ country_event = {
   id = wet_nagashi.941
   title = wet_nagashi.941.t
   desc = wet_nagashi.941.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_covert_mission
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5601,7 +6776,7 @@ country_event = {
   id = wet_nagashi.942
   title = wet_nagashi.942.t
   desc = wet_nagashi.942.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_covert_mission
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5619,7 +6794,7 @@ country_event = {
   id = wet_nagashi.943
   title = wet_nagashi.943.t
   desc = wet_nagashi.943.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_captive_chamber
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5637,7 +6812,7 @@ country_event = {
   id = wet_nagashi.944
   title = wet_nagashi.944.t
   desc = wet_nagashi.944.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_covert_mission
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5655,7 +6830,7 @@ country_event = {
   id = wet_nagashi.945
   title = wet_nagashi.945.t
   desc = wet_nagashi.945.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_covert_mission
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5673,7 +6848,7 @@ country_event = {
   id = wet_nagashi.946
   title = wet_nagashi.946.t
   desc = wet_nagashi.946.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_covert_mission
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5691,7 +6866,7 @@ country_event = {
   id = wet_nagashi.947
   title = wet_nagashi.947.t
   desc = wet_nagashi.947.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_captive_chamber
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5709,7 +6884,7 @@ country_event = {
   id = wet_nagashi.948
   title = wet_nagashi.948.t
   desc = wet_nagashi.948.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_covert_mission
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5727,7 +6902,7 @@ country_event = {
   id = wet_nagashi.949
   title = wet_nagashi.949.t
   desc = wet_nagashi.949.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_covert_mission
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5745,7 +6920,7 @@ country_event = {
   id = wet_nagashi.950
   title = wet_nagashi.950.t
   desc = wet_nagashi.950.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_temple_reliquary
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5763,7 +6938,7 @@ country_event = {
   id = wet_nagashi.951
   title = wet_nagashi.951.t
   desc = wet_nagashi.951.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_temple_reliquary
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5781,7 +6956,7 @@ country_event = {
   id = wet_nagashi.952
   title = wet_nagashi.952.t
   desc = wet_nagashi.952.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_temple_reliquary
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5799,7 +6974,7 @@ country_event = {
   id = wet_nagashi.953
   title = wet_nagashi.953.t
   desc = wet_nagashi.953.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_temple_reliquary
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5817,7 +6992,7 @@ country_event = {
   id = wet_nagashi.954
   title = wet_nagashi.954.t
   desc = wet_nagashi.954.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_captive_chamber
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5835,7 +7010,7 @@ country_event = {
   id = wet_nagashi.955
   title = wet_nagashi.955.t
   desc = wet_nagashi.955.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_captive_chamber
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5872,7 +7047,7 @@ country_event = {
     }
     text = wet_nagashi.956.d_without_settra
   }
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_nagash_return
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5891,7 +7066,7 @@ country_event = {
   id = wet_nagashi.957
   title = wet_nagashi.957.t
   desc = wet_nagashi.957.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_event_rescue_return
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5905,7 +7080,7 @@ country_event = {
     }
   }
 }
-country_event = {
+news_event = {
   id = wet_nagashi.958
   title = wet_nagashi.958.t
   desc = {
@@ -5928,7 +7103,7 @@ country_event = {
     }
     text = wet_nagashi.958.d_without_settra
   }
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_news_nagash_return
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5943,21 +7118,50 @@ country_event = {
     tag = Z01
   }
   immediate = {
-    set_country_flag = wet_ngs_return_notice_received
+    hidden_effect = {
+      set_country_flag = wet_ngs_return_notice_received
+      if = {
+        limit = {
+          NOT = {
+            AND = {
+              is_in_faction = yes
+              wet_ncns_is_nagash = yes
+            }
+          }
+        }
+        set_country_flag = wet_ngs_return_stability_lost
+        add_stability = -0.10
+      }
+    }
   }
   option = {
     name = wet_nagashi.958.a
-    custom_effect_tooltip = wet_event_close_report_tt
     ai_chance = {
       factor = 1
     }
+    trigger = {
+      has_country_flag = wet_ngs_return_stability_lost
+    }
+    custom_effect_tooltip = wet_ngs_return_stability_loss_tt
+  }
+  option = {
+    name = wet_nagashi.958.a
+    ai_chance = {
+      factor = 1
+    }
+    trigger = {
+      NOT = {
+        has_country_flag = wet_ngs_return_stability_lost
+      }
+    }
+    custom_effect_tooltip = wet_ngs_return_faction_exempt_tt
   }
 }
-country_event = {
+news_event = {
   id = wet_nagashi.959
   title = wet_nagashi.959.t
   desc = wet_nagashi.959.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_news_nagash_return
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -5978,21 +7182,50 @@ country_event = {
     wet_rr_vampires_access = yes
   }
   immediate = {
-    set_country_flag = wet_ngs_return_notice_received
+    hidden_effect = {
+      set_country_flag = wet_ngs_return_notice_received
+      if = {
+        limit = {
+          NOT = {
+            AND = {
+              is_in_faction = yes
+              wet_ncns_is_nagash = yes
+            }
+          }
+        }
+        set_country_flag = wet_ngs_return_stability_lost
+        add_stability = -0.10
+      }
+    }
   }
   option = {
     name = wet_nagashi.959.a
-    custom_effect_tooltip = wet_event_close_report_tt
     ai_chance = {
       factor = 1
     }
+    trigger = {
+      has_country_flag = wet_ngs_return_stability_lost
+    }
+    custom_effect_tooltip = wet_ngs_return_stability_loss_tt
+  }
+  option = {
+    name = wet_nagashi.959.a
+    ai_chance = {
+      factor = 1
+    }
+    trigger = {
+      NOT = {
+        has_country_flag = wet_ngs_return_stability_lost
+      }
+    }
+    custom_effect_tooltip = wet_ngs_return_faction_exempt_tt
   }
 }
-country_event = {
+news_event = {
   id = wet_nagashi.960
   title = wet_nagashi.960.t
   desc = wet_nagashi.960.d
-  picture = GFX_report_event_generic_sign_treaty2
+  picture = GFX_wet_news_nagash_return
   is_triggered_only = yes
   timeout_days = 30
   trigger = {
@@ -6015,13 +7248,144 @@ country_event = {
     }
   }
   immediate = {
-    set_country_flag = wet_ngs_return_notice_received
+    hidden_effect = {
+      set_country_flag = wet_ngs_return_notice_received
+      if = {
+        limit = {
+          NOT = {
+            AND = {
+              is_in_faction = yes
+              wet_ncns_is_nagash = yes
+            }
+          }
+        }
+        set_country_flag = wet_ngs_return_stability_lost
+        add_stability = -0.10
+      }
+    }
   }
   option = {
     name = wet_nagashi.960.a
-    custom_effect_tooltip = wet_event_close_report_tt
     ai_chance = {
       factor = 1
     }
+    trigger = {
+      has_country_flag = wet_ngs_return_stability_lost
+    }
+    custom_effect_tooltip = wet_ngs_return_stability_loss_tt
+  }
+  option = {
+    name = wet_nagashi.960.a
+    ai_chance = {
+      factor = 1
+    }
+    trigger = {
+      NOT = {
+        has_country_flag = wet_ngs_return_stability_lost
+      }
+    }
+    custom_effect_tooltip = wet_ngs_return_faction_exempt_tt
+  }
+}
+
+country_event = {
+  id = wet_nagashi.961
+  hidden = yes
+  is_triggered_only = yes
+  trigger = {
+    tag = U24
+    has_country_flag = wet_ngs_abduct_volkmar_active
+    has_country_flag = wet_ngs_abduct_volkmar_resolution_pending
+    NOT = {
+      has_country_flag = wet_ngs_restored
+    }
+  }
+  immediate = {
+    wet_ngs_resolve_abduction_volkmar = yes
+  }
+}
+
+country_event = {
+  id = wet_nagashi.962
+  hidden = yes
+  is_triggered_only = yes
+  trigger = {
+    tag = U24
+    has_country_flag = wet_ngs_abduct_morgiana_active
+    has_country_flag = wet_ngs_abduct_morgiana_resolution_pending
+    NOT = {
+      has_country_flag = wet_ngs_restored
+    }
+  }
+  immediate = {
+    wet_ngs_resolve_abduction_morgiana = yes
+  }
+}
+
+country_event = {
+  id = wet_nagashi.963
+  hidden = yes
+  is_triggered_only = yes
+  trigger = {
+    tag = U24
+    has_country_flag = wet_ngs_abduct_aliathra_active
+    has_country_flag = wet_ngs_abduct_aliathra_resolution_pending
+    NOT = {
+      has_country_flag = wet_ngs_restored
+    }
+  }
+  immediate = {
+    wet_ngs_resolve_abduction_aliathra = yes
+  }
+}
+
+country_event = {
+  id = wet_nagashi.964
+  hidden = yes
+  is_triggered_only = yes
+  trigger = {
+    tag = U24
+    has_country_flag = wet_ngs_abduct_emil_active
+    has_country_flag = wet_ngs_abduct_emil_resolution_pending
+    NOT = {
+      has_country_flag = wet_ngs_restored
+    }
+  }
+  immediate = {
+    wet_ngs_resolve_abduction_emil = yes
+  }
+}
+
+country_event = {
+  id = wet_nagashi.965
+  hidden = yes
+  is_triggered_only = yes
+  trigger = {
+    tag = U24
+    has_country_flag = wet_ngs_abduct_alarielle_active
+    has_country_flag = wet_ngs_abduct_alarielle_resolution_pending
+    NOT = {
+      has_country_flag = wet_ngs_restored
+    }
+  }
+  immediate = {
+    wet_ngs_resolve_abduction_alarielle = yes
+  }
+}
+
+country_event = {
+  id = wet_nagashi.966
+  hidden = yes
+  is_triggered_only = yes
+  trigger = {
+    tag = U24
+    has_country_flag = wet_ngs_abduct_kroak_active
+    has_country_flag = wet_ngs_abduct_kroak_resolution_pending
+    NOT = {
+      has_country_flag = wet_ngs_restored
+    }
+  }
+  immediate = {
+    wet_ngs_resolve_abduction_kroak = yes
   }
 }

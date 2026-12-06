@@ -18,35 +18,24 @@ wet_inc_join_everchosen = {
   }
 }
 wet_inc_reject_other_factions = {
-  if = {
-    limit = {
-      wet_is_daemonic_incursion = yes
-      is_in_faction = yes
-      OR = {
-        faction_leader = {
-          NOT = {
-            has_country_flag = wet_everchosen_leader
-          }
-        }
-        AND = {
-          NOT = {
-            has_country_flag = wet_inc_everchosen_admitted
-          }
-          wet_inc_bordering_everchosen = no
-        }
-      }
-    }
-    faction_leader = {
-      remove_from_faction = PREV
-    }
+ if = { limit = { wet_is_daemonic_incursion = yes is_in_faction = yes
+                  NOT = { threat < 1.0 } }
+  set_country_flag = wet_inc_open_faction_admitted
+ }
+ else_if = { limit = { wet_is_daemonic_incursion = yes is_in_faction = yes
+                      NOT = { has_country_flag = wet_inc_open_faction_admitted }
+  OR = {
+   faction_leader = { NOT = { has_country_flag = wet_everchosen_leader } }
+   AND = { NOT = { has_country_flag = wet_inc_everchosen_admitted }
+           wet_inc_bordering_everchosen = no }
   }
-  else_if = {
-    limit = {
-      wet_is_daemonic_incursion = yes
-      is_in_faction = yes
-    }
-    set_country_flag = wet_inc_everchosen_admitted
-  }
+ }
+  faction_leader = { remove_from_faction = PREV }
+ }
+ else_if = { limit = { wet_is_daemonic_incursion = yes is_in_faction = yes
+                      NOT = { has_country_flag = wet_inc_open_faction_admitted } }
+  set_country_flag = wet_inc_everchosen_admitted
+ }
 }
 wet_inc_bretonnia_spawn_285 = {
   R07 = {
@@ -109,7 +98,7 @@ wet_inc_bretonnia_spawn_285 = {
   set_variable = {
     wet_inc_bretonnia_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.2
   }
   log = "WET_INCURSION spawned=R07 defender=A15 state=285 province=315"
@@ -175,7 +164,7 @@ wet_inc_bretonnia_spawn_447 = {
   set_variable = {
     wet_inc_bretonnia_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.2
   }
   log = "WET_INCURSION spawned=R07 defender=A15 state=447 province=272"
@@ -241,7 +230,7 @@ wet_inc_bretonnia_spawn_42 = {
   set_variable = {
     wet_inc_bretonnia_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.2
   }
   log = "WET_INCURSION spawned=R07 defender=A15 state=42 province=297"
@@ -307,32 +296,32 @@ wet_inc_bretonnia_spawn_908 = {
   set_variable = {
     wet_inc_bretonnia_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.2
   }
   log = "WET_INCURSION spawned=R07 defender=A15 state=908 province=300"
 }
 wet_inc_bretonnia_spawn_754 = {
   R07 = {
-    set_state_owner = 537
-    add_state_core = 537
+    set_state_owner = 13
+    add_state_core = 13
     declare_war_on = {
       target = A15
       type = annex_everything
     }
   }
   A15 = {
-    set_state_controller = 537
+    set_state_controller = 13
   }
   R07 = {
     set_province_controller = 241
     set_capital = {
-      state = 537
+      state = 13
       remember_old_capital = no
     }
     load_oob = WET_incursion_R07
   }
-  537 = {
+  13 = {
     set_state_flag = wet_brt_incursion_site
     create_unit = {
       owner = R07
@@ -373,7 +362,7 @@ wet_inc_bretonnia_spawn_754 = {
   set_variable = {
     wet_inc_bretonnia_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.2
   }
   log = "WET_INCURSION spawned=R07 defender=A15 state=754 province=241"
@@ -439,7 +428,7 @@ wet_inc_bretonnia_spawn_415 = {
   set_variable = {
     wet_inc_bretonnia_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.2
   }
   log = "WET_INCURSION spawned=R07 defender=A15 state=415 province=268"
@@ -505,7 +494,7 @@ wet_inc_bretonnia_spawn_209 = {
   set_variable = {
     wet_inc_bretonnia_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.2
   }
   log = "WET_INCURSION spawned=R07 defender=A15 state=209 province=319"
@@ -571,7 +560,7 @@ wet_inc_bretonnia_spawn_744 = {
   set_variable = {
     wet_inc_bretonnia_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.2
   }
   log = "WET_INCURSION spawned=R07 defender=A15 state=744 province=509"
@@ -637,7 +626,7 @@ wet_inc_bretonnia_spawn_903 = {
   set_variable = {
     wet_inc_bretonnia_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.2
   }
   log = "WET_INCURSION spawned=R07 defender=A15 state=903 province=277"
@@ -703,7 +692,7 @@ wet_inc_bretonnia_spawn_444 = {
   set_variable = {
     wet_inc_bretonnia_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.2
   }
   log = "WET_INCURSION spawned=R07 defender=A15 state=444 province=242"
@@ -769,7 +758,7 @@ wet_inc_bretonnia_spawn_274 = {
   set_variable = {
     wet_inc_bretonnia_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.2
   }
   log = "WET_INCURSION spawned=R07 defender=A15 state=274 province=732"
@@ -835,7 +824,7 @@ wet_inc_bretonnia_spawn_39 = {
   set_variable = {
     wet_inc_bretonnia_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.2
   }
   log = "WET_INCURSION spawned=R07 defender=A15 state=39 province=332"
@@ -901,7 +890,7 @@ wet_inc_bretonnia_spawn_454 = {
   set_variable = {
     wet_inc_bretonnia_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.2
   }
   log = "WET_INCURSION spawned=R07 defender=A15 state=454 province=284"
@@ -967,7 +956,7 @@ wet_inc_bretonnia_spawn_764 = {
   set_variable = {
     wet_inc_bretonnia_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.2
   }
   log = "WET_INCURSION spawned=R07 defender=A15 state=764 province=253"
@@ -1033,7 +1022,7 @@ wet_inc_bretonnia_spawn_930 = {
   set_variable = {
     wet_inc_bretonnia_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.2
   }
   log = "WET_INCURSION spawned=R07 defender=A15 state=930 province=244"
@@ -1099,7 +1088,7 @@ wet_inc_bretonnia_spawn_430 = {
   set_variable = {
     wet_inc_bretonnia_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.2
   }
   log = "WET_INCURSION spawned=R07 defender=A15 state=430 province=290"
@@ -1165,7 +1154,7 @@ wet_inc_bretonnia_spawn_283 = {
   set_variable = {
     wet_inc_bretonnia_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.2
   }
   log = "WET_INCURSION spawned=R07 defender=A15 state=283 province=325"
@@ -1231,7 +1220,7 @@ wet_inc_bretonnia_spawn_766 = {
   set_variable = {
     wet_inc_bretonnia_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.2
   }
   log = "WET_INCURSION spawned=R07 defender=A15 state=766 province=296"
@@ -1297,7 +1286,7 @@ wet_inc_bretonnia_spawn_170 = {
   set_variable = {
     wet_inc_bretonnia_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.2
   }
   log = "WET_INCURSION spawned=R07 defender=A15 state=170 province=220"
@@ -1363,7 +1352,7 @@ wet_inc_bretonnia_spawn_45 = {
   set_variable = {
     wet_inc_bretonnia_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.2
   }
   log = "WET_INCURSION spawned=R07 defender=A15 state=45 province=273"
@@ -1429,7 +1418,7 @@ wet_inc_bretonnia_spawn_16 = {
   set_variable = {
     wet_inc_bretonnia_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.2
   }
   log = "WET_INCURSION spawned=R07 defender=A15 state=16 province=239"
@@ -1495,7 +1484,7 @@ wet_inc_bretonnia_spawn_660 = {
   set_variable = {
     wet_inc_bretonnia_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.2
   }
   log = "WET_INCURSION spawned=R07 defender=A15 state=660 province=305"
@@ -1561,7 +1550,7 @@ wet_inc_bretonnia_spawn_137 = {
   set_variable = {
     wet_inc_bretonnia_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.2
   }
   log = "WET_INCURSION spawned=R07 defender=A15 state=137 province=234"
@@ -1733,7 +1722,7 @@ wet_inc_bretonnia_try_spawn = {
           }
         }
         set_country_flag = wet_inc_bretonnia_delayed
-        country_event = {
+        news_event = {
           id = wet_incursions.3
         }
       }
@@ -1848,7 +1837,7 @@ wet_inc_bretonnia_daily = {
       }
     }
     set_global_flag = wet_inc_bretonnia_queued
-    country_event = {
+    news_event = {
       id = wet_incursions.1
     }
   }
@@ -1913,97 +1902,33 @@ wet_inc_ulthuan_spawn_136 = {
   set_variable = {
     wet_inc_ulthuan_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.12
   }
   log = "WET_INCURSION spawned=R08 defender=H06 state=136 province=2202"
 }
-wet_inc_ulthuan_spawn_531 = {
-  R08 = {
-    set_state_owner = 380
-    add_state_core = 380
-    declare_war_on = {
-      target = H06
-      type = annex_everything
-    }
-  }
-  H06 = {
-    set_state_controller = 380
-  }
-  R08 = {
-    set_province_controller = 2228
-    set_capital = {
-      state = 380
-      remember_old_capital = no
-    }
-    load_oob = WET_incursion_R08
-  }
-  380 = {
-    create_unit = {
-      owner = R08
-      count = 18
-      prioritize_location = 2228
-      division = "division_template = \"Daemonette Legions\" location = 2228 start_experience_factor = 0.2 start_equipment_factor = 1 start_manpower_factor = 1"
-    }
-  }
-  R08 = {
-    add_offsite_building = {
-      type = industrial_complex
-      level = 10
-    }
-    add_offsite_building = {
-      type = arms_factory
-      level = 10
-    }
-    add_manpower = 150000
-    add_equipment_to_stockpile = {
-      type = infantry_equipment_1
-      amount = 3000
-      producer = R08
-    }
-    add_equipment_production = {
-      equipment = {
-        type = infantry_equipment_1
-        creator = R08
-      }
-      requested_factories = 10
-      progress = 0.1
-      efficiency = 0.5
-    }
-    wet_apply_political_permissions = yes
-    wet_inc_join_everchosen = yes
-  }
-  set_global_flag = wet_inc_ulthuan_spawned
-  clr_country_flag = wet_inc_ulthuan_pending
-  set_variable = {
-    wet_inc_ulthuan_days = 0
-  }
-  country_event = {
-    id = wet_incursions.12
-  }
-  log = "WET_INCURSION spawned=R08 defender=H06 state=531 province=2228"
-}
+
 wet_inc_ulthuan_spawn_165 = {
   R08 = {
-    set_state_owner = 111
-    add_state_core = 111
+    set_state_owner = 761
+    add_state_core = 761
     declare_war_on = {
       target = H06
       type = annex_everything
     }
   }
   H06 = {
-    set_state_controller = 111
+    set_state_controller = 761
   }
   R08 = {
     set_province_controller = 2157
     set_capital = {
-      state = 111
+      state = 761
       remember_old_capital = no
     }
     load_oob = WET_incursion_R08
   }
-  111 = {
+  761 = {
     create_unit = {
       owner = R08
       count = 18
@@ -2043,32 +1968,32 @@ wet_inc_ulthuan_spawn_165 = {
   set_variable = {
     wet_inc_ulthuan_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.12
   }
   log = "WET_INCURSION spawned=R08 defender=H06 state=165 province=2157"
 }
 wet_inc_ulthuan_spawn_166 = {
   R08 = {
-    set_state_owner = 916
-    add_state_core = 916
+    set_state_owner = 110
+    add_state_core = 110
     declare_war_on = {
       target = H06
       type = annex_everything
     }
   }
   H06 = {
-    set_state_controller = 916
+    set_state_controller = 110
   }
   R08 = {
     set_province_controller = 2226
     set_capital = {
-      state = 916
+      state = 110
       remember_old_capital = no
     }
     load_oob = WET_incursion_R08
   }
-  916 = {
+  110 = {
     create_unit = {
       owner = R08
       count = 18
@@ -2108,7 +2033,7 @@ wet_inc_ulthuan_spawn_166 = {
   set_variable = {
     wet_inc_ulthuan_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.12
   }
   log = "WET_INCURSION spawned=R08 defender=H06 state=166 province=2226"
@@ -2173,7 +2098,7 @@ wet_inc_ulthuan_spawn_164 = {
   set_variable = {
     wet_inc_ulthuan_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.12
   }
   log = "WET_INCURSION spawned=R08 defender=H06 state=164 province=2224"
@@ -2238,76 +2163,12 @@ wet_inc_ulthuan_spawn_1054 = {
   set_variable = {
     wet_inc_ulthuan_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.12
   }
   log = "WET_INCURSION spawned=R08 defender=H06 state=1054 province=2159"
 }
-wet_inc_ulthuan_spawn_670 = {
-  R08 = {
-    set_state_owner = 483
-    add_state_core = 483
-    declare_war_on = {
-      target = H06
-      type = annex_everything
-    }
-  }
-  H06 = {
-    set_state_controller = 483
-  }
-  R08 = {
-    set_province_controller = 472
-    set_capital = {
-      state = 483
-      remember_old_capital = no
-    }
-    load_oob = WET_incursion_R08
-  }
-  483 = {
-    create_unit = {
-      owner = R08
-      count = 18
-      prioritize_location = 472
-      division = "division_template = \"Daemonette Legions\" location = 472 start_experience_factor = 0.2 start_equipment_factor = 1 start_manpower_factor = 1"
-    }
-  }
-  R08 = {
-    add_offsite_building = {
-      type = industrial_complex
-      level = 10
-    }
-    add_offsite_building = {
-      type = arms_factory
-      level = 10
-    }
-    add_manpower = 150000
-    add_equipment_to_stockpile = {
-      type = infantry_equipment_1
-      amount = 3000
-      producer = R08
-    }
-    add_equipment_production = {
-      equipment = {
-        type = infantry_equipment_1
-        creator = R08
-      }
-      requested_factories = 10
-      progress = 0.1
-      efficiency = 0.5
-    }
-    wet_apply_political_permissions = yes
-    wet_inc_join_everchosen = yes
-  }
-  set_global_flag = wet_inc_ulthuan_spawned
-  clr_country_flag = wet_inc_ulthuan_pending
-  set_variable = {
-    wet_inc_ulthuan_days = 0
-  }
-  country_event = {
-    id = wet_incursions.12
-  }
-  log = "WET_INCURSION spawned=R08 defender=H06 state=670 province=472"
-}
+
 wet_inc_ulthuan_spawn_942 = {
   R08 = {
     set_state_owner = 687
@@ -2368,141 +2229,13 @@ wet_inc_ulthuan_spawn_942 = {
   set_variable = {
     wet_inc_ulthuan_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.12
   }
   log = "WET_INCURSION spawned=R08 defender=H06 state=942 province=2142"
 }
-wet_inc_ulthuan_spawn_8 = {
-  R08 = {
-    set_state_owner = 5
-    add_state_core = 5
-    declare_war_on = {
-      target = H06
-      type = annex_everything
-    }
-  }
-  H06 = {
-    set_state_controller = 5
-  }
-  R08 = {
-    set_province_controller = 2151
-    set_capital = {
-      state = 5
-      remember_old_capital = no
-    }
-    load_oob = WET_incursion_R08
-  }
-  5 = {
-    create_unit = {
-      owner = R08
-      count = 18
-      prioritize_location = 2151
-      division = "division_template = \"Daemonette Legions\" location = 2151 start_experience_factor = 0.2 start_equipment_factor = 1 start_manpower_factor = 1"
-    }
-  }
-  R08 = {
-    add_offsite_building = {
-      type = industrial_complex
-      level = 10
-    }
-    add_offsite_building = {
-      type = arms_factory
-      level = 10
-    }
-    add_manpower = 150000
-    add_equipment_to_stockpile = {
-      type = infantry_equipment_1
-      amount = 3000
-      producer = R08
-    }
-    add_equipment_production = {
-      equipment = {
-        type = infantry_equipment_1
-        creator = R08
-      }
-      requested_factories = 10
-      progress = 0.1
-      efficiency = 0.5
-    }
-    wet_apply_political_permissions = yes
-    wet_inc_join_everchosen = yes
-  }
-  set_global_flag = wet_inc_ulthuan_spawned
-  clr_country_flag = wet_inc_ulthuan_pending
-  set_variable = {
-    wet_inc_ulthuan_days = 0
-  }
-  country_event = {
-    id = wet_incursions.12
-  }
-  log = "WET_INCURSION spawned=R08 defender=H06 state=8 province=2151"
-}
-wet_inc_ulthuan_spawn_112 = {
-  R08 = {
-    set_state_owner = 200
-    add_state_core = 200
-    declare_war_on = {
-      target = H06
-      type = annex_everything
-    }
-  }
-  H06 = {
-    set_state_controller = 200
-  }
-  R08 = {
-    set_province_controller = 2295
-    set_capital = {
-      state = 200
-      remember_old_capital = no
-    }
-    load_oob = WET_incursion_R08
-  }
-  200 = {
-    create_unit = {
-      owner = R08
-      count = 18
-      prioritize_location = 2295
-      division = "division_template = \"Daemonette Legions\" location = 2295 start_experience_factor = 0.2 start_equipment_factor = 1 start_manpower_factor = 1"
-    }
-  }
-  R08 = {
-    add_offsite_building = {
-      type = industrial_complex
-      level = 10
-    }
-    add_offsite_building = {
-      type = arms_factory
-      level = 10
-    }
-    add_manpower = 150000
-    add_equipment_to_stockpile = {
-      type = infantry_equipment_1
-      amount = 3000
-      producer = R08
-    }
-    add_equipment_production = {
-      equipment = {
-        type = infantry_equipment_1
-        creator = R08
-      }
-      requested_factories = 10
-      progress = 0.1
-      efficiency = 0.5
-    }
-    wet_apply_political_permissions = yes
-    wet_inc_join_everchosen = yes
-  }
-  set_global_flag = wet_inc_ulthuan_spawned
-  clr_country_flag = wet_inc_ulthuan_pending
-  set_variable = {
-    wet_inc_ulthuan_days = 0
-  }
-  country_event = {
-    id = wet_incursions.12
-  }
-  log = "WET_INCURSION spawned=R08 defender=H06 state=112 province=2295"
-}
+
+
 wet_inc_ulthuan_spawn_371 = {
   R08 = {
     set_state_owner = 277
@@ -2563,32 +2296,32 @@ wet_inc_ulthuan_spawn_371 = {
   set_variable = {
     wet_inc_ulthuan_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.12
   }
   log = "WET_INCURSION spawned=R08 defender=H06 state=371 province=2324"
 }
 wet_inc_ulthuan_spawn_1206 = {
   R08 = {
-    set_state_owner = 891
-    add_state_core = 891
+    set_state_owner = 175
+    add_state_core = 175
     declare_war_on = {
       target = H06
       type = annex_everything
     }
   }
   H06 = {
-    set_state_controller = 891
+    set_state_controller = 175
   }
   R08 = {
     set_province_controller = 2309
     set_capital = {
-      state = 891
+      state = 175
       remember_old_capital = no
     }
     load_oob = WET_incursion_R08
   }
-  891 = {
+  175 = {
     create_unit = {
       owner = R08
       count = 18
@@ -2628,7 +2361,7 @@ wet_inc_ulthuan_spawn_1206 = {
   set_variable = {
     wet_inc_ulthuan_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.12
   }
   log = "WET_INCURSION spawned=R08 defender=H06 state=1206 province=2309"
@@ -2693,7 +2426,7 @@ wet_inc_ulthuan_spawn_11 = {
   set_variable = {
     wet_inc_ulthuan_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.12
   }
   log = "WET_INCURSION spawned=R08 defender=H06 state=11 province=2248"
@@ -2758,7 +2491,7 @@ wet_inc_ulthuan_spawn_1034 = {
   set_variable = {
     wet_inc_ulthuan_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.12
   }
   log = "WET_INCURSION spawned=R08 defender=H06 state=1034 province=2250"
@@ -2823,76 +2556,12 @@ wet_inc_ulthuan_spawn_276 = {
   set_variable = {
     wet_inc_ulthuan_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.12
   }
   log = "WET_INCURSION spawned=R08 defender=H06 state=276 province=2298"
 }
-wet_inc_ulthuan_spawn_324 = {
-  R08 = {
-    set_state_owner = 236
-    add_state_core = 236
-    declare_war_on = {
-      target = H06
-      type = annex_everything
-    }
-  }
-  H06 = {
-    set_state_controller = 236
-  }
-  R08 = {
-    set_province_controller = 2236
-    set_capital = {
-      state = 236
-      remember_old_capital = no
-    }
-    load_oob = WET_incursion_R08
-  }
-  236 = {
-    create_unit = {
-      owner = R08
-      count = 18
-      prioritize_location = 2236
-      division = "division_template = \"Daemonette Legions\" location = 2236 start_experience_factor = 0.2 start_equipment_factor = 1 start_manpower_factor = 1"
-    }
-  }
-  R08 = {
-    add_offsite_building = {
-      type = industrial_complex
-      level = 10
-    }
-    add_offsite_building = {
-      type = arms_factory
-      level = 10
-    }
-    add_manpower = 150000
-    add_equipment_to_stockpile = {
-      type = infantry_equipment_1
-      amount = 3000
-      producer = R08
-    }
-    add_equipment_production = {
-      equipment = {
-        type = infantry_equipment_1
-        creator = R08
-      }
-      requested_factories = 10
-      progress = 0.1
-      efficiency = 0.5
-    }
-    wet_apply_political_permissions = yes
-    wet_inc_join_everchosen = yes
-  }
-  set_global_flag = wet_inc_ulthuan_spawned
-  clr_country_flag = wet_inc_ulthuan_pending
-  set_variable = {
-    wet_inc_ulthuan_days = 0
-  }
-  country_event = {
-    id = wet_incursions.12
-  }
-  log = "WET_INCURSION spawned=R08 defender=H06 state=324 province=2236"
-}
+
 wet_inc_ulthuan_spawn_369 = {
   R08 = {
     set_state_owner = 275
@@ -2953,32 +2622,32 @@ wet_inc_ulthuan_spawn_369 = {
   set_variable = {
     wet_inc_ulthuan_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.12
   }
   log = "WET_INCURSION spawned=R08 defender=H06 state=369 province=2213"
 }
 wet_inc_ulthuan_spawn_1044 = {
   R08 = {
-    set_state_owner = 891
-    add_state_core = 891
+    set_state_owner = 175
+    add_state_core = 175
     declare_war_on = {
       target = H06
       type = annex_everything
     }
   }
   H06 = {
-    set_state_controller = 891
+    set_state_controller = 175
   }
   R08 = {
     set_province_controller = 2307
     set_capital = {
-      state = 891
+      state = 175
       remember_old_capital = no
     }
     load_oob = WET_incursion_R08
   }
-  891 = {
+  175 = {
     create_unit = {
       owner = R08
       count = 18
@@ -3018,7 +2687,7 @@ wet_inc_ulthuan_spawn_1044 = {
   set_variable = {
     wet_inc_ulthuan_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.12
   }
   log = "WET_INCURSION spawned=R08 defender=H06 state=1044 province=2307"
@@ -3083,7 +2752,7 @@ wet_inc_ulthuan_spawn_44 = {
   set_variable = {
     wet_inc_ulthuan_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.12
   }
   log = "WET_INCURSION spawned=R08 defender=H06 state=44 province=2220"
@@ -3148,7 +2817,7 @@ wet_inc_ulthuan_spawn_398 = {
   set_variable = {
     wet_inc_ulthuan_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.12
   }
   log = "WET_INCURSION spawned=R08 defender=H06 state=398 province=2161"
@@ -3213,141 +2882,13 @@ wet_inc_ulthuan_spawn_951 = {
   set_variable = {
     wet_inc_ulthuan_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.12
   }
   log = "WET_INCURSION spawned=R08 defender=H06 state=951 province=2233"
 }
-wet_inc_ulthuan_spawn_1064 = {
-  R08 = {
-    set_state_owner = 771
-    add_state_core = 771
-    declare_war_on = {
-      target = H06
-      type = annex_everything
-    }
-  }
-  H06 = {
-    set_state_controller = 771
-  }
-  R08 = {
-    set_province_controller = 2240
-    set_capital = {
-      state = 771
-      remember_old_capital = no
-    }
-    load_oob = WET_incursion_R08
-  }
-  771 = {
-    create_unit = {
-      owner = R08
-      count = 18
-      prioritize_location = 2240
-      division = "division_template = \"Daemonette Legions\" location = 2240 start_experience_factor = 0.2 start_equipment_factor = 1 start_manpower_factor = 1"
-    }
-  }
-  R08 = {
-    add_offsite_building = {
-      type = industrial_complex
-      level = 10
-    }
-    add_offsite_building = {
-      type = arms_factory
-      level = 10
-    }
-    add_manpower = 150000
-    add_equipment_to_stockpile = {
-      type = infantry_equipment_1
-      amount = 3000
-      producer = R08
-    }
-    add_equipment_production = {
-      equipment = {
-        type = infantry_equipment_1
-        creator = R08
-      }
-      requested_factories = 10
-      progress = 0.1
-      efficiency = 0.5
-    }
-    wet_apply_political_permissions = yes
-    wet_inc_join_everchosen = yes
-  }
-  set_global_flag = wet_inc_ulthuan_spawned
-  clr_country_flag = wet_inc_ulthuan_pending
-  set_variable = {
-    wet_inc_ulthuan_days = 0
-  }
-  country_event = {
-    id = wet_incursions.12
-  }
-  log = "WET_INCURSION spawned=R08 defender=H06 state=1064 province=2240"
-}
-wet_inc_ulthuan_spawn_413 = {
-  R08 = {
-    set_state_owner = 310
-    add_state_core = 310
-    declare_war_on = {
-      target = H06
-      type = annex_everything
-    }
-  }
-  H06 = {
-    set_state_controller = 310
-  }
-  R08 = {
-    set_province_controller = 2199
-    set_capital = {
-      state = 310
-      remember_old_capital = no
-    }
-    load_oob = WET_incursion_R08
-  }
-  310 = {
-    create_unit = {
-      owner = R08
-      count = 18
-      prioritize_location = 2199
-      division = "division_template = \"Daemonette Legions\" location = 2199 start_experience_factor = 0.2 start_equipment_factor = 1 start_manpower_factor = 1"
-    }
-  }
-  R08 = {
-    add_offsite_building = {
-      type = industrial_complex
-      level = 10
-    }
-    add_offsite_building = {
-      type = arms_factory
-      level = 10
-    }
-    add_manpower = 150000
-    add_equipment_to_stockpile = {
-      type = infantry_equipment_1
-      amount = 3000
-      producer = R08
-    }
-    add_equipment_production = {
-      equipment = {
-        type = infantry_equipment_1
-        creator = R08
-      }
-      requested_factories = 10
-      progress = 0.1
-      efficiency = 0.5
-    }
-    wet_apply_political_permissions = yes
-    wet_inc_join_everchosen = yes
-  }
-  set_global_flag = wet_inc_ulthuan_spawned
-  clr_country_flag = wet_inc_ulthuan_pending
-  set_variable = {
-    wet_inc_ulthuan_days = 0
-  }
-  country_event = {
-    id = wet_incursions.12
-  }
-  log = "WET_INCURSION spawned=R08 defender=H06 state=413 province=2199"
-}
+
+
 wet_inc_ulthuan_spawn_1039 = {
   R08 = {
     set_state_owner = 748
@@ -3408,76 +2949,12 @@ wet_inc_ulthuan_spawn_1039 = {
   set_variable = {
     wet_inc_ulthuan_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.12
   }
   log = "WET_INCURSION spawned=R08 defender=H06 state=1039 province=2315"
 }
-wet_inc_ulthuan_spawn_950 = {
-  R08 = {
-    set_state_owner = 695
-    add_state_core = 695
-    declare_war_on = {
-      target = H06
-      type = annex_everything
-    }
-  }
-  H06 = {
-    set_state_controller = 695
-  }
-  R08 = {
-    set_province_controller = 2322
-    set_capital = {
-      state = 695
-      remember_old_capital = no
-    }
-    load_oob = WET_incursion_R08
-  }
-  695 = {
-    create_unit = {
-      owner = R08
-      count = 18
-      prioritize_location = 2322
-      division = "division_template = \"Daemonette Legions\" location = 2322 start_experience_factor = 0.2 start_equipment_factor = 1 start_manpower_factor = 1"
-    }
-  }
-  R08 = {
-    add_offsite_building = {
-      type = industrial_complex
-      level = 10
-    }
-    add_offsite_building = {
-      type = arms_factory
-      level = 10
-    }
-    add_manpower = 150000
-    add_equipment_to_stockpile = {
-      type = infantry_equipment_1
-      amount = 3000
-      producer = R08
-    }
-    add_equipment_production = {
-      equipment = {
-        type = infantry_equipment_1
-        creator = R08
-      }
-      requested_factories = 10
-      progress = 0.1
-      efficiency = 0.5
-    }
-    wet_apply_political_permissions = yes
-    wet_inc_join_everchosen = yes
-  }
-  set_global_flag = wet_inc_ulthuan_spawned
-  clr_country_flag = wet_inc_ulthuan_pending
-  set_variable = {
-    wet_inc_ulthuan_days = 0
-  }
-  country_event = {
-    id = wet_incursions.12
-  }
-  log = "WET_INCURSION spawned=R08 defender=H06 state=950 province=2322"
-}
+
 wet_inc_ulthuan_spawn_9 = {
   R08 = {
     set_state_owner = 6
@@ -3538,76 +3015,12 @@ wet_inc_ulthuan_spawn_9 = {
   set_variable = {
     wet_inc_ulthuan_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.12
   }
   log = "WET_INCURSION spawned=R08 defender=H06 state=9 province=2292"
 }
-wet_inc_ulthuan_spawn_540 = {
-  R08 = {
-    set_state_owner = 386
-    add_state_core = 386
-    declare_war_on = {
-      target = H06
-      type = annex_everything
-    }
-  }
-  H06 = {
-    set_state_controller = 386
-  }
-  R08 = {
-    set_province_controller = 2266
-    set_capital = {
-      state = 386
-      remember_old_capital = no
-    }
-    load_oob = WET_incursion_R08
-  }
-  386 = {
-    create_unit = {
-      owner = R08
-      count = 18
-      prioritize_location = 2266
-      division = "division_template = \"Daemonette Legions\" location = 2266 start_experience_factor = 0.2 start_equipment_factor = 1 start_manpower_factor = 1"
-    }
-  }
-  R08 = {
-    add_offsite_building = {
-      type = industrial_complex
-      level = 10
-    }
-    add_offsite_building = {
-      type = arms_factory
-      level = 10
-    }
-    add_manpower = 150000
-    add_equipment_to_stockpile = {
-      type = infantry_equipment_1
-      amount = 3000
-      producer = R08
-    }
-    add_equipment_production = {
-      equipment = {
-        type = infantry_equipment_1
-        creator = R08
-      }
-      requested_factories = 10
-      progress = 0.1
-      efficiency = 0.5
-    }
-    wet_apply_political_permissions = yes
-    wet_inc_join_everchosen = yes
-  }
-  set_global_flag = wet_inc_ulthuan_spawned
-  clr_country_flag = wet_inc_ulthuan_pending
-  set_variable = {
-    wet_inc_ulthuan_days = 0
-  }
-  country_event = {
-    id = wet_incursions.12
-  }
-  log = "WET_INCURSION spawned=R08 defender=H06 state=540 province=2266"
-}
+
 wet_inc_ulthuan_spawn_933 = {
   R08 = {
     set_state_owner = 679
@@ -3668,141 +3081,13 @@ wet_inc_ulthuan_spawn_933 = {
   set_variable = {
     wet_inc_ulthuan_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.12
   }
   log = "WET_INCURSION spawned=R08 defender=H06 state=933 province=2212"
 }
-wet_inc_ulthuan_spawn_208 = {
-  R08 = {
-    set_state_owner = 150
-    add_state_core = 150
-    declare_war_on = {
-      target = H06
-      type = annex_everything
-    }
-  }
-  H06 = {
-    set_state_controller = 150
-  }
-  R08 = {
-    set_province_controller = 2341
-    set_capital = {
-      state = 150
-      remember_old_capital = no
-    }
-    load_oob = WET_incursion_R08
-  }
-  150 = {
-    create_unit = {
-      owner = R08
-      count = 18
-      prioritize_location = 2341
-      division = "division_template = \"Daemonette Legions\" location = 2341 start_experience_factor = 0.2 start_equipment_factor = 1 start_manpower_factor = 1"
-    }
-  }
-  R08 = {
-    add_offsite_building = {
-      type = industrial_complex
-      level = 10
-    }
-    add_offsite_building = {
-      type = arms_factory
-      level = 10
-    }
-    add_manpower = 150000
-    add_equipment_to_stockpile = {
-      type = infantry_equipment_1
-      amount = 3000
-      producer = R08
-    }
-    add_equipment_production = {
-      equipment = {
-        type = infantry_equipment_1
-        creator = R08
-      }
-      requested_factories = 10
-      progress = 0.1
-      efficiency = 0.5
-    }
-    wet_apply_political_permissions = yes
-    wet_inc_join_everchosen = yes
-  }
-  set_global_flag = wet_inc_ulthuan_spawned
-  clr_country_flag = wet_inc_ulthuan_pending
-  set_variable = {
-    wet_inc_ulthuan_days = 0
-  }
-  country_event = {
-    id = wet_incursions.12
-  }
-  log = "WET_INCURSION spawned=R08 defender=H06 state=208 province=2341"
-}
-wet_inc_ulthuan_spawn_949 = {
-  R08 = {
-    set_state_owner = 694
-    add_state_core = 694
-    declare_war_on = {
-      target = H06
-      type = annex_everything
-    }
-  }
-  H06 = {
-    set_state_controller = 694
-  }
-  R08 = {
-    set_province_controller = 2256
-    set_capital = {
-      state = 694
-      remember_old_capital = no
-    }
-    load_oob = WET_incursion_R08
-  }
-  694 = {
-    create_unit = {
-      owner = R08
-      count = 18
-      prioritize_location = 2256
-      division = "division_template = \"Daemonette Legions\" location = 2256 start_experience_factor = 0.2 start_equipment_factor = 1 start_manpower_factor = 1"
-    }
-  }
-  R08 = {
-    add_offsite_building = {
-      type = industrial_complex
-      level = 10
-    }
-    add_offsite_building = {
-      type = arms_factory
-      level = 10
-    }
-    add_manpower = 150000
-    add_equipment_to_stockpile = {
-      type = infantry_equipment_1
-      amount = 3000
-      producer = R08
-    }
-    add_equipment_production = {
-      equipment = {
-        type = infantry_equipment_1
-        creator = R08
-      }
-      requested_factories = 10
-      progress = 0.1
-      efficiency = 0.5
-    }
-    wet_apply_political_permissions = yes
-    wet_inc_join_everchosen = yes
-  }
-  set_global_flag = wet_inc_ulthuan_spawned
-  clr_country_flag = wet_inc_ulthuan_pending
-  set_variable = {
-    wet_inc_ulthuan_days = 0
-  }
-  country_event = {
-    id = wet_incursions.12
-  }
-  log = "WET_INCURSION spawned=R08 defender=H06 state=949 province=2256"
-}
+
+
 wet_inc_ulthuan_spawn_49 = {
   R08 = {
     set_state_owner = 36
@@ -3863,7 +3148,7 @@ wet_inc_ulthuan_spawn_49 = {
   set_variable = {
     wet_inc_ulthuan_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.12
   }
   log = "WET_INCURSION spawned=R08 defender=H06 state=49 province=2184"
@@ -3897,12 +3182,6 @@ wet_inc_ulthuan_try_spawn = {
     }
     else_if = {
       limit = {
-        wet_inc_ulthuan_site_531 = yes
-      }
-      wet_inc_ulthuan_spawn_531 = yes
-    }
-    else_if = {
-      limit = {
         wet_inc_ulthuan_site_165 = yes
       }
       wet_inc_ulthuan_spawn_165 = yes
@@ -3927,27 +3206,9 @@ wet_inc_ulthuan_try_spawn = {
     }
     else_if = {
       limit = {
-        wet_inc_ulthuan_site_670 = yes
-      }
-      wet_inc_ulthuan_spawn_670 = yes
-    }
-    else_if = {
-      limit = {
         wet_inc_ulthuan_site_942 = yes
       }
       wet_inc_ulthuan_spawn_942 = yes
-    }
-    else_if = {
-      limit = {
-        wet_inc_ulthuan_site_8 = yes
-      }
-      wet_inc_ulthuan_spawn_8 = yes
-    }
-    else_if = {
-      limit = {
-        wet_inc_ulthuan_site_112 = yes
-      }
-      wet_inc_ulthuan_spawn_112 = yes
     }
     else_if = {
       limit = {
@@ -3981,12 +3242,6 @@ wet_inc_ulthuan_try_spawn = {
     }
     else_if = {
       limit = {
-        wet_inc_ulthuan_site_324 = yes
-      }
-      wet_inc_ulthuan_spawn_324 = yes
-    }
-    else_if = {
-      limit = {
         wet_inc_ulthuan_site_369 = yes
       }
       wet_inc_ulthuan_spawn_369 = yes
@@ -4017,27 +3272,9 @@ wet_inc_ulthuan_try_spawn = {
     }
     else_if = {
       limit = {
-        wet_inc_ulthuan_site_1064 = yes
-      }
-      wet_inc_ulthuan_spawn_1064 = yes
-    }
-    else_if = {
-      limit = {
-        wet_inc_ulthuan_site_413 = yes
-      }
-      wet_inc_ulthuan_spawn_413 = yes
-    }
-    else_if = {
-      limit = {
         wet_inc_ulthuan_site_1039 = yes
       }
       wet_inc_ulthuan_spawn_1039 = yes
-    }
-    else_if = {
-      limit = {
-        wet_inc_ulthuan_site_950 = yes
-      }
-      wet_inc_ulthuan_spawn_950 = yes
     }
     else_if = {
       limit = {
@@ -4047,27 +3284,9 @@ wet_inc_ulthuan_try_spawn = {
     }
     else_if = {
       limit = {
-        wet_inc_ulthuan_site_540 = yes
-      }
-      wet_inc_ulthuan_spawn_540 = yes
-    }
-    else_if = {
-      limit = {
         wet_inc_ulthuan_site_933 = yes
       }
       wet_inc_ulthuan_spawn_933 = yes
-    }
-    else_if = {
-      limit = {
-        wet_inc_ulthuan_site_208 = yes
-      }
-      wet_inc_ulthuan_spawn_208 = yes
-    }
-    else_if = {
-      limit = {
-        wet_inc_ulthuan_site_949 = yes
-      }
-      wet_inc_ulthuan_spawn_949 = yes
     }
     else_if = {
       limit = {
@@ -4083,7 +3302,7 @@ wet_inc_ulthuan_try_spawn = {
           }
         }
         set_country_flag = wet_inc_ulthuan_delayed
-        country_event = {
+        news_event = {
           id = wet_incursions.13
         }
       }
@@ -4198,7 +3417,7 @@ wet_inc_ulthuan_daily = {
       }
     }
     set_global_flag = wet_inc_ulthuan_queued
-    country_event = {
+    news_event = {
       id = wet_incursions.11
     }
   }
@@ -4263,7 +3482,7 @@ wet_inc_xahutec_spawn_707 = {
   set_variable = {
     wet_inc_xahutec_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.22
   }
   log = "WET_INCURSION spawned=R09 defender=V07 state=707 province=2392"
@@ -4328,7 +3547,7 @@ wet_inc_xahutec_spawn_692 = {
   set_variable = {
     wet_inc_xahutec_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.22
   }
   log = "WET_INCURSION spawned=R09 defender=V07 state=692 province=2483"
@@ -4393,7 +3612,7 @@ wet_inc_xahutec_spawn_691 = {
   set_variable = {
     wet_inc_xahutec_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.22
   }
   log = "WET_INCURSION spawned=R09 defender=V07 state=691 province=3350"
@@ -4445,7 +3664,7 @@ wet_inc_xahutec_try_spawn = {
           }
         }
         set_country_flag = wet_inc_xahutec_delayed
-        country_event = {
+        news_event = {
           id = wet_incursions.23
         }
       }
@@ -4560,7 +3779,7 @@ wet_inc_xahutec_daily = {
       }
     }
     set_global_flag = wet_inc_xahutec_queued
-    country_event = {
+    news_event = {
       id = wet_incursions.21
     }
   }
@@ -4625,7 +3844,7 @@ wet_inc_cathay_spawn_200 = {
   set_variable = {
     wet_inc_cathay_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.32
   }
   log = "WET_INCURSION spawned=R10 defender=I25 state=200 province=4736"
@@ -4690,7 +3909,7 @@ wet_inc_cathay_spawn_173 = {
   set_variable = {
     wet_inc_cathay_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.32
   }
   log = "WET_INCURSION spawned=R10 defender=I25 state=173 province=5401"
@@ -4755,7 +3974,7 @@ wet_inc_cathay_spawn_192 = {
   set_variable = {
     wet_inc_cathay_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.32
   }
   log = "WET_INCURSION spawned=R10 defender=I25 state=192 province=4703"
@@ -4820,7 +4039,7 @@ wet_inc_cathay_spawn_204 = {
   set_variable = {
     wet_inc_cathay_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.32
   }
   log = "WET_INCURSION spawned=R10 defender=I25 state=204 province=5239"
@@ -4885,7 +4104,7 @@ wet_inc_cathay_spawn_203 = {
   set_variable = {
     wet_inc_cathay_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.32
   }
   log = "WET_INCURSION spawned=R10 defender=I25 state=203 province=5275"
@@ -4950,7 +4169,7 @@ wet_inc_cathay_spawn_187 = {
   set_variable = {
     wet_inc_cathay_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.32
   }
   log = "WET_INCURSION spawned=R10 defender=I25 state=187 province=4727"
@@ -5020,7 +4239,7 @@ wet_inc_cathay_try_spawn = {
           }
         }
         set_country_flag = wet_inc_cathay_delayed
-        country_event = {
+        news_event = {
           id = wet_incursions.33
         }
       }
@@ -5135,7 +4354,7 @@ wet_inc_cathay_daily = {
       }
     }
     set_global_flag = wet_inc_cathay_queued
-    country_event = {
+    news_event = {
       id = wet_incursions.31
     }
   }
@@ -5200,7 +4419,7 @@ wet_inc_araby_spawn_33 = {
   set_variable = {
     wet_inc_araby_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.42
   }
   log = "WET_INCURSION spawned=R11 defender=Z14 state=33 province=1200"
@@ -5265,7 +4484,7 @@ wet_inc_araby_spawn_19 = {
   set_variable = {
     wet_inc_araby_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.42
   }
   log = "WET_INCURSION spawned=R11 defender=Z14 state=19 province=1220"
@@ -5330,7 +4549,7 @@ wet_inc_araby_spawn_38 = {
   set_variable = {
     wet_inc_araby_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.42
   }
   log = "WET_INCURSION spawned=R11 defender=Z14 state=38 province=1215"
@@ -5395,7 +4614,7 @@ wet_inc_araby_spawn_18 = {
   set_variable = {
     wet_inc_araby_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.42
   }
   log = "WET_INCURSION spawned=R11 defender=Z14 state=18 province=1161"
@@ -5460,7 +4679,7 @@ wet_inc_araby_spawn_17 = {
   set_variable = {
     wet_inc_araby_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.42
   }
   log = "WET_INCURSION spawned=R11 defender=Z14 state=17 province=2020"
@@ -5524,7 +4743,7 @@ wet_inc_araby_try_spawn = {
           }
         }
         set_country_flag = wet_inc_araby_delayed
-        country_event = {
+        news_event = {
           id = wet_incursions.43
         }
       }
@@ -5639,7 +4858,7 @@ wet_inc_araby_daily = {
       }
     }
     set_global_flag = wet_inc_araby_queued
-    country_event = {
+    news_event = {
       id = wet_incursions.41
     }
   }
@@ -5719,7 +4938,7 @@ wet_inc_athel_beasts_spawn_10 = {
   set_variable = {
     wet_inc_athel_beasts_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.52
   }
   log = "WET_INCURSION spawned=R12 defender=B01 state=10 province=704"
@@ -5732,20 +4951,20 @@ wet_inc_athel_beasts_spawn_10 = {
 }
 wet_inc_athel_beasts_spawn_1202 = {
   R12 = {
-    set_state_owner = 887
-    add_state_core = 887
+    set_state_owner = 58
+    add_state_core = 58
     declare_war_on = {
       target = B01
       type = annex_everything
     }
   }
   B01 = {
-    set_state_controller = 887
+    set_state_controller = 58
   }
   R12 = {
     set_province_controller = 715
     set_capital = {
-      state = 887
+      state = 58
       remember_old_capital = no
     }
     load_oob = WET_incursion_R12
@@ -5754,7 +4973,7 @@ wet_inc_athel_beasts_spawn_1202 = {
     limit = {
       has_country_flag = wet_ath_athel_beasts_weakened
     }
-    887 = {
+    58 = {
       create_unit = {
         owner = R12
         count = 10
@@ -5764,7 +4983,7 @@ wet_inc_athel_beasts_spawn_1202 = {
     }
   }
   else = {
-    887 = {
+    58 = {
       create_unit = {
         owner = R12
         count = 12
@@ -5805,14 +5024,14 @@ wet_inc_athel_beasts_spawn_1202 = {
   set_variable = {
     wet_inc_athel_beasts_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.52
   }
   log = "WET_INCURSION spawned=R12 defender=B01 state=1202 province=715"
   add_to_variable = {
     wet_ath_unrest = 10
   }
-  887 = {
+  58 = {
     set_state_flag = wet_ath_athel_beasts_site
   }
 }
@@ -5891,7 +5110,7 @@ wet_inc_athel_beasts_spawn_762 = {
   set_variable = {
     wet_inc_athel_beasts_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.52
   }
   log = "WET_INCURSION spawned=R12 defender=B01 state=762 province=718"
@@ -5977,7 +5196,7 @@ wet_inc_athel_beasts_spawn_1065 = {
   set_variable = {
     wet_inc_athel_beasts_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.52
   }
   log = "WET_INCURSION spawned=R12 defender=B01 state=1065 province=731"
@@ -6041,7 +5260,7 @@ wet_inc_athel_beasts_try_spawn = {
           }
         }
         set_country_flag = wet_inc_athel_beasts_delayed
-        country_event = {
+        news_event = {
           id = wet_incursions.53
         }
       }
@@ -6106,7 +5325,7 @@ wet_inc_athel_beasts_daily = {
       }
     }
     set_global_flag = wet_inc_athel_beasts_queued
-    country_event = {
+    news_event = {
       id = wet_incursions.51
     }
   }
@@ -6186,7 +5405,7 @@ wet_inc_athel_daemons_spawn_762 = {
   set_variable = {
     wet_inc_athel_daemons_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.62
   }
   log = "WET_INCURSION spawned=R13 defender=B01 state=762 province=718"
@@ -6272,7 +5491,7 @@ wet_inc_athel_daemons_spawn_1065 = {
   set_variable = {
     wet_inc_athel_daemons_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.62
   }
   log = "WET_INCURSION spawned=R13 defender=B01 state=1065 province=731"
@@ -6285,20 +5504,20 @@ wet_inc_athel_daemons_spawn_1065 = {
 }
 wet_inc_athel_daemons_spawn_1202 = {
   R13 = {
-    set_state_owner = 887
-    add_state_core = 887
+    set_state_owner = 58
+    add_state_core = 58
     declare_war_on = {
       target = B01
       type = annex_everything
     }
   }
   B01 = {
-    set_state_controller = 887
+    set_state_controller = 58
   }
   R13 = {
     set_province_controller = 715
     set_capital = {
-      state = 887
+      state = 58
       remember_old_capital = no
     }
     load_oob = WET_incursion_R13
@@ -6307,7 +5526,7 @@ wet_inc_athel_daemons_spawn_1202 = {
     limit = {
       has_country_flag = wet_ath_athel_daemons_weakened
     }
-    887 = {
+    58 = {
       create_unit = {
         owner = R13
         count = 10
@@ -6317,7 +5536,7 @@ wet_inc_athel_daemons_spawn_1202 = {
     }
   }
   else = {
-    887 = {
+    58 = {
       create_unit = {
         owner = R13
         count = 12
@@ -6358,14 +5577,14 @@ wet_inc_athel_daemons_spawn_1202 = {
   set_variable = {
     wet_inc_athel_daemons_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.62
   }
   log = "WET_INCURSION spawned=R13 defender=B01 state=1202 province=715"
   add_to_variable = {
     wet_ath_unrest = 10
   }
-  887 = {
+  58 = {
     set_state_flag = wet_ath_athel_daemons_site
   }
 }
@@ -6444,7 +5663,7 @@ wet_inc_athel_daemons_spawn_10 = {
   set_variable = {
     wet_inc_athel_daemons_days = 0
   }
-  country_event = {
+  news_event = {
     id = wet_incursions.62
   }
   log = "WET_INCURSION spawned=R13 defender=B01 state=10 province=704"
@@ -6508,7 +5727,7 @@ wet_inc_athel_daemons_try_spawn = {
           }
         }
         set_country_flag = wet_inc_athel_daemons_delayed
-        country_event = {
+        news_event = {
           id = wet_incursions.63
         }
       }
@@ -6573,7 +5792,7 @@ wet_inc_athel_daemons_daily = {
       }
     }
     set_global_flag = wet_inc_athel_daemons_queued
-    country_event = {
+    news_event = {
       id = wet_incursions.61
     }
   }

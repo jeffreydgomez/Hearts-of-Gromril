@@ -1319,29 +1319,54 @@ focus_tree = {
     }
   }
   focus = {
-    id = WET_NAG_W01
-    icon = GFX_goal_generic_fortify_city
-    x = 1
-    y = 1
-    cost = 4
-    prerequisite = {
-      focus = WET_NAG_W00
+  id = WET_NAG_W01
+  icon = GFX_goal_generic_fortify_city
+  x = 1
+  y = 1
+  cost = 4
+  prerequisite = {
+    focus = WET_NAG_W00
+  }
+  cancel_if_invalid = no
+  continue_if_invalid = yes
+  available_if_capitulated = no
+  available = {
+    472 = {
+      is_fully_controlled_by = ROOT
     }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    available = {
-      472 = {
-        is_fully_controlled_by = ROOT
-      }
-      470 = {
-        is_fully_controlled_by = ROOT
-      }
-      587 = {
-        is_fully_controlled_by = ROOT
+    470 = {
+      is_fully_controlled_by = ROOT
+    }
+    587 = {
+      is_fully_controlled_by = ROOT
+    }
+  }
+  complete_tooltip = {
+    add_fuel = 5000
+    472 = {
+      add_building_construction = {
+        type = bunker
+        level = 1
+        instant_build = yes
       }
     }
-    complete_tooltip = {
+    470 = {
+      add_building_construction = {
+        type = bunker
+        level = 1
+        instant_build = yes
+      }
+    }
+    587 = {
+      add_building_construction = {
+        type = bunker
+        level = 1
+        instant_build = yes
+      }
+    }
+  }
+  completion_reward = {
+    effect_tooltip = {
       add_fuel = 5000
       472 = {
         add_building_construction = {
@@ -1365,120 +1390,99 @@ focus_tree = {
         }
       }
     }
-    completion_reward = {
-      effect_tooltip = {
-        add_fuel = 5000
-        472 = {
-          add_building_construction = {
-            type = bunker
-            level = 1
-            instant_build = yes
-          }
-        }
-        470 = {
-          add_building_construction = {
-            type = bunker
-            level = 1
-            instant_build = yes
-          }
-        }
-        587 = {
-          add_building_construction = {
-            type = bunker
-            level = 1
-            instant_build = yes
-          }
-        }
-      }
-      hidden_effect = {
-        set_country_flag = wet_nag_earned_W01
-        wet_nag_award_W01 = yes
-      }
+    hidden_effect = {
+      set_country_flag = wet_nag_earned_W01
+      wet_nag_award_W01 = yes
     }
-    search_filters = {
-      FOCUS_FILTER_INDUSTRY
-      FOCUS_FILTER_ARMY
-    }
-    ai_will_do = {
-      factor = 10
-      modifier = {
-        factor = 0.05
-        has_war = yes
+  }
+  search_filters = {
+    FOCUS_FILTER_INDUSTRY
+    FOCUS_FILTER_ARMY
+  }
+  ai_will_do = {
+    factor = 10
+    modifier = {
+      factor = 0.05
+      any_neighbor_country = {
+        has_war_with = PREV
       }
     }
   }
+}
   focus = {
-    id = WET_NAG_W02
-    icon = GFX_goal_generic_demand_territory
-    x = 0
-    y = 2
-    cost = 4
-    prerequisite = {
-      focus = WET_NAG_W01
-    }
-    available = {
-      custom_trigger_tooltip = {
-        tooltip = WET_NAG_W02_requirements
-        OR = {
-          AND = {
-            309 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-          }
+  id = WET_NAG_W02
+  icon = GFX_goal_generic_demand_territory
+  x = 0
+  y = 2
+  cost = 4
+  prerequisite = {
+    focus = WET_NAG_W01
+  }
+  available = {
+    custom_trigger_tooltip = {
+      tooltip = WET_NAG_W02_requirements
+      OR = {
+        AND = {
           309 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            any_neighbor_state = {
-              is_owned_by = H12
-              is_fully_controlled_by = H12
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
             }
+          }
+        }
+        309 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          any_neighbor_state = {
+            is_owned_by = H12
+            is_fully_controlled_by = H12
           }
         }
       }
     }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
+  }
+  cancel_if_invalid = no
+  continue_if_invalid = yes
+  available_if_capitulated = no
+  complete_tooltip = {
+    custom_effect_tooltip = WET_NAG_W02_special_tt
+  }
+  completion_reward = {
+    effect_tooltip = {
       custom_effect_tooltip = WET_NAG_W02_special_tt
     }
-    completion_reward = {
-      effect_tooltip = {
-        custom_effect_tooltip = WET_NAG_W02_special_tt
-      }
-      hidden_effect = {
-        set_country_flag = wet_nag_earned_W02
-        wet_nag_award_W02 = yes
-      }
+    hidden_effect = {
+      set_country_flag = wet_nag_earned_W02
+      wet_nag_award_W02 = yes
     }
-    search_filters = {
-      FOCUS_FILTER_ARMY
-      FOCUS_FILTER_ANNEXATION
-    }
-    ai_will_do = {
-      factor = 10
-      modifier = {
-        factor = 0.05
-        has_war = yes
+  }
+  search_filters = {
+    FOCUS_FILTER_ARMY
+    FOCUS_FILTER_ANNEXATION
+  }
+  ai_will_do = {
+    factor = 10
+    modifier = {
+      factor = 0.05
+      any_neighbor_country = {
+        has_war_with = PREV
       }
     }
   }
+}
   focus = {
     id = WET_NAG_W03
     icon = GFX_goal_generic_military_deal
@@ -1629,193 +1633,197 @@ focus_tree = {
     }
   }
   focus = {
-    id = WET_NAG_W05
-    icon = GFX_focus_generic_army_attack
-    x = 4
-    y = 1
-    cost = 4
-    prerequisite = {
-      focus = WET_NAG_W00
-    }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
+  id = WET_NAG_W05
+  icon = GFX_focus_generic_army_attack
+  x = 4
+  y = 1
+  cost = 4
+  prerequisite = {
+    focus = WET_NAG_W00
+  }
+  cancel_if_invalid = no
+  continue_if_invalid = yes
+  available_if_capitulated = no
+  complete_tooltip = {
+    add_ideas = wet_nag_w05
+  }
+  completion_reward = {
+    effect_tooltip = {
       add_ideas = wet_nag_w05
     }
-    completion_reward = {
-      effect_tooltip = {
-        add_ideas = wet_nag_w05
-      }
-      hidden_effect = {
-        set_country_flag = wet_nag_earned_W05
-        wet_nag_award_W05 = yes
-      }
+    hidden_effect = {
+      set_country_flag = wet_nag_earned_W05
+      wet_nag_award_W05 = yes
     }
-    search_filters = {
-      FOCUS_FILTER_ARMY
-    }
-    ai_will_do = {
-      factor = 10
-      modifier = {
-        factor = 0.05
-        has_war = yes
+  }
+  search_filters = {
+    FOCUS_FILTER_ARMY
+  }
+  ai_will_do = {
+    factor = 10
+    modifier = {
+      factor = 0.05
+      any_neighbor_country = {
+        has_war_with = PREV
       }
     }
   }
+}
   focus = {
-    id = WET_NAG_W06
-    icon = GFX_focus_generic_provoke_border_clashes
-    x = 4
-    y = 2
-    cost = 4
-    prerequisite = {
-      focus = WET_NAG_W05
-    }
-    available = {
-      custom_trigger_tooltip = {
-        tooltip = WET_NAG_W06_requirements
-        OR = {
-          AND = {
-            594 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            595 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            596 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            597 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-          }
+  id = WET_NAG_W06
+  icon = GFX_focus_generic_provoke_border_clashes
+  x = 4
+  y = 2
+  cost = 4
+  prerequisite = {
+    focus = WET_NAG_W05
+  }
+  available = {
+    custom_trigger_tooltip = {
+      tooltip = WET_NAG_W06_requirements
+      OR = {
+        AND = {
           594 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            any_neighbor_state = {
-              is_owned_by = H12
-              is_fully_controlled_by = H12
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
             }
           }
           595 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            any_neighbor_state = {
-              is_owned_by = H12
-              is_fully_controlled_by = H12
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
             }
           }
           596 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            any_neighbor_state = {
-              is_owned_by = H12
-              is_fully_controlled_by = H12
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
             }
           }
           597 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            any_neighbor_state = {
-              is_owned_by = H12
-              is_fully_controlled_by = H12
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
             }
+          }
+        }
+        594 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          any_neighbor_state = {
+            is_owned_by = H12
+            is_fully_controlled_by = H12
+          }
+        }
+        595 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          any_neighbor_state = {
+            is_owned_by = H12
+            is_fully_controlled_by = H12
+          }
+        }
+        596 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          any_neighbor_state = {
+            is_owned_by = H12
+            is_fully_controlled_by = H12
+          }
+        }
+        597 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          any_neighbor_state = {
+            is_owned_by = H12
+            is_fully_controlled_by = H12
           }
         }
       }
     }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
+  }
+  cancel_if_invalid = no
+  continue_if_invalid = yes
+  available_if_capitulated = no
+  complete_tooltip = {
+    custom_effect_tooltip = WET_NAG_W06_special_tt
+  }
+  completion_reward = {
+    effect_tooltip = {
       custom_effect_tooltip = WET_NAG_W06_special_tt
     }
-    completion_reward = {
-      effect_tooltip = {
-        custom_effect_tooltip = WET_NAG_W06_special_tt
-      }
-      hidden_effect = {
-        set_country_flag = wet_nag_earned_W06
-        wet_nag_award_W06 = yes
-      }
+    hidden_effect = {
+      set_country_flag = wet_nag_earned_W06
+      wet_nag_award_W06 = yes
     }
-    search_filters = {
-      FOCUS_FILTER_ARMY
-      FOCUS_FILTER_ANNEXATION
-    }
-    ai_will_do = {
-      factor = 10
-      modifier = {
-        factor = 0.05
-        has_war = yes
+  }
+  search_filters = {
+    FOCUS_FILTER_ARMY
+    FOCUS_FILTER_ANNEXATION
+  }
+  ai_will_do = {
+    factor = 10
+    modifier = {
+      factor = 0.05
+      any_neighbor_country = {
+        has_war_with = PREV
       }
     }
   }
+}
   focus = {
     id = WET_NAG_W07
     icon = GFX_focus_generic_monetary_union
@@ -1996,817 +2004,821 @@ focus_tree = {
     }
   }
   focus = {
-    id = WET_NAG_W09
-    icon = GFX_goal_generic_build_navy
-    x = 6
-    y = 2
-    cost = 5
-    prerequisite = {
-      focus = WET_NAG_W08
-    }
-    available = {
-      custom_trigger_tooltip = {
-        tooltip = WET_NAG_W09_requirements
-        OR = {
-          AND = {
-            87 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            88 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            89 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            90 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            91 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            92 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            93 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            94 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            95 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            97 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            95 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            107 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            108 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-          }
+  id = WET_NAG_W09
+  icon = GFX_goal_generic_build_navy
+  x = 6
+  y = 2
+  cost = 5
+  prerequisite = {
+    focus = WET_NAG_W08
+  }
+  available = {
+    custom_trigger_tooltip = {
+      tooltip = WET_NAG_W09_requirements
+      OR = {
+        AND = {
           87 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            H12 = {
-              wet_nag_western_fleet = yes
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
             }
           }
           88 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            H12 = {
-              wet_nag_western_fleet = yes
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
             }
           }
           89 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            H12 = {
-              wet_nag_western_fleet = yes
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
             }
           }
           90 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            H12 = {
-              wet_nag_western_fleet = yes
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
             }
           }
           91 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            H12 = {
-              wet_nag_western_fleet = yes
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
             }
           }
           92 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            H12 = {
-              wet_nag_western_fleet = yes
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
             }
           }
           93 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            H12 = {
-              wet_nag_western_fleet = yes
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
             }
           }
           94 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            H12 = {
-              wet_nag_western_fleet = yes
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
             }
           }
           95 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            H12 = {
-              wet_nag_western_fleet = yes
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
             }
           }
           97 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            H12 = {
-              wet_nag_western_fleet = yes
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
             }
           }
           95 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            H12 = {
-              wet_nag_western_fleet = yes
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
             }
           }
           107 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            H12 = {
-              wet_nag_western_fleet = yes
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
             }
           }
           108 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            H12 = {
-              wet_nag_western_fleet = yes
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
             }
+          }
+        }
+        87 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          H12 = {
+            wet_nag_western_fleet = yes
+          }
+        }
+        88 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          H12 = {
+            wet_nag_western_fleet = yes
+          }
+        }
+        89 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          H12 = {
+            wet_nag_western_fleet = yes
+          }
+        }
+        90 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          H12 = {
+            wet_nag_western_fleet = yes
+          }
+        }
+        91 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          H12 = {
+            wet_nag_western_fleet = yes
+          }
+        }
+        92 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          H12 = {
+            wet_nag_western_fleet = yes
+          }
+        }
+        93 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          H12 = {
+            wet_nag_western_fleet = yes
+          }
+        }
+        94 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          H12 = {
+            wet_nag_western_fleet = yes
+          }
+        }
+        95 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          H12 = {
+            wet_nag_western_fleet = yes
+          }
+        }
+        97 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          H12 = {
+            wet_nag_western_fleet = yes
+          }
+        }
+        95 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          H12 = {
+            wet_nag_western_fleet = yes
+          }
+        }
+        107 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          H12 = {
+            wet_nag_western_fleet = yes
+          }
+        }
+        108 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          H12 = {
+            wet_nag_western_fleet = yes
           }
         }
       }
     }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
+  }
+  cancel_if_invalid = no
+  continue_if_invalid = yes
+  available_if_capitulated = no
+  complete_tooltip = {
+    custom_effect_tooltip = WET_NAG_W09_special_tt
+  }
+  completion_reward = {
+    effect_tooltip = {
       custom_effect_tooltip = WET_NAG_W09_special_tt
     }
-    completion_reward = {
-      effect_tooltip = {
-        custom_effect_tooltip = WET_NAG_W09_special_tt
-      }
-      hidden_effect = {
-        set_country_flag = wet_nag_earned_W09
-        wet_nag_award_W09 = yes
-      }
+    hidden_effect = {
+      set_country_flag = wet_nag_earned_W09
+      wet_nag_award_W09 = yes
     }
-    search_filters = {
-      FOCUS_FILTER_ARMY
-      FOCUS_FILTER_ANNEXATION
-    }
-    ai_will_do = {
-      factor = 10
-      modifier = {
-        factor = 0.05
-        has_war = yes
+  }
+  search_filters = {
+    FOCUS_FILTER_ARMY
+    FOCUS_FILTER_ANNEXATION
+  }
+  ai_will_do = {
+    factor = 10
+    modifier = {
+      factor = 0.05
+      any_neighbor_country = {
+        has_war_with = PREV
       }
     }
   }
+}
   focus = {
-    id = WET_NAG_W10
-    icon = GFX_goal_generic_major_war
-    x = 8
-    y = 2
-    cost = 5
-    prerequisite = {
-      focus = WET_NAG_W08
-    }
-    available = {
-      custom_trigger_tooltip = {
-        tooltip = WET_NAG_W10_requirements
-        OR = {
-          AND = {
-            96 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            97 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            98 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            99 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            100 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            101 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            102 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            103 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            104 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            105 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            106 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            588 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-          }
+  id = WET_NAG_W10
+  icon = GFX_goal_generic_major_war
+  x = 8
+  y = 2
+  cost = 5
+  prerequisite = {
+    focus = WET_NAG_W08
+  }
+  available = {
+    custom_trigger_tooltip = {
+      tooltip = WET_NAG_W10_requirements
+      OR = {
+        AND = {
           96 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            OR = {
-              any_neighbor_state = {
-                is_owned_by = H12
-                is_fully_controlled_by = H12
-              }
-              H12 = {
-                wet_nag_western_fleet = yes
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
           }
           97 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            OR = {
-              any_neighbor_state = {
-                is_owned_by = H12
-                is_fully_controlled_by = H12
-              }
-              H12 = {
-                wet_nag_western_fleet = yes
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
           }
           98 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            OR = {
-              any_neighbor_state = {
-                is_owned_by = H12
-                is_fully_controlled_by = H12
-              }
-              H12 = {
-                wet_nag_western_fleet = yes
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
           }
           99 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            OR = {
-              any_neighbor_state = {
-                is_owned_by = H12
-                is_fully_controlled_by = H12
-              }
-              H12 = {
-                wet_nag_western_fleet = yes
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
           }
           100 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            OR = {
-              any_neighbor_state = {
-                is_owned_by = H12
-                is_fully_controlled_by = H12
-              }
-              H12 = {
-                wet_nag_western_fleet = yes
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
           }
           101 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            OR = {
-              any_neighbor_state = {
-                is_owned_by = H12
-                is_fully_controlled_by = H12
-              }
-              H12 = {
-                wet_nag_western_fleet = yes
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
           }
           102 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            OR = {
-              any_neighbor_state = {
-                is_owned_by = H12
-                is_fully_controlled_by = H12
-              }
-              H12 = {
-                wet_nag_western_fleet = yes
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
           }
           103 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            OR = {
-              any_neighbor_state = {
-                is_owned_by = H12
-                is_fully_controlled_by = H12
-              }
-              H12 = {
-                wet_nag_western_fleet = yes
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
           }
           104 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            OR = {
-              any_neighbor_state = {
-                is_owned_by = H12
-                is_fully_controlled_by = H12
-              }
-              H12 = {
-                wet_nag_western_fleet = yes
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
           }
           105 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            OR = {
-              any_neighbor_state = {
-                is_owned_by = H12
-                is_fully_controlled_by = H12
-              }
-              H12 = {
-                wet_nag_western_fleet = yes
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
           }
           106 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            OR = {
-              any_neighbor_state = {
-                is_owned_by = H12
-                is_fully_controlled_by = H12
-              }
-              H12 = {
-                wet_nag_western_fleet = yes
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
           }
           588 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            OR = {
-              any_neighbor_state = {
-                is_owned_by = H12
-                is_fully_controlled_by = H12
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
-              H12 = {
-                wet_nag_western_fleet = yes
-              }
+            }
+          }
+        }
+        96 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          OR = {
+            any_neighbor_state = {
+              is_owned_by = H12
+              is_fully_controlled_by = H12
+            }
+            H12 = {
+              wet_nag_western_fleet = yes
+            }
+          }
+        }
+        97 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          OR = {
+            any_neighbor_state = {
+              is_owned_by = H12
+              is_fully_controlled_by = H12
+            }
+            H12 = {
+              wet_nag_western_fleet = yes
+            }
+          }
+        }
+        98 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          OR = {
+            any_neighbor_state = {
+              is_owned_by = H12
+              is_fully_controlled_by = H12
+            }
+            H12 = {
+              wet_nag_western_fleet = yes
+            }
+          }
+        }
+        99 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          OR = {
+            any_neighbor_state = {
+              is_owned_by = H12
+              is_fully_controlled_by = H12
+            }
+            H12 = {
+              wet_nag_western_fleet = yes
+            }
+          }
+        }
+        100 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          OR = {
+            any_neighbor_state = {
+              is_owned_by = H12
+              is_fully_controlled_by = H12
+            }
+            H12 = {
+              wet_nag_western_fleet = yes
+            }
+          }
+        }
+        101 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          OR = {
+            any_neighbor_state = {
+              is_owned_by = H12
+              is_fully_controlled_by = H12
+            }
+            H12 = {
+              wet_nag_western_fleet = yes
+            }
+          }
+        }
+        102 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          OR = {
+            any_neighbor_state = {
+              is_owned_by = H12
+              is_fully_controlled_by = H12
+            }
+            H12 = {
+              wet_nag_western_fleet = yes
+            }
+          }
+        }
+        103 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          OR = {
+            any_neighbor_state = {
+              is_owned_by = H12
+              is_fully_controlled_by = H12
+            }
+            H12 = {
+              wet_nag_western_fleet = yes
+            }
+          }
+        }
+        104 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          OR = {
+            any_neighbor_state = {
+              is_owned_by = H12
+              is_fully_controlled_by = H12
+            }
+            H12 = {
+              wet_nag_western_fleet = yes
+            }
+          }
+        }
+        105 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          OR = {
+            any_neighbor_state = {
+              is_owned_by = H12
+              is_fully_controlled_by = H12
+            }
+            H12 = {
+              wet_nag_western_fleet = yes
+            }
+          }
+        }
+        106 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          OR = {
+            any_neighbor_state = {
+              is_owned_by = H12
+              is_fully_controlled_by = H12
+            }
+            H12 = {
+              wet_nag_western_fleet = yes
+            }
+          }
+        }
+        588 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          OR = {
+            any_neighbor_state = {
+              is_owned_by = H12
+              is_fully_controlled_by = H12
+            }
+            H12 = {
+              wet_nag_western_fleet = yes
             }
           }
         }
       }
     }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
+  }
+  cancel_if_invalid = no
+  continue_if_invalid = yes
+  available_if_capitulated = no
+  complete_tooltip = {
+    custom_effect_tooltip = WET_NAG_W10_special_tt
+  }
+  completion_reward = {
+    effect_tooltip = {
       custom_effect_tooltip = WET_NAG_W10_special_tt
     }
-    completion_reward = {
-      effect_tooltip = {
-        custom_effect_tooltip = WET_NAG_W10_special_tt
-      }
-      hidden_effect = {
-        set_country_flag = wet_nag_earned_W10
-        wet_nag_award_W10 = yes
-      }
+    hidden_effect = {
+      set_country_flag = wet_nag_earned_W10
+      wet_nag_award_W10 = yes
     }
-    search_filters = {
-      FOCUS_FILTER_ARMY
-      FOCUS_FILTER_ANNEXATION
-    }
-    ai_will_do = {
-      factor = 10
-      modifier = {
-        factor = 0.05
-        has_war = yes
+  }
+  search_filters = {
+    FOCUS_FILTER_ARMY
+    FOCUS_FILTER_ANNEXATION
+  }
+  ai_will_do = {
+    factor = 10
+    modifier = {
+      factor = 0.05
+      any_neighbor_country = {
+        has_war_with = PREV
       }
     }
   }
+}
   focus = {
     id = WET_NAG_W11
     icon = GFX_focus_generic_merchant_fleet
@@ -3070,257 +3082,261 @@ focus_tree = {
     }
   }
   focus = {
-    id = WET_NAG_W14
-    icon = GFX_goal_generic_dangerous_deal
-    x = 10
-    y = 2
-    cost = 5
-    prerequisite = {
-      focus = WET_NAG_W13
-    }
-    available = {
-      custom_trigger_tooltip = {
-        tooltip = WET_NAG_W14_requirements
-        OR = {
-          AND = {
-            579 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            580 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            582 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-          }
+  id = WET_NAG_W14
+  icon = GFX_goal_generic_dangerous_deal
+  x = 10
+  y = 2
+  cost = 5
+  prerequisite = {
+    focus = WET_NAG_W13
+  }
+  available = {
+    custom_trigger_tooltip = {
+      tooltip = WET_NAG_W14_requirements
+      OR = {
+        AND = {
           579 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            any_neighbor_state = {
-              is_owned_by = H12
-              is_fully_controlled_by = H12
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
             }
           }
           580 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            any_neighbor_state = {
-              is_owned_by = H12
-              is_fully_controlled_by = H12
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
             }
           }
           582 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            any_neighbor_state = {
-              is_owned_by = H12
-              is_fully_controlled_by = H12
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
             }
+          }
+        }
+        579 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          any_neighbor_state = {
+            is_owned_by = H12
+            is_fully_controlled_by = H12
+          }
+        }
+        580 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          any_neighbor_state = {
+            is_owned_by = H12
+            is_fully_controlled_by = H12
+          }
+        }
+        582 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          any_neighbor_state = {
+            is_owned_by = H12
+            is_fully_controlled_by = H12
           }
         }
       }
     }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
+  }
+  cancel_if_invalid = no
+  continue_if_invalid = yes
+  available_if_capitulated = no
+  complete_tooltip = {
+    custom_effect_tooltip = WET_NAG_W14_special_tt
+  }
+  completion_reward = {
+    effect_tooltip = {
       custom_effect_tooltip = WET_NAG_W14_special_tt
     }
-    completion_reward = {
-      effect_tooltip = {
-        custom_effect_tooltip = WET_NAG_W14_special_tt
-      }
-      hidden_effect = {
-        set_country_flag = wet_nag_earned_W14
-        wet_nag_award_W14 = yes
-      }
+    hidden_effect = {
+      set_country_flag = wet_nag_earned_W14
+      wet_nag_award_W14 = yes
     }
-    search_filters = {
-      FOCUS_FILTER_ARMY
-      FOCUS_FILTER_ANNEXATION
-    }
-    ai_will_do = {
-      factor = 10
-      modifier = {
-        factor = 0.05
-        has_war = yes
+  }
+  search_filters = {
+    FOCUS_FILTER_ARMY
+    FOCUS_FILTER_ANNEXATION
+  }
+  ai_will_do = {
+    factor = 10
+    modifier = {
+      factor = 0.05
+      any_neighbor_country = {
+        has_war_with = PREV
       }
     }
   }
+}
   focus = {
-    id = WET_NAG_W15
-    icon = GFX_goal_generic_position_armies
-    x = 12
-    y = 2
-    cost = 5
-    prerequisite = {
-      focus = WET_NAG_W13
-    }
-    available = {
-      custom_trigger_tooltip = {
-        tooltip = WET_NAG_W15_requirements
-        OR = {
-          AND = {
-            4 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            912 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            911 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-          }
+  id = WET_NAG_W15
+  icon = GFX_goal_generic_position_armies
+  x = 12
+  y = 2
+  cost = 5
+  prerequisite = {
+    focus = WET_NAG_W13
+  }
+  available = {
+    custom_trigger_tooltip = {
+      tooltip = WET_NAG_W15_requirements
+      OR = {
+        AND = {
           4 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            any_neighbor_state = {
-              is_owned_by = H12
-              is_fully_controlled_by = H12
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
             }
           }
-          912 = {
+          568 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            any_neighbor_state = {
-              is_owned_by = H12
-              is_fully_controlled_by = H12
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
             }
           }
-          911 = {
+          566 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            any_neighbor_state = {
-              is_owned_by = H12
-              is_fully_controlled_by = H12
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
             }
+          }
+        }
+        4 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          any_neighbor_state = {
+            is_owned_by = H12
+            is_fully_controlled_by = H12
+          }
+        }
+        568 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          any_neighbor_state = {
+            is_owned_by = H12
+            is_fully_controlled_by = H12
+          }
+        }
+        566 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          any_neighbor_state = {
+            is_owned_by = H12
+            is_fully_controlled_by = H12
           }
         }
       }
     }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
+  }
+  cancel_if_invalid = no
+  continue_if_invalid = yes
+  available_if_capitulated = no
+  complete_tooltip = {
+    custom_effect_tooltip = WET_NAG_W15_special_tt
+  }
+  completion_reward = {
+    effect_tooltip = {
       custom_effect_tooltip = WET_NAG_W15_special_tt
     }
-    completion_reward = {
-      effect_tooltip = {
-        custom_effect_tooltip = WET_NAG_W15_special_tt
-      }
-      hidden_effect = {
-        set_country_flag = wet_nag_earned_W15
-        wet_nag_award_W15 = yes
-      }
+    hidden_effect = {
+      set_country_flag = wet_nag_earned_W15
+      wet_nag_award_W15 = yes
     }
-    search_filters = {
-      FOCUS_FILTER_ARMY
-      FOCUS_FILTER_ANNEXATION
-    }
-    ai_will_do = {
-      factor = 10
-      modifier = {
-        factor = 0.05
-        has_war = yes
+  }
+  search_filters = {
+    FOCUS_FILTER_ARMY
+    FOCUS_FILTER_ANNEXATION
+  }
+  ai_will_do = {
+    factor = 10
+    modifier = {
+      factor = 0.05
+      any_neighbor_country = {
+        has_war_with = PREV
       }
     }
   }
+}
   focus = {
     id = WET_NAG_W16
     icon = GFX_goal_generic_more_territorial_claims
@@ -3723,7 +3739,7 @@ focus_tree = {
               }
             }
           }
-          912 = {
+          568 = {
             owner = {
               OR = {
                 tag = H12
@@ -3737,7 +3753,7 @@ focus_tree = {
               }
             }
           }
-          911 = {
+          566 = {
             owner = {
               OR = {
                 tag = H12
@@ -3901,7 +3917,7 @@ focus_tree = {
       add_ideas = wet_nag_w18
       custom_effect_tooltip = wet_auto_other_WET_NAG_W18_special_tt
       random_owned_controlled_state = {
-        prioritize = { 228 229 230 579 4 580 581 389 583 911 582 584 912 }
+        prioritize = { 228 229 230 579 4 580 581 389 583 566 582 584 568 }
         limit = {
           is_owned_by = H12
           is_fully_controlled_by = H12
@@ -3931,7 +3947,7 @@ focus_tree = {
         add_ideas = wet_nag_w18
         custom_effect_tooltip = wet_auto_other_WET_NAG_W18_special_tt
         random_owned_controlled_state = {
-          prioritize = { 228 229 230 579 4 580 581 389 583 911 582 584 912 }
+          prioritize = { 228 229 230 579 4 580 581 389 583 566 582 584 568 }
           limit = {
             is_owned_by = H12
             is_fully_controlled_by = H12
@@ -4062,7 +4078,7 @@ focus_tree = {
     available_if_capitulated = no
     complete_tooltip = {
       random_owned_controlled_state = {
-        prioritize = { 228 585 576 587 592 924 87 229 100 97 104 106 88 230 468 579 89 98 309 95 597 4 93 580 99 581 575 67 94 389 470 583 586 596 589 590 107 466 90 105 577 108 91 103 591 593 472 102 469 578 588 594 595 911 92 96 467 582 584 912 101 }
+        prioritize = { 228 585 576 587 592 776 87 229 100 97 104 106 88 230 468 579 89 98 309 95 597 4 93 580 99 581 575 67 94 389 470 583 586 596 589 590 107 466 90 105 577 108 91 103 591 593 472 102 469 578 588 594 595 566 92 96 467 582 584 568 101 }
         limit = {
           is_owned_by = H12
           is_fully_controlled_by = H12
@@ -4083,7 +4099,7 @@ focus_tree = {
         }
       }
       random_owned_controlled_state = {
-        prioritize = { 228 585 576 587 592 924 87 229 100 97 104 106 88 230 468 579 89 98 309 95 597 4 93 580 99 581 575 67 94 389 470 583 586 596 589 590 107 466 90 105 577 108 91 103 591 593 472 102 469 578 588 594 595 911 92 96 467 582 584 912 101 }
+        prioritize = { 228 585 576 587 592 776 87 229 100 97 104 106 88 230 468 579 89 98 309 95 597 4 93 580 99 581 575 67 94 389 470 583 586 596 589 590 107 466 90 105 577 108 91 103 591 593 472 102 469 578 588 594 595 566 92 96 467 582 584 568 101 }
         limit = {
           is_owned_by = H12
           is_fully_controlled_by = H12
@@ -4107,7 +4123,7 @@ focus_tree = {
     completion_reward = {
       effect_tooltip = {
         random_owned_controlled_state = {
-          prioritize = { 228 585 576 587 592 924 87 229 100 97 104 106 88 230 468 579 89 98 309 95 597 4 93 580 99 581 575 67 94 389 470 583 586 596 589 590 107 466 90 105 577 108 91 103 591 593 472 102 469 578 588 594 595 911 92 96 467 582 584 912 101 }
+          prioritize = { 228 585 576 587 592 776 87 229 100 97 104 106 88 230 468 579 89 98 309 95 597 4 93 580 99 581 575 67 94 389 470 583 586 596 589 590 107 466 90 105 577 108 91 103 591 593 472 102 469 578 588 594 595 566 92 96 467 582 584 568 101 }
           limit = {
             is_owned_by = H12
             is_fully_controlled_by = H12
@@ -4128,7 +4144,7 @@ focus_tree = {
           }
         }
         random_owned_controlled_state = {
-          prioritize = { 228 585 576 587 592 924 87 229 100 97 104 106 88 230 468 579 89 98 309 95 597 4 93 580 99 581 575 67 94 389 470 583 586 596 589 590 107 466 90 105 577 108 91 103 591 593 472 102 469 578 588 594 595 911 92 96 467 582 584 912 101 }
+          prioritize = { 228 585 576 587 592 776 87 229 100 97 104 106 88 230 468 579 89 98 309 95 597 4 93 580 99 581 575 67 94 389 470 583 586 596 589 590 107 466 90 105 577 108 91 103 591 593 472 102 469 578 588 594 595 566 92 96 467 582 584 568 101 }
           limit = {
             is_owned_by = H12
             is_fully_controlled_by = H12
@@ -4408,18 +4424,28 @@ focus_tree = {
     }
   }
   focus = {
-    id = WET_NAG_I01
-    icon = GFX_focus_generic_coastal_fort
-    x = 40
-    y = 2
-    cost = 4
-    prerequisite = {
-      focus = WET_NAG_S01
+  id = WET_NAG_I01
+  icon = GFX_focus_generic_coastal_fort
+  x = 40
+  y = 2
+  cost = 4
+  prerequisite = {
+    focus = WET_NAG_S01
+  }
+  cancel_if_invalid = no
+  continue_if_invalid = yes
+  available_if_capitulated = no
+  complete_tooltip = {
+    add_ideas = wet_nag_i01
+    add_tech_bonus = {
+      name = wet_nag_research_bonus
+      bonus = 0.5
+      uses = 1
+      category = naval_equipment
     }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
+  }
+  completion_reward = {
+    effect_tooltip = {
       add_ideas = wet_nag_i01
       add_tech_bonus = {
         name = wet_nag_research_bonus
@@ -4428,47 +4454,69 @@ focus_tree = {
         category = naval_equipment
       }
     }
-    completion_reward = {
-      effect_tooltip = {
-        add_ideas = wet_nag_i01
-        add_tech_bonus = {
-          name = wet_nag_research_bonus
-          bonus = 0.5
-          uses = 1
-          category = naval_equipment
-        }
-      }
-      hidden_effect = {
-        set_country_flag = wet_nag_earned_I01
-        wet_nag_award_I01 = yes
-      }
+    hidden_effect = {
+      set_country_flag = wet_nag_earned_I01
+      wet_nag_award_I01 = yes
     }
-    search_filters = {
-      FOCUS_FILTER_RESEARCH
-      FOCUS_FILTER_ARMY
-      FOCUS_FILTER_NAVY
-    }
-    ai_will_do = {
-      factor = 10
-      modifier = {
-        factor = 0.05
-        has_war = yes
+  }
+  search_filters = {
+    FOCUS_FILTER_RESEARCH
+    FOCUS_FILTER_ARMY
+    FOCUS_FILTER_NAVY
+  }
+  ai_will_do = {
+    factor = 10
+    modifier = {
+      factor = 0.05
+      any_neighbor_country = {
+        has_war_with = PREV
       }
     }
   }
+}
   focus = {
-    id = WET_NAG_I02
-    icon = GFX_focus_generic_mountain_troops
-    x = 40
-    y = 3
-    cost = 5
-    prerequisite = {
-      focus = WET_NAG_I01
+  id = WET_NAG_I02
+  icon = GFX_focus_generic_mountain_troops
+  x = 40
+  y = 3
+  cost = 5
+  prerequisite = {
+    focus = WET_NAG_I01
+  }
+  cancel_if_invalid = no
+  continue_if_invalid = yes
+  available_if_capitulated = no
+  complete_tooltip = {
+    add_ideas = wet_nag_i02
+    custom_effect_tooltip = wet_auto_other_WET_NAG_I02_special_tt
+    random_owned_controlled_state = {
+      limit = {
+        is_owned_by = H12
+        is_fully_controlled_by = H12
+        impassable = no
+        NOT = {
+          dockyard
+          >
+          9
+        }
+        free_building_slots = {
+          building = dockyard
+          size
+          >
+          0
+          include_locked = no
+        }
+        is_coastal = yes
+      }
+      add_building_construction = {
+        type = dockyard
+        level = 1
+        instant_build = yes
+      }
     }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
+  }
+  completion_reward = {
+    effect_tooltip = {
       add_ideas = wet_nag_i02
       custom_effect_tooltip = wet_auto_other_WET_NAG_I02_special_tt
       random_owned_controlled_state = {
@@ -4497,53 +4545,25 @@ focus_tree = {
         }
       }
     }
-    completion_reward = {
-      effect_tooltip = {
-        add_ideas = wet_nag_i02
-        custom_effect_tooltip = wet_auto_other_WET_NAG_I02_special_tt
-        random_owned_controlled_state = {
-          limit = {
-            is_owned_by = H12
-            is_fully_controlled_by = H12
-            impassable = no
-            NOT = {
-              dockyard
-              >
-              9
-            }
-            free_building_slots = {
-              building = dockyard
-              size
-              >
-              0
-              include_locked = no
-            }
-            is_coastal = yes
-          }
-          add_building_construction = {
-            type = dockyard
-            level = 1
-            instant_build = yes
-          }
-        }
-      }
-      hidden_effect = {
-        set_country_flag = wet_nag_earned_I02
-        wet_nag_award_I02 = yes
-      }
+    hidden_effect = {
+      set_country_flag = wet_nag_earned_I02
+      wet_nag_award_I02 = yes
     }
-    search_filters = {
-      FOCUS_FILTER_INDUSTRY
-      FOCUS_FILTER_NAVY
-    }
-    ai_will_do = {
-      factor = 10
-      modifier = {
-        factor = 0.05
-        has_war = yes
+  }
+  search_filters = {
+    FOCUS_FILTER_INDUSTRY
+    FOCUS_FILTER_NAVY
+  }
+  ai_will_do = {
+    factor = 10
+    modifier = {
+      factor = 0.05
+      any_neighbor_country = {
+        has_war_with = PREV
       }
     }
   }
+}
   focus = {
     id = WET_NAG_I03
     icon = GFX_goal_generic_intelligence_exchange
@@ -4576,18 +4596,28 @@ focus_tree = {
     }
   }
   focus = {
-    id = WET_NAG_I04
-    icon = GFX_focus_generic_urban_training
-    x = 40
-    y = 4
-    cost = 5
-    prerequisite = {
-      focus = WET_NAG_I02
+  id = WET_NAG_I04
+  icon = GFX_focus_generic_urban_training
+  x = 40
+  y = 4
+  cost = 5
+  prerequisite = {
+    focus = WET_NAG_I02
+  }
+  cancel_if_invalid = no
+  continue_if_invalid = yes
+  available_if_capitulated = no
+  complete_tooltip = {
+    army_experience = 25
+    add_tech_bonus = {
+      name = wet_nag_research_bonus
+      bonus = 0.5
+      uses = 1
+      category = marine_tech
     }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
+  }
+  completion_reward = {
+    effect_tooltip = {
       army_experience = 25
       add_tech_bonus = {
         name = wet_nag_research_bonus
@@ -4596,885 +4626,879 @@ focus_tree = {
         category = marine_tech
       }
     }
-    completion_reward = {
-      effect_tooltip = {
-        army_experience = 25
-        add_tech_bonus = {
-          name = wet_nag_research_bonus
-          bonus = 0.5
-          uses = 1
-          category = marine_tech
-        }
-      }
-      hidden_effect = {
-        set_country_flag = wet_nag_earned_I04
-        wet_nag_award_I04 = yes
-      }
+    hidden_effect = {
+      set_country_flag = wet_nag_earned_I04
+      wet_nag_award_I04 = yes
     }
-    search_filters = {
-      FOCUS_FILTER_RESEARCH
-      FOCUS_FILTER_ARMY
-      FOCUS_FILTER_NAVY
-    }
-    ai_will_do = {
-      factor = 10
-      modifier = {
-        factor = 0.05
-        has_war = yes
+  }
+  search_filters = {
+    FOCUS_FILTER_RESEARCH
+    FOCUS_FILTER_ARMY
+    FOCUS_FILTER_NAVY
+  }
+  ai_will_do = {
+    factor = 10
+    modifier = {
+      factor = 0.05
+      any_neighbor_country = {
+        has_war_with = PREV
       }
     }
   }
+}
   focus = {
-    id = WET_NAG_I05
-    icon = GFX_focus_generic_air_partners
-    x = 40
-    y = 5
-    cost = 5
-    prerequisite = {
-      focus = WET_NAG_I04
-    }
-    available = {
-      custom_trigger_tooltip = {
-        tooltip = wet_focus_gate_wet_nag_i05_d10184dd
-        OR = {
-          AND = {
-            5 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            6 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            8 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            33 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            36 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            200 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            277 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            110 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            111 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            916 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            150 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            200 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            236 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            275 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            277 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            734 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            310 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            380 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            386 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            483 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            679 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            687 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            694 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            695 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            483 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            8 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            748 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            891 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            761 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            771 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-            891 = {
-              owner = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-              controller = {
-                OR = {
-                  tag = H12
-                  is_subject_of = H12
-                }
-              }
-            }
-          }
-          5 = {
+  id = WET_NAG_I05
+  icon = GFX_focus_generic_air_partners
+  x = 40
+  y = 5
+  cost = 5
+  prerequisite = {
+    focus = WET_NAG_I04
+  }
+  available = {
+    custom_trigger_tooltip = {
+      tooltip = wet_focus_gate_wet_nag_i05_d10184dd
+      OR = {
+        AND = {
+          761 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            H12 = {
-              wet_nag_invasion_fleet = yes
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
             }
           }
           6 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            H12 = {
-              wet_nag_invasion_fleet = yes
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
             }
           }
           8 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            H12 = {
-              wet_nag_invasion_fleet = yes
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
             }
           }
           33 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            H12 = {
-              wet_nag_invasion_fleet = yes
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
             }
           }
           36 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            H12 = {
-              wet_nag_invasion_fleet = yes
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
             }
           }
           200 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            H12 = {
-              wet_nag_invasion_fleet = yes
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
             }
           }
           277 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            H12 = {
-              wet_nag_invasion_fleet = yes
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
             }
           }
           110 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            H12 = {
-              wet_nag_invasion_fleet = yes
-            }
-          }
-          111 = {
-            owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
-            }
-            H12 = {
-              wet_nag_invasion_fleet = yes
-            }
-          }
-          916 = {
-            owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
-              }
-            }
-            H12 = {
-              wet_nag_invasion_fleet = yes
-            }
-          }
-          150 = {
-            owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
-              }
-            }
-            H12 = {
-              wet_nag_invasion_fleet = yes
-            }
-          }
-          200 = {
-            owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
-              }
-            }
-            H12 = {
-              wet_nag_invasion_fleet = yes
-            }
-          }
-          236 = {
-            owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
-              }
-            }
-            H12 = {
-              wet_nag_invasion_fleet = yes
-            }
-          }
-          275 = {
-            owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
-              }
-            }
-            H12 = {
-              wet_nag_invasion_fleet = yes
-            }
-          }
-          277 = {
-            owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
-              }
-            }
-            H12 = {
-              wet_nag_invasion_fleet = yes
-            }
-          }
-          734 = {
-            owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
-              }
-            }
-            H12 = {
-              wet_nag_invasion_fleet = yes
-            }
-          }
-          310 = {
-            owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
-              }
-            }
-            H12 = {
-              wet_nag_invasion_fleet = yes
-            }
-          }
-          380 = {
-            owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
-              }
-            }
-            H12 = {
-              wet_nag_invasion_fleet = yes
-            }
-          }
-          386 = {
-            owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
-              }
-            }
-            H12 = {
-              wet_nag_invasion_fleet = yes
-            }
-          }
-          483 = {
-            owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
-              }
-            }
-            H12 = {
-              wet_nag_invasion_fleet = yes
-            }
-          }
-          679 = {
-            owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
-              }
-            }
-            H12 = {
-              wet_nag_invasion_fleet = yes
-            }
-          }
-          687 = {
-            owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
-              }
-            }
-            H12 = {
-              wet_nag_invasion_fleet = yes
-            }
-          }
-          694 = {
-            owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
-              }
-            }
-            H12 = {
-              wet_nag_invasion_fleet = yes
-            }
-          }
-          695 = {
-            owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
-              }
-            }
-            H12 = {
-              wet_nag_invasion_fleet = yes
-            }
-          }
-          483 = {
-            owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
-              }
-            }
-            H12 = {
-              wet_nag_invasion_fleet = yes
-            }
-          }
-          8 = {
-            owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
-              }
-            }
-            H12 = {
-              wet_nag_invasion_fleet = yes
-            }
-          }
-          748 = {
-            owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
-              }
-            }
-            H12 = {
-              wet_nag_invasion_fleet = yes
-            }
-          }
-          891 = {
-            owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
-              }
-            }
-            H12 = {
-              wet_nag_invasion_fleet = yes
             }
           }
           761 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            H12 = {
-              wet_nag_invasion_fleet = yes
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
+            }
+          }
+          110 = {
+            owner = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
+            }
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
+            }
+          }
+          150 = {
+            owner = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
+            }
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
+            }
+          }
+          200 = {
+            owner = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
+            }
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
+            }
+          }
+          236 = {
+            owner = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
+            }
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
+            }
+          }
+          275 = {
+            owner = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
+            }
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
+            }
+          }
+          277 = {
+            owner = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
+            }
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
+            }
+          }
+          734 = {
+            owner = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
+            }
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
+            }
+          }
+          310 = {
+            owner = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
+            }
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
+            }
+          }
+          380 = {
+            owner = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
+            }
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
+            }
+          }
+          386 = {
+            owner = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
+            }
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
+            }
+          }
+          483 = {
+            owner = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
+            }
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
+            }
+          }
+          679 = {
+            owner = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
+            }
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
+            }
+          }
+          687 = {
+            owner = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
+            }
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
+            }
+          }
+          694 = {
+            owner = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
+            }
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
+            }
+          }
+          695 = {
+            owner = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
+            }
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
+            }
+          }
+          483 = {
+            owner = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
+            }
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
+            }
+          }
+          8 = {
+            owner = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
+            }
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
+            }
+          }
+          748 = {
+            owner = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
+            }
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
+            }
+          }
+          175 = {
+            owner = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
+            }
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
+            }
+          }
+          761 = {
+            owner = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
+            }
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
             }
           }
           771 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            H12 = {
-              wet_nag_invasion_fleet = yes
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
             }
           }
-          891 = {
+          175 = {
             owner = {
-              wet_nag_legal_enemy = yes
-              is_subject = no
-              H12 = {
-                can_declare_war_on = PREV
+              OR = {
+                tag = H12
+                is_subject_of = H12
               }
             }
-            H12 = {
-              wet_nag_invasion_fleet = yes
+            controller = {
+              OR = {
+                tag = H12
+                is_subject_of = H12
+              }
             }
+          }
+        }
+        761 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          H12 = {
+            wet_nag_invasion_fleet = yes
+          }
+        }
+        6 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          H12 = {
+            wet_nag_invasion_fleet = yes
+          }
+        }
+        8 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          H12 = {
+            wet_nag_invasion_fleet = yes
+          }
+        }
+        33 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          H12 = {
+            wet_nag_invasion_fleet = yes
+          }
+        }
+        36 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          H12 = {
+            wet_nag_invasion_fleet = yes
+          }
+        }
+        200 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          H12 = {
+            wet_nag_invasion_fleet = yes
+          }
+        }
+        277 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          H12 = {
+            wet_nag_invasion_fleet = yes
+          }
+        }
+        110 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          H12 = {
+            wet_nag_invasion_fleet = yes
+          }
+        }
+        761 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          H12 = {
+            wet_nag_invasion_fleet = yes
+          }
+        }
+        110 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          H12 = {
+            wet_nag_invasion_fleet = yes
+          }
+        }
+        150 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          H12 = {
+            wet_nag_invasion_fleet = yes
+          }
+        }
+        200 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          H12 = {
+            wet_nag_invasion_fleet = yes
+          }
+        }
+        236 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          H12 = {
+            wet_nag_invasion_fleet = yes
+          }
+        }
+        275 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          H12 = {
+            wet_nag_invasion_fleet = yes
+          }
+        }
+        277 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          H12 = {
+            wet_nag_invasion_fleet = yes
+          }
+        }
+        734 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          H12 = {
+            wet_nag_invasion_fleet = yes
+          }
+        }
+        310 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          H12 = {
+            wet_nag_invasion_fleet = yes
+          }
+        }
+        380 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          H12 = {
+            wet_nag_invasion_fleet = yes
+          }
+        }
+        386 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          H12 = {
+            wet_nag_invasion_fleet = yes
+          }
+        }
+        483 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          H12 = {
+            wet_nag_invasion_fleet = yes
+          }
+        }
+        679 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          H12 = {
+            wet_nag_invasion_fleet = yes
+          }
+        }
+        687 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          H12 = {
+            wet_nag_invasion_fleet = yes
+          }
+        }
+        694 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          H12 = {
+            wet_nag_invasion_fleet = yes
+          }
+        }
+        695 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          H12 = {
+            wet_nag_invasion_fleet = yes
+          }
+        }
+        483 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          H12 = {
+            wet_nag_invasion_fleet = yes
+          }
+        }
+        8 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          H12 = {
+            wet_nag_invasion_fleet = yes
+          }
+        }
+        748 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          H12 = {
+            wet_nag_invasion_fleet = yes
+          }
+        }
+        175 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          H12 = {
+            wet_nag_invasion_fleet = yes
+          }
+        }
+        761 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          H12 = {
+            wet_nag_invasion_fleet = yes
+          }
+        }
+        771 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          H12 = {
+            wet_nag_invasion_fleet = yes
+          }
+        }
+        175 = {
+          owner = {
+            wet_nag_legal_enemy = yes
+            is_subject = no
+            H12 = {
+              can_declare_war_on = PREV
+            }
+          }
+          H12 = {
+            wet_nag_invasion_fleet = yes
           }
         }
       }
     }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
+  }
+  cancel_if_invalid = no
+  continue_if_invalid = yes
+  available_if_capitulated = no
+  complete_tooltip = {
+    custom_effect_tooltip = WET_NAG_I05_special_tt
+  }
+  completion_reward = {
+    effect_tooltip = {
       custom_effect_tooltip = WET_NAG_I05_special_tt
     }
-    completion_reward = {
-      effect_tooltip = {
-        custom_effect_tooltip = WET_NAG_I05_special_tt
-      }
-      hidden_effect = {
-        set_country_flag = wet_nag_earned_I05
-        wet_nag_award_I05 = yes
-      }
+    hidden_effect = {
+      set_country_flag = wet_nag_earned_I05
+      wet_nag_award_I05 = yes
     }
-    search_filters = {
-      FOCUS_FILTER_ARMY
-      FOCUS_FILTER_ANNEXATION
-    }
-    ai_will_do = {
-      factor = 10
-      modifier = {
-        factor = 0.05
-        has_war = yes
+  }
+  search_filters = {
+    FOCUS_FILTER_ARMY
+    FOCUS_FILTER_ANNEXATION
+  }
+  ai_will_do = {
+    factor = 10
+    modifier = {
+      factor = 0.05
+      any_neighbor_country = {
+        has_war_with = PREV
       }
     }
   }
+}
   focus = {
     id = WET_NAG_I06
     icon = GFX_goal_generic_navy_anti_submarine
@@ -5488,7 +5512,7 @@ focus_tree = {
       custom_trigger_tooltip = {
         tooltip = WET_NAG_I06_requirements
         OR = {
-          5 = {
+          761 = {
             is_controlled_by = H12
             naval_base
             >
@@ -5524,13 +5548,13 @@ focus_tree = {
             >
             0
           }
-          111 = {
+          761 = {
             is_controlled_by = H12
             naval_base
             >
             0
           }
-          916 = {
+          110 = {
             is_controlled_by = H12
             naval_base
             >
@@ -5626,7 +5650,7 @@ focus_tree = {
             >
             0
           }
-          891 = {
+          175 = {
             is_controlled_by = H12
             naval_base
             >
@@ -5644,7 +5668,7 @@ focus_tree = {
             >
             0
           }
-          891 = {
+          175 = {
             is_controlled_by = H12
             naval_base
             >
@@ -5998,7 +6022,7 @@ focus_tree = {
     }
     available = {
       OR = {
-        5 = {
+        761 = {
           is_owned_by = H12
           is_fully_controlled_by = H12
         }
@@ -6030,11 +6054,11 @@ focus_tree = {
           is_owned_by = H12
           is_fully_controlled_by = H12
         }
-        111 = {
+        761 = {
           is_owned_by = H12
           is_fully_controlled_by = H12
         }
-        916 = {
+        110 = {
           is_owned_by = H12
           is_fully_controlled_by = H12
         }
@@ -6106,7 +6130,7 @@ focus_tree = {
           is_owned_by = H12
           is_fully_controlled_by = H12
         }
-        891 = {
+        175 = {
           is_owned_by = H12
           is_fully_controlled_by = H12
         }
@@ -6118,7 +6142,7 @@ focus_tree = {
           is_owned_by = H12
           is_fully_controlled_by = H12
         }
-        891 = {
+        175 = {
           is_owned_by = H12
           is_fully_controlled_by = H12
         }
@@ -6163,7 +6187,7 @@ focus_tree = {
     available_if_capitulated = no
     complete_tooltip = {
       random_owned_controlled_state = {
-        prioritize = { 310 150 275 771 483 236 200 679 6 761 33 734 36 8 891 110 277 695 916 386 5 111 380 687 748 694 }
+        prioritize = { 310 150 275 771 483 236 200 679 6 761 33 734 36 8 175 110 277 695 110 386 761 761 380 687 748 694 }
         limit = {
           is_owned_by = H12
           is_fully_controlled_by = H12
@@ -6188,7 +6212,7 @@ focus_tree = {
         }
       }
       random_owned_controlled_state = {
-        prioritize = { 310 150 275 771 483 236 200 679 6 761 33 734 36 8 891 110 277 695 916 386 5 111 380 687 748 694 }
+        prioritize = { 310 150 275 771 483 236 200 679 6 761 33 734 36 8 175 110 277 695 110 386 761 761 380 687 748 694 }
         limit = {
           is_owned_by = H12
           is_fully_controlled_by = H12
@@ -6216,7 +6240,7 @@ focus_tree = {
     completion_reward = {
       effect_tooltip = {
         random_owned_controlled_state = {
-          prioritize = { 310 150 275 771 483 236 200 679 6 761 33 734 36 8 891 110 277 695 916 386 5 111 380 687 748 694 }
+          prioritize = { 310 150 275 771 483 236 200 679 6 761 33 734 36 8 175 110 277 695 110 386 761 761 380 687 748 694 }
           limit = {
             is_owned_by = H12
             is_fully_controlled_by = H12
@@ -6241,7 +6265,7 @@ focus_tree = {
           }
         }
         random_owned_controlled_state = {
-          prioritize = { 310 150 275 771 483 236 200 679 6 761 33 734 36 8 891 110 277 695 916 386 5 111 380 687 748 694 }
+          prioritize = { 310 150 275 771 483 236 200 679 6 761 33 734 36 8 175 110 277 695 110 386 761 761 380 687 748 694 }
           limit = {
             is_owned_by = H12
             is_fully_controlled_by = H12
@@ -7310,7 +7334,7 @@ focus_tree = {
     }
     complete_tooltip = {
       random_owned_controlled_state = {
-        prioritize = { 924 }
+        prioritize = { 776 }
         limit = {
           is_owned_by = H12
           is_fully_controlled_by = H12
@@ -7338,7 +7362,7 @@ focus_tree = {
     completion_reward = {
       effect_tooltip = {
         random_owned_controlled_state = {
-          prioritize = { 924 }
+          prioritize = { 776 }
           limit = {
             is_owned_by = H12
             is_fully_controlled_by = H12

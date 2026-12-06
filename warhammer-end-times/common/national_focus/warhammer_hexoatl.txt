@@ -2033,100 +2033,104 @@ focus_tree = {
     }
   }
   focus = {
-    id = WET_HEX_W00
-    icon = GFX_goal_generic_army_doctrines
-    x = 20
-    y = 0
-    cost = 4
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
+  id = WET_HEX_W00
+  icon = GFX_goal_generic_army_doctrines
+  x = 20
+  y = 0
+  cost = 4
+  cancel_if_invalid = no
+  continue_if_invalid = yes
+  available_if_capitulated = no
+  complete_tooltip = {
+    army_experience = 50
+  }
+  completion_reward = {
+    effect_tooltip = {
       army_experience = 50
     }
-    completion_reward = {
-      effect_tooltip = {
-        army_experience = 50
-      }
-      hidden_effect = {
-        set_country_flag = wet_hex_earned_W00
-        wet_hex_award_W00 = yes
-      }
+    hidden_effect = {
+      set_country_flag = wet_hex_earned_W00
+      wet_hex_award_W00 = yes
     }
-    search_filters = {
-      FOCUS_FILTER_ARMY
-    }
-    ai_will_do = {
-      factor = 10
-      modifier = {
-        factor = 0.05
-        has_war = yes
+  }
+  search_filters = {
+    FOCUS_FILTER_ARMY
+  }
+  ai_will_do = {
+    factor = 10
+    modifier = {
+      factor = 0.05
+      any_neighbor_country = {
+        has_war_with = PREV
       }
     }
   }
+}
   focus = {
-    id = WET_HEX_X00
-    icon = GFX_goal_generic_territory_or_war
-    x = 14
-    y = 1
-    cost = 4
-    prerequisite = {
-      focus = WET_HEX_W00
+  id = WET_HEX_X00
+  icon = GFX_goal_generic_territory_or_war
+  x = 14
+  y = 1
+  cost = 4
+  prerequisite = {
+    focus = WET_HEX_W00
+  }
+  available = {
+    custom_trigger_tooltip = {
+      tooltip = wet_hex_goal_X15_tt
+      wet_hex_goal_X15 = yes
     }
-    available = {
-      custom_trigger_tooltip = {
-        tooltip = wet_hex_goal_X15_tt
-        wet_hex_goal_X15 = yes
-      }
-    }
-    bypass = {
-      OR = {
-        NOT = {
-          X15 = {
-            exists = yes
-          }
-        }
+  }
+  bypass = {
+    OR = {
+      NOT = {
         X15 = {
-          is_subject_of = V04
+          exists = yes
         }
-        has_war_with = X15
       }
+      X15 = {
+        is_subject_of = V04
+      }
+      has_war_with = X15
     }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
+  }
+  cancel_if_invalid = no
+  continue_if_invalid = yes
+  available_if_capitulated = no
+  complete_tooltip = {
+    create_wargoal = {
+      type = annex_everything
+      target = X15
+      expire = 365
+    }
+  }
+  completion_reward = {
+    effect_tooltip = {
       create_wargoal = {
         type = annex_everything
         target = X15
         expire = 365
       }
     }
-    completion_reward = {
-      effect_tooltip = {
-        create_wargoal = {
-          type = annex_everything
-          target = X15
-          expire = 365
-        }
-      }
-      hidden_effect = {
-        set_country_flag = wet_hex_earned_X00
-        wet_hex_award_X00 = yes
-      }
+    hidden_effect = {
+      set_country_flag = wet_hex_earned_X00
+      wet_hex_award_X00 = yes
     }
-    search_filters = {
-      FOCUS_FILTER_ANNEXATION
-      FOCUS_FILTER_ARMY
-    }
-    ai_will_do = {
-      factor = 10
-      modifier = {
-        factor = 0.05
-        has_war = yes
+  }
+  search_filters = {
+    FOCUS_FILTER_ANNEXATION
+    FOCUS_FILTER_ARMY
+  }
+  ai_will_do = {
+    factor = 10
+    modifier = {
+      factor = 0.05
+      any_neighbor_country = {
+        has_war_with = PREV
       }
     }
   }
+}
   focus = {
     id = WET_HEX_X01
     icon = GFX_goal_generic_occupy_states_coastal
@@ -2181,68 +2185,70 @@ focus_tree = {
     }
   }
   focus = {
-    id = WET_HEX_X02
-    icon = GFX_focus_generic_turning_a_blind_eye
-    x = 16
-    y = 1
-    cost = 4
-    prerequisite = {
-      focus = WET_HEX_W00
+  id = WET_HEX_X02
+  icon = GFX_focus_generic_turning_a_blind_eye
+  x = 16
+  y = 1
+  cost = 4
+  prerequisite = {
+    focus = WET_HEX_W00
+  }
+  available = {
+    custom_trigger_tooltip = {
+      tooltip = wet_hex_goal_X29_tt
+      wet_hex_goal_X29 = yes
     }
-    available = {
-      custom_trigger_tooltip = {
-        tooltip = wet_hex_goal_X29_tt
-        wet_hex_goal_X29 = yes
-      }
-    }
-    bypass = {
-      OR = {
-        NOT = {
-          X29 = {
-            exists = yes
-          }
-        }
+  }
+  bypass = {
+    OR = {
+      NOT = {
         X29 = {
-          is_subject_of = V04
+          exists = yes
         }
-        has_war_with = X29
       }
+      X29 = {
+        is_subject_of = V04
+      }
+      has_war_with = X29
     }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
+  }
+  cancel_if_invalid = no
+  continue_if_invalid = yes
+  available_if_capitulated = no
+  complete_tooltip = {
+    create_wargoal = {
+      type = annex_everything
+      target = X29
+      expire = 365
+    }
+  }
+  completion_reward = {
+    effect_tooltip = {
       create_wargoal = {
         type = annex_everything
         target = X29
         expire = 365
       }
     }
-    completion_reward = {
-      effect_tooltip = {
-        create_wargoal = {
-          type = annex_everything
-          target = X29
-          expire = 365
-        }
-      }
-      hidden_effect = {
-        set_country_flag = wet_hex_earned_X02
-        wet_hex_award_X02 = yes
-      }
+    hidden_effect = {
+      set_country_flag = wet_hex_earned_X02
+      wet_hex_award_X02 = yes
     }
-    search_filters = {
-      FOCUS_FILTER_ANNEXATION
-      FOCUS_FILTER_ARMY
-    }
-    ai_will_do = {
-      factor = 10
-      modifier = {
-        factor = 0.05
-        has_war = yes
+  }
+  search_filters = {
+    FOCUS_FILTER_ANNEXATION
+    FOCUS_FILTER_ARMY
+  }
+  ai_will_do = {
+    factor = 10
+    modifier = {
+      factor = 0.05
+      any_neighbor_country = {
+        has_war_with = PREV
       }
     }
   }
+}
   focus = {
     id = WET_HEX_X03
     icon = GFX_goal_generic_forceful_treaty
@@ -2297,68 +2303,70 @@ focus_tree = {
     }
   }
   focus = {
-    id = WET_HEX_X04
-    icon = GFX_focus_generic_hill_training
-    x = 18
-    y = 1
-    cost = 4
-    prerequisite = {
-      focus = WET_HEX_W00
+  id = WET_HEX_X04
+  icon = GFX_focus_generic_hill_training
+  x = 18
+  y = 1
+  cost = 4
+  prerequisite = {
+    focus = WET_HEX_W00
+  }
+  available = {
+    custom_trigger_tooltip = {
+      tooltip = wet_hex_goal_H20_tt
+      wet_hex_goal_H20 = yes
     }
-    available = {
-      custom_trigger_tooltip = {
-        tooltip = wet_hex_goal_H20_tt
-        wet_hex_goal_H20 = yes
-      }
-    }
-    bypass = {
-      OR = {
-        NOT = {
-          H20 = {
-            exists = yes
-          }
-        }
+  }
+  bypass = {
+    OR = {
+      NOT = {
         H20 = {
-          is_subject_of = V04
+          exists = yes
         }
-        has_war_with = H20
       }
+      H20 = {
+        is_subject_of = V04
+      }
+      has_war_with = H20
     }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
+  }
+  cancel_if_invalid = no
+  continue_if_invalid = yes
+  available_if_capitulated = no
+  complete_tooltip = {
+    create_wargoal = {
+      type = annex_everything
+      target = H20
+      expire = 365
+    }
+  }
+  completion_reward = {
+    effect_tooltip = {
       create_wargoal = {
         type = annex_everything
         target = H20
         expire = 365
       }
     }
-    completion_reward = {
-      effect_tooltip = {
-        create_wargoal = {
-          type = annex_everything
-          target = H20
-          expire = 365
-        }
-      }
-      hidden_effect = {
-        set_country_flag = wet_hex_earned_X04
-        wet_hex_award_X04 = yes
-      }
+    hidden_effect = {
+      set_country_flag = wet_hex_earned_X04
+      wet_hex_award_X04 = yes
     }
-    search_filters = {
-      FOCUS_FILTER_ANNEXATION
-      FOCUS_FILTER_ARMY
-    }
-    ai_will_do = {
-      factor = 10
-      modifier = {
-        factor = 0.05
-        has_war = yes
+  }
+  search_filters = {
+    FOCUS_FILTER_ANNEXATION
+    FOCUS_FILTER_ARMY
+  }
+  ai_will_do = {
+    factor = 10
+    modifier = {
+      factor = 0.05
+      any_neighbor_country = {
+        has_war_with = PREV
       }
     }
   }
+}
   focus = {
     id = WET_HEX_X05
     icon = GFX_focus_generic_total_war
@@ -2420,68 +2428,70 @@ focus_tree = {
     }
   }
   focus = {
-    id = WET_HEX_X06
-    icon = GFX_goal_generic_occupy_start_war
-    x = 20
-    y = 1
-    cost = 4
-    prerequisite = {
-      focus = WET_HEX_W00
+  id = WET_HEX_X06
+  icon = GFX_goal_generic_occupy_start_war
+  x = 20
+  y = 1
+  cost = 4
+  prerequisite = {
+    focus = WET_HEX_W00
+  }
+  available = {
+    custom_trigger_tooltip = {
+      tooltip = wet_hex_goal_V05_tt
+      wet_hex_goal_V05 = yes
     }
-    available = {
-      custom_trigger_tooltip = {
-        tooltip = wet_hex_goal_V05_tt
-        wet_hex_goal_V05 = yes
-      }
-    }
-    bypass = {
-      OR = {
-        NOT = {
-          V05 = {
-            exists = yes
-          }
-        }
+  }
+  bypass = {
+    OR = {
+      NOT = {
         V05 = {
-          is_subject_of = V04
+          exists = yes
         }
-        has_war_with = V05
       }
+      V05 = {
+        is_subject_of = V04
+      }
+      has_war_with = V05
     }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
+  }
+  cancel_if_invalid = no
+  continue_if_invalid = yes
+  available_if_capitulated = no
+  complete_tooltip = {
+    create_wargoal = {
+      type = annex_everything
+      target = V05
+      expire = 365
+    }
+  }
+  completion_reward = {
+    effect_tooltip = {
       create_wargoal = {
         type = annex_everything
         target = V05
         expire = 365
       }
     }
-    completion_reward = {
-      effect_tooltip = {
-        create_wargoal = {
-          type = annex_everything
-          target = V05
-          expire = 365
-        }
-      }
-      hidden_effect = {
-        set_country_flag = wet_hex_earned_X06
-        wet_hex_award_X06 = yes
-      }
+    hidden_effect = {
+      set_country_flag = wet_hex_earned_X06
+      wet_hex_award_X06 = yes
     }
-    search_filters = {
-      FOCUS_FILTER_ANNEXATION
-      FOCUS_FILTER_ARMY
-    }
-    ai_will_do = {
-      factor = 10
-      modifier = {
-        factor = 0.05
-        has_war = yes
+  }
+  search_filters = {
+    FOCUS_FILTER_ANNEXATION
+    FOCUS_FILTER_ARMY
+  }
+  ai_will_do = {
+    factor = 10
+    modifier = {
+      factor = 0.05
+      any_neighbor_country = {
+        has_war_with = PREV
       }
     }
   }
+}
   focus = {
     id = WET_HEX_X07
     icon = GFX_focus_generic_refit_civilian_ships
@@ -2537,68 +2547,70 @@ focus_tree = {
     }
   }
   focus = {
-    id = WET_HEX_X08
-    icon = GFX_goal_generic_occupy_states_ongoing_war
-    x = 22
-    y = 1
-    cost = 4
-    prerequisite = {
-      focus = WET_HEX_W00
+  id = WET_HEX_X08
+  icon = GFX_goal_generic_occupy_states_ongoing_war
+  x = 22
+  y = 1
+  cost = 4
+  prerequisite = {
+    focus = WET_HEX_W00
+  }
+  available = {
+    custom_trigger_tooltip = {
+      tooltip = wet_hex_goal_V02_tt
+      wet_hex_goal_V02 = yes
     }
-    available = {
-      custom_trigger_tooltip = {
-        tooltip = wet_hex_goal_V02_tt
-        wet_hex_goal_V02 = yes
-      }
-    }
-    bypass = {
-      OR = {
-        NOT = {
-          V02 = {
-            exists = yes
-          }
-        }
+  }
+  bypass = {
+    OR = {
+      NOT = {
         V02 = {
-          is_subject_of = V04
+          exists = yes
         }
-        has_war_with = V02
       }
+      V02 = {
+        is_subject_of = V04
+      }
+      has_war_with = V02
     }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
+  }
+  cancel_if_invalid = no
+  continue_if_invalid = yes
+  available_if_capitulated = no
+  complete_tooltip = {
+    create_wargoal = {
+      type = annex_everything
+      target = V02
+      expire = 365
+    }
+  }
+  completion_reward = {
+    effect_tooltip = {
       create_wargoal = {
         type = annex_everything
         target = V02
         expire = 365
       }
     }
-    completion_reward = {
-      effect_tooltip = {
-        create_wargoal = {
-          type = annex_everything
-          target = V02
-          expire = 365
-        }
-      }
-      hidden_effect = {
-        set_country_flag = wet_hex_earned_X08
-        wet_hex_award_X08 = yes
-      }
+    hidden_effect = {
+      set_country_flag = wet_hex_earned_X08
+      wet_hex_award_X08 = yes
     }
-    search_filters = {
-      FOCUS_FILTER_ANNEXATION
-      FOCUS_FILTER_ARMY
-    }
-    ai_will_do = {
-      factor = 10
-      modifier = {
-        factor = 0.05
-        has_war = yes
+  }
+  search_filters = {
+    FOCUS_FILTER_ANNEXATION
+    FOCUS_FILTER_ARMY
+  }
+  ai_will_do = {
+    factor = 10
+    modifier = {
+      factor = 0.05
+      any_neighbor_country = {
+        has_war_with = PREV
       }
     }
   }
+}
   focus = {
     id = WET_HEX_X09
     icon = GFX_focus_generic_mountain_training
@@ -2654,68 +2666,70 @@ focus_tree = {
     }
   }
   focus = {
-    id = WET_HEX_X10
-    icon = GFX_focus_generic_home_defense
-    x = 24
-    y = 1
-    cost = 4
-    prerequisite = {
-      focus = WET_HEX_W00
+  id = WET_HEX_X10
+  icon = GFX_focus_generic_home_defense
+  x = 24
+  y = 1
+  cost = 4
+  prerequisite = {
+    focus = WET_HEX_W00
+  }
+  available = {
+    custom_trigger_tooltip = {
+      tooltip = wet_hex_goal_X14_tt
+      wet_hex_goal_X14 = yes
     }
-    available = {
-      custom_trigger_tooltip = {
-        tooltip = wet_hex_goal_X14_tt
-        wet_hex_goal_X14 = yes
-      }
-    }
-    bypass = {
-      OR = {
-        NOT = {
-          X14 = {
-            exists = yes
-          }
-        }
+  }
+  bypass = {
+    OR = {
+      NOT = {
         X14 = {
-          is_subject_of = V04
+          exists = yes
         }
-        has_war_with = X14
       }
+      X14 = {
+        is_subject_of = V04
+      }
+      has_war_with = X14
     }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
+  }
+  cancel_if_invalid = no
+  continue_if_invalid = yes
+  available_if_capitulated = no
+  complete_tooltip = {
+    create_wargoal = {
+      type = annex_everything
+      target = X14
+      expire = 365
+    }
+  }
+  completion_reward = {
+    effect_tooltip = {
       create_wargoal = {
         type = annex_everything
         target = X14
         expire = 365
       }
     }
-    completion_reward = {
-      effect_tooltip = {
-        create_wargoal = {
-          type = annex_everything
-          target = X14
-          expire = 365
-        }
-      }
-      hidden_effect = {
-        set_country_flag = wet_hex_earned_X10
-        wet_hex_award_X10 = yes
-      }
+    hidden_effect = {
+      set_country_flag = wet_hex_earned_X10
+      wet_hex_award_X10 = yes
     }
-    search_filters = {
-      FOCUS_FILTER_ANNEXATION
-      FOCUS_FILTER_ARMY
-    }
-    ai_will_do = {
-      factor = 10
-      modifier = {
-        factor = 0.05
-        has_war = yes
+  }
+  search_filters = {
+    FOCUS_FILTER_ANNEXATION
+    FOCUS_FILTER_ARMY
+  }
+  ai_will_do = {
+    factor = 10
+    modifier = {
+      factor = 0.05
+      any_neighbor_country = {
+        has_war_with = PREV
       }
     }
   }
+}
   focus = {
     id = WET_HEX_X11
     icon = GFX_focus_generic_railroad
@@ -2771,68 +2785,70 @@ focus_tree = {
     }
   }
   focus = {
-    id = WET_HEX_X12
-    icon = GFX_focus_generic_subjugation
-    x = 26
-    y = 1
-    cost = 4
-    prerequisite = {
-      focus = WET_HEX_W00
+  id = WET_HEX_X12
+  icon = GFX_focus_generic_subjugation
+  x = 26
+  y = 1
+  cost = 4
+  prerequisite = {
+    focus = WET_HEX_W00
+  }
+  available = {
+    custom_trigger_tooltip = {
+      tooltip = wet_hex_goal_X04_tt
+      wet_hex_goal_X04 = yes
     }
-    available = {
-      custom_trigger_tooltip = {
-        tooltip = wet_hex_goal_X04_tt
-        wet_hex_goal_X04 = yes
-      }
-    }
-    bypass = {
-      OR = {
-        NOT = {
-          X04 = {
-            exists = yes
-          }
-        }
+  }
+  bypass = {
+    OR = {
+      NOT = {
         X04 = {
-          is_subject_of = V04
+          exists = yes
         }
-        has_war_with = X04
       }
+      X04 = {
+        is_subject_of = V04
+      }
+      has_war_with = X04
     }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
+  }
+  cancel_if_invalid = no
+  continue_if_invalid = yes
+  available_if_capitulated = no
+  complete_tooltip = {
+    create_wargoal = {
+      type = annex_everything
+      target = X04
+      expire = 365
+    }
+  }
+  completion_reward = {
+    effect_tooltip = {
       create_wargoal = {
         type = annex_everything
         target = X04
         expire = 365
       }
     }
-    completion_reward = {
-      effect_tooltip = {
-        create_wargoal = {
-          type = annex_everything
-          target = X04
-          expire = 365
-        }
-      }
-      hidden_effect = {
-        set_country_flag = wet_hex_earned_X12
-        wet_hex_award_X12 = yes
-      }
+    hidden_effect = {
+      set_country_flag = wet_hex_earned_X12
+      wet_hex_award_X12 = yes
     }
-    search_filters = {
-      FOCUS_FILTER_ANNEXATION
-      FOCUS_FILTER_ARMY
-    }
-    ai_will_do = {
-      factor = 10
-      modifier = {
-        factor = 0.05
-        has_war = yes
+  }
+  search_filters = {
+    FOCUS_FILTER_ANNEXATION
+    FOCUS_FILTER_ARMY
+  }
+  ai_will_do = {
+    factor = 10
+    modifier = {
+      factor = 0.05
+      any_neighbor_country = {
+        has_war_with = PREV
       }
     }
   }
+}
   focus = {
     id = WET_HEX_X13
     icon = GFX_goal_generic_position_armies
@@ -3070,40 +3086,49 @@ focus_tree = {
     }
   }
   focus = {
-    id = WET_HEX_N05
-    icon = GFX_focus_generic_supply_line
-    x = 34
-    y = 2
-    cost = 5
-    prerequisite = {
-      focus = WET_HEX_N02
+  id = WET_HEX_N05
+  icon = GFX_focus_generic_supply_line
+  x = 34
+  y = 2
+  cost = 5
+  prerequisite = {
+    focus = WET_HEX_N02
+  }
+  mutually_exclusive = {
+    focus = WET_HEX_N04
+  }
+  available = {
+    custom_trigger_tooltip = {
+      tooltip = wet_hex_goal_H12_tt
+      wet_hex_goal_H12 = yes
     }
-    mutually_exclusive = {
-      focus = WET_HEX_N04
-    }
-    available = {
-      custom_trigger_tooltip = {
-        tooltip = wet_hex_goal_H12_tt
-        wet_hex_goal_H12 = yes
-      }
-    }
-    bypass = {
-      OR = {
-        NOT = {
-          H12 = {
-            exists = yes
-          }
-        }
+  }
+  bypass = {
+    OR = {
+      NOT = {
         H12 = {
-          is_subject_of = V04
+          exists = yes
         }
-        has_war_with = H12
       }
+      H12 = {
+        is_subject_of = V04
+      }
+      has_war_with = H12
     }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
+  }
+  cancel_if_invalid = no
+  continue_if_invalid = yes
+  available_if_capitulated = no
+  complete_tooltip = {
+    army_experience = 25
+    create_wargoal = {
+      type = annex_everything
+      target = H12
+      expire = 365
+    }
+  }
+  completion_reward = {
+    effect_tooltip = {
       army_experience = 25
       create_wargoal = {
         type = annex_everything
@@ -3111,32 +3136,25 @@ focus_tree = {
         expire = 365
       }
     }
-    completion_reward = {
-      effect_tooltip = {
-        army_experience = 25
-        create_wargoal = {
-          type = annex_everything
-          target = H12
-          expire = 365
-        }
-      }
-      hidden_effect = {
-        set_country_flag = wet_hex_earned_N05
-        wet_hex_award_N05 = yes
-      }
+    hidden_effect = {
+      set_country_flag = wet_hex_earned_N05
+      wet_hex_award_N05 = yes
     }
-    search_filters = {
-      FOCUS_FILTER_ANNEXATION
-      FOCUS_FILTER_ARMY
-    }
-    ai_will_do = {
-      factor = 10
-      modifier = {
-        factor = 0.05
-        has_war = yes
+  }
+  search_filters = {
+    FOCUS_FILTER_ANNEXATION
+    FOCUS_FILTER_ARMY
+  }
+  ai_will_do = {
+    factor = 10
+    modifier = {
+      factor = 0.05
+      any_neighbor_country = {
+        has_war_with = PREV
       }
     }
   }
+}
   focus = {
     id = WET_HEX_N06
     icon = GFX_focus_generic_coastal_fort
@@ -3174,41 +3192,43 @@ focus_tree = {
     }
   }
   focus = {
-    id = WET_HEX_N07
-    icon = GFX_focus_generic_merchant_fleet
-    x = 34
-    y = 3
-    cost = 5
-    prerequisite = {
-      focus = WET_HEX_N05
-    }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
+  id = WET_HEX_N07
+  icon = GFX_focus_generic_merchant_fleet
+  x = 34
+  y = 3
+  cost = 5
+  prerequisite = {
+    focus = WET_HEX_N05
+  }
+  cancel_if_invalid = no
+  continue_if_invalid = yes
+  available_if_capitulated = no
+  complete_tooltip = {
+    add_ideas = wet_hex_n07
+  }
+  completion_reward = {
+    effect_tooltip = {
       add_ideas = wet_hex_n07
     }
-    completion_reward = {
-      effect_tooltip = {
-        add_ideas = wet_hex_n07
-      }
-      hidden_effect = {
-        set_country_flag = wet_hex_earned_N07
-        wet_hex_award_N07 = yes
-      }
+    hidden_effect = {
+      set_country_flag = wet_hex_earned_N07
+      wet_hex_award_N07 = yes
     }
-    search_filters = {
-      FOCUS_FILTER_ARMY
-      FOCUS_FILTER_NAVY
-    }
-    ai_will_do = {
-      factor = 10
-      modifier = {
-        factor = 0.05
-        has_war = yes
+  }
+  search_filters = {
+    FOCUS_FILTER_ARMY
+    FOCUS_FILTER_NAVY
+  }
+  ai_will_do = {
+    factor = 10
+    modifier = {
+      factor = 0.05
+      any_neighbor_country = {
+        has_war_with = PREV
       }
     }
   }
+}
   focus = {
     id = WET_HEX_N08
     icon = GFX_goal_generic_defence
@@ -3432,40 +3452,42 @@ focus_tree = {
     }
   }
   focus = {
-    id = WET_HEX_P02
-    icon = GFX_focus_generic_combined_arms
-    x = 39
-    y = 1
-    cost = 5
-    prerequisite = {
-      focus = WET_HEX_P00
-    }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
+  id = WET_HEX_P02
+  icon = GFX_focus_generic_combined_arms
+  x = 39
+  y = 1
+  cost = 5
+  prerequisite = {
+    focus = WET_HEX_P00
+  }
+  cancel_if_invalid = no
+  continue_if_invalid = yes
+  available_if_capitulated = no
+  complete_tooltip = {
+    add_ideas = wet_hex_p02
+  }
+  completion_reward = {
+    effect_tooltip = {
       add_ideas = wet_hex_p02
     }
-    completion_reward = {
-      effect_tooltip = {
-        add_ideas = wet_hex_p02
-      }
-      hidden_effect = {
-        set_country_flag = wet_hex_earned_P02
-        wet_hex_award_P02 = yes
-      }
+    hidden_effect = {
+      set_country_flag = wet_hex_earned_P02
+      wet_hex_award_P02 = yes
     }
-    search_filters = {
-      FOCUS_FILTER_ARMY
-    }
-    ai_will_do = {
-      factor = 10
-      modifier = {
-        factor = 0.05
-        has_war = yes
+  }
+  search_filters = {
+    FOCUS_FILTER_ARMY
+  }
+  ai_will_do = {
+    factor = 10
+    modifier = {
+      factor = 0.05
+      any_neighbor_country = {
+        has_war_with = PREV
       }
     }
   }
+}
   focus = {
     id = WET_HEX_P03
     icon = GFX_focus_generic_advanced_military_studies
@@ -3501,68 +3523,70 @@ focus_tree = {
     }
   }
   focus = {
-    id = WET_HEX_P04
-    icon = GFX_goal_generic_cavalry
-    x = 39
-    y = 2
-    cost = 4
-    prerequisite = {
-      focus = WET_HEX_P02
+  id = WET_HEX_P04
+  icon = GFX_goal_generic_cavalry
+  x = 39
+  y = 2
+  cost = 4
+  prerequisite = {
+    focus = WET_HEX_P02
+  }
+  available = {
+    custom_trigger_tooltip = {
+      tooltip = wet_hex_goal_U29_tt
+      wet_hex_goal_U29 = yes
     }
-    available = {
-      custom_trigger_tooltip = {
-        tooltip = wet_hex_goal_U29_tt
-        wet_hex_goal_U29 = yes
-      }
-    }
-    bypass = {
-      OR = {
-        NOT = {
-          U29 = {
-            exists = yes
-          }
-        }
+  }
+  bypass = {
+    OR = {
+      NOT = {
         U29 = {
-          is_subject_of = V04
+          exists = yes
         }
-        has_war_with = U29
       }
+      U29 = {
+        is_subject_of = V04
+      }
+      has_war_with = U29
     }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
+  }
+  cancel_if_invalid = no
+  continue_if_invalid = yes
+  available_if_capitulated = no
+  complete_tooltip = {
+    create_wargoal = {
+      type = annex_everything
+      target = U29
+      expire = 365
+    }
+  }
+  completion_reward = {
+    effect_tooltip = {
       create_wargoal = {
         type = annex_everything
         target = U29
         expire = 365
       }
     }
-    completion_reward = {
-      effect_tooltip = {
-        create_wargoal = {
-          type = annex_everything
-          target = U29
-          expire = 365
-        }
-      }
-      hidden_effect = {
-        set_country_flag = wet_hex_earned_P04
-        wet_hex_award_P04 = yes
-      }
+    hidden_effect = {
+      set_country_flag = wet_hex_earned_P04
+      wet_hex_award_P04 = yes
     }
-    search_filters = {
-      FOCUS_FILTER_ANNEXATION
-      FOCUS_FILTER_ARMY
-    }
-    ai_will_do = {
-      factor = 10
-      modifier = {
-        factor = 0.05
-        has_war = yes
+  }
+  search_filters = {
+    FOCUS_FILTER_ANNEXATION
+    FOCUS_FILTER_ARMY
+  }
+  ai_will_do = {
+    factor = 10
+    modifier = {
+      factor = 0.05
+      any_neighbor_country = {
+        has_war_with = PREV
       }
     }
   }
+}
   focus = {
     id = WET_HEX_P05
     icon = GFX_focus_generic_jungle_training
@@ -3595,42 +3619,44 @@ focus_tree = {
     }
   }
   focus = {
-    id = WET_HEX_P06
-    icon = GFX_focus_generic_mountain_troops
-    x = 39
-    y = 3
-    cost = 5
-    prerequisite = {
-      focus = WET_HEX_P04
-    }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
+  id = WET_HEX_P06
+  icon = GFX_focus_generic_mountain_troops
+  x = 39
+  y = 3
+  cost = 5
+  prerequisite = {
+    focus = WET_HEX_P04
+  }
+  cancel_if_invalid = no
+  continue_if_invalid = yes
+  available_if_capitulated = no
+  complete_tooltip = {
+    army_experience = 25
+    add_ideas = wet_hex_p06
+  }
+  completion_reward = {
+    effect_tooltip = {
       army_experience = 25
       add_ideas = wet_hex_p06
     }
-    completion_reward = {
-      effect_tooltip = {
-        army_experience = 25
-        add_ideas = wet_hex_p06
-      }
-      hidden_effect = {
-        set_country_flag = wet_hex_earned_P06
-        wet_hex_award_P06 = yes
-      }
+    hidden_effect = {
+      set_country_flag = wet_hex_earned_P06
+      wet_hex_award_P06 = yes
     }
-    search_filters = {
-      FOCUS_FILTER_ARMY
-    }
-    ai_will_do = {
-      factor = 10
-      modifier = {
-        factor = 0.05
-        has_war = yes
+  }
+  search_filters = {
+    FOCUS_FILTER_ARMY
+  }
+  ai_will_do = {
+    factor = 10
+    modifier = {
+      factor = 0.05
+      any_neighbor_country = {
+        has_war_with = PREV
       }
     }
   }
+}
   focus = {
     id = WET_HEX_P07
     icon = GFX_focus_generic_military_mission
@@ -3708,7 +3734,7 @@ focus_tree = {
       focus = WET_HEX_P08
     }
     available = {
-      901 = {
+      497 = {
         is_fully_controlled_by = V04
       }
     }
@@ -3750,10 +3776,10 @@ focus_tree = {
       focus = WET_HEX_P09
     }
     available = {
-      900 = {
+      421 = {
         is_fully_controlled_by = V04
       }
-      902 = {
+      500 = {
         is_fully_controlled_by = V04
       }
       NOT = {
@@ -4437,45 +4463,47 @@ focus_tree = {
     }
   }
   focus = {
-    id = WET_HEX_E03
-    icon = GFX_focus_generic_treaty
-    x = 51
-    y = 2
-    cost = 5
-    prerequisite = {
-      focus = WET_HEX_E01
-    }
-    mutually_exclusive = {
-      focus = WET_HEX_E02
-    }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
+  id = WET_HEX_E03
+  icon = GFX_focus_generic_treaty
+  x = 51
+  y = 2
+  cost = 5
+  prerequisite = {
+    focus = WET_HEX_E01
+  }
+  mutually_exclusive = {
+    focus = WET_HEX_E02
+  }
+  cancel_if_invalid = no
+  continue_if_invalid = yes
+  available_if_capitulated = no
+  complete_tooltip = {
+    add_political_power = 75
+    add_ideas = wet_hex_e03
+  }
+  completion_reward = {
+    effect_tooltip = {
       add_political_power = 75
       add_ideas = wet_hex_e03
     }
-    completion_reward = {
-      effect_tooltip = {
-        add_political_power = 75
-        add_ideas = wet_hex_e03
-      }
-      hidden_effect = {
-        set_country_flag = wet_hex_earned_E03
-        wet_hex_award_E03 = yes
-      }
+    hidden_effect = {
+      set_country_flag = wet_hex_earned_E03
+      wet_hex_award_E03 = yes
     }
-    search_filters = {
-      FOCUS_FILTER_POLITICAL
-    }
-    ai_will_do = {
-      factor = 10
-      modifier = {
-        factor = 0.05
-        has_war = yes
+  }
+  search_filters = {
+    FOCUS_FILTER_POLITICAL
+  }
+  ai_will_do = {
+    factor = 10
+    modifier = {
+      factor = 0.05
+      any_neighbor_country = {
+        has_war_with = PREV
       }
     }
   }
+}
   focus = {
     id = WET_HEX_E04
     icon = GFX_focus_generic_diplomatic_treaty
@@ -4615,106 +4643,110 @@ focus_tree = {
     }
   }
   focus = {
-    id = WET_HEX_E08
-    icon = GFX_focus_generic_diverse_army
-    x = 50
-    y = 6
-    cost = 5
-    prerequisite = {
-      focus = WET_HEX_E07
-    }
-    available = {
-      wet_hex_overseas_route = yes
-    }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
+  id = WET_HEX_E08
+  icon = GFX_focus_generic_diverse_army
+  x = 50
+  y = 6
+  cost = 5
+  prerequisite = {
+    focus = WET_HEX_E07
+  }
+  available = {
+    wet_hex_overseas_route = yes
+  }
+  cancel_if_invalid = no
+  continue_if_invalid = yes
+  available_if_capitulated = no
+  complete_tooltip = {
+    add_ideas = wet_hex_e08
+  }
+  completion_reward = {
+    effect_tooltip = {
       add_ideas = wet_hex_e08
     }
-    completion_reward = {
-      effect_tooltip = {
-        add_ideas = wet_hex_e08
-      }
-      hidden_effect = {
-        set_country_flag = wet_hex_earned_E08
-        wet_hex_award_E08 = yes
-      }
+    hidden_effect = {
+      set_country_flag = wet_hex_earned_E08
+      wet_hex_award_E08 = yes
     }
-    search_filters = {
-      FOCUS_FILTER_NAVY
-    }
-    ai_will_do = {
-      factor = 10
-      modifier = {
-        factor = 0.05
-        has_war = yes
+  }
+  search_filters = {
+    FOCUS_FILTER_NAVY
+  }
+  ai_will_do = {
+    factor = 10
+    modifier = {
+      factor = 0.05
+      any_neighbor_country = {
+        has_war_with = PREV
       }
     }
   }
+}
   focus = {
-    id = WET_HEX_E09
-    icon = GFX_goal_generic_positive_trade_relations
-    x = 50
-    y = 7
-    cost = 4
-    prerequisite = {
-      focus = WET_HEX_E08
+  id = WET_HEX_E09
+  icon = GFX_goal_generic_positive_trade_relations
+  x = 50
+  y = 7
+  cost = 4
+  prerequisite = {
+    focus = WET_HEX_E08
+  }
+  available = {
+    custom_trigger_tooltip = {
+      tooltip = wet_hex_goal_B99_tt
+      wet_hex_goal_B99 = yes
     }
-    available = {
-      custom_trigger_tooltip = {
-        tooltip = wet_hex_goal_B99_tt
-        wet_hex_goal_B99 = yes
-      }
-    }
-    bypass = {
-      OR = {
-        NOT = {
-          B99 = {
-            exists = yes
-          }
-        }
+  }
+  bypass = {
+    OR = {
+      NOT = {
         B99 = {
-          is_subject_of = V04
+          exists = yes
         }
-        has_war_with = B99
       }
+      B99 = {
+        is_subject_of = V04
+      }
+      has_war_with = B99
     }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
+  }
+  cancel_if_invalid = no
+  continue_if_invalid = yes
+  available_if_capitulated = no
+  complete_tooltip = {
+    create_wargoal = {
+      type = annex_everything
+      target = B99
+      expire = 365
+    }
+  }
+  completion_reward = {
+    effect_tooltip = {
       create_wargoal = {
         type = annex_everything
         target = B99
         expire = 365
       }
     }
-    completion_reward = {
-      effect_tooltip = {
-        create_wargoal = {
-          type = annex_everything
-          target = B99
-          expire = 365
-        }
-      }
-      hidden_effect = {
-        set_country_flag = wet_hex_earned_E09
-        wet_hex_award_E09 = yes
-      }
+    hidden_effect = {
+      set_country_flag = wet_hex_earned_E09
+      wet_hex_award_E09 = yes
     }
-    search_filters = {
-      FOCUS_FILTER_ANNEXATION
-      FOCUS_FILTER_ARMY
-    }
-    ai_will_do = {
-      factor = 10
-      modifier = {
-        factor = 0.05
-        has_war = yes
+  }
+  search_filters = {
+    FOCUS_FILTER_ANNEXATION
+    FOCUS_FILTER_ARMY
+  }
+  ai_will_do = {
+    factor = 10
+    modifier = {
+      factor = 0.05
+      any_neighbor_country = {
+        has_war_with = PREV
       }
     }
   }
+}
   focus = {
     id = WET_HEX_E10
     icon = GFX_goal_generic_military_sphere

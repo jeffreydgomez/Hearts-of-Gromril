@@ -947,3 +947,735 @@ wet_ncns_common_resources = {
     base = 10
   }
 }
+wet_ncns_order_dwarfen_oath = {
+  name = wet_ncns_order_dwarfen_oath
+  description = wet_ncns_order_dwarfen_oath_desc
+  category = short_term
+  group = FOCUS_FILTER_POLITICAL_CHARACTER
+  visible = {
+    has_dlc = "No Compromise, No Surrender"
+    wet_ncns_is_order = yes
+  }
+  available = {
+    NOT = {
+      has_completed_faction_goal = wet_ncns_order_dwarfen_oath
+    }
+  }
+  completed = {
+    U04 = {
+      exists = yes
+      OR = {
+        tag = ROOT
+        is_in_faction_with = ROOT
+      }
+    }
+  }
+  complete_effect = {
+    add_faction_power_projection = 100
+    custom_effect_tooltip = THE_FACTION_LEADER
+    add_faction_initiative = 1
+    every_faction_member = {
+      if = {
+        limit = {
+          NOT = {
+            has_completed_goal = wet_ncns_order_dwarfen_oath
+          }
+        }
+        add_political_power = 25
+      }
+    }
+  }
+  ai_will_do = {
+    base = 10
+  }
+}
+wet_ncns_order_ulthuan = {
+  name = wet_ncns_order_ulthuan
+  description = wet_ncns_order_ulthuan_desc
+  category = medium_term
+  group = FOCUS_FILTER_POLITICAL_CHARACTER
+  visible = {
+    has_dlc = "No Compromise, No Surrender"
+    wet_ncns_is_order = yes
+  }
+  available = {
+    NOT = {
+      has_completed_faction_goal = wet_ncns_order_ulthuan
+    }
+  }
+  completed = {
+    H06 = {
+      exists = yes
+      OR = {
+        tag = ROOT
+        is_in_faction_with = ROOT
+      }
+    }
+  }
+  complete_effect = {
+    add_faction_power_projection = 200
+    custom_effect_tooltip = THE_FACTION_LEADER
+    add_faction_initiative = 1
+    every_faction_member = {
+      if = {
+        limit = {
+          NOT = {
+            has_completed_goal = wet_ncns_order_ulthuan
+          }
+        }
+        add_tech_bonus = {
+          name = wet_ncns_guild_research
+          bonus = 0.5
+          uses = 1
+          category = industry
+        }
+      }
+    }
+  }
+  ai_will_do = {
+    base = 10
+  }
+}
+wet_ncns_order_northern_gate = {
+  name = wet_ncns_order_northern_gate
+  description = wet_ncns_order_northern_gate_desc
+  category = long_term
+  group = FOCUS_FILTER_CONSOLIDATION
+  visible = {
+    has_dlc = "No Compromise, No Surrender"
+    wet_ncns_is_order = yes
+  }
+  available = {
+    NOT = {
+      has_completed_faction_goal = wet_ncns_order_northern_gate
+    }
+  }
+  completed = {
+    A29 = {
+      exists = yes
+      OR = {
+        tag = ROOT
+        is_in_faction_with = ROOT
+      }
+    }
+    449 = {
+      controller = {
+        OR = {
+          tag = ROOT
+          is_in_faction_with = ROOT
+        }
+      }
+    }
+    276 = {
+      controller = {
+        OR = {
+          tag = ROOT
+          is_in_faction_with = ROOT
+        }
+      }
+    }
+  }
+  complete_effect = {
+    add_faction_power_projection = 500
+    custom_effect_tooltip = THE_FACTION_LEADER
+    add_faction_initiative = 1
+    every_faction_member = {
+      if = {
+        limit = {
+          NOT = {
+            has_completed_goal = wet_ncns_order_northern_gate
+          }
+        }
+        add_war_support = 0.05
+      }
+    }
+  }
+  ai_will_do = {
+    base = 10
+  }
+}
+wet_ncns_chaos_war_on_order = {
+  name = wet_ncns_chaos_war_on_order
+  description = wet_ncns_chaos_war_on_order_desc
+  category = short_term
+  group = FOCUS_FILTER_ANNEXATION
+  visible = {
+    has_dlc = "No Compromise, No Surrender"
+    wet_ncns_is_chaos = yes
+  }
+  available = {
+    NOT = {
+      has_completed_faction_goal = wet_ncns_chaos_war_on_order
+    }
+  }
+  completed = {
+    any_country = {
+      OR = {
+        tag = ROOT
+        is_in_faction_with = ROOT
+      }
+      any_enemy_country = {
+        is_in_faction = yes
+        NOT = {
+          is_in_faction_with = ROOT
+        }
+        wet_ncns_is_order = yes
+      }
+    }
+  }
+  complete_effect = {
+    add_faction_power_projection = 100
+    custom_effect_tooltip = THE_FACTION_LEADER
+    add_faction_initiative = 1
+    every_faction_member = {
+      if = {
+        limit = {
+          NOT = {
+            has_completed_goal = wet_ncns_chaos_war_on_order
+          }
+        }
+        army_experience = 25
+      }
+    }
+  }
+  ai_will_do = {
+    base = 10
+  }
+}
+wet_ncns_chaos_kislev = {
+  name = wet_ncns_chaos_kislev
+  description = wet_ncns_chaos_kislev_desc
+  category = medium_term
+  group = FOCUS_FILTER_ANNEXATION
+  visible = {
+    has_dlc = "No Compromise, No Surrender"
+    wet_ncns_is_chaos = yes
+  }
+  available = {
+    NOT = {
+      has_completed_faction_goal = wet_ncns_chaos_kislev
+    }
+  }
+  completed = {
+    449 = {
+      controller = {
+        OR = {
+          tag = ROOT
+          is_in_faction_with = ROOT
+        }
+      }
+    }
+  }
+  complete_effect = {
+    add_faction_power_projection = 200
+    custom_effect_tooltip = THE_FACTION_LEADER
+    add_faction_initiative = 1
+    every_faction_member = {
+      if = {
+        limit = {
+          NOT = {
+            has_completed_goal = wet_ncns_chaos_kislev
+          }
+        }
+        add_tech_bonus = {
+          name = wet_ncns_deep_mining
+          bonus = 0.5
+          uses = 1
+          category = excavation_tech
+        }
+      }
+    }
+  }
+  ai_will_do = {
+    base = 10
+  }
+}
+wet_ncns_chaos_altdorf = {
+  name = wet_ncns_chaos_altdorf
+  description = wet_ncns_chaos_altdorf_desc
+  category = long_term
+  group = FOCUS_FILTER_ANNEXATION
+  visible = {
+    has_dlc = "No Compromise, No Surrender"
+    wet_ncns_is_chaos = yes
+  }
+  available = {
+    NOT = {
+      has_completed_faction_goal = wet_ncns_chaos_altdorf
+    }
+  }
+  completed = {
+    1 = {
+      controller = {
+        OR = {
+          tag = ROOT
+          is_in_faction_with = ROOT
+        }
+      }
+    }
+  }
+  complete_effect = {
+    add_faction_power_projection = 500
+    custom_effect_tooltip = THE_FACTION_LEADER
+    add_faction_initiative = 1
+    every_faction_member = {
+      if = {
+        limit = {
+          NOT = {
+            has_completed_goal = wet_ncns_chaos_altdorf
+          }
+        }
+        add_war_support = 0.05
+      }
+    }
+  }
+  ai_will_do = {
+    base = 10
+  }
+}
+wet_ncns_skaven_great_uprising = {
+  name = wet_ncns_skaven_great_uprising
+  description = wet_ncns_skaven_great_uprising_desc
+  category = short_term
+  group = FOCUS_FILTER_ARMY_XP
+  visible = {
+    has_dlc = "No Compromise, No Surrender"
+    wet_ncns_is_skaven = yes
+  }
+  available = {
+    NOT = {
+      has_completed_faction_goal = wet_ncns_skaven_great_uprising
+    }
+  }
+  completed = {
+    U25 = {
+      exists = yes
+      OR = {
+        tag = ROOT
+        is_in_faction_with = ROOT
+      }
+    }
+    custom_trigger_tooltip = {
+      tooltip = wet_ncns_uprising_tt
+      has_global_flag = wet_story_skaven_great_uprising
+    }
+  }
+  complete_effect = {
+    add_faction_power_projection = 100
+    custom_effect_tooltip = THE_FACTION_LEADER
+    add_faction_initiative = 1
+    every_faction_member = {
+      if = {
+        limit = {
+          NOT = {
+            has_completed_goal = wet_ncns_skaven_great_uprising
+          }
+        }
+        army_experience = 25
+      }
+    }
+  }
+  ai_will_do = {
+    base = 10
+  }
+}
+wet_ncns_skaven_eight_peaks = {
+  name = wet_ncns_skaven_eight_peaks
+  description = wet_ncns_skaven_eight_peaks_desc
+  category = medium_term
+  group = FOCUS_FILTER_ANNEXATION
+  visible = {
+    has_dlc = "No Compromise, No Surrender"
+    wet_ncns_is_skaven = yes
+  }
+  available = {
+    NOT = {
+      has_completed_faction_goal = wet_ncns_skaven_eight_peaks
+    }
+  }
+  completed = {
+    404 = {
+      controller = {
+        OR = {
+          tag = ROOT
+          is_in_faction_with = ROOT
+        }
+      }
+    }
+    457 = {
+      controller = {
+        OR = {
+          tag = ROOT
+          is_in_faction_with = ROOT
+        }
+      }
+    }
+    866 = {
+      controller = {
+        OR = {
+          tag = ROOT
+          is_in_faction_with = ROOT
+        }
+      }
+    }
+  }
+  complete_effect = {
+    add_faction_power_projection = 200
+    custom_effect_tooltip = THE_FACTION_LEADER
+    add_faction_initiative = 1
+    every_faction_member = {
+      if = {
+        limit = {
+          NOT = {
+            has_completed_goal = wet_ncns_skaven_eight_peaks
+          }
+        }
+        add_tech_bonus = {
+          name = wet_ncns_deep_mining
+          bonus = 0.5
+          uses = 1
+          category = excavation_tech
+        }
+      }
+    }
+  }
+  ai_will_do = {
+    base = 10
+  }
+}
+wet_ncns_skaven_black_pyramid = {
+  name = wet_ncns_skaven_black_pyramid
+  description = wet_ncns_skaven_black_pyramid_desc
+  category = long_term
+  group = FOCUS_FILTER_ANNEXATION
+  visible = {
+    has_dlc = "No Compromise, No Surrender"
+    wet_ncns_is_skaven = yes
+  }
+  available = {
+    NOT = {
+      has_completed_faction_goal = wet_ncns_skaven_black_pyramid
+    }
+  }
+  completed = {
+    U25 = {
+      exists = yes
+      OR = {
+        tag = ROOT
+        is_in_faction_with = ROOT
+      }
+    }
+    custom_trigger_tooltip = {
+      tooltip = wet_ncns_pyramid_destroyed_tt
+      has_global_flag = wet_story_black_pyramid_destroyed
+    }
+  }
+  complete_effect = {
+    add_faction_power_projection = 500
+    custom_effect_tooltip = THE_FACTION_LEADER
+    add_faction_initiative = 1
+    every_faction_member = {
+      if = {
+        limit = {
+          NOT = {
+            has_completed_goal = wet_ncns_skaven_black_pyramid
+          }
+        }
+        add_political_power = 50
+      }
+    }
+  }
+  ai_will_do = {
+    base = 10
+  }
+}
+wet_ncns_waaagh_faction_war = {
+  name = wet_ncns_waaagh_faction_war
+  description = wet_ncns_waaagh_faction_war_desc
+  category = short_term
+  group = FOCUS_FILTER_ANNEXATION
+  visible = {
+    has_dlc = "No Compromise, No Surrender"
+    wet_ncns_is_waaagh = yes
+  }
+  available = {
+    NOT = {
+      has_completed_faction_goal = wet_ncns_waaagh_faction_war
+    }
+  }
+  completed = {
+    any_country = {
+      OR = {
+        tag = ROOT
+        is_in_faction_with = ROOT
+      }
+      any_enemy_country = {
+        is_in_faction = yes
+        NOT = {
+          is_in_faction_with = ROOT
+        }
+      }
+    }
+  }
+  complete_effect = {
+    add_faction_power_projection = 100
+    custom_effect_tooltip = THE_FACTION_LEADER
+    add_faction_initiative = 1
+    every_faction_member = {
+      if = {
+        limit = {
+          NOT = {
+            has_completed_goal = wet_ncns_waaagh_faction_war
+          }
+        }
+        army_experience = 25
+      }
+    }
+  }
+  ai_will_do = {
+    base = 10
+  }
+}
+wet_ncns_waaagh_eight_peaks = {
+  name = wet_ncns_waaagh_eight_peaks
+  description = wet_ncns_waaagh_eight_peaks_desc
+  category = medium_term
+  group = FOCUS_FILTER_ANNEXATION
+  visible = {
+    has_dlc = "No Compromise, No Surrender"
+    wet_ncns_is_waaagh = yes
+  }
+  available = {
+    NOT = {
+      has_completed_faction_goal = wet_ncns_waaagh_eight_peaks
+    }
+  }
+  completed = {
+    404 = {
+      controller = {
+        OR = {
+          tag = ROOT
+          is_in_faction_with = ROOT
+        }
+      }
+    }
+    457 = {
+      controller = {
+        OR = {
+          tag = ROOT
+          is_in_faction_with = ROOT
+        }
+      }
+    }
+    866 = {
+      controller = {
+        OR = {
+          tag = ROOT
+          is_in_faction_with = ROOT
+        }
+      }
+    }
+  }
+  complete_effect = {
+    add_faction_power_projection = 200
+    custom_effect_tooltip = THE_FACTION_LEADER
+    add_faction_initiative = 1
+    every_faction_member = {
+      if = {
+        limit = {
+          NOT = {
+            has_completed_goal = wet_ncns_waaagh_eight_peaks
+          }
+        }
+        add_tech_bonus = {
+          name = wet_ncns_deep_mining
+          bonus = 0.5
+          uses = 1
+          category = excavation_tech
+        }
+      }
+    }
+  }
+  ai_will_do = {
+    base = 10
+  }
+}
+wet_ncns_waaagh_karaz = {
+  name = wet_ncns_waaagh_karaz
+  description = wet_ncns_waaagh_karaz_desc
+  category = long_term
+  group = FOCUS_FILTER_ANNEXATION
+  visible = {
+    has_dlc = "No Compromise, No Surrender"
+    wet_ncns_is_waaagh = yes
+  }
+  available = {
+    NOT = {
+      has_completed_faction_goal = wet_ncns_waaagh_karaz
+    }
+  }
+  completed = {
+    417 = {
+      controller = {
+        OR = {
+          tag = ROOT
+          is_in_faction_with = ROOT
+        }
+      }
+    }
+  }
+  complete_effect = {
+    add_faction_power_projection = 500
+    custom_effect_tooltip = THE_FACTION_LEADER
+    add_faction_initiative = 1
+    every_faction_member = {
+      if = {
+        limit = {
+          NOT = {
+            has_completed_goal = wet_ncns_waaagh_karaz
+          }
+        }
+        add_war_support = 0.05
+      }
+    }
+  }
+  ai_will_do = {
+    base = 10
+  }
+}
+wet_ncns_nagash_sylvania = {
+  name = wet_ncns_nagash_sylvania
+  description = wet_ncns_nagash_sylvania_desc
+  category = short_term
+  group = FOCUS_FILTER_POLITICAL_CHARACTER
+  visible = {
+    has_dlc = "No Compromise, No Surrender"
+    wet_ncns_is_nagash = yes
+  }
+  available = {
+    NOT = {
+      has_completed_faction_goal = wet_ncns_nagash_sylvania
+    }
+  }
+  completed = {
+    A13 = {
+      exists = yes
+      OR = {
+        tag = ROOT
+        is_in_faction_with = ROOT
+      }
+    }
+  }
+  complete_effect = {
+    add_faction_power_projection = 100
+    custom_effect_tooltip = THE_FACTION_LEADER
+    add_faction_initiative = 1
+    every_faction_member = {
+      if = {
+        limit = {
+          NOT = {
+            has_completed_goal = wet_ncns_nagash_sylvania
+          }
+        }
+        add_political_power = 25
+      }
+    }
+  }
+  ai_will_do = {
+    base = 10
+  }
+}
+wet_ncns_nagash_black_pyramid = {
+  name = wet_ncns_nagash_black_pyramid
+  description = wet_ncns_nagash_black_pyramid_desc
+  category = medium_term
+  group = FOCUS_FILTER_ANNEXATION
+  visible = {
+    has_dlc = "No Compromise, No Surrender"
+    wet_ncns_is_nagash = yes
+  }
+  available = {
+    NOT = {
+      has_completed_faction_goal = wet_ncns_nagash_black_pyramid
+    }
+  }
+  completed = {
+    607 = {
+      controller = {
+        OR = {
+          tag = ROOT
+          is_in_faction_with = ROOT
+        }
+      }
+    }
+  }
+  complete_effect = {
+    add_faction_power_projection = 200
+    custom_effect_tooltip = THE_FACTION_LEADER
+    add_faction_initiative = 1
+    every_faction_member = {
+      if = {
+        limit = {
+          NOT = {
+            has_completed_goal = wet_ncns_nagash_black_pyramid
+          }
+        }
+        add_tech_bonus = {
+          name = wet_ncns_guild_research
+          bonus = 0.5
+          uses = 1
+          category = industry
+        }
+      }
+    }
+  }
+  ai_will_do = {
+    base = 10
+  }
+}
+wet_ncns_nagash_resurrection = {
+  name = wet_ncns_nagash_resurrection
+  description = wet_ncns_nagash_resurrection_desc
+  category = long_term
+  group = FOCUS_FILTER_POLITICAL_CHARACTER
+  visible = {
+    has_dlc = "No Compromise, No Surrender"
+    wet_ncns_is_nagash = yes
+  }
+  available = {
+    NOT = {
+      has_completed_faction_goal = wet_ncns_nagash_resurrection
+    }
+  }
+  completed = {
+    U24 = {
+      exists = yes
+      OR = {
+        tag = ROOT
+        is_in_faction_with = ROOT
+      }
+    }
+    custom_trigger_tooltip = {
+      tooltip = wet_ncns_nagash_resurrected_tt
+      has_global_flag = wet_story_nagash_resurrected
+    }
+  }
+  complete_effect = {
+    add_faction_power_projection = 500
+    custom_effect_tooltip = THE_FACTION_LEADER
+    add_faction_initiative = 1
+    every_faction_member = {
+      if = {
+        limit = {
+          NOT = {
+            has_completed_goal = wet_ncns_nagash_resurrection
+          }
+        }
+        add_political_power = 50
+      }
+    }
+  }
+  ai_will_do = {
+    base = 10
+  }
+}

@@ -1406,6 +1406,7 @@ wet_ngs_resurrect = {
       }
       set_country_flag = wet_ngs_restored
       set_global_flag = wet_story_nagash_resurrected
+      wet_story_nagash_tension = yes
       set_character_name = {
         character = WET_U24_leader
         name = WET_NGS_Nagash
@@ -1948,7 +1949,7 @@ wet_ngs_issue_goal_N00 = {
   }
   if = {
     limit = {
-      621 = {
+      610 = {
         OR = {
           is_owned_by = PREV
           owner = {
@@ -1958,7 +1959,7 @@ wet_ngs_issue_goal_N00 = {
       }
     }
     add_to_array = {
-      wet_ngs_goal_states = 621
+      wet_ngs_goal_states = 610
     }
   }
   if = {
@@ -5561,7 +5562,7 @@ wet_ngs_spend_N06_dockyard = {
         >
         0
       }
-      621 = {
+      610 = {
         is_owned_by = U24
         is_fully_controlled_by = U24
         impassable = no
@@ -5582,7 +5583,7 @@ wet_ngs_spend_N06_dockyard = {
         is_coastal = yes
       }
     }
-    621 = {
+    610 = {
       wet_ngs_spend_N06_dockyard_at_site = yes
     }
   }
@@ -6558,7 +6559,7 @@ wet_ngs_spend_N14_industrial_complex = {
         >
         0
       }
-      621 = {
+      610 = {
         is_owned_by = U24
         is_fully_controlled_by = U24
         impassable = no
@@ -6578,7 +6579,7 @@ wet_ngs_spend_N14_industrial_complex = {
         }
       }
     }
-    621 = {
+    610 = {
       wet_ngs_spend_N14_industrial_complex_at_site = yes
     }
   }
@@ -7552,7 +7553,7 @@ wet_ngs_spend_N14_arms_factory = {
         >
         0
       }
-      621 = {
+      610 = {
         is_owned_by = U24
         is_fully_controlled_by = U24
         impassable = no
@@ -7572,7 +7573,7 @@ wet_ngs_spend_N14_arms_factory = {
         }
       }
     }
-    621 = {
+    610 = {
       wet_ngs_spend_N14_arms_factory_at_site = yes
     }
   }
@@ -19621,6 +19622,7 @@ wet_ngs_begin_abduction_volkmar = {
         has_country_flag = wet_ngs_restored
       }
     }
+    clr_country_flag = wet_ngs_abduct_volkmar_resolution_pending
     set_country_flag = wet_ngs_abduct_volkmar_retry_unlocked
     clr_country_flag = wet_ngs_abduct_volkmar_focus_pending
     clr_country_flag = wet_ngs_abduct_volkmar_focus_running
@@ -19673,7 +19675,9 @@ wet_ngs_resolve_abduction_volkmar = {
       NOT = {
         has_country_flag = wet_ngs_restored
       }
+      has_country_flag = wet_ngs_abduct_volkmar_resolution_pending
     }
+    clr_country_flag = wet_ngs_abduct_volkmar_resolution_pending
     clr_country_flag = wet_ngs_abduct_volkmar_active
     clr_country_flag = wet_ngs_abduct_volkmar_focus_running
     set_variable = {
@@ -19806,6 +19810,7 @@ wet_ngs_tick_abduction_volkmar = {
     limit = {
       has_country_flag = wet_ngs_restored
     }
+    clr_country_flag = wet_ngs_abduct_volkmar_resolution_pending
     clr_country_flag = wet_ngs_abduct_volkmar_active
     clr_country_flag = wet_ngs_abduct_volkmar_handover_waiting
     clr_country_flag = wet_ngs_abduct_volkmar_focus_pending
@@ -19825,6 +19830,9 @@ wet_ngs_tick_abduction_volkmar = {
   if = {
     limit = {
       has_country_flag = wet_ngs_abduct_volkmar_active
+      NOT = {
+        has_country_flag = wet_ngs_abduct_volkmar_resolution_pending
+      }
     }
     subtract_from_variable = {
       wet_ngs_abduct_volkmar_response_days = 1
@@ -19842,7 +19850,7 @@ wet_ngs_tick_abduction_volkmar = {
           }
         }
       }
-      wet_ngs_resolve_abduction_volkmar = yes
+      wet_ngs_schedule_abduction_volkmar = yes
     }
   }
   if = {
@@ -19872,6 +19880,7 @@ wet_ngs_begin_abduction_morgiana = {
         has_country_flag = wet_ngs_restored
       }
     }
+    clr_country_flag = wet_ngs_abduct_morgiana_resolution_pending
     set_country_flag = wet_ngs_abduct_morgiana_retry_unlocked
     clr_country_flag = wet_ngs_abduct_morgiana_focus_pending
     clr_country_flag = wet_ngs_abduct_morgiana_focus_running
@@ -19916,7 +19925,9 @@ wet_ngs_resolve_abduction_morgiana = {
       NOT = {
         has_country_flag = wet_ngs_restored
       }
+      has_country_flag = wet_ngs_abduct_morgiana_resolution_pending
     }
+    clr_country_flag = wet_ngs_abduct_morgiana_resolution_pending
     clr_country_flag = wet_ngs_abduct_morgiana_active
     clr_country_flag = wet_ngs_abduct_morgiana_focus_running
     set_variable = {
@@ -20008,6 +20019,7 @@ wet_ngs_tick_abduction_morgiana = {
     limit = {
       has_country_flag = wet_ngs_restored
     }
+    clr_country_flag = wet_ngs_abduct_morgiana_resolution_pending
     clr_country_flag = wet_ngs_abduct_morgiana_active
     clr_country_flag = wet_ngs_abduct_morgiana_handover_waiting
     clr_country_flag = wet_ngs_abduct_morgiana_focus_pending
@@ -20027,6 +20039,9 @@ wet_ngs_tick_abduction_morgiana = {
   if = {
     limit = {
       has_country_flag = wet_ngs_abduct_morgiana_active
+      NOT = {
+        has_country_flag = wet_ngs_abduct_morgiana_resolution_pending
+      }
     }
     subtract_from_variable = {
       wet_ngs_abduct_morgiana_response_days = 1
@@ -20044,7 +20059,7 @@ wet_ngs_tick_abduction_morgiana = {
           }
         }
       }
-      wet_ngs_resolve_abduction_morgiana = yes
+      wet_ngs_schedule_abduction_morgiana = yes
     }
   }
 }
@@ -20062,6 +20077,7 @@ wet_ngs_begin_abduction_aliathra = {
         has_country_flag = wet_ngs_restored
       }
     }
+    clr_country_flag = wet_ngs_abduct_aliathra_resolution_pending
     set_country_flag = wet_ngs_abduct_aliathra_retry_unlocked
     clr_country_flag = wet_ngs_abduct_aliathra_focus_pending
     clr_country_flag = wet_ngs_abduct_aliathra_focus_running
@@ -20114,7 +20130,9 @@ wet_ngs_resolve_abduction_aliathra = {
       NOT = {
         has_country_flag = wet_ngs_restored
       }
+      has_country_flag = wet_ngs_abduct_aliathra_resolution_pending
     }
+    clr_country_flag = wet_ngs_abduct_aliathra_resolution_pending
     clr_country_flag = wet_ngs_abduct_aliathra_active
     clr_country_flag = wet_ngs_abduct_aliathra_focus_running
     set_variable = {
@@ -20247,6 +20265,7 @@ wet_ngs_tick_abduction_aliathra = {
     limit = {
       has_country_flag = wet_ngs_restored
     }
+    clr_country_flag = wet_ngs_abduct_aliathra_resolution_pending
     clr_country_flag = wet_ngs_abduct_aliathra_active
     clr_country_flag = wet_ngs_abduct_aliathra_handover_waiting
     clr_country_flag = wet_ngs_abduct_aliathra_focus_pending
@@ -20266,6 +20285,9 @@ wet_ngs_tick_abduction_aliathra = {
   if = {
     limit = {
       has_country_flag = wet_ngs_abduct_aliathra_active
+      NOT = {
+        has_country_flag = wet_ngs_abduct_aliathra_resolution_pending
+      }
     }
     subtract_from_variable = {
       wet_ngs_abduct_aliathra_response_days = 1
@@ -20283,7 +20305,7 @@ wet_ngs_tick_abduction_aliathra = {
           }
         }
       }
-      wet_ngs_resolve_abduction_aliathra = yes
+      wet_ngs_schedule_abduction_aliathra = yes
     }
   }
   if = {
@@ -20313,6 +20335,7 @@ wet_ngs_begin_abduction_emil = {
         has_country_flag = wet_ngs_restored
       }
     }
+    clr_country_flag = wet_ngs_abduct_emil_resolution_pending
     set_country_flag = wet_ngs_abduct_emil_retry_unlocked
     clr_country_flag = wet_ngs_abduct_emil_focus_pending
     clr_country_flag = wet_ngs_abduct_emil_focus_running
@@ -20357,7 +20380,9 @@ wet_ngs_resolve_abduction_emil = {
       NOT = {
         has_country_flag = wet_ngs_restored
       }
+      has_country_flag = wet_ngs_abduct_emil_resolution_pending
     }
+    clr_country_flag = wet_ngs_abduct_emil_resolution_pending
     clr_country_flag = wet_ngs_abduct_emil_active
     clr_country_flag = wet_ngs_abduct_emil_focus_running
     set_variable = {
@@ -20444,6 +20469,7 @@ wet_ngs_tick_abduction_emil = {
     limit = {
       has_country_flag = wet_ngs_restored
     }
+    clr_country_flag = wet_ngs_abduct_emil_resolution_pending
     clr_country_flag = wet_ngs_abduct_emil_active
     clr_country_flag = wet_ngs_abduct_emil_handover_waiting
     clr_country_flag = wet_ngs_abduct_emil_focus_pending
@@ -20463,6 +20489,9 @@ wet_ngs_tick_abduction_emil = {
   if = {
     limit = {
       has_country_flag = wet_ngs_abduct_emil_active
+      NOT = {
+        has_country_flag = wet_ngs_abduct_emil_resolution_pending
+      }
     }
     subtract_from_variable = {
       wet_ngs_abduct_emil_response_days = 1
@@ -20480,7 +20509,7 @@ wet_ngs_tick_abduction_emil = {
           }
         }
       }
-      wet_ngs_resolve_abduction_emil = yes
+      wet_ngs_schedule_abduction_emil = yes
     }
   }
 }
@@ -20498,6 +20527,7 @@ wet_ngs_begin_abduction_alarielle = {
         has_country_flag = wet_ngs_restored
       }
     }
+    clr_country_flag = wet_ngs_abduct_alarielle_resolution_pending
     set_country_flag = wet_ngs_abduct_alarielle_retry_unlocked
     clr_country_flag = wet_ngs_abduct_alarielle_focus_pending
     clr_country_flag = wet_ngs_abduct_alarielle_focus_running
@@ -20542,7 +20572,9 @@ wet_ngs_resolve_abduction_alarielle = {
       NOT = {
         has_country_flag = wet_ngs_restored
       }
+      has_country_flag = wet_ngs_abduct_alarielle_resolution_pending
     }
+    clr_country_flag = wet_ngs_abduct_alarielle_resolution_pending
     clr_country_flag = wet_ngs_abduct_alarielle_active
     clr_country_flag = wet_ngs_abduct_alarielle_focus_running
     set_variable = {
@@ -20629,6 +20661,7 @@ wet_ngs_tick_abduction_alarielle = {
     limit = {
       has_country_flag = wet_ngs_restored
     }
+    clr_country_flag = wet_ngs_abduct_alarielle_resolution_pending
     clr_country_flag = wet_ngs_abduct_alarielle_active
     clr_country_flag = wet_ngs_abduct_alarielle_handover_waiting
     clr_country_flag = wet_ngs_abduct_alarielle_focus_pending
@@ -20648,6 +20681,9 @@ wet_ngs_tick_abduction_alarielle = {
   if = {
     limit = {
       has_country_flag = wet_ngs_abduct_alarielle_active
+      NOT = {
+        has_country_flag = wet_ngs_abduct_alarielle_resolution_pending
+      }
     }
     subtract_from_variable = {
       wet_ngs_abduct_alarielle_response_days = 1
@@ -20665,7 +20701,7 @@ wet_ngs_tick_abduction_alarielle = {
           }
         }
       }
-      wet_ngs_resolve_abduction_alarielle = yes
+      wet_ngs_schedule_abduction_alarielle = yes
     }
   }
 }
@@ -20683,6 +20719,7 @@ wet_ngs_begin_abduction_kroak = {
         has_country_flag = wet_ngs_restored
       }
     }
+    clr_country_flag = wet_ngs_abduct_kroak_resolution_pending
     set_country_flag = wet_ngs_abduct_kroak_retry_unlocked
     clr_country_flag = wet_ngs_abduct_kroak_focus_pending
     clr_country_flag = wet_ngs_abduct_kroak_focus_running
@@ -20727,7 +20764,9 @@ wet_ngs_resolve_abduction_kroak = {
       NOT = {
         has_country_flag = wet_ngs_restored
       }
+      has_country_flag = wet_ngs_abduct_kroak_resolution_pending
     }
+    clr_country_flag = wet_ngs_abduct_kroak_resolution_pending
     clr_country_flag = wet_ngs_abduct_kroak_active
     clr_country_flag = wet_ngs_abduct_kroak_focus_running
     set_variable = {
@@ -20814,6 +20853,7 @@ wet_ngs_tick_abduction_kroak = {
     limit = {
       has_country_flag = wet_ngs_restored
     }
+    clr_country_flag = wet_ngs_abduct_kroak_resolution_pending
     clr_country_flag = wet_ngs_abduct_kroak_active
     clr_country_flag = wet_ngs_abduct_kroak_handover_waiting
     clr_country_flag = wet_ngs_abduct_kroak_focus_pending
@@ -20833,6 +20873,9 @@ wet_ngs_tick_abduction_kroak = {
   if = {
     limit = {
       has_country_flag = wet_ngs_abduct_kroak_active
+      NOT = {
+        has_country_flag = wet_ngs_abduct_kroak_resolution_pending
+      }
     }
     subtract_from_variable = {
       wet_ngs_abduct_kroak_response_days = 1
@@ -20850,7 +20893,7 @@ wet_ngs_tick_abduction_kroak = {
           }
         }
       }
-      wet_ngs_resolve_abduction_kroak = yes
+      wet_ngs_schedule_abduction_kroak = yes
     }
   }
 }
@@ -21128,7 +21171,7 @@ wet_ngs_announce_return = {
         limit = {
           tag = U24
         }
-        country_event = {
+        news_event = {
           id = wet_nagashi.132
         }
       }
@@ -21136,7 +21179,7 @@ wet_ngs_announce_return = {
         limit = {
           tag = Z01
         }
-        country_event = {
+        news_event = {
           id = wet_nagashi.958
         }
       }
@@ -21150,12 +21193,12 @@ wet_ngs_announce_return = {
           }
           wet_rr_vampires_access = yes
         }
-        country_event = {
+        news_event = {
           id = wet_nagashi.959
         }
       }
       else = {
-        country_event = {
+        news_event = {
           id = wet_nagashi.960
         }
       }
@@ -21242,5 +21285,143 @@ wet_ngs_receive_goal_E00 = {
   }
   else = {
     wet_ngs_issue_goal_E00 = yes
+  }
+}
+
+wet_ngs_schedule_abduction_volkmar = {
+  if = {
+    limit = {
+      tag = U24
+      has_country_flag = wet_ngs_abduct_volkmar_active
+      NOT = {
+        has_country_flag = wet_ngs_abduct_volkmar_resolution_pending
+      }
+      NOT = {
+        has_country_flag = wet_ngs_restored
+      }
+    }
+    set_country_flag = wet_ngs_abduct_volkmar_resolution_pending
+    set_variable = {
+      wet_ngs_abduct_volkmar_response_days = 0
+    }
+    country_event = {
+      id = wet_nagashi.961
+      hours = 48
+    }
+  }
+}
+
+wet_ngs_schedule_abduction_morgiana = {
+  if = {
+    limit = {
+      tag = U24
+      has_country_flag = wet_ngs_abduct_morgiana_active
+      NOT = {
+        has_country_flag = wet_ngs_abduct_morgiana_resolution_pending
+      }
+      NOT = {
+        has_country_flag = wet_ngs_restored
+      }
+    }
+    set_country_flag = wet_ngs_abduct_morgiana_resolution_pending
+    set_variable = {
+      wet_ngs_abduct_morgiana_response_days = 0
+    }
+    country_event = {
+      id = wet_nagashi.962
+      hours = 48
+    }
+  }
+}
+
+wet_ngs_schedule_abduction_aliathra = {
+  if = {
+    limit = {
+      tag = U24
+      has_country_flag = wet_ngs_abduct_aliathra_active
+      NOT = {
+        has_country_flag = wet_ngs_abduct_aliathra_resolution_pending
+      }
+      NOT = {
+        has_country_flag = wet_ngs_restored
+      }
+    }
+    set_country_flag = wet_ngs_abduct_aliathra_resolution_pending
+    set_variable = {
+      wet_ngs_abduct_aliathra_response_days = 0
+    }
+    country_event = {
+      id = wet_nagashi.963
+      hours = 48
+    }
+  }
+}
+
+wet_ngs_schedule_abduction_emil = {
+  if = {
+    limit = {
+      tag = U24
+      has_country_flag = wet_ngs_abduct_emil_active
+      NOT = {
+        has_country_flag = wet_ngs_abduct_emil_resolution_pending
+      }
+      NOT = {
+        has_country_flag = wet_ngs_restored
+      }
+    }
+    set_country_flag = wet_ngs_abduct_emil_resolution_pending
+    set_variable = {
+      wet_ngs_abduct_emil_response_days = 0
+    }
+    country_event = {
+      id = wet_nagashi.964
+      hours = 48
+    }
+  }
+}
+
+wet_ngs_schedule_abduction_alarielle = {
+  if = {
+    limit = {
+      tag = U24
+      has_country_flag = wet_ngs_abduct_alarielle_active
+      NOT = {
+        has_country_flag = wet_ngs_abduct_alarielle_resolution_pending
+      }
+      NOT = {
+        has_country_flag = wet_ngs_restored
+      }
+    }
+    set_country_flag = wet_ngs_abduct_alarielle_resolution_pending
+    set_variable = {
+      wet_ngs_abduct_alarielle_response_days = 0
+    }
+    country_event = {
+      id = wet_nagashi.965
+      hours = 48
+    }
+  }
+}
+
+wet_ngs_schedule_abduction_kroak = {
+  if = {
+    limit = {
+      tag = U24
+      has_country_flag = wet_ngs_abduct_kroak_active
+      NOT = {
+        has_country_flag = wet_ngs_abduct_kroak_resolution_pending
+      }
+      NOT = {
+        has_country_flag = wet_ngs_restored
+      }
+    }
+    set_country_flag = wet_ngs_abduct_kroak_resolution_pending
+    set_variable = {
+      wet_ngs_abduct_kroak_response_days = 0
+    }
+    country_event = {
+      id = wet_nagashi.966
+      hours = 48
+    }
   }
 }

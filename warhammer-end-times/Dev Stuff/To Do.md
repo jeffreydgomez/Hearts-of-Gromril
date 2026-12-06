@@ -9,11 +9,11 @@ Bretonnia, Archaon, Nagash
 
 	Kislev should basically always join the grand alliance at 100% world tension.
 
-	Custom mechanic for convincing Red Fang to declare on a faction leader.
+	Able to project naval power farther?
 
-	Red fangs should attack the strongest person?
+	Fewer Unique equipment?
 
-	Start Black Crag and Swords of Chaos already bigger, so their ability isn't so disorienting.
+	Custom mechanic for convincing Red Fang to declare on a faction leader. Red fangs should attack the strongest person?
 
 	Naggaroth needs a way of successfully invading Ulthuan.
 
@@ -22,8 +22,6 @@ Bretonnia, Archaon, Nagash
 	Make sure the tech bonuses are for that whole tech type, not just for a specific tech
 
 	Better intro loading images & background image
-
-	Make sure the Everchosen's autonomy change is working correctly
 
 	Give the terrain map more texture
 
@@ -42,11 +40,11 @@ Bretonnia, Archaon, Nagash
 
 	See resources where almost every country runs a surplus, and globally reduce those.
 
+	Continue to improve daily check speed
+
 ### Confirm ####
 
 	Add a skaven operation to detonate a doomsphere.
-
-	Get better portraits for chaos tribes.
 
 	Make sure everybody gets an event when Nagash returns, and make it longer and more flavorful
 

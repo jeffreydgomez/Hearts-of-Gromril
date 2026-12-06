@@ -200,7 +200,7 @@ Named-character artwork is sometimes reused for a fictional leader or commander 
 | Halfling | Warhammer Wiki media archive; original artist not identified in retrieved metadata. | Military commanders; includes documented stand-in use | [Source page](https://warhammerfantasy.fandom.com/wiki/Halfling) · [Image](https://static.wikia.nocookie.net/warhammerfb/images/a/ac/Halflings.jpg/revision/latest?cb=20210120154155) |
 | Heinrich Kemmler | Warhammer Wiki media archive; individual artist not identified in retrieved metadata. Source page and original file retained.; Warhammer Wiki media archive; individual artist not identified in retrieved metadata. Source page and original file retained. Named-character artwork reused as a documented generic commander stand-in; does not recruit that canonical character. | Military commanders; National leaders; includes documented stand-in use | [Source page](https://warhammerfantasy.fandom.com/wiki/Heinrich_Kemmler) · [Image](https://static.wikia.nocookie.net/warhammerfb/images/d/d8/Heinrich_Kemmler_Colour_Illustration_Total_War_Warhammer.png/revision/latest?cb=20160317173404) |
 | Helman Ghorst | Creative Assembly, Total War: Warhammer character render; via Warhammer Wiki. Used as a generic necromancer stand-in. | Military commanders; includes documented stand-in use | [Source page](https://warhammerfantasy.fandom.com/wiki/Helman_Ghorst) · [Image](https://static.wikia.nocookie.net/warhammerfb/images/5/5c/Vmp_ch_master_necromancer_helman_0.png/revision/latest?cb=20200105080210) |
-| High Elf Prince | Warhammer Wiki media archive; individual artist not identified in retrieved metadata. Source page and original file retained. | Military commanders; Superseded model portraits retained in provenance; includes documented stand-in use | [Source page](https://warhammerfantasy.fandom.com/wiki/High_Elf_Prince) · [Image](https://static.wikia.nocookie.net/warhammerfb/images/6/67/High_Elf_Prince_Total_War_Warhammer_Rendering.jpg/revision/latest?cb=20171113210546) |
+| High Elf Prince | Warhammer Wiki media archive; individual artist not identified in retrieved metadata. Source page and original file retained. | Superseded model portraits retained in provenance; includes documented stand-in use | [Source page](https://warhammerfantasy.fandom.com/wiki/High_Elf_Prince) · [Image](https://static.wikia.nocookie.net/warhammerfb/images/6/67/High_Elf_Prince_Total_War_Warhammer_Rendering.jpg/revision/latest?cb=20171113210546) |
 | High Elf Prince — painted illustration | Games Workshop illustration; individual artist not identified in the cached source. | Generic leader pools; Military commanders; National leaders; includes documented stand-in use | [Source page](https://warhammerfantasy.fandom.com/wiki/File:Warhammer_High_Elven_Prince.png) · [Image](https://static.wikia.nocookie.net/warhammerfb/images/f/fb/Warhammer_High_Elven_Prince.png) |
 | hobgoblin | Warhammer Wiki media archive; original artist not identified in retrieved metadata. | Military commanders; includes documented stand-in use | [Source page](https://warhammerfantasy.fandom.com/wiki/File:Warhammer_Hobgoblin_Cutthroats.jpg) · [Image](https://static.wikia.nocookie.net/warhammerfb/images/5/5a/Warhammer_Hobgoblin_Cutthroats.jpg/revision/latest?cb=20170506081640) |
 | Hobgoblin Khan | Warhammer Wiki, Hobgoblin Khan artwork; original artist not identified in retrieved metadata. | Generic leader pools; Military commanders; National leaders; includes documented stand-in use | [Source page](https://warhammerfantasy.fandom.com/wiki/Hobgoblin_Khan) · [Image](https://static.wikia.nocookie.net/warhammerfb/images/f/ff/Warhammer_Hobgoblin_Khan.jpg/revision/latest?cb=20170508072157) |
@@ -274,6 +274,7 @@ Named-character artwork is sometimes reused for a fictional leader or commander 
 | Troll | Warhammer Wiki media archive; original artist not identified in retrieved metadata. | Military commanders; includes documented stand-in use | [Source page](https://warhammerfantasy.fandom.com/wiki/Troll) · [Image](https://static.wikia.nocookie.net/warhammerfb/images/d/dd/Troll.PNG/revision/latest?cb=20150801034659) |
 | Troll | Warhammer Wiki media archive; original artist not identified in retrieved metadata. | Military commanders; includes documented stand-in use | [Source page](https://warhammerfantasy.fandom.com/wiki/Troll) · [Image](https://static.wikia.nocookie.net/warhammerfb/images/2/23/Troll.jpg/revision/latest?cb=20200406010635) |
 | Truthsayer | Warhammer Wiki media archive; individual artist not identified in retrieved metadata. Source page and original file retained. | Generic leader pools; National leaders; includes documented stand-in use | [Source page](https://warhammerfantasy.fandom.com/wiki/Truthsayer) · [Image](https://static.wikia.nocookie.net/warhammerfb/images/a/aa/Truthsayer.jpg/revision/latest?cb=20161008015257) |
+| Tyrion — Heir of Aenarion | Samuel Smith (Samo94). Warhammer Fantasy character by Games Workshop. | Military commanders | [Source page](https://www.deviantart.com/samo94/art/Warhammer-Tyrion-HEIR-OF-AENARION-939061577) · [Image](https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/e508fb1c-36cf-4e2b-ab0e-8020612a5273/dfj3cjt-1c7b396a-c054-4629-b547-5abf7c2da7fc.jpg/v1/fill/w_1024%2Ch_1334%2Cq_75%2Cstrp/warhammer_tyrion__heir_of_aenarion____by_samo94_dfj3cjt-fullview.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTMzNCIsInBhdGgiOiIvZi9lNTA4ZmIxYy0zNmNmLTRlMmItYWIwZS04MDIwNjEyYTUyNzMvZGZqM2NqdC0xYzdiMzk2YS1jMDU0LTQ2MjktYjU0Ny01YWJmN2MyZGE3ZmMuanBnIiwid2lkdGgiOiI8PTEwMjQifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.j5ZL003Ko_oG_XeOQhKcdYrk_ULOL3uL4ow2n5Lgg8k) |
 | Tzeentch | Artwork presented as Tzeentch by the linked source. Individual artist not identified in retrieved metadata; original URL and file retained. No redistribution licence asserted. | Daemon leaders; God depictions; National leaders | [Source page](https://www.worldanvil.com/w/the-mortal-realms-frankysan/a/tzeentch-person) · [Image](https://wa-cdn.nyc3.digitaloceanspaces.com/user-data/production/1676d945-bcc0-4550-ad4a-e6b895f3a05f/uploads/images/20383f8acd98b382fee701a0ce2685ba.jpeg) |
 | U'Zhul the Skulltaker | Warhammer Wiki media archive. Individual artist not identified in retrieved metadata; original URL and file retained. | Military commanders; includes documented stand-in use | [Source page](https://warhammerfantasy.fandom.com/wiki/U%27Zhul_the_Skulltaker) · [Image](https://static.wikia.nocookie.net/warhammerfb/images/1/1a/SkulltakerConceptArtTWWIII.jpg/revision/latest?cb=20240627122926) |
 | Ungrim Ironfist | Games Workshop illustration; individual artist not identified in the cached source. | National leaders | [Source page](https://warhammerfantasy.fandom.com/wiki/File:Ungrim_Slayer_King.jpg) · [Image](https://static.wikia.nocookie.net/warhammerfb/images/b/ba/Ungrim_Slayer_King.jpg) |
@@ -356,6 +357,58 @@ Balthasar Gelt also has a dedicated gold-mask illustration generated with **Open
 | Norscan Seer | norscan_seer.png | Prompt / provenance |
 | Norscan Smith | norscan_smith.png | Prompt / provenance |
 | Realms Of Chaos | realms_of_chaos.png | Prompt / provenance |
+| Amazon Guardians | amazon_guardians.png | Prompt / provenance |
+| Arcane Research | arcane_research.png | Prompt / provenance |
+| Auric Bastion Breach | auric_bastion_breach.png | Prompt / provenance |
+| Beastmen Warherd | beastmen_warherd.png | Prompt / provenance |
+| Black Pyramid Fall | black_pyramid_fall.png | Prompt / provenance |
+| Bretonnian Civil War | bretonnian_civil_war.png | Prompt / provenance |
+| Bretonnian Court | bretonnian_court.png | Prompt / provenance |
+| Captive Chamber | captive_chamber.png | Prompt / provenance |
+| Cathayan Court | cathayan_court.png | Prompt / provenance |
+| Chains Break | chains_break.png | Prompt / provenance |
+| Chaos Coronation | chaos_coronation.png | Prompt / provenance |
+| Covert Mission | covert_mission.png | Prompt / provenance |
+| Daemon Breach | daemon_breach.png | Prompt / provenance |
+| Dark Elf Court | dark_elf_court.png | Prompt / provenance |
+| Dwarf Council | dwarf_council.png | Prompt / provenance |
+| Dwarf Gates | dwarf_gates.png | Prompt / provenance |
+| Elf Council | elf_council.png | Prompt / provenance |
+| Elven Landing | elven_landing.png | Prompt / provenance |
+| Empire Renewed | empire_renewed.png | Prompt / provenance |
+| Fimir Marsh | fimir_marsh.png | Prompt / provenance |
+| Forbidden Ritual | forbidden_ritual.png | Prompt / provenance |
+| Forest Unrest | forest_unrest.png | Prompt / provenance |
+| Great Bastion Breach | great_bastion_breach.png | Prompt / provenance |
+| Greenskin Council | greenskin_council.png | Prompt / provenance |
+| Haven Escape | haven_escape.png | Prompt / provenance |
+| Imperial Council | imperial_council.png | Prompt / provenance |
+| Kislev Council | kislev_council.png | Prompt / provenance |
+| Lizardmen Council | lizardmen_council.png | Prompt / provenance |
+| Morrslieb Fall | morrslieb_fall.png | Prompt / provenance |
+| Nagash Return | nagash_return.png | Prompt / provenance |
+| Nehekharan Court | nehekharan_court.png | Prompt / provenance |
+| Phoenix Succession | phoenix_succession.png | Prompt / provenance |
+| Plague Fleet | plague_fleet.png | Prompt / provenance |
+| Refugees Relief | refugees_relief.png | Prompt / provenance |
+| Rescue Return | rescue_return.png | Prompt / provenance |
+| Royal Mourning | royal_mourning.png | Prompt / provenance |
+| Ruined City | ruined_city.png | Prompt / provenance |
+| Sailing Convoy | sailing_convoy.png | Prompt / provenance |
+| Skaven Infiltration | skaven_infiltration.png | Prompt / provenance |
+| Supplies Caravan | supplies_caravan.png | Prompt / provenance |
+| Temple Reliquary | temple_reliquary.png | Prompt / provenance |
+| Undead Court | undead_court.png | Prompt / provenance |
+| Vortex Destroyed | vortex_destroyed.png | Prompt / provenance |
+| Wind Beasts | wind_beasts.png | Prompt / provenance |
+| Wind Death | wind_death.png | Prompt / provenance |
+| Wind Fire | wind_fire.png | Prompt / provenance |
+| Wind Heavens | wind_heavens.png | Prompt / provenance |
+| Wind Life | wind_life.png | Prompt / provenance |
+| Wind Light | wind_light.png | Prompt / provenance |
+| Wind Metal | wind_metal.png | Prompt / provenance |
+| Wind Shadow | wind_shadow.png | Prompt / provenance |
+| Wood Elf Council | wood_elf_council.png | Prompt / provenance |
 | Araby Noble | araby_noble.png | Prompt / provenance |
 | Cathay Noblewoman | cathay_noblewoman.png | Prompt / provenance |
 | Chaos Dwarf Admiral | chaos_dwarf_admiral.png | Prompt / provenance |
@@ -524,6 +577,7 @@ Balthasar Gelt also has a dedicated gold-mask illustration generated with **Open
 | Dragon | dragon.png | Prompt / provenance |
 | Dragon Flight | dragon_flight.png | Prompt / provenance |
 | Elite | elite.png | Prompt / provenance |
+| Elite Armor | elite_armor.png | Prompt / provenance |
 | Engineer Tools | engineer_tools.png | Prompt / provenance |
 | Escort | escort.png | Prompt / provenance |
 | Food | food.png | Prompt / provenance |
@@ -572,14 +626,17 @@ Balthasar Gelt also has a dedicated gold-mask illustration generated with **Open
 
 ## Additional text and reference credits
 
+- **Full-color event paintings:** original story, council and Winds of Magic paintings were generated with **OpenAI built-in image_gen**; the exact prompts, cached originals and hashes are retained in event generation records. Additional color illustrations are imported from **Warhammer Fantasy Universalis** with the inherited artwork credits above. Individual artists are not assigned without source evidence. Original filenames, hashes, crops and every event assignment are retained in event art register.
+
 - **Warhammer Fantasy Universalis starting-event text:** individual nation introductions adapted for the January 2519 HOI4 scenario. The original event/localisation keys, file paths, SHA-256 hashes and cached text remain in source snapshot; country-by-country adaptations are in starting flavor register. Individual text authors are not identified by those files; the inherited text/source acknowledgements above remain applicable. Added histories and End Times passages are editorial adaptations, and source-mod inventions are not presented as independently verified canon.
 - **Games Workshop / Black Library and the cited authors:** the named-character loading quotations. The complete publication, page and transcription-source bibliography is in loading credits and quote manifest. William King and C. L. Werner are among the explicitly credited novel authors.
 - **Lexicanum contributors:** the cited loading-quote transcription/reference pages, including the individual publication citations retained in the loading bibliography.
 - **Warhammer Wiki contributors:** End Times chronology and supporting lore. End Times lore reference retains its specific sources, adaptation notes and document-specific reuse terms.
 - **Racial research icons:** eleven equipment illustrations and nineteen specialist bonus icons were generated with **OpenAI image generation (image_gen)**. Other bonus branches reuse the credited fantasy equipment illustrations. Research tabs retain generated racial emblems and the credited source-mod Nehekharan/Vampiric faith emblems inside the native two-state frame by **Paradox Interactive / Paradox Development Studio**. Generated sources and exact prompts and complete sprite assignments are retained in the development archive.
+- **Scientist recruitment portraits:** all 680 defined nations reuse their reviewed cultural male/female generic political and operative paintings, with a fantasy-human default. These 57 existing portrait sprites retain the original creator credits above; no new artwork or named-character likeness was introduced. The scientist portrait register in `conversion/output/scientist_portraits_20261204` records nation assignments, native texture paths and unchanged hashes.
 - **Generic companies and organizations:** the universal fantasy workshops use existing HOI4 generic company and military-industrial organization emblems by **Paradox Interactive / Paradox Development Studio**, referenced directly as placeholder symbols without copying or editing their artwork.
 - **National focus icons:** the compact focus-tree presentation uses existing Hearts of Iron IV artwork by **Paradox Interactive / Paradox Development Studio**, referenced directly without new or modified bitmaps. Individual icon assignments and selection reasons covers all ten national trees; their implementation registers preserve the native texture paths and hashes.
-- **Ulthuan succession:** Tyrion, Aliathra and the council use reviewed unnamed High Elf stand-ins. Imrik, Alarielle and Finubar retain their own portraits. Malekith’s shared crown office retains his own portrait. Assignments and source records records these stand-ins. Native focus icons remain Paradox Interactive assets.
+- **Ulthuan succession:** Tyrion uses dedicated artwork by Samuel Smith (Samo94) for both ruler and commander portraits. Aliathra and the council use reviewed unnamed High Elf stand-ins. Imrik, Alarielle and Finubar retain their own portraits. Malekith’s shared crown office retains his own portrait. Assignments and source records record these depictions and stand-ins. Native focus icons remain Paradox Interactive assets.
 - **Skavenblight:** Ikit Claw and Zingetail reuse the existing Skryre portrait; Thanquol and the engineering delegate reuse the Council portrait; the fleshcrafter uses Moulder, and the emergency southern councils use their existing national portraits. These are documented stand-ins; no new artwork was imported. Assignments and original source links records the reused assets. Focus and Special Project icons remain native Paradox Interactive assets. Stormfiend equipment reuses existing AI-generated Small Monsters art as a temporary stand-in; sprite bindings records the assignments.
 - **Generic portrait identity audit:** 31 original fictional paintings, including five vampires, were generated with **OpenAI built-in image_gen**. Generic rulers, officers, daemon advisors and scripted placeholders use reviewed unnamed portraits instead of named characters. Existing suitable generic artwork is reused with its original credits. Named characters retain their dedicated depictions. Exact prompts, original PNGs, hashes and assignments are retained in `art/generic_portraits_20261203/generated_sources.json` and `conversion/design/generic_portraits_20261203.json` in the development archive.
 - **Sylvania:** Vlad and Isabella use original fictional vampire knight and noblewoman stand-ins. Mannfred and Neferata retain their own dedicated portraits. The Council of the Living, Joseph von Helhunten, the hunter-captain and the Morrite chaplain reuse the credited Imperial commander image. The Sylvania asset register retains source records. Focus icons remain native Paradox Interactive assets.
