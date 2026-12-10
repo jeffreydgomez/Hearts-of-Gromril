@@ -85,19 +85,6 @@ wet_ai_border_target = {
   OR = {
     NOT = {
       ROOT = {
-        tag = U25
-      }
-    }
-    NOT = {
-      tag = A41
-    }
-    U25 = {
-      wet_skv_tilea_settled = yes
-    }
-  }
-  OR = {
-    NOT = {
-      ROOT = {
         tag = H12
       }
     }
@@ -241,6 +228,22 @@ wet_order_alliance_partner = {
       is_in_faction = yes
     }
   }
+  NOT = {
+    AND = {
+      tag = H12
+      is_ai = yes
+      is_in_faction = no
+    }
+  }
+  ROOT = {
+    NOT = {
+      AND = {
+        tag = H12
+        is_ai = yes
+        is_in_faction = no
+      }
+    }
+  }
 }
 wet_same_order_religion_as_root = {
   OR = {
@@ -363,8 +366,14 @@ wet_absorption_target = {
   }
 }
 wet_call_to_chaos_target = {
-  wet_absorption_target = yes
-  has_government = fascism
+  exists = yes
+  is_ai = yes
+  NOT = {
+    tag = ROOT
+  }
+  NOT = {
+    has_war_with = ROOT
+  }
   NOT = {
     OR = {
       tag = R01
@@ -383,9 +392,24 @@ wet_call_to_chaos_target = {
   ROOT = {
     wet_archaon_rules = yes
   }
-  is_ai = yes
   ROOT = {
-    has_idea = wet_submission_call_to_chaos
+    has_idea = wet_arc_everchosen
+  }
+  OR = {
+    AND = {
+      ROOT = {
+        wet_is_everchosen_leader = yes
+      }
+      is_in_faction_with = ROOT
+    }
+    AND = {
+      wet_absorption_target = yes
+      has_government = fascism
+      is_major = no
+      NOT = {
+        wet_curated_major = yes
+      }
+    }
   }
 }
 wet_waaagh_leader = {
@@ -416,5 +440,51 @@ wet_join_the_waaagh_target = {
   is_ai = yes
   ROOT = {
     has_idea = wet_submission_gathering_waaagh
+  }
+}
+wet_ai_can_roll_border_war = {
+  NOT = {
+    tag = WST
+  }
+  is_ai = yes
+  is_subject = no
+  OR = {
+    is_in_faction = no
+    is_faction_leader = yes
+  }
+  OR = {
+    is_in_faction = no
+    is_major = yes
+  }
+  has_capitulated = no
+  has_war = no
+  has_war_support
+  >
+  0.39
+  OR = {
+    has_government = fascism
+    has_government = waaagh
+    has_government = horned_rat
+    has_government = communism
+    AND = {
+      has_government = neutrality
+      OR = {
+        has_idea = wet_deathless_hosts
+        wet_name_is_dark_elf = yes
+        has_idea = wet_race_chaos_dwarf
+      }
+    }
+  }
+  wet_is_everchosen_leader = no
+  NOT = {
+    has_country_flag = wet_ai_war_cooldown
+  }
+  OR = {
+    NOT = {
+      has_country_flag = wet_ai_war_pending
+    }
+    NOT = {
+      tag = var:wet_ai_campaign_owner
+    }
   }
 }

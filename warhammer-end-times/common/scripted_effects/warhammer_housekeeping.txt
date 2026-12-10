@@ -1,0 +1,1070 @@
+wet_hk_identity_register = {
+  if = {
+    limit = {
+      has_country_flag = wet_id_busy
+      NOT = {
+        has_country_flag = wet_id_015_active
+        check_variable = {
+          wet_id_trade_stage = 2
+        }
+      }
+      NOT = {
+        has_country_flag = wet_hk_identity_queued
+      }
+    }
+    set_country_flag = wet_hk_identity_queued
+    set_variable = {
+      wet_hk_identity_owner = THIS
+    }
+    country_event = {
+      id = wet_identity.1
+      days = 1
+      hours = 1
+    }
+  }
+}
+wet_hk_identity_sync = {
+  if = {
+    limit = {
+      has_country_flag = wet_id_busy
+      NOT = {
+        has_country_flag = wet_id_015_active
+        check_variable = {
+          wet_id_trade_stage = 2
+        }
+      }
+    }
+    if = {
+      limit = {
+        NOT = {
+          tag = var:wet_hk_identity_owner
+        }
+      }
+      clr_country_flag = wet_hk_identity_queued
+    }
+    wet_hk_identity_register = yes
+  }
+}
+wet_hk_refresh_partners = {
+
+}
+wet_hk_majority_changed = {
+
+}
+wet_hk_sub_chaos_queue = {
+  if = {
+    limit = {
+      has_idea = wet_arc_everchosen
+      NOT = {
+        has_country_flag = wet_hk_sub_chaos_queued
+      }
+    }
+    set_country_flag = wet_hk_sub_chaos_queued
+    set_variable = {
+      wet_hk_sub_chaos_owner = THIS
+    }
+    set_variable = {
+      wet_hk_sub_chaos_remaining = wet_hk_sub_chaos_until
+    }
+    subtract_from_variable = {
+      wet_hk_sub_chaos_remaining = global.num_days
+    }
+    if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_chaos_remaining
+          >
+          29
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.10
+        days = 30
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_chaos_remaining
+          >
+          28
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.10
+        days = 29
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_chaos_remaining
+          >
+          27
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.10
+        days = 28
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_chaos_remaining
+          >
+          26
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.10
+        days = 27
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_chaos_remaining
+          >
+          25
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.10
+        days = 26
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_chaos_remaining
+          >
+          24
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.10
+        days = 25
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_chaos_remaining
+          >
+          23
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.10
+        days = 24
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_chaos_remaining
+          >
+          22
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.10
+        days = 23
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_chaos_remaining
+          >
+          21
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.10
+        days = 22
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_chaos_remaining
+          >
+          20
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.10
+        days = 21
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_chaos_remaining
+          >
+          19
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.10
+        days = 20
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_chaos_remaining
+          >
+          18
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.10
+        days = 19
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_chaos_remaining
+          >
+          17
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.10
+        days = 18
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_chaos_remaining
+          >
+          16
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.10
+        days = 17
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_chaos_remaining
+          >
+          15
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.10
+        days = 16
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_chaos_remaining
+          >
+          14
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.10
+        days = 15
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_chaos_remaining
+          >
+          13
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.10
+        days = 14
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_chaos_remaining
+          >
+          12
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.10
+        days = 13
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_chaos_remaining
+          >
+          11
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.10
+        days = 12
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_chaos_remaining
+          >
+          10
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.10
+        days = 11
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_chaos_remaining
+          >
+          9
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.10
+        days = 10
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_chaos_remaining
+          >
+          8
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.10
+        days = 9
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_chaos_remaining
+          >
+          7
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.10
+        days = 8
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_chaos_remaining
+          >
+          6
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.10
+        days = 7
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_chaos_remaining
+          >
+          5
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.10
+        days = 6
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_chaos_remaining
+          >
+          4
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.10
+        days = 5
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_chaos_remaining
+          >
+          3
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.10
+        days = 4
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_chaos_remaining
+          >
+          2
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.10
+        days = 3
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_chaos_remaining
+          >
+          1
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.10
+        days = 2
+        hours = 1
+      }
+    }
+    else = {
+      country_event = {
+        id = wet_housekeeping.10
+        days = 1
+        hours = 1
+      }
+    }
+    clear_variable = wet_hk_sub_chaos_remaining
+  }
+}
+wet_hk_sub_chaos_start = {
+  set_variable = {
+    wet_hk_sub_chaos_until = global.num_days
+  }
+  add_to_variable = {
+    wet_hk_sub_chaos_until = 30
+  }
+  clr_country_flag = wet_submission_chaos_due
+
+  wet_hk_sub_chaos_queue = yes
+}
+wet_hk_sub_chaos_stop = {
+  clear_variable = wet_hk_sub_chaos_until
+
+  clr_country_flag = wet_submission_chaos_due
+}
+wet_hk_sub_chaos_tick = {
+  clr_country_flag = wet_hk_sub_chaos_queued
+  if = {
+    limit = {
+      has_idea = wet_arc_everchosen
+      check_variable = {
+        wet_hk_sub_chaos_until
+        >
+        0
+      }
+    }
+    if = {
+      limit = {
+        check_variable = {
+          var = global.num_days
+          value = wet_hk_sub_chaos_until
+          compare = greater_than_or_equals
+        }
+      }
+      set_variable = {
+        wet_hk_sub_chaos_until = global.num_days
+      }
+      add_to_variable = {
+        wet_hk_sub_chaos_until = 30
+      }
+      set_country_flag = wet_submission_chaos_due
+      wet_submission_chaos_resolve = yes
+    }
+    wet_hk_sub_chaos_queue = yes
+  }
+}
+wet_hk_sub_chaos_sync = {
+  if = {
+    limit = {
+      has_idea = wet_arc_everchosen
+    }
+    if = {
+      limit = {
+        NOT = {
+          tag = var:wet_hk_sub_chaos_owner
+        }
+      }
+      clr_country_flag = wet_hk_sub_chaos_queued
+    }
+    if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_chaos_until = 0
+        }
+      }
+      wet_hk_sub_chaos_start = yes
+    }
+    else = {
+      wet_hk_sub_chaos_queue = yes
+    }
+  }
+}
+wet_hk_sub_waaagh_queue = {
+  if = {
+    limit = {
+      has_idea = wet_submission_gathering_waaagh
+      NOT = {
+        has_country_flag = wet_hk_sub_waaagh_queued
+      }
+    }
+    set_country_flag = wet_hk_sub_waaagh_queued
+    set_variable = {
+      wet_hk_sub_waaagh_owner = THIS
+    }
+    set_variable = {
+      wet_hk_sub_waaagh_remaining = wet_hk_sub_waaagh_until
+    }
+    subtract_from_variable = {
+      wet_hk_sub_waaagh_remaining = global.num_days
+    }
+    if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_waaagh_remaining
+          >
+          29
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.11
+        days = 30
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_waaagh_remaining
+          >
+          28
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.11
+        days = 29
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_waaagh_remaining
+          >
+          27
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.11
+        days = 28
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_waaagh_remaining
+          >
+          26
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.11
+        days = 27
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_waaagh_remaining
+          >
+          25
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.11
+        days = 26
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_waaagh_remaining
+          >
+          24
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.11
+        days = 25
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_waaagh_remaining
+          >
+          23
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.11
+        days = 24
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_waaagh_remaining
+          >
+          22
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.11
+        days = 23
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_waaagh_remaining
+          >
+          21
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.11
+        days = 22
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_waaagh_remaining
+          >
+          20
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.11
+        days = 21
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_waaagh_remaining
+          >
+          19
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.11
+        days = 20
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_waaagh_remaining
+          >
+          18
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.11
+        days = 19
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_waaagh_remaining
+          >
+          17
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.11
+        days = 18
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_waaagh_remaining
+          >
+          16
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.11
+        days = 17
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_waaagh_remaining
+          >
+          15
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.11
+        days = 16
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_waaagh_remaining
+          >
+          14
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.11
+        days = 15
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_waaagh_remaining
+          >
+          13
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.11
+        days = 14
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_waaagh_remaining
+          >
+          12
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.11
+        days = 13
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_waaagh_remaining
+          >
+          11
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.11
+        days = 12
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_waaagh_remaining
+          >
+          10
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.11
+        days = 11
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_waaagh_remaining
+          >
+          9
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.11
+        days = 10
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_waaagh_remaining
+          >
+          8
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.11
+        days = 9
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_waaagh_remaining
+          >
+          7
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.11
+        days = 8
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_waaagh_remaining
+          >
+          6
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.11
+        days = 7
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_waaagh_remaining
+          >
+          5
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.11
+        days = 6
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_waaagh_remaining
+          >
+          4
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.11
+        days = 5
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_waaagh_remaining
+          >
+          3
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.11
+        days = 4
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_waaagh_remaining
+          >
+          2
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.11
+        days = 3
+        hours = 1
+      }
+    }
+    else_if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_waaagh_remaining
+          >
+          1
+        }
+      }
+      country_event = {
+        id = wet_housekeeping.11
+        days = 2
+        hours = 1
+      }
+    }
+    else = {
+      country_event = {
+        id = wet_housekeeping.11
+        days = 1
+        hours = 1
+      }
+    }
+    clear_variable = wet_hk_sub_waaagh_remaining
+  }
+}
+wet_hk_sub_waaagh_start = {
+  set_variable = {
+    wet_hk_sub_waaagh_until = global.num_days
+  }
+  add_to_variable = {
+    wet_hk_sub_waaagh_until = 30
+  }
+  clr_country_flag = wet_submission_waaagh_due
+
+  wet_hk_sub_waaagh_queue = yes
+}
+wet_hk_sub_waaagh_stop = {
+  clear_variable = wet_hk_sub_waaagh_until
+
+  clr_country_flag = wet_submission_waaagh_due
+}
+wet_hk_sub_waaagh_tick = {
+  clr_country_flag = wet_hk_sub_waaagh_queued
+  if = {
+    limit = {
+      has_idea = wet_submission_gathering_waaagh
+      check_variable = {
+        wet_hk_sub_waaagh_until
+        >
+        0
+      }
+    }
+    if = {
+      limit = {
+        check_variable = {
+          var = global.num_days
+          value = wet_hk_sub_waaagh_until
+          compare = greater_than_or_equals
+        }
+      }
+      set_variable = {
+        wet_hk_sub_waaagh_until = global.num_days
+      }
+      add_to_variable = {
+        wet_hk_sub_waaagh_until = 30
+      }
+      set_country_flag = wet_submission_waaagh_due
+      wet_submission_waaagh_resolve = yes
+    }
+    wet_hk_sub_waaagh_queue = yes
+  }
+}
+wet_hk_sub_waaagh_sync = {
+  if = {
+    limit = {
+      has_idea = wet_submission_gathering_waaagh
+    }
+    if = {
+      limit = {
+        NOT = {
+          tag = var:wet_hk_sub_waaagh_owner
+        }
+      }
+      clr_country_flag = wet_hk_sub_waaagh_queued
+    }
+    if = {
+      limit = {
+        check_variable = {
+          wet_hk_sub_waaagh_until = 0
+        }
+      }
+      wet_hk_sub_waaagh_start = yes
+    }
+    else = {
+      wet_hk_sub_waaagh_queue = yes
+    }
+  }
+}
+wet_hk_refresh_partners_immediate = {
+
+}

@@ -106,6 +106,21 @@ is_diplomatic_action_valid_join_faction = {
       }
     }
   }
+  FROM = {
+    NOT = {
+      AND = {
+        tag = H12
+        is_ai = yes
+        is_in_faction = no
+      }
+    }
+  }
+  FROM = {
+    wet_can_join_faction = yes
+  }
+  FROM = {
+    is_in_faction = no
+  }
 }
 is_diplomatic_action_valid_offer_join_faction = {
   OR = {
@@ -215,9 +230,32 @@ is_diplomatic_action_valid_offer_join_faction = {
       }
     }
   }
+  NOT = {
+    AND = {
+      tag = H12
+      is_ai = yes
+      is_in_faction = no
+    }
+  }
+  OR = {
+    tag = FROM
+    wet_can_join_faction = yes
+  }
+  OR = {
+    tag = FROM
+    is_in_faction = no
+  }
 }
 is_diplomatic_action_valid_create_faction = {
   FROM = {
     is_ai = no
   }
+  FROM = {
+    wet_can_create_faction = yes
+  }
+  wet_faction_membership_permitted = yes
+  FROM = {
+    is_in_faction = no
+  }
+  is_in_faction = no
 }

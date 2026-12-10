@@ -5,6 +5,9 @@ country_event = {
   desc = wet_ev_impatient.war_d
   picture = GFX_wet_event_chaos_coronation
   is_triggered_only = yes
+  immediate = {
+    wet_ev_impatient_event_tension = yes
+  }
   option = {
     name = wet_ev_impatient.declare_0
     trigger = {
@@ -107,7 +110,7 @@ country_event = {
             wet_ev_impatient_goal_target = yes
           }
         }
-        add_stability = -0.03
+        add_stability = -0.01
       }
       wet_ev_impatient_close = yes
     }
@@ -140,6 +143,9 @@ country_event = {
   desc = wet_ev_impatient.goal_d
   picture = GFX_wet_event_chaos_coronation
   is_triggered_only = yes
+  immediate = {
+    wet_ev_impatient_event_tension = yes
+  }
   option = {
     name = wet_ev_impatient.claim
     trigger = {
@@ -172,9 +178,42 @@ country_event = {
                 target = PREV
                 expire = 0
               }
+              log = "WET_EVERCHOSEN_GOAL attacker=[ROOT.GetTag] target=[PREV.GetTag]"
             }
           }
         }
+      }
+      wet_ev_impatient_close = yes
+    }
+  }
+  option = {
+    name = wet_ev_impatient.postpone
+    trigger = {
+      is_ai = no
+      wet_ev_impatient_actor = yes
+      wet_ev_impatient_has_goals = no
+      any_of_scopes = {
+        array = wet_ev_impatient_slot_0
+        wet_ev_impatient_new_target = yes
+      }
+    }
+    ai_chance = {
+      factor = 0
+    }
+    custom_effect_tooltip = wet_ev_impatient.postpone_tt
+    hidden_effect = {
+      if = {
+        limit = {
+          is_ai = no
+          wet_ev_impatient_actor = yes
+          wet_ev_impatient_has_goals = no
+          any_of_scopes = {
+            array = wet_ev_impatient_slot_0
+            wet_ev_impatient_new_target = yes
+          }
+        }
+        add_stability = -0.01
+        add_war_support = -0.01
       }
       wet_ev_impatient_close = yes
     }
@@ -199,6 +238,28 @@ country_event = {
     custom_effect_tooltip = wet_ev_impatient.lapsed_tt
     hidden_effect = {
       wet_ev_impatient_close = yes
+    }
+  }
+}
+
+country_event = {
+  id = wet_ev_impatient.4
+  hidden = yes
+  is_triggered_only = yes
+  immediate = {
+    wet_ev_timer_tick = yes
+  }
+}
+country_event = {
+  id = wet_ev_impatient.5
+  hidden = yes
+  is_triggered_only = yes
+  immediate = {
+    if = {
+      limit = {
+        wet_ev_impatient_actor = yes
+      }
+      wet_ev_impatient_select = yes
     }
   }
 }

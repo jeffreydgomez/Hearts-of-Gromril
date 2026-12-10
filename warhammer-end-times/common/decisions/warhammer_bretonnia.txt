@@ -333,6 +333,7 @@ wet_brt_campaigns = {
               }
               retire_character = WET_BRT_Krell
               clr_country_flag = wet_brt_krell_custody
+              wet_nd_queue_relationships = yes
             }
           }
           else = {
@@ -589,10 +590,8 @@ wet_brt_diplomacy = {
         NOT = {
           has_country_flag = wet_brt_offer_settlement
         }
-        check_variable = {
-          wet_brt_offer_settlement_cooldown
-          <
-          1
+        NOT = {
+          has_country_flag = wet_brt_offer_settlement_cooldown
         }
         NOT = {
           has_country_flag = wet_brt_offer_settlement_accepted
@@ -628,10 +627,8 @@ wet_brt_diplomacy = {
               NOT = {
                 has_country_flag = wet_brt_offer_settlement
               }
-              check_variable = {
-                wet_brt_offer_settlement_cooldown
-                <
-                1
+              NOT = {
+                has_country_flag = wet_brt_offer_settlement_cooldown
               }
               NOT = {
                 has_country_flag = wet_brt_offer_settlement_accepted
@@ -776,7 +773,14 @@ wet_brt_recovery = {
     }
     complete_effect = {
       effect_tooltip = {
-        add_tech_bonus = { name = WET_BRT_T17 bonus = 0.5 uses = 2 category = industry category = electronics category = wet_rr_research }
+        add_tech_bonus = {
+          name = WET_BRT_T17
+          bonus = 0.5
+          uses = 2
+          category = industry
+          category = electronics
+          category = wet_rr_research
+        }
       }
       hidden_effect = {
         wet_brt_award_T17 = yes
@@ -1073,10 +1077,8 @@ wet_brt_recovery = {
         has_country_flag = wet_brt_reward_P04
       }
       wet_brt_legal_a20 = yes
-      check_variable = {
-        wet_brt_ultimatum_cooldown
-        <
-        1
+      NOT = {
+        has_country_flag = wet_brt_ultimatum_cooldown
       }
       A20 = {
         NOT = {
@@ -1390,7 +1392,7 @@ wet_brt_recovery = {
           name = wet_brt_research_bonus
           bonus = 0.75
           uses = 1
-          category = artillery
+          category = wet_research_artillery
         }
         add_ideas = wet_brt_siege_engines
       }

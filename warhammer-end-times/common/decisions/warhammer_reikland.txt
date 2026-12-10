@@ -266,10 +266,8 @@ wet_rei_campaigns = {
         has_global_flag = wet_story_auric_bastion_broken
       }
       wet_rei_bastion_sites = yes
-      check_variable = {
-        wet_rei_upkeep_days
-        <
-        31
+      NOT = {
+        has_country_flag = wet_lc_rei_upkeep_early
       }
     }
     complete_effect = {
@@ -282,23 +280,22 @@ wet_rei_campaigns = {
             NOT = {
               has_global_flag = wet_story_auric_bastion_broken
             }
-            check_variable = {
-              wet_rei_upkeep_days
-              >
-              0
-            }
+            has_country_flag = wet_lc_rei_upkeep_days
           }
-          add_ideas = wet_rei_golden_wall
         }
         else = {
-          remove_ideas = wet_rei_golden_wall
+
         }
       }
       hidden_effect = {
-        set_variable = {
-          wet_rei_upkeep_days = 90
+        set_country_flag = {
+          flag = wet_lc_rei_upkeep_days
+          days = 90
         }
-        wet_rei_update_bastion = yes
+        set_country_flag = {
+          flag = wet_lc_rei_upkeep_early
+          days = 60
+        }
       }
     }
     days_re_enable = 0
@@ -342,16 +339,11 @@ wet_rei_campaigns = {
               NOT = {
                 has_global_flag = wet_story_auric_bastion_broken
               }
-              check_variable = {
-                wet_rei_upkeep_days
-                >
-                0
-              }
+              has_country_flag = wet_lc_rei_upkeep_days
             }
-            add_ideas = wet_rei_golden_wall
           }
           else = {
-            remove_ideas = wet_rei_golden_wall
+
           }
         }
         else = {
@@ -367,10 +359,14 @@ wet_rei_campaigns = {
             wet_rei_bastion_sites = yes
           }
           clr_global_flag = wet_story_auric_bastion_broken
-          set_variable = {
-            wet_rei_upkeep_days = 90
+          set_country_flag = {
+            flag = wet_lc_rei_upkeep_days
+            days = 90
           }
-          wet_rei_update_bastion = yes
+          set_country_flag = {
+            flag = wet_lc_rei_upkeep_early
+            days = 60
+          }
         }
         else = {
           add_political_power = 35
@@ -802,18 +798,13 @@ wet_rei_campaigns = {
         has_global_flag = wet_story_auric_bastion_broken
       }
       wet_rei_bastion_sites = yes
-      check_variable = {
-        wet_rei_upkeep_days
-        >
-        0
-      }
+      has_country_flag = wet_lc_rei_upkeep_days
     }
     complete_effect = {
       effect_tooltip = {
         custom_effect_tooltip = WET_REI_I23_special_tt
       }
       hidden_effect = {
-        wet_rei_update_bastion = yes
         clr_country_flag = wet_rei_claim_I23
         set_country_flag = wet_rei_claim_I23_done
       }
@@ -877,10 +868,10 @@ wet_rei_campaigns = {
         custom_effect_tooltip = WET_REI_I20_construction_0_tt
       }
       hidden_effect = {
-        add_to_variable = {
+        set_variable = {
           wet_rei_industrial_complex_credits = 2
         }
-        wet_rei_spend_construction_credits = yes
+        wet_rei_place_industrial_complex = yes
         clr_country_flag = wet_rei_claim_I20
         set_country_flag = wet_rei_claim_I20_done
       }
@@ -1186,10 +1177,10 @@ wet_rei_campaigns = {
         custom_effect_tooltip = WET_REI_E09_construction_0_tt
       }
       hidden_effect = {
-        add_to_variable = {
+        set_variable = {
           wet_rei_dockyard_credits = 2
         }
-        wet_rei_spend_construction_credits = yes
+        wet_rei_place_dockyard = yes
         add_equipment_to_stockpile = {
           type = convoy
           amount = 40
@@ -1238,10 +1229,8 @@ wet_rei_campaigns = {
             controls_state = 1
             A15 = {
               wet_rei_order_member = yes
-              check_variable = {
-                wet_rei_offer_bretonnian_aid_cooldown
-                <
-                1
+              NOT = {
+                has_country_flag = wet_rei_offer_bretonnian_aid_cooldown
               }
             }
           }
@@ -1251,39 +1240,6 @@ wet_rei_campaigns = {
         }
         clr_country_flag = wet_rei_claim_E12
         set_country_flag = wet_rei_claim_E12_done
-      }
-    }
-    days_re_enable = 0
-    ai_will_do = {
-      factor = 5
-    }
-  }
-  wet_rei_claim_E14 = {
-    desc = wet_rei_claim_E14_desc
-    icon = generic_political_discourse
-    allowed = {
-      tag = A01
-    }
-    visible = {
-      has_completed_focus = WET_REI_E14
-      has_country_flag = wet_rei_claim_E14
-      NOT = {
-        has_country_flag = wet_rei_claim_E14_done
-      }
-    }
-    cost = 0
-    available = {
-      has_country_flag = wet_rei_claim_E14
-      wet_rei_can_found = yes
-    }
-    complete_effect = {
-      effect_tooltip = {
-        custom_effect_tooltip = WET_REI_E14_special_tt
-      }
-      hidden_effect = {
-        wet_rei_found_coalition = yes
-        clr_country_flag = wet_rei_claim_E14
-        set_country_flag = wet_rei_claim_E14_done
       }
     }
     days_re_enable = 0
@@ -1425,10 +1381,10 @@ wet_rei_campaigns = {
       }
       hidden_effect = {
         add_war_support = 0.10
-        add_to_variable = {
+        set_variable = {
           wet_rei_arms_factory_credits = 1
         }
-        wet_rei_spend_construction_credits = yes
+        wet_rei_place_arms_factory = yes
         clr_country_flag = wet_rei_claim_E20
         set_country_flag = wet_rei_claim_E20_done
       }
@@ -1498,6 +1454,7 @@ wet_rei_campaigns = {
         }
         clr_country_flag = wet_rei_claim_E21
         set_country_flag = wet_rei_claim_E21_done
+        wet_nd_queue_relationships = yes
       }
     }
     days_re_enable = 0
@@ -1561,10 +1518,8 @@ wet_rei_campaigns = {
       always = yes
       A63 = {
         wet_rei_peaceful_partner = yes
-        check_variable = {
-          wet_rei_offer_nuln_cooldown
-          <
-          1
+        NOT = {
+          has_country_flag = wet_rei_offer_nuln_cooldown
         }
       }
     }
@@ -1574,7 +1529,7 @@ wet_rei_campaigns = {
           name = wet_rei_research_bonus
           bonus = 0.5
           uses = 2
-          category = artillery
+          category = wet_research_artillery
         }
         custom_effect_tooltip = WET_REI_P07_special_tt
       }
@@ -1583,17 +1538,15 @@ wet_rei_campaigns = {
           name = wet_rei_research_bonus
           bonus = 0.5
           uses = 2
-          category = artillery
+          category = wet_research_artillery
         }
         if = {
           limit = {
             has_completed_focus = WET_REI_P07
             A63 = {
               wet_rei_peaceful_partner = yes
-              check_variable = {
-                wet_rei_offer_nuln_cooldown
-                <
-                1
+              NOT = {
+                has_country_flag = wet_rei_offer_nuln_cooldown
               }
             }
           }
@@ -1626,20 +1579,43 @@ wet_rei_campaigns = {
     cost = 0
     available = {
       has_country_flag = wet_rei_claim_P15
-      check_variable = {
-        wet_rei_owned_industry
-        >
-        17
-      }
+      num_of_factories
+      >
+      17
     }
     complete_effect = {
       effect_tooltip = {
-        add_tech_bonus = { name = WET_REI_P15 bonus = 0.5 uses = 2 category = industry category = electronics category = wet_rr_research }
+        add_tech_bonus = {
+          name = WET_REI_P15
+          bonus = 0.5
+          uses = 2
+          category = industry
+          category = electronics
+          category = wet_rr_research
+        }
       }
       hidden_effect = {
-        add_tech_bonus = { name = WET_REI_P15 bonus = 0.5 uses = 2 category = industry category = electronics category = wet_rr_research }
-        clr_country_flag = wet_rei_claim_P15
-        set_country_flag = wet_rei_claim_P15_done
+        if = {
+          limit = {
+            has_country_flag = wet_rei_claim_P15
+            NOT = {
+              has_country_flag = wet_rei_claim_P15_done
+            }
+            num_of_factories
+            >
+            17
+          }
+          add_tech_bonus = {
+            name = WET_REI_P15
+            bonus = 0.5
+            uses = 2
+            category = industry
+            category = electronics
+            category = wet_rr_research
+          }
+          clr_country_flag = wet_rei_claim_P15
+          set_country_flag = wet_rei_claim_P15_done
+        }
       }
     }
     days_re_enable = 0
@@ -1731,12 +1707,133 @@ wet_rei_campaigns = {
           uses = 1
           category = industry
         }
-        add_to_variable = {
+        set_variable = {
           wet_rei_infrastructure_credits = 2
         }
-        wet_rei_spend_construction_credits = yes
+        wet_rei_place_infrastructure = yes
         clr_country_flag = wet_rei_claim_E30
         set_country_flag = wet_rei_claim_E30_done
+      }
+    }
+    days_re_enable = 0
+    ai_will_do = {
+      factor = 5
+    }
+  }
+  wet_rei_claim_E31 = {
+    icon = generic_political_discourse
+    allowed = {
+      tag = A01
+    }
+    cost = 0
+    visible = {
+      has_completed_focus = WET_REI_E31
+      has_country_flag = wet_rei_claim_E31
+      NOT = {
+        has_country_flag = wet_rei_claim_E31_done
+      }
+    }
+    available = {
+      NOT = {
+        has_war_support
+        <
+        0.60
+      }
+      NOT = {
+        threat
+        <
+        0.80
+      }
+      custom_trigger_tooltip = {
+        tooltip = WET_REI_E31_target_tt
+        any_other_country = {
+          exists = yes
+          is_subject = no
+          has_country_flag = wet_everchosen_leader
+          NOT = {
+            tag = ROOT
+          }
+          NOT = {
+            has_war_with = ROOT
+          }
+          NOT = {
+            is_in_faction_with = ROOT
+          }
+          NOT = {
+            ROOT = {
+              is_subject_of = PREV
+            }
+          }
+        }
+      }
+    }
+    complete_effect = {
+      custom_effect_tooltip = WET_REI_E31_special_tt
+      hidden_effect = {
+        if = {
+          limit = {
+            NOT = {
+              has_war_support
+              <
+              0.60
+            }
+            NOT = {
+              threat
+              <
+              0.80
+            }
+            any_other_country = {
+              exists = yes
+              is_subject = no
+              has_country_flag = wet_everchosen_leader
+              NOT = {
+                tag = ROOT
+              }
+              NOT = {
+                has_war_with = ROOT
+              }
+              NOT = {
+                is_in_faction_with = ROOT
+              }
+              NOT = {
+                ROOT = {
+                  is_subject_of = PREV
+                }
+              }
+            }
+            has_country_flag = wet_rei_claim_E31
+          }
+          random_other_country = {
+            limit = {
+              exists = yes
+              is_subject = no
+              has_country_flag = wet_everchosen_leader
+              NOT = {
+                tag = ROOT
+              }
+              NOT = {
+                has_war_with = ROOT
+              }
+              NOT = {
+                is_in_faction_with = ROOT
+              }
+              NOT = {
+                ROOT = {
+                  is_subject_of = PREV
+                }
+              }
+            }
+            ROOT = {
+              create_wargoal = {
+                type = annex_everything
+                target = PREV
+                expire = 180
+              }
+            }
+          }
+          clr_country_flag = wet_rei_claim_E31
+          set_country_flag = wet_rei_claim_E31_done
+        }
       }
     }
     days_re_enable = 0

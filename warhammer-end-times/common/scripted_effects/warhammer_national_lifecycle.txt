@@ -1,0 +1,232 @@
+wet_lc_neh_changed = {
+  if = {
+    limit = {
+      tag = Z01
+      exists = yes
+    }
+    if = {
+      limit = {
+        has_country_flag = wet_lc_neh_badlands_days
+        NOT = {
+          any_enemy_country = {
+            is_neighbor_of = Z01
+            any_owned_state = {
+              has_state_flag = wet_neh_badlands_state
+              is_claimed_by = Z01
+            }
+          }
+        }
+      }
+      clr_country_flag = wet_lc_neh_badlands_days
+    }
+    wet_neh_badlands_targets = yes
+  }
+}
+wet_lc_brt_changed = {
+  A15 = {
+    if = {
+      limit = {
+        has_country_flag = wet_lc_brt_days_shrines_guarded
+        NOT = {
+          wet_brt_civil_war = yes
+        }
+      }
+      clr_country_flag = wet_lc_brt_days_shrines_guarded
+    }
+    if = {
+      limit = {
+        has_country_flag = wet_lc_brt_days_fay_protected
+        NOT = {
+          wet_brt_civil_war = yes
+        }
+      }
+      clr_country_flag = wet_lc_brt_days_fay_protected
+    }
+    if = {
+      limit = {
+        has_country_flag = wet_lc_brt_days_C06
+        NOT = {
+          wet_brt_civil_war = yes
+        }
+      }
+      clr_country_flag = wet_lc_brt_days_C06
+    }
+    if = {
+      limit = {
+        has_country_flag = wet_lc_brt_days_C09
+        NOT = {
+          wet_brt_civil_war = yes
+        }
+      }
+      clr_country_flag = wet_lc_brt_days_C09
+    }
+    if = {
+      limit = {
+        has_country_flag = wet_lc_brt_days_C10
+        NOT = {
+          wet_brt_civil_war = yes
+        }
+      }
+      clr_country_flag = wet_lc_brt_days_C10
+    }
+    if = {
+      limit = {
+        has_country_flag = wet_lc_brt_days_muster
+        NOT = {
+          OR = {
+            has_country_flag = wet_inc_bretonnia_pending
+            wet_brt_incursion = yes
+          }
+        }
+      }
+      clr_country_flag = wet_lc_brt_days_muster
+    }
+    if = {
+      limit = {
+        has_country_flag = wet_lc_brt_days_D04
+        NOT = {
+          wet_brt_incursion = yes
+        }
+      }
+      clr_country_flag = wet_lc_brt_days_D04
+    }
+    if = {
+      limit = {
+        has_country_flag = wet_lc_brt_days_D05
+        NOT = {
+          wet_brt_incursion = yes
+        }
+      }
+      clr_country_flag = wet_lc_brt_days_D05
+    }
+    if = {
+      limit = {
+        has_country_flag = wet_lc_brt_days_D06
+        NOT = {
+          wet_brt_incursion = yes
+        }
+      }
+      clr_country_flag = wet_lc_brt_days_D06
+    }
+    if = {
+      limit = {
+        has_country_flag = wet_lc_brt_days_D07
+        NOT = {
+          wet_brt_incursion = yes
+        }
+      }
+      clr_country_flag = wet_lc_brt_days_D07
+    }
+    if = {
+      limit = {
+        has_country_flag = wet_lc_brt_days_K07
+        NOT = {
+          wet_brt_barrow_campaign = yes
+        }
+      }
+      clr_country_flag = wet_lc_brt_days_K07
+    }
+    if = {
+      limit = {
+        has_country_flag = wet_lc_brt_days_errentry
+        NOT = {
+          wet_brt_everchosen_war = yes
+        }
+      }
+      clr_country_flag = wet_lc_brt_days_errentry
+    }
+    if = {
+      limit = {
+        NOT = {
+          wet_brt_civil_war = yes
+        }
+      }
+      clear_variable = wet_lc_brt_disorder_due
+    }
+    if = {
+      limit = {
+        has_country_flag = wet_lc_brt_broken_days
+        NOT = {
+          wet_brt_civil_war = yes
+        }
+      }
+      clr_country_flag = wet_lc_brt_broken_days
+    }
+  }
+  A20 = {
+    if = {
+      limit = {
+        NOT = {
+          has_war_with = A15
+        }
+      }
+      clr_country_flag = wet_lc_brt_broken_days
+    }
+  }
+}
+wet_lc_queue_changes = {
+  hidden_effect = {
+    if = {
+      limit = {
+        OR = {
+          Z01 = {
+            has_country_flag = wet_lc_neh_badlands_days
+          }
+          A15 = {
+            OR = {
+              has_country_flag = wet_lc_brt_days_shrines_guarded
+              has_country_flag = wet_lc_brt_days_fay_protected
+              has_country_flag = wet_lc_brt_days_C06
+              has_country_flag = wet_lc_brt_days_C09
+              has_country_flag = wet_lc_brt_days_C10
+              has_country_flag = wet_lc_brt_days_C14
+              has_country_flag = wet_lc_brt_days_muster
+              has_country_flag = wet_lc_brt_days_D04
+              has_country_flag = wet_lc_brt_days_D05
+              has_country_flag = wet_lc_brt_days_D06
+              has_country_flag = wet_lc_brt_days_D07
+              has_country_flag = wet_lc_brt_days_D10
+              has_country_flag = wet_lc_brt_days_K07
+              has_country_flag = wet_lc_brt_days_errentry
+              has_country_flag = wet_lc_brt_broken_days
+              check_variable = {
+                var = wet_lc_brt_disorder_due
+                value = global.num_days
+                compare = greater_than
+              }
+            }
+          }
+          A20 = {
+            has_country_flag = wet_lc_brt_broken_days
+          }
+        }
+        NOT = {
+          has_global_flag = wet_lc_change_queued
+        }
+      }
+      set_global_flag = wet_lc_change_queued
+      WST = {
+        country_event = {
+          id = wet_national_lifecycle.2
+          hours = 2
+        }
+      }
+    }
+  }
+}
+wet_lc_rei_capital_changed = {
+  A01 = {
+    if = {
+      limit = {
+        exists = yes
+        NOT = {
+          has_country_flag = wet_rei_altdorf_lost
+        }
+        NOT = {
+          controls_state = 1
+        }
+      }
+      set_country_flag = wet_rei_altdorf_lost
+    }
+  }
+}

@@ -5,6 +5,81 @@ wet_ev_impatient_close = {
   clear_array = wet_ev_impatient_slot_2
   clear_variable = wet_ev_impatient_pending
 }
+wet_ev_impatient_event_tension = {
+  set_temp_variable = {
+    wet_ev_impatient_wt_before = global.threat
+  }
+  set_temp_variable = {
+    wet_ev_impatient_wt_target = global.threat
+  }
+  add_to_temp_variable = {
+    wet_ev_impatient_wt_target = 0.01
+  }
+  clamp_temp_variable = {
+    var = wet_ev_impatient_wt_target
+    min = 0
+    max = 1
+  }
+  set_temp_variable = {
+    wet_ev_impatient_wt_request = wet_ev_impatient_wt_target
+  }
+  subtract_from_temp_variable = {
+    wet_ev_impatient_wt_request = wet_ev_impatient_wt_before
+  }
+  multiply_temp_variable = {
+    wet_ev_impatient_wt_request = 100
+  }
+  if = {
+    limit = {
+      check_variable = {
+        wet_ev_impatient_wt_request
+        >
+        0
+      }
+    }
+    add_threat = var:wet_ev_impatient_wt_request
+    set_temp_variable = {
+      wet_ev_impatient_wt_observed = global.threat
+    }
+    subtract_from_temp_variable = {
+      wet_ev_impatient_wt_observed = wet_ev_impatient_wt_before
+    }
+    multiply_temp_variable = {
+      wet_ev_impatient_wt_observed = 100
+    }
+    if = {
+      limit = {
+        check_variable = {
+          wet_ev_impatient_wt_observed
+          >
+          0.00001
+        }
+        check_variable = {
+          var = global.threat
+          value = wet_ev_impatient_wt_target
+          compare = less_than
+        }
+      }
+      set_temp_variable = {
+        wet_ev_impatient_wt_remaining = wet_ev_impatient_wt_target
+      }
+      subtract_from_temp_variable = {
+        wet_ev_impatient_wt_remaining = global.threat
+      }
+      multiply_temp_variable = {
+        wet_ev_impatient_wt_remaining = 100
+      }
+      multiply_temp_variable = {
+        wet_ev_impatient_wt_remaining = wet_ev_impatient_wt_request
+      }
+      divide_temp_variable = {
+        wet_ev_impatient_wt_remaining = wet_ev_impatient_wt_observed
+      }
+      add_threat = var:wet_ev_impatient_wt_remaining
+    }
+  }
+  log = "WET_EVERCHOSEN_EVENT_TENSION actor=[ROOT.GetTag] tension_before=[?wet_ev_impatient_wt_before] tension_after=[?global.threat]"
+}
 wet_ev_impatient_declare = {
   if = {
     limit = {
@@ -380,6 +455,17 @@ wet_ev_impatient_declare = {
           type = wet_valkia_invasion
         }
       }
+    }
+    if = {
+      limit = {
+        has_war_with = ROOT
+      }
+      ROOT = {
+        log = "WET_EVERCHOSEN_WAR_DECLARED attacker=[ROOT.GetTag] target=[PREV.GetTag] tension=[?global.threat]"
+      }
+    }
+    else = {
+      log = "WET_EVERCHOSEN_WAR_BLOCKED attacker=[ROOT.GetTag] target=[THIS.GetTag]"
     }
   }
 }
@@ -859,6 +945,138 @@ wet_ev_impatient_select = {
         }
         clear_variable = wet_ev_impatient_smallest
       }
+      else_if = {
+        limit = {
+          any_other_country = {
+            wet_ev_impatient_tier_5 = yes
+          }
+        }
+        set_variable = {
+          wet_ev_impatient_smallest = -1
+        }
+        every_other_country = {
+          limit = {
+            wet_ev_impatient_tier_5 = yes
+            NOT = {
+              is_in_array = {
+                ROOT.wet_ev_impatient_targets = THIS
+              }
+            }
+          }
+          if = {
+            limit = {
+              OR = {
+                ROOT = {
+                  check_variable = {
+                    wet_ev_impatient_smallest
+                    <
+                    0
+                  }
+                }
+                check_variable = {
+                  var = deployed_army_manpower_k
+                  value = ROOT.wet_ev_impatient_smallest
+                  compare = less_than
+                }
+              }
+            }
+            set_variable = {
+              var = ROOT.wet_ev_impatient_smallest
+              value = deployed_army_manpower_k
+            }
+          }
+        }
+        random_other_country = {
+          limit = {
+            wet_ev_impatient_tier_5 = yes
+            NOT = {
+              is_in_array = {
+                ROOT.wet_ev_impatient_targets = THIS
+              }
+            }
+            check_variable = {
+              var = deployed_army_manpower_k
+              value = ROOT.wet_ev_impatient_smallest
+              compare = equals
+            }
+          }
+          ROOT = {
+            add_to_array = {
+              wet_ev_impatient_targets = PREV
+            }
+            add_to_array = {
+              wet_ev_impatient_slot_0 = PREV
+            }
+          }
+        }
+        clear_variable = wet_ev_impatient_smallest
+      }
+      else_if = {
+        limit = {
+          any_other_country = {
+            wet_ev_impatient_tier_6 = yes
+          }
+        }
+        set_variable = {
+          wet_ev_impatient_smallest = -1
+        }
+        every_other_country = {
+          limit = {
+            wet_ev_impatient_tier_6 = yes
+            NOT = {
+              is_in_array = {
+                ROOT.wet_ev_impatient_targets = THIS
+              }
+            }
+          }
+          if = {
+            limit = {
+              OR = {
+                ROOT = {
+                  check_variable = {
+                    wet_ev_impatient_smallest
+                    <
+                    0
+                  }
+                }
+                check_variable = {
+                  var = deployed_army_manpower_k
+                  value = ROOT.wet_ev_impatient_smallest
+                  compare = less_than
+                }
+              }
+            }
+            set_variable = {
+              var = ROOT.wet_ev_impatient_smallest
+              value = deployed_army_manpower_k
+            }
+          }
+        }
+        random_other_country = {
+          limit = {
+            wet_ev_impatient_tier_6 = yes
+            NOT = {
+              is_in_array = {
+                ROOT.wet_ev_impatient_targets = THIS
+              }
+            }
+            check_variable = {
+              var = deployed_army_manpower_k
+              value = ROOT.wet_ev_impatient_smallest
+              compare = equals
+            }
+          }
+          ROOT = {
+            add_to_array = {
+              wet_ev_impatient_targets = PREV
+            }
+            add_to_array = {
+              wet_ev_impatient_slot_0 = PREV
+            }
+          }
+        }
+        clear_variable = wet_ev_impatient_smallest
+      }
       if = {
         limit = {
           check_variable = {
@@ -877,65 +1095,94 @@ wet_ev_impatient_select = {
     }
   }
 }
-wet_ev_impatient_daily = {
-  if = {
-    limit = {
-      check_variable = {
-        wet_ev_expansion_targets^num
-        >
-        0
-      }
-    }
-    clear_array = wet_ev_expansion_targets
-    clear_variable = wet_ev_expansion_days
-    clear_variable = wet_ev_expansion_remaining
-  }
+
+wet_hk_everchosen_cleanup = {
   if = {
     limit = {
       wet_is_everchosen_leader = yes
     }
-    clr_country_flag = wet_ai_war_pending
-    clr_country_flag = wet_ai_campaign_active
-    clr_country_flag = wet_ai_war_preparing
-    clr_country_flag = wet_ai_wargoal_ready
-    clr_country_flag = wet_ai_wargoal_settling
-    clr_country_flag = wet_ai_declaration_blocked_logged
-    clear_array = wet_ai_war_targets
-    clear_variable = wet_ai_prepare_days
-    clear_variable = wet_ai_pending_days
-    clear_variable = wet_ai_goal_settle_days
+    wet_ai_clear_border_campaign = yes
   }
-  if = {
-    limit = {
-      wet_ev_impatient_actor = yes
-    }
+}
+wet_ev_timer_start = {
+  WST = {
     if = {
       limit = {
-        check_variable = {
-          global.wet_ev_impatient_next_day = 0
+        NOT = {
+          has_global_flag = wet_ev_timer_started
         }
       }
+      set_global_flag = wet_ev_timer_started
       set_variable = {
-        var = global.wet_ev_impatient_next_day
-        value = global.num_days
-      }
-    }
-    if = {
-      limit = {
-        check_variable = {
-          var = global.num_days
-          value = global.wet_ev_impatient_next_day
-          compare = greater_than_or_equals
-        }
-      }
-      set_variable = {
-        var = global.wet_ev_impatient_next_day
+        var = global.wet_ev_timer_due_day
         value = global.num_days
       }
       add_to_variable = {
-        global.wet_ev_impatient_next_day = 33
+        global.wet_ev_timer_due_day = 33
       }
-      wet_ev_impatient_select = yes
+      country_event = {
+        id = wet_ev_impatient.4
+        days = 33
+        hours = 1
+      }
+    }
+  }
+}
+wet_ev_timer_tick = {
+  if = {
+    limit = {
+      tag = WST
+      has_global_flag = wet_ev_timer_started
+      check_variable = {
+        var = global.num_days
+        value = global.wet_ev_timer_due_day
+        compare = greater_than_or_equals
+      }
+    }
+    set_variable = {
+      var = global.wet_ev_timer_due_day
+      value = global.num_days
+    }
+    add_to_variable = {
+      global.wet_ev_timer_due_day = 33
+    }
+    country_event = {
+      id = wet_ev_impatient.4
+      days = 33
+      hours = 1
+    }
+    wet_ev_timer_evaluate = yes
+  }
+}
+wet_ev_timer_evaluate = {
+  every_country = {
+    if = {
+      limit = {
+        wet_is_everchosen_leader = yes
+      }
+      if = {
+        limit = {
+          NOT = {
+            has_country_flag = wet_ev_timer_recognized
+          }
+        }
+        wet_hk_everchosen_cleanup = yes
+        set_country_flag = wet_ev_timer_recognized
+      }
+      if = {
+        limit = {
+          wet_ev_impatient_actor = yes
+        }
+        country_event = {
+          id = wet_ev_impatient.5
+        }
+      }
+    }
+    else_if = {
+      limit = {
+        has_country_flag = wet_ev_timer_recognized
+      }
+      clr_country_flag = wet_ev_timer_recognized
     }
   }
 }

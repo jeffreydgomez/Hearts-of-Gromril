@@ -3,46 +3,6 @@ wet_zhr_envoys = {
     desc = wet_zhr_retry_chaos_desc
     icon = generic_diplomacy
     cost = 0
-    visible = {
-      tag = B17
-      has_completed_focus = WET_ZHR_C02
-    }
-    available = {
-      tag = B17
-      NOT = {
-        has_country_flag = wet_zhr_offer_chaos
-      }
-      check_variable = {
-        wet_zhr_offer_chaos_cooldown
-        <
-        1
-      }
-      any_country = {
-        is_faction_leader = yes
-        has_country_flag = wet_everchosen_leader
-        has_government = fascism
-        exists = yes
-        is_subject = no
-        is_faction_leader = yes
-        has_country_flag = wet_everchosen_leader
-        has_government = fascism
-        NOT = {
-          has_war_with = B17
-        }
-        B17 = {
-          exists = yes
-          is_subject = no
-          is_in_faction = no
-          has_government = fascism
-          wet_can_join_faction = yes
-          NOT = {
-            any_enemy_country = {
-              is_in_faction_with = PREV.PREV
-            }
-          }
-        }
-      }
-    }
     complete_effect = {
       custom_effect_tooltip = wet_dr_wet_zhr_retry_chaos_effects_tt
       hidden_effect = {
@@ -51,6 +11,31 @@ wet_zhr_envoys = {
     }
     ai_will_do = {
       factor = 1
+    }
+    available = {
+      tag = B17
+      exists = yes
+      NOT = {
+        wet_zhr_chaos_member = yes
+      }
+      NOT = {
+        has_country_flag = wet_zhr_offer_chaos
+      }
+      any_country = {
+        exists = yes
+        is_faction_leader = yes
+        has_country_flag = wet_everchosen_leader
+        NOT = {
+          has_war_with = B17
+        }
+      }
+    }
+    visible = {
+      tag = B17
+      has_completed_focus = WET_ZHR_C02
+      NOT = {
+        wet_zhr_chaos_member = yes
+      }
     }
   }
   wet_zhr_retry_order = {
@@ -66,10 +51,8 @@ wet_zhr_envoys = {
       NOT = {
         has_country_flag = wet_zhr_offer_order
       }
-      check_variable = {
-        wet_zhr_offer_order_cooldown
-        <
-        1
+      NOT = {
+        has_country_flag = wet_zhr_offer_order_cooldown
       }
       any_country = {
         is_faction_leader = yes
@@ -118,10 +101,8 @@ wet_zhr_envoys = {
       NOT = {
         has_country_flag = wet_zhr_offer_greenskin
       }
-      check_variable = {
-        wet_zhr_offer_greenskin_cooldown
-        <
-        1
+      NOT = {
+        has_country_flag = wet_zhr_offer_greenskin_cooldown
       }
       any_country = {
         wet_waaagh_leader = yes
@@ -174,10 +155,8 @@ wet_zhr_envoys = {
       NOT = {
         has_country_flag = wet_zhr_offer_pigbarter
       }
-      check_variable = {
-        wet_zhr_offer_pigbarter_cooldown
-        <
-        1
+      NOT = {
+        has_country_flag = wet_zhr_offer_pigbarter_cooldown
       }
       any_country = {
         owns_state = 661
@@ -202,7 +181,14 @@ wet_zhr_envoys = {
               is_in_array = {
                 wet_zhr_river_pigbarter_partner = PREV
               }
-              has_military_access_to = PREV
+              OR = {
+                is_ally_with = PREV
+                has_military_access_to = PREV
+              }
+              OR = {
+                is_ally_with = PREV
+                gives_military_access_to = PREV
+              }
             }
           }
         }
@@ -231,10 +217,8 @@ wet_zhr_envoys = {
       NOT = {
         has_country_flag = wet_zhr_offer_fortress
       }
-      check_variable = {
-        wet_zhr_offer_fortress_cooldown
-        <
-        1
+      NOT = {
+        has_country_flag = wet_zhr_offer_fortress_cooldown
       }
       any_country = {
         owns_state = 728
@@ -259,7 +243,14 @@ wet_zhr_envoys = {
               is_in_array = {
                 wet_zhr_river_fortress_partner = PREV
               }
-              has_military_access_to = PREV
+              OR = {
+                is_ally_with = PREV
+                has_military_access_to = PREV
+              }
+              OR = {
+                is_ally_with = PREV
+                gives_military_access_to = PREV
+              }
             }
           }
         }

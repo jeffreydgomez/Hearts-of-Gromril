@@ -1,5 +1,10 @@
 # Warhammer: The End Times — Project Instructions
 
+Always investigate appropriate vanilla HOI4 solutions before writing custom
+scripts or code. Prefer native settings, rules, effects and hooks; use custom
+logic only to fill a verified gap. The maintained AGENTS.md below contains the
+full standing instruction.
+
 For focus trees already implemented in the game, work directly on the maintained
 source and native mod files. Do not inspect, open, edit or synchronize tldraw
 unless the user explicitly asks for board work. Draft new trees in tldraw only.

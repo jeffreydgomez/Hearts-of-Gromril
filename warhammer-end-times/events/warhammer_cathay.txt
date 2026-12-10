@@ -52,6 +52,17 @@ country_event = {
   is_triggered_only = yes
   timeout_days = 30
   option = {
+    name = wet_cathay.4.1
+    custom_effect_tooltip = wet_event_option_wet_cathay_4_wet_cathay_4_1_tt
+    ai_chance = {
+      factor = 20
+    }
+    hidden_effect = {
+      wet_nd_decline_cathay_4 = yes
+      wet_nd_queue_relationships = yes
+    }
+  }
+  option = {
     name = wet_cathay.4.0
     ai_chance = {
       factor = 80
@@ -59,11 +70,7 @@ country_event = {
     trigger = {
       I25 = {
         has_country_flag = wet_cat_offer_sea
-        check_variable = {
-          wet_cat_offer_sea_days
-          >
-          0
-        }
+        has_country_flag = wet_cat_offer_sea
         is_in_array = {
           wet_cat_offer_sea_target = PREV
         }
@@ -78,7 +85,13 @@ country_event = {
         exists = yes
         is_subject = no
         NOT = {
-          has_country_flag = wet_cat_sea_signed
+          AND = {
+            H06 = {
+              exists = yes
+            }
+            has_military_access_to = H06
+            gives_military_access_to = H06
+          }
         }
       }
     }
@@ -88,149 +101,149 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          I25 = {
-            has_country_flag = wet_cat_offer_sea
-            check_variable = {
-              wet_cat_offer_sea_days
-              >
-              0
-            }
-            is_in_array = {
-              wet_cat_offer_sea_target = PREV
-            }
-          }
-          tag = H06
-          exists = yes
-          is_subject = no
-          NOT = {
-            has_war_with = I25
-          }
-          I25 = {
-            exists = yes
-            is_subject = no
-            NOT = {
-              has_country_flag = wet_cat_sea_signed
-            }
-          }
-        }
-        give_military_access = I25
-        diplomatic_relation = {
-          country = I25
-          relation = docking_rights
-          active = yes
-        }
-        I25 = {
-          give_military_access = PREV
-          diplomatic_relation = {
-            country = PREV
-            relation = docking_rights
-            active = yes
-          }
-          set_country_flag = wet_cat_sea_signed
+          has_country_flag = wet_nd_pending_cathay_4
         }
         if = {
           limit = {
-            always = yes
-          }
-          I25 = {
-            clr_country_flag = wet_cat_offer_sea
-            set_variable = {
-              wet_cat_offer_sea_days = 0
-            }
-            for_each_scope_loop = {
-              array = wet_cat_offer_sea_target
-              save_event_target_as = wet_offer_cat_sea
-            }
-            clear_array = wet_cat_offer_sea_target
-            clr_country_flag = wet_cat_offer_sea_paid_retry
-            country_event = {
-              id = wet_cathay.1
-            }
-          }
-        }
-        else = {
-          I25 = {
-            if = {
-              limit = {
-                has_country_flag = wet_cat_offer_sea
-                is_in_array = {
-                  wet_cat_offer_sea_target = PREV
-                }
-              }
-              clr_country_flag = wet_cat_offer_sea
-              set_variable = {
-                wet_cat_offer_sea_days = 0
-              }
-              for_each_scope_loop = {
-                array = wet_cat_offer_sea_target
-                save_event_target_as = wet_offer_cat_sea
-              }
-              clear_array = wet_cat_offer_sea_target
-              clr_country_flag = wet_cat_offer_sea_paid_retry
-              country_event = {
-                id = wet_cathay.3
-              }
-            }
-          }
-        }
-      }
-      else = {
-        I25 = {
-          if = {
-            limit = {
+            I25 = {
+              has_country_flag = wet_cat_offer_sea
               has_country_flag = wet_cat_offer_sea
               is_in_array = {
                 wet_cat_offer_sea_target = PREV
               }
             }
-            clr_country_flag = wet_cat_offer_sea
-            set_variable = {
-              wet_cat_offer_sea_days = 0
+            tag = H06
+            exists = yes
+            is_subject = no
+            NOT = {
+              has_war_with = I25
             }
-            for_each_scope_loop = {
-              array = wet_cat_offer_sea_target
-              save_event_target_as = wet_offer_cat_sea
+            I25 = {
+              exists = yes
+              is_subject = no
+              NOT = {
+                AND = {
+                  H06 = {
+                    exists = yes
+                  }
+                  has_military_access_to = H06
+                  gives_military_access_to = H06
+                }
+              }
             }
-            clear_array = wet_cat_offer_sea_target
-            clr_country_flag = wet_cat_offer_sea_paid_retry
-            country_event = {
-              id = wet_cathay.3
+          }
+          clr_country_flag = wet_nd_pending_cathay_4
+          if = {
+            limit = {
+              I25 = {
+                has_country_flag = wet_cat_offer_sea
+                has_country_flag = wet_cat_offer_sea
+                is_in_array = {
+                  wet_cat_offer_sea_target = PREV
+                }
+              }
+              tag = H06
+              exists = yes
+              is_subject = no
+              NOT = {
+                has_war_with = I25
+              }
+              I25 = {
+                exists = yes
+                is_subject = no
+                NOT = {
+                  AND = {
+                    H06 = {
+                      exists = yes
+                    }
+                    has_military_access_to = H06
+                    gives_military_access_to = H06
+                  }
+                }
+              }
+            }
+            give_military_access = I25
+            diplomatic_relation = {
+              country = I25
+              relation = docking_rights
+              active = yes
+            }
+            I25 = {
+              give_military_access = PREV
+              diplomatic_relation = {
+                country = PREV
+                relation = docking_rights
+                active = yes
+              }
+            }
+            if = {
+              limit = {
+                always = yes
+              }
+              I25 = {
+                clr_country_flag = wet_cat_offer_sea
+                for_each_scope_loop = {
+                  array = wet_cat_offer_sea_target
+                  save_event_target_as = wet_offer_cat_sea
+                }
+                clear_array = wet_cat_offer_sea_target
+                clr_country_flag = wet_cat_offer_sea_paid_retry
+                country_event = {
+                  id = wet_cathay.1
+                }
+              }
+            }
+            else = {
+              I25 = {
+                if = {
+                  limit = {
+                    has_country_flag = wet_cat_offer_sea
+                    is_in_array = {
+                      wet_cat_offer_sea_target = PREV
+                    }
+                  }
+                  clr_country_flag = wet_cat_offer_sea
+                  for_each_scope_loop = {
+                    array = wet_cat_offer_sea_target
+                    save_event_target_as = wet_offer_cat_sea
+                  }
+                  clear_array = wet_cat_offer_sea_target
+                  clr_country_flag = wet_cat_offer_sea_paid_retry
+                  country_event = {
+                    id = wet_cathay.3
+                  }
+                }
+              }
+            }
+          }
+          else = {
+            I25 = {
+              if = {
+                limit = {
+                  has_country_flag = wet_cat_offer_sea
+                  is_in_array = {
+                    wet_cat_offer_sea_target = PREV
+                  }
+                }
+                clr_country_flag = wet_cat_offer_sea
+                for_each_scope_loop = {
+                  array = wet_cat_offer_sea_target
+                  save_event_target_as = wet_offer_cat_sea
+                }
+                clear_array = wet_cat_offer_sea_target
+                clr_country_flag = wet_cat_offer_sea_paid_retry
+                country_event = {
+                  id = wet_cathay.3
+                }
+              }
             }
           }
         }
-      }
-    }
-  }
-  option = {
-    name = wet_cathay.4.1
-    custom_effect_tooltip = wet_event_option_wet_cathay_4_wet_cathay_4_1_tt
-    ai_chance = {
-      factor = 20
-    }
-    hidden_effect = {
-      I25 = {
-        if = {
-          limit = {
-            has_country_flag = wet_cat_offer_sea
-            is_in_array = {
-              wet_cat_offer_sea_target = PREV
-            }
-          }
-          clr_country_flag = wet_cat_offer_sea
-          set_variable = {
-            wet_cat_offer_sea_days = 0
-          }
-          for_each_scope_loop = {
-            array = wet_cat_offer_sea_target
-            save_event_target_as = wet_offer_cat_sea
-          }
-          clear_array = wet_cat_offer_sea_target
-          clr_country_flag = wet_cat_offer_sea_paid_retry
-          country_event = {
-            id = wet_cathay.2
-          }
+        else = {
+          wet_nd_decline_cathay_4 = yes
         }
       }
+      wet_nd_queue_relationships = yes
     }
   }
 }
@@ -287,6 +300,17 @@ country_event = {
   is_triggered_only = yes
   timeout_days = 30
   option = {
+    name = wet_cathay.8.1
+    custom_effect_tooltip = wet_event_option_wet_cathay_8_wet_cathay_8_1_tt
+    ai_chance = {
+      factor = 20
+    }
+    hidden_effect = {
+      wet_nd_decline_cathay_8 = yes
+      wet_nd_queue_relationships = yes
+    }
+  }
+  option = {
     name = wet_cathay.8.0
     ai_chance = {
       factor = 80
@@ -294,11 +318,7 @@ country_event = {
     trigger = {
       I25 = {
         has_country_flag = wet_cat_offer_mountain
-        check_variable = {
-          wet_cat_offer_mountain_days
-          >
-          0
-        }
+        has_country_flag = wet_cat_offer_mountain
         is_in_array = {
           wet_cat_offer_mountain_target = PREV
         }
@@ -337,174 +357,173 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          I25 = {
-            has_country_flag = wet_cat_offer_mountain
-            check_variable = {
-              wet_cat_offer_mountain_days
-              >
-              0
-            }
-            is_in_array = {
-              wet_cat_offer_mountain_target = PREV
-            }
-          }
-          tag = I35
-          exists = yes
-          is_subject = no
-          NOT = {
-            has_war_with = I25
-          }
-          NOT = {
-            has_non_aggression_pact_with = I25
-          }
-          I25 = {
-            exists = yes
-            is_subject = no
-          }
-          I25 = {
-            OR = {
-              NOT = {
-                has_country_flag = wet_cat_offer_mountain_paid_retry
-              }
-              NOT = {
-                OR = {
-                  has_political_power
-                  <
-                  50
-                }
-              }
-            }
-          }
-        }
-        diplomatic_relation = {
-          country = I25
-          relation = non_aggression_pact
-          active = yes
-        }
-        I25 = { save_event_target_as = wet_review_pact_partner }
-wet_review_announce_pact = yes
-        add_opinion_modifier = {
-          target = I25
-          modifier = wet_cat_mountain_truce
-          days = 1095
-        }
-        I25 = {
-          set_country_flag = wet_cat_mountain_signed
-          set_variable = {
-            wet_cat_mountain_days = 1095
-          }
+          has_country_flag = wet_nd_pending_cathay_8
         }
         if = {
           limit = {
-            has_non_aggression_pact_with = I25
-          }
-          I25 = {
-            if = {
-              limit = {
-                has_country_flag = wet_cat_offer_mountain_paid_retry
-              }
-              add_political_power = -50
-            }
-          }
-          I25 = {
-            clr_country_flag = wet_cat_offer_mountain
-            set_variable = {
-              wet_cat_offer_mountain_days = 0
-            }
-            for_each_scope_loop = {
-              array = wet_cat_offer_mountain_target
-              save_event_target_as = wet_offer_cat_mountain
-            }
-            clear_array = wet_cat_offer_mountain_target
-            clr_country_flag = wet_cat_offer_mountain_paid_retry
-            country_event = {
-              id = wet_cathay.5
-            }
-          }
-        }
-        else = {
-          I25 = {
-            if = {
-              limit = {
-                has_country_flag = wet_cat_offer_mountain
-                is_in_array = {
-                  wet_cat_offer_mountain_target = PREV
-                }
-              }
-              clr_country_flag = wet_cat_offer_mountain
-              set_variable = {
-                wet_cat_offer_mountain_days = 0
-              }
-              for_each_scope_loop = {
-                array = wet_cat_offer_mountain_target
-                save_event_target_as = wet_offer_cat_mountain
-              }
-              clear_array = wet_cat_offer_mountain_target
-              clr_country_flag = wet_cat_offer_mountain_paid_retry
-              country_event = {
-                id = wet_cathay.7
-              }
-            }
-          }
-        }
-      }
-      else = {
-        I25 = {
-          if = {
-            limit = {
+            I25 = {
+              has_country_flag = wet_cat_offer_mountain
               has_country_flag = wet_cat_offer_mountain
               is_in_array = {
                 wet_cat_offer_mountain_target = PREV
               }
             }
-            clr_country_flag = wet_cat_offer_mountain
-            set_variable = {
-              wet_cat_offer_mountain_days = 0
+            tag = I35
+            exists = yes
+            is_subject = no
+            NOT = {
+              has_war_with = I25
             }
-            for_each_scope_loop = {
-              array = wet_cat_offer_mountain_target
-              save_event_target_as = wet_offer_cat_mountain
+            NOT = {
+              has_non_aggression_pact_with = I25
             }
-            clear_array = wet_cat_offer_mountain_target
-            clr_country_flag = wet_cat_offer_mountain_paid_retry
-            country_event = {
-              id = wet_cathay.7
+            I25 = {
+              exists = yes
+              is_subject = no
+            }
+            I25 = {
+              OR = {
+                NOT = {
+                  has_country_flag = wet_cat_offer_mountain_paid_retry
+                }
+                NOT = {
+                  OR = {
+                    has_political_power
+                    <
+                    50
+                  }
+                }
+              }
+            }
+          }
+          clr_country_flag = wet_nd_pending_cathay_8
+          if = {
+            limit = {
+              I25 = {
+                has_country_flag = wet_cat_offer_mountain
+                has_country_flag = wet_cat_offer_mountain
+                is_in_array = {
+                  wet_cat_offer_mountain_target = PREV
+                }
+              }
+              tag = I35
+              exists = yes
+              is_subject = no
+              NOT = {
+                has_war_with = I25
+              }
+              NOT = {
+                has_non_aggression_pact_with = I25
+              }
+              I25 = {
+                exists = yes
+                is_subject = no
+              }
+              I25 = {
+                OR = {
+                  NOT = {
+                    has_country_flag = wet_cat_offer_mountain_paid_retry
+                  }
+                  NOT = {
+                    OR = {
+                      has_political_power
+                      <
+                      50
+                    }
+                  }
+                }
+              }
+            }
+            diplomatic_relation = {
+              country = I25
+              relation = non_aggression_pact
+              active = yes
+            }
+            I25 = {
+              save_event_target_as = wet_review_pact_partner
+            }
+            wet_review_announce_pact = yes
+            add_opinion_modifier = {
+              target = I25
+              modifier = wet_cat_mountain_truce
+              days = 1095
+            }
+            if = {
+              limit = {
+                has_non_aggression_pact_with = I25
+              }
+              I25 = {
+                if = {
+                  limit = {
+                    has_country_flag = wet_cat_offer_mountain_paid_retry
+                  }
+                  add_political_power = -50
+                }
+              }
+              I25 = {
+                clr_country_flag = wet_cat_offer_mountain
+                for_each_scope_loop = {
+                  array = wet_cat_offer_mountain_target
+                  save_event_target_as = wet_offer_cat_mountain
+                }
+                clear_array = wet_cat_offer_mountain_target
+                clr_country_flag = wet_cat_offer_mountain_paid_retry
+                country_event = {
+                  id = wet_cathay.5
+                }
+              }
+            }
+            else = {
+              I25 = {
+                if = {
+                  limit = {
+                    has_country_flag = wet_cat_offer_mountain
+                    is_in_array = {
+                      wet_cat_offer_mountain_target = PREV
+                    }
+                  }
+                  clr_country_flag = wet_cat_offer_mountain
+                  for_each_scope_loop = {
+                    array = wet_cat_offer_mountain_target
+                    save_event_target_as = wet_offer_cat_mountain
+                  }
+                  clear_array = wet_cat_offer_mountain_target
+                  clr_country_flag = wet_cat_offer_mountain_paid_retry
+                  country_event = {
+                    id = wet_cathay.7
+                  }
+                }
+              }
+            }
+          }
+          else = {
+            I25 = {
+              if = {
+                limit = {
+                  has_country_flag = wet_cat_offer_mountain
+                  is_in_array = {
+                    wet_cat_offer_mountain_target = PREV
+                  }
+                }
+                clr_country_flag = wet_cat_offer_mountain
+                for_each_scope_loop = {
+                  array = wet_cat_offer_mountain_target
+                  save_event_target_as = wet_offer_cat_mountain
+                }
+                clear_array = wet_cat_offer_mountain_target
+                clr_country_flag = wet_cat_offer_mountain_paid_retry
+                country_event = {
+                  id = wet_cathay.7
+                }
+              }
             }
           }
         }
-      }
-    }
-  }
-  option = {
-    name = wet_cathay.8.1
-    custom_effect_tooltip = wet_event_option_wet_cathay_8_wet_cathay_8_1_tt
-    ai_chance = {
-      factor = 20
-    }
-    hidden_effect = {
-      I25 = {
-        if = {
-          limit = {
-            has_country_flag = wet_cat_offer_mountain
-            is_in_array = {
-              wet_cat_offer_mountain_target = PREV
-            }
-          }
-          clr_country_flag = wet_cat_offer_mountain
-          set_variable = {
-            wet_cat_offer_mountain_days = 0
-          }
-          for_each_scope_loop = {
-            array = wet_cat_offer_mountain_target
-            save_event_target_as = wet_offer_cat_mountain
-          }
-          clear_array = wet_cat_offer_mountain_target
-          clr_country_flag = wet_cat_offer_mountain_paid_retry
-          country_event = {
-            id = wet_cathay.6
-          }
+        else = {
+          wet_nd_decline_cathay_8 = yes
         }
       }
+      wet_nd_queue_relationships = yes
     }
   }
 }
@@ -561,6 +580,17 @@ country_event = {
   is_triggered_only = yes
   timeout_days = 30
   option = {
+    name = wet_cathay.12.1
+    custom_effect_tooltip = wet_event_option_wet_cathay_12_wet_cathay_12_1_tt
+    ai_chance = {
+      factor = 0
+    }
+    hidden_effect = {
+      wet_nd_decline_cathay_12 = yes
+      wet_nd_queue_relationships = yes
+    }
+  }
+  option = {
     name = wet_cathay.12.0
     ai_chance = {
       factor = 100
@@ -568,11 +598,7 @@ country_event = {
     trigger = {
       I25 = {
         has_country_flag = wet_cat_offer_order
-        check_variable = {
-          wet_cat_offer_order_days
-          >
-          0
-        }
+        has_country_flag = wet_cat_offer_order
         is_in_array = {
           wet_cat_offer_order_target = PREV
         }
@@ -627,186 +653,205 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          I25 = {
-            has_country_flag = wet_cat_offer_order
-            check_variable = {
-              wet_cat_offer_order_days
-              >
-              0
-            }
-            is_in_array = {
-              wet_cat_offer_order_target = PREV
-            }
-          }
-          exists = yes
-          is_subject = no
-          is_faction_leader = yes
-          has_government = democratic
-          NOT = {
-            tag = I25
-          }
-          NOT = {
-            has_war_with = I25
-          }
-          I25 = {
-            exists = yes
-            is_subject = no
-            is_in_faction = no
-            has_government = democratic
-            wet_can_join_faction = yes
-            NOT = {
-              OR = {
-                has_war_support
-                <
-                0.60
-              }
-            }
-            NOT = {
-              any_enemy_country = {
-                is_in_faction_with = PREV.PREV
-              }
-            }
-          }
-          I25 = {
-            OR = {
-              NOT = {
-                has_country_flag = wet_cat_offer_order_paid_retry
-              }
-              NOT = {
-                OR = {
-                  has_political_power
-                  <
-                  50
-                }
-              }
-            }
-          }
-        }
-        add_to_faction = I25
-        if = {
-          limit = {
-            is_in_faction_with = I25
-          }
-          I25 = {
-            set_country_flag = wet_cat_sovereign_compact
-            wet_review_announce_cathay_order = yes
-            wet_apply_political_permissions = yes
-          }
+          has_country_flag = wet_nd_pending_cathay_12
         }
         if = {
           limit = {
-            is_in_faction_with = I25
             I25 = {
-              is_subject = no
-            }
-          }
-          I25 = {
-            if = {
-              limit = {
-                has_country_flag = wet_cat_offer_order_paid_retry
-              }
-              add_political_power = -50
-            }
-          }
-          I25 = {
-            clr_country_flag = wet_cat_offer_order
-            set_variable = {
-              wet_cat_offer_order_days = 0
-            }
-            for_each_scope_loop = {
-              array = wet_cat_offer_order_target
-              save_event_target_as = wet_offer_cat_order
-            }
-            clear_array = wet_cat_offer_order_target
-            clr_country_flag = wet_cat_offer_order_paid_retry
-            country_event = {
-              id = wet_cathay.9
-            }
-          }
-        }
-        else = {
-          I25 = {
-            if = {
-              limit = {
-                has_country_flag = wet_cat_offer_order
-                is_in_array = {
-                  wet_cat_offer_order_target = PREV
-                }
-              }
-              clr_country_flag = wet_cat_offer_order
-              set_variable = {
-                wet_cat_offer_order_days = 0
-              }
-              for_each_scope_loop = {
-                array = wet_cat_offer_order_target
-                save_event_target_as = wet_offer_cat_order
-              }
-              clear_array = wet_cat_offer_order_target
-              clr_country_flag = wet_cat_offer_order_paid_retry
-              country_event = {
-                id = wet_cathay.11
-              }
-            }
-          }
-        }
-      }
-      else = {
-        I25 = {
-          if = {
-            limit = {
+              has_country_flag = wet_cat_offer_order
               has_country_flag = wet_cat_offer_order
               is_in_array = {
                 wet_cat_offer_order_target = PREV
               }
             }
-            clr_country_flag = wet_cat_offer_order
-            set_variable = {
-              wet_cat_offer_order_days = 0
+            exists = yes
+            is_subject = no
+            is_faction_leader = yes
+            has_government = democratic
+            NOT = {
+              tag = I25
             }
-            for_each_scope_loop = {
-              array = wet_cat_offer_order_target
-              save_event_target_as = wet_offer_cat_order
+            NOT = {
+              has_war_with = I25
             }
-            clear_array = wet_cat_offer_order_target
-            clr_country_flag = wet_cat_offer_order_paid_retry
-            country_event = {
-              id = wet_cathay.11
+            I25 = {
+              exists = yes
+              is_subject = no
+              is_in_faction = no
+              has_government = democratic
+              wet_can_join_faction = yes
+              NOT = {
+                OR = {
+                  has_war_support
+                  <
+                  0.60
+                }
+              }
+              NOT = {
+                any_enemy_country = {
+                  is_in_faction_with = PREV.PREV
+                }
+              }
+            }
+            I25 = {
+              OR = {
+                NOT = {
+                  has_country_flag = wet_cat_offer_order_paid_retry
+                }
+                NOT = {
+                  OR = {
+                    has_political_power
+                    <
+                    50
+                  }
+                }
+              }
+            }
+          }
+          clr_country_flag = wet_nd_pending_cathay_12
+          if = {
+            limit = {
+              I25 = {
+                has_country_flag = wet_cat_offer_order
+                has_country_flag = wet_cat_offer_order
+                is_in_array = {
+                  wet_cat_offer_order_target = PREV
+                }
+              }
+              exists = yes
+              is_subject = no
+              is_faction_leader = yes
+              has_government = democratic
+              NOT = {
+                tag = I25
+              }
+              NOT = {
+                has_war_with = I25
+              }
+              I25 = {
+                exists = yes
+                is_subject = no
+                is_in_faction = no
+                has_government = democratic
+                wet_can_join_faction = yes
+                NOT = {
+                  OR = {
+                    has_war_support
+                    <
+                    0.60
+                  }
+                }
+                NOT = {
+                  any_enemy_country = {
+                    is_in_faction_with = PREV.PREV
+                  }
+                }
+              }
+              I25 = {
+                OR = {
+                  NOT = {
+                    has_country_flag = wet_cat_offer_order_paid_retry
+                  }
+                  NOT = {
+                    OR = {
+                      has_political_power
+                      <
+                      50
+                    }
+                  }
+                }
+              }
+            }
+            add_to_faction = I25
+            if = {
+              limit = {
+                is_in_faction_with = I25
+              }
+              I25 = {
+                set_country_flag = wet_cat_sovereign_compact
+                wet_review_announce_cathay_order = yes
+                wet_apply_political_permissions = yes
+              }
+            }
+            if = {
+              limit = {
+                is_in_faction_with = I25
+                I25 = {
+                  is_subject = no
+                }
+              }
+              I25 = {
+                if = {
+                  limit = {
+                    has_country_flag = wet_cat_offer_order_paid_retry
+                  }
+                  add_political_power = -50
+                }
+              }
+              I25 = {
+                clr_country_flag = wet_cat_offer_order
+                for_each_scope_loop = {
+                  array = wet_cat_offer_order_target
+                  save_event_target_as = wet_offer_cat_order
+                }
+                clear_array = wet_cat_offer_order_target
+                clr_country_flag = wet_cat_offer_order_paid_retry
+                country_event = {
+                  id = wet_cathay.9
+                }
+              }
+            }
+            else = {
+              I25 = {
+                if = {
+                  limit = {
+                    has_country_flag = wet_cat_offer_order
+                    is_in_array = {
+                      wet_cat_offer_order_target = PREV
+                    }
+                  }
+                  clr_country_flag = wet_cat_offer_order
+                  for_each_scope_loop = {
+                    array = wet_cat_offer_order_target
+                    save_event_target_as = wet_offer_cat_order
+                  }
+                  clear_array = wet_cat_offer_order_target
+                  clr_country_flag = wet_cat_offer_order_paid_retry
+                  country_event = {
+                    id = wet_cathay.11
+                  }
+                }
+              }
+            }
+          }
+          else = {
+            I25 = {
+              if = {
+                limit = {
+                  has_country_flag = wet_cat_offer_order
+                  is_in_array = {
+                    wet_cat_offer_order_target = PREV
+                  }
+                }
+                clr_country_flag = wet_cat_offer_order
+                for_each_scope_loop = {
+                  array = wet_cat_offer_order_target
+                  save_event_target_as = wet_offer_cat_order
+                }
+                clear_array = wet_cat_offer_order_target
+                clr_country_flag = wet_cat_offer_order_paid_retry
+                country_event = {
+                  id = wet_cathay.11
+                }
+              }
             }
           }
         }
-      }
-    }
-  }
-  option = {
-    name = wet_cathay.12.1
-    custom_effect_tooltip = wet_event_option_wet_cathay_12_wet_cathay_12_1_tt
-    ai_chance = {
-      factor = 0
-    }
-    hidden_effect = {
-      I25 = {
-        if = {
-          limit = {
-            has_country_flag = wet_cat_offer_order
-            is_in_array = {
-              wet_cat_offer_order_target = PREV
-            }
-          }
-          clr_country_flag = wet_cat_offer_order
-          set_variable = {
-            wet_cat_offer_order_days = 0
-          }
-          for_each_scope_loop = {
-            array = wet_cat_offer_order_target
-            save_event_target_as = wet_offer_cat_order
-          }
-          clear_array = wet_cat_offer_order_target
-          clr_country_flag = wet_cat_offer_order_paid_retry
-          country_event = {
-            id = wet_cathay.10
-          }
+        else = {
+          wet_nd_decline_cathay_12 = yes
         }
       }
+      wet_nd_queue_relationships = yes
     }
   }
 }
@@ -863,6 +908,17 @@ country_event = {
   is_triggered_only = yes
   timeout_days = 30
   option = {
+    name = wet_cathay.16.1
+    custom_effect_tooltip = wet_event_option_wet_cathay_16_wet_cathay_16_1_tt
+    ai_chance = {
+      factor = 0
+    }
+    hidden_effect = {
+      wet_nd_decline_cathay_16 = yes
+      wet_nd_queue_relationships = yes
+    }
+  }
+  option = {
     name = wet_cathay.16.0
     ai_chance = {
       factor = 100
@@ -870,11 +926,7 @@ country_event = {
     trigger = {
       I25 = {
         has_country_flag = wet_cat_offer_aid_A01
-        check_variable = {
-          wet_cat_offer_aid_A01_days
-          >
-          0
-        }
+        has_country_flag = wet_cat_offer_aid_A01
         is_in_array = {
           wet_cat_offer_aid_A01_target = PREV
         }
@@ -904,172 +956,166 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          I25 = {
-            has_country_flag = wet_cat_offer_aid_A01
-            check_variable = {
-              wet_cat_offer_aid_A01_days
-              >
-              0
-            }
-            is_in_array = {
-              wet_cat_offer_aid_A01_target = PREV
-            }
-          }
-          tag = A01
-          exists = yes
-          NOT = {
-            has_war_with = I25
-          }
-          I25 = {
-            exists = yes
-            has_equipment = {
-              infantry_equipment
-              >
-              499
-            }
-            has_equipment = {
-              support_equipment
-              >
-              99
-            }
-          }
-        }
-        add_opinion_modifier = {
-          target = I25
-          modifier = wet_cat_relief
-          days = 730
-        }
-        I25 = {
-          send_equipment = {
-            equipment = infantry_equipment
-            amount = 500
-            target = A01
-          }
-          send_equipment = {
-            equipment = support_equipment
-            amount = 100
-            target = A01
-          }
-          set_variable = {
-            wet_cat_aid_cooldown = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                has_country_flag = wet_cat_aided_A01
-              }
-            }
-            set_country_flag = wet_cat_aided_A01
-            add_war_support = 0.02
-          }
+          has_country_flag = wet_nd_pending_cathay_16
         }
         if = {
           limit = {
-            always = yes
-          }
-          I25 = {
-            clr_country_flag = wet_cat_offer_aid_A01
-            set_variable = {
-              wet_cat_offer_aid_A01_days = 0
-            }
-            for_each_scope_loop = {
-              array = wet_cat_offer_aid_A01_target
-              save_event_target_as = wet_offer_cat_aid_A01
-            }
-            clear_array = wet_cat_offer_aid_A01_target
-            clr_country_flag = wet_cat_offer_aid_A01_paid_retry
-            clr_country_flag = wet_cat_aid_pending
-            country_event = {
-              id = wet_cathay.13
-            }
-          }
-        }
-        else = {
-          I25 = {
-            if = {
-              limit = {
-                has_country_flag = wet_cat_offer_aid_A01
-                is_in_array = {
-                  wet_cat_offer_aid_A01_target = PREV
-                }
-              }
-              clr_country_flag = wet_cat_offer_aid_A01
-              set_variable = {
-                wet_cat_offer_aid_A01_days = 0
-              }
-              for_each_scope_loop = {
-                array = wet_cat_offer_aid_A01_target
-                save_event_target_as = wet_offer_cat_aid_A01
-              }
-              clear_array = wet_cat_offer_aid_A01_target
-              clr_country_flag = wet_cat_offer_aid_A01_paid_retry
-              clr_country_flag = wet_cat_aid_pending
-              country_event = {
-                id = wet_cathay.15
-              }
-            }
-          }
-        }
-      }
-      else = {
-        I25 = {
-          if = {
-            limit = {
+            I25 = {
+              has_country_flag = wet_cat_offer_aid_A01
               has_country_flag = wet_cat_offer_aid_A01
               is_in_array = {
                 wet_cat_offer_aid_A01_target = PREV
               }
             }
-            clr_country_flag = wet_cat_offer_aid_A01
-            set_variable = {
-              wet_cat_offer_aid_A01_days = 0
+            tag = A01
+            exists = yes
+            NOT = {
+              has_war_with = I25
             }
-            for_each_scope_loop = {
-              array = wet_cat_offer_aid_A01_target
-              save_event_target_as = wet_offer_cat_aid_A01
+            I25 = {
+              exists = yes
+              has_equipment = {
+                infantry_equipment
+                >
+                499
+              }
+              has_equipment = {
+                support_equipment
+                >
+                99
+              }
             }
-            clear_array = wet_cat_offer_aid_A01_target
-            clr_country_flag = wet_cat_offer_aid_A01_paid_retry
-            clr_country_flag = wet_cat_aid_pending
-            country_event = {
-              id = wet_cathay.15
+          }
+          clr_country_flag = wet_nd_pending_cathay_16
+          if = {
+            limit = {
+              I25 = {
+                has_country_flag = wet_cat_offer_aid_A01
+                has_country_flag = wet_cat_offer_aid_A01
+                is_in_array = {
+                  wet_cat_offer_aid_A01_target = PREV
+                }
+              }
+              tag = A01
+              exists = yes
+              NOT = {
+                has_war_with = I25
+              }
+              I25 = {
+                exists = yes
+                has_equipment = {
+                  infantry_equipment
+                  >
+                  499
+                }
+                has_equipment = {
+                  support_equipment
+                  >
+                  99
+                }
+              }
+            }
+            add_opinion_modifier = {
+              target = I25
+              modifier = wet_cat_relief
+              days = 730
+            }
+            I25 = {
+              send_equipment = {
+                equipment = infantry_equipment
+                amount = 500
+                target = A01
+              }
+              send_equipment = {
+                equipment = support_equipment
+                amount = 100
+                target = A01
+              }
+              set_country_flag = {
+                flag = wet_cat_aid_cooldown
+                days = 180
+              }
+              if = {
+                limit = {
+                  NOT = {
+                    has_country_flag = wet_cat_aided_A01
+                  }
+                }
+                set_country_flag = wet_cat_aided_A01
+                add_war_support = 0.02
+              }
+            }
+            if = {
+              limit = {
+                always = yes
+              }
+              I25 = {
+                clr_country_flag = wet_cat_offer_aid_A01
+                for_each_scope_loop = {
+                  array = wet_cat_offer_aid_A01_target
+                  save_event_target_as = wet_offer_cat_aid_A01
+                }
+                clear_array = wet_cat_offer_aid_A01_target
+                clr_country_flag = wet_cat_offer_aid_A01_paid_retry
+                clr_country_flag = wet_cat_aid_pending
+                country_event = {
+                  id = wet_cathay.13
+                }
+              }
+            }
+            else = {
+              I25 = {
+                if = {
+                  limit = {
+                    has_country_flag = wet_cat_offer_aid_A01
+                    is_in_array = {
+                      wet_cat_offer_aid_A01_target = PREV
+                    }
+                  }
+                  clr_country_flag = wet_cat_offer_aid_A01
+                  for_each_scope_loop = {
+                    array = wet_cat_offer_aid_A01_target
+                    save_event_target_as = wet_offer_cat_aid_A01
+                  }
+                  clear_array = wet_cat_offer_aid_A01_target
+                  clr_country_flag = wet_cat_offer_aid_A01_paid_retry
+                  clr_country_flag = wet_cat_aid_pending
+                  country_event = {
+                    id = wet_cathay.15
+                  }
+                }
+              }
+            }
+          }
+          else = {
+            I25 = {
+              if = {
+                limit = {
+                  has_country_flag = wet_cat_offer_aid_A01
+                  is_in_array = {
+                    wet_cat_offer_aid_A01_target = PREV
+                  }
+                }
+                clr_country_flag = wet_cat_offer_aid_A01
+                for_each_scope_loop = {
+                  array = wet_cat_offer_aid_A01_target
+                  save_event_target_as = wet_offer_cat_aid_A01
+                }
+                clear_array = wet_cat_offer_aid_A01_target
+                clr_country_flag = wet_cat_offer_aid_A01_paid_retry
+                clr_country_flag = wet_cat_aid_pending
+                country_event = {
+                  id = wet_cathay.15
+                }
+              }
             }
           }
         }
-      }
-    }
-  }
-  option = {
-    name = wet_cathay.16.1
-    custom_effect_tooltip = wet_event_option_wet_cathay_16_wet_cathay_16_1_tt
-    ai_chance = {
-      factor = 0
-    }
-    hidden_effect = {
-      I25 = {
-        if = {
-          limit = {
-            has_country_flag = wet_cat_offer_aid_A01
-            is_in_array = {
-              wet_cat_offer_aid_A01_target = PREV
-            }
-          }
-          clr_country_flag = wet_cat_offer_aid_A01
-          set_variable = {
-            wet_cat_offer_aid_A01_days = 0
-          }
-          for_each_scope_loop = {
-            array = wet_cat_offer_aid_A01_target
-            save_event_target_as = wet_offer_cat_aid_A01
-          }
-          clear_array = wet_cat_offer_aid_A01_target
-          clr_country_flag = wet_cat_offer_aid_A01_paid_retry
-          clr_country_flag = wet_cat_aid_pending
-          country_event = {
-            id = wet_cathay.14
-          }
+        else = {
+          wet_nd_decline_cathay_16 = yes
         }
       }
+      wet_nd_queue_relationships = yes
     }
   }
 }
@@ -1126,6 +1172,17 @@ country_event = {
   is_triggered_only = yes
   timeout_days = 30
   option = {
+    name = wet_cathay.20.1
+    custom_effect_tooltip = wet_event_option_wet_cathay_20_wet_cathay_20_1_tt
+    ai_chance = {
+      factor = 0
+    }
+    hidden_effect = {
+      wet_nd_decline_cathay_20 = yes
+      wet_nd_queue_relationships = yes
+    }
+  }
+  option = {
     name = wet_cathay.20.0
     ai_chance = {
       factor = 100
@@ -1133,11 +1190,7 @@ country_event = {
     trigger = {
       I25 = {
         has_country_flag = wet_cat_offer_aid_A29
-        check_variable = {
-          wet_cat_offer_aid_A29_days
-          >
-          0
-        }
+        has_country_flag = wet_cat_offer_aid_A29
         is_in_array = {
           wet_cat_offer_aid_A29_target = PREV
         }
@@ -1167,172 +1220,166 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          I25 = {
-            has_country_flag = wet_cat_offer_aid_A29
-            check_variable = {
-              wet_cat_offer_aid_A29_days
-              >
-              0
-            }
-            is_in_array = {
-              wet_cat_offer_aid_A29_target = PREV
-            }
-          }
-          tag = A29
-          exists = yes
-          NOT = {
-            has_war_with = I25
-          }
-          I25 = {
-            exists = yes
-            has_equipment = {
-              infantry_equipment
-              >
-              499
-            }
-            has_equipment = {
-              support_equipment
-              >
-              99
-            }
-          }
-        }
-        add_opinion_modifier = {
-          target = I25
-          modifier = wet_cat_relief
-          days = 730
-        }
-        I25 = {
-          send_equipment = {
-            equipment = infantry_equipment
-            amount = 500
-            target = A29
-          }
-          send_equipment = {
-            equipment = support_equipment
-            amount = 100
-            target = A29
-          }
-          set_variable = {
-            wet_cat_aid_cooldown = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                has_country_flag = wet_cat_aided_A29
-              }
-            }
-            set_country_flag = wet_cat_aided_A29
-            add_war_support = 0.02
-          }
+          has_country_flag = wet_nd_pending_cathay_20
         }
         if = {
           limit = {
-            always = yes
-          }
-          I25 = {
-            clr_country_flag = wet_cat_offer_aid_A29
-            set_variable = {
-              wet_cat_offer_aid_A29_days = 0
-            }
-            for_each_scope_loop = {
-              array = wet_cat_offer_aid_A29_target
-              save_event_target_as = wet_offer_cat_aid_A29
-            }
-            clear_array = wet_cat_offer_aid_A29_target
-            clr_country_flag = wet_cat_offer_aid_A29_paid_retry
-            clr_country_flag = wet_cat_aid_pending
-            country_event = {
-              id = wet_cathay.17
-            }
-          }
-        }
-        else = {
-          I25 = {
-            if = {
-              limit = {
-                has_country_flag = wet_cat_offer_aid_A29
-                is_in_array = {
-                  wet_cat_offer_aid_A29_target = PREV
-                }
-              }
-              clr_country_flag = wet_cat_offer_aid_A29
-              set_variable = {
-                wet_cat_offer_aid_A29_days = 0
-              }
-              for_each_scope_loop = {
-                array = wet_cat_offer_aid_A29_target
-                save_event_target_as = wet_offer_cat_aid_A29
-              }
-              clear_array = wet_cat_offer_aid_A29_target
-              clr_country_flag = wet_cat_offer_aid_A29_paid_retry
-              clr_country_flag = wet_cat_aid_pending
-              country_event = {
-                id = wet_cathay.19
-              }
-            }
-          }
-        }
-      }
-      else = {
-        I25 = {
-          if = {
-            limit = {
+            I25 = {
+              has_country_flag = wet_cat_offer_aid_A29
               has_country_flag = wet_cat_offer_aid_A29
               is_in_array = {
                 wet_cat_offer_aid_A29_target = PREV
               }
             }
-            clr_country_flag = wet_cat_offer_aid_A29
-            set_variable = {
-              wet_cat_offer_aid_A29_days = 0
+            tag = A29
+            exists = yes
+            NOT = {
+              has_war_with = I25
             }
-            for_each_scope_loop = {
-              array = wet_cat_offer_aid_A29_target
-              save_event_target_as = wet_offer_cat_aid_A29
+            I25 = {
+              exists = yes
+              has_equipment = {
+                infantry_equipment
+                >
+                499
+              }
+              has_equipment = {
+                support_equipment
+                >
+                99
+              }
             }
-            clear_array = wet_cat_offer_aid_A29_target
-            clr_country_flag = wet_cat_offer_aid_A29_paid_retry
-            clr_country_flag = wet_cat_aid_pending
-            country_event = {
-              id = wet_cathay.19
+          }
+          clr_country_flag = wet_nd_pending_cathay_20
+          if = {
+            limit = {
+              I25 = {
+                has_country_flag = wet_cat_offer_aid_A29
+                has_country_flag = wet_cat_offer_aid_A29
+                is_in_array = {
+                  wet_cat_offer_aid_A29_target = PREV
+                }
+              }
+              tag = A29
+              exists = yes
+              NOT = {
+                has_war_with = I25
+              }
+              I25 = {
+                exists = yes
+                has_equipment = {
+                  infantry_equipment
+                  >
+                  499
+                }
+                has_equipment = {
+                  support_equipment
+                  >
+                  99
+                }
+              }
+            }
+            add_opinion_modifier = {
+              target = I25
+              modifier = wet_cat_relief
+              days = 730
+            }
+            I25 = {
+              send_equipment = {
+                equipment = infantry_equipment
+                amount = 500
+                target = A29
+              }
+              send_equipment = {
+                equipment = support_equipment
+                amount = 100
+                target = A29
+              }
+              set_country_flag = {
+                flag = wet_cat_aid_cooldown
+                days = 180
+              }
+              if = {
+                limit = {
+                  NOT = {
+                    has_country_flag = wet_cat_aided_A29
+                  }
+                }
+                set_country_flag = wet_cat_aided_A29
+                add_war_support = 0.02
+              }
+            }
+            if = {
+              limit = {
+                always = yes
+              }
+              I25 = {
+                clr_country_flag = wet_cat_offer_aid_A29
+                for_each_scope_loop = {
+                  array = wet_cat_offer_aid_A29_target
+                  save_event_target_as = wet_offer_cat_aid_A29
+                }
+                clear_array = wet_cat_offer_aid_A29_target
+                clr_country_flag = wet_cat_offer_aid_A29_paid_retry
+                clr_country_flag = wet_cat_aid_pending
+                country_event = {
+                  id = wet_cathay.17
+                }
+              }
+            }
+            else = {
+              I25 = {
+                if = {
+                  limit = {
+                    has_country_flag = wet_cat_offer_aid_A29
+                    is_in_array = {
+                      wet_cat_offer_aid_A29_target = PREV
+                    }
+                  }
+                  clr_country_flag = wet_cat_offer_aid_A29
+                  for_each_scope_loop = {
+                    array = wet_cat_offer_aid_A29_target
+                    save_event_target_as = wet_offer_cat_aid_A29
+                  }
+                  clear_array = wet_cat_offer_aid_A29_target
+                  clr_country_flag = wet_cat_offer_aid_A29_paid_retry
+                  clr_country_flag = wet_cat_aid_pending
+                  country_event = {
+                    id = wet_cathay.19
+                  }
+                }
+              }
+            }
+          }
+          else = {
+            I25 = {
+              if = {
+                limit = {
+                  has_country_flag = wet_cat_offer_aid_A29
+                  is_in_array = {
+                    wet_cat_offer_aid_A29_target = PREV
+                  }
+                }
+                clr_country_flag = wet_cat_offer_aid_A29
+                for_each_scope_loop = {
+                  array = wet_cat_offer_aid_A29_target
+                  save_event_target_as = wet_offer_cat_aid_A29
+                }
+                clear_array = wet_cat_offer_aid_A29_target
+                clr_country_flag = wet_cat_offer_aid_A29_paid_retry
+                clr_country_flag = wet_cat_aid_pending
+                country_event = {
+                  id = wet_cathay.19
+                }
+              }
             }
           }
         }
-      }
-    }
-  }
-  option = {
-    name = wet_cathay.20.1
-    custom_effect_tooltip = wet_event_option_wet_cathay_20_wet_cathay_20_1_tt
-    ai_chance = {
-      factor = 0
-    }
-    hidden_effect = {
-      I25 = {
-        if = {
-          limit = {
-            has_country_flag = wet_cat_offer_aid_A29
-            is_in_array = {
-              wet_cat_offer_aid_A29_target = PREV
-            }
-          }
-          clr_country_flag = wet_cat_offer_aid_A29
-          set_variable = {
-            wet_cat_offer_aid_A29_days = 0
-          }
-          for_each_scope_loop = {
-            array = wet_cat_offer_aid_A29_target
-            save_event_target_as = wet_offer_cat_aid_A29
-          }
-          clear_array = wet_cat_offer_aid_A29_target
-          clr_country_flag = wet_cat_offer_aid_A29_paid_retry
-          clr_country_flag = wet_cat_aid_pending
-          country_event = {
-            id = wet_cathay.18
-          }
+        else = {
+          wet_nd_decline_cathay_20 = yes
         }
       }
+      wet_nd_queue_relationships = yes
     }
   }
 }

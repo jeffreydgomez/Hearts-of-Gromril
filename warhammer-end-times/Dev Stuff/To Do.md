@@ -7,7 +7,13 @@ Bretonnia, Archaon, Nagash
 
 #### URGENT / QUICK #####
 
+	Make sure Ulthuan and Kislev is joining Order faction at 100% world tension
+
+	Order nations shouldn't be able to guarantee independence until 25% war support
+
 	Kislev should basically always join the grand alliance at 100% world tension.
+
+	Is the everchosen attack/world tension thing working?
 
 	Able to project naval power farther?
 
@@ -15,57 +21,49 @@ Bretonnia, Archaon, Nagash
 
 	Custom mechanic for convincing Red Fang to declare on a faction leader. Red fangs should attack the strongest person?
 
+	Reduce base food base per food by 20%?
+
 	Naggaroth needs a way of successfully invading Ulthuan.
+
+	Still need to get Cathay and/or the the everchosen to declare on the hobgoblin Khanate
 
 	Redo racial bonuses
 
-	Make sure the tech bonuses are for that whole tech type, not just for a specific tech
-
 	Better intro loading images & background image
-
-	Give the terrain map more texture
 
 	Make sure the Aliathra thing is right.
 
 	More stuff with Volunteers?
 
-	Rebalance resources - particularly metal, horses, and food.
+	Rebalance resources - particularly metal, horses, and food. See resources where almost every country runs a surplus, and globally reduce those.
 
 	Winds of Magic Stuff?
 
-	See if Archaon still gets a million decisions from his missoion
-		Generally, see if anybody gets something that opens up a huge list of potential targets.
-
 	Can skaven get more out of Warpstone than other people? A decision to ... eat it?
-
-	See resources where almost every country runs a surplus, and globally reduce those.
 
 	Continue to improve daily check speed
 
+	Replace the ai generated pictures in the events with found pictures if possible
+
+	Re-implement Chaos calls?
+
+	The border guard thing guards borders with wasteland. Any way to avoid that?
+
+	Terrain should match the eu4 mod
+
 ### Confirm ####
+
+	Everchosen is declaring war appropriately
+
+	AI Naggaroth should not join factions, except by focus
 
 	Add a skaven operation to detonate a doomsphere.
 
-	Make sure everybody gets an event when Nagash returns, and make it longer and more flavorful
-
-	No surrender faction stuff
-
-	Add a decision to destroy the great vortex if you control it.
-		this has a variety of effects, including mostly sinking Ulthuan - putting a -25% factory output and instantly killing 25% of all population in every Ulthuan state.
-		The Great vortext state should be a special state with only 1 slot.
-		AI Ulthuan will never destroy the great vortex. Only non-order aligned people will.
-		The decision costs 250 pp.
-		Once the great vortex is destroyed everybody gets an event saying what has happened, a decision for each wind becomes availble for everybody to claim that wind and become an incarnate.
-			Claiming a wind/incarnate requires 1000 pp. For each wind you need to have one of three generals (from lore and those you think most appropriate). Once you claim the wind, that general gets massive bonuses. Everybody gets an event saying what has happened.
-		When the vortex is destroyed, give Archaon a +20% organization national spirit for "The Winds of Chaos are Loose"
-
 	Encourage AI to build different divisions & not retire divisions?
 
+	Give the terrain map more texture
+
 #### LESS URGENT TO DO ####
-
-	Pictures for events
-
-	Faction stuff for No Compromise, No surrender
 
 	Integrate/use parts of HOI4 performance improvement mods.
 

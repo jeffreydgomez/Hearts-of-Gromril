@@ -1,0 +1,24 @@
+add_namespace = wet_native_simplification
+country_event = {
+  id = wet_native_simplification.1
+  hidden = yes
+  is_triggered_only = yes
+  trigger = {
+    tag = U25
+    exists = yes
+    has_country_flag = wet_skv_stoppage_warning
+    check_variable = {
+      var = global.num_days
+      value = wet_native_stoppage_due
+      compare = greater_than_or_equals
+    }
+  }
+  immediate = {
+    clr_country_flag = wet_skv_stoppage_warning
+    clear_variable = wet_native_stoppage_due
+    add_timed_idea = {
+      idea = wet_skv_stoppage
+      days = 90
+    }
+  }
+}

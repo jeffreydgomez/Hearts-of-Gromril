@@ -128,30 +128,7 @@ wet_measure_defending_bloc = {
   clear_array = wet_ai_defender_leaders
   clear_array = wet_ai_defending_countries
 }
-wet_ai_schedule_border_war_search = {
-  if = {
-    limit = {
-      wet_ai_ready_for_border_war = yes
-      NOT = {
-        has_country_flag = wet_ai_search_scheduled
-      }
-      NOT = {
-        has_country_flag = wet_ai_war_pending
-      }
-      NOT = {
-        has_country_flag = wet_ai_war_cooldown
-      }
-    }
-    randomize_variable = {
-      var = wet_ai_search_days
-      distribution = uniform
-      min = 1
-      max = 28
-    }
-    round_variable = wet_ai_search_days
-    set_country_flag = wet_ai_search_scheduled
-  }
-}
+
 wet_ai_seek_border_war = {
   if = {
     limit = {
@@ -181,40 +158,47 @@ wet_ai_seek_border_war = {
               wet_ai_defending_manpower
             }
           }
+          set_variable = {
+            wet_ai_campaign_owner = THIS
+          }
           set_country_flag = wet_ai_war_pending
-          set_country_flag = wet_ai_campaign_active
           set_country_flag = wet_ai_war_preparing
-          set_country_flag = wet_ai_war_cooldown
-          randomize_variable = {
-            var = wet_ai_prepare_days
-            distribution = uniform
-            min = 30
-            max = 60
-          }
-          round_variable = wet_ai_prepare_days
-          set_variable = {
-            wet_ai_pending_days = wet_ai_prepare_days
-          }
-          add_to_variable = {
-            wet_ai_pending_days = 15
-          }
-          set_variable = {
-            wet_ai_goal_settle_days = 0
-          }
           if = {
             limit = {
               has_government = communism
             }
-            set_variable = {
-              wet_ai_cooldown_days = 180
+            set_country_flag = {
+              flag = wet_ai_war_cooldown
+              days = 180
             }
           }
           else = {
-            set_variable = {
-              wet_ai_cooldown_days = 90
+            set_country_flag = {
+              flag = wet_ai_war_cooldown
+              days = 90
             }
           }
-          log = "WET_WAR_PREPARE attacker=[ROOT.GetTag] target=[PREV.GetTag] prepare_ticks=[?wet_ai_prepare_days]"
+          randomize_variable = {
+            var = wet_ai_event_delay
+            distribution = uniform
+            min = 30
+            max = 60
+          }
+          round_variable = wet_ai_event_delay
+          set_variable = {
+            var = wet_ai_stage_due
+            value = global.num_days
+          }
+          add_to_variable = {
+            wet_ai_stage_due = wet_ai_event_delay
+          }
+          country_event = {
+            id = wet_alignment_diplomacy.4
+            days = wet_ai_event_delay
+            hours = 1
+          }
+          clear_variable = wet_ai_event_delay
+          log = "WET_WAR_PREPARE attacker=[ROOT.GetTag] target=[PREV.GetTag] due_day=[?wet_ai_stage_due]"
         }
         else = {
           clear_array = wet_ai_war_targets
@@ -240,6 +224,16 @@ wet_ai_finish_border_war_preparations = {
         wet_ai_war_targets^num
         >
         0
+      }
+      OR = {
+        NOT = {
+          has_country_flag = wet_ai_wargoal_ready
+        }
+        check_variable = {
+          var = global.num_days
+          value = wet_ai_declaration_until
+          compare = less_than
+        }
       }
     }
     for_each_scope_loop = {
@@ -274,13 +268,33 @@ wet_ai_finish_border_war_preparations = {
               }
               set_country_flag = wet_ai_wargoal_ready
               set_country_flag = wet_ai_wargoal_settling
+              set_variable = {
+                var = wet_ai_declaration_until
+                value = global.num_days
+              }
+              add_to_variable = {
+                wet_ai_declaration_until = 15
+              }
               randomize_variable = {
-                var = wet_ai_goal_settle_days
+                var = wet_ai_event_delay
                 distribution = uniform
                 min = 1
                 max = 7
               }
-              round_variable = wet_ai_goal_settle_days
+              round_variable = wet_ai_event_delay
+              set_variable = {
+                var = wet_ai_stage_due
+                value = global.num_days
+              }
+              add_to_variable = {
+                wet_ai_stage_due = wet_ai_event_delay
+              }
+              country_event = {
+                id = wet_alignment_diplomacy.5
+                days = wet_ai_event_delay
+                hours = 1
+              }
+              clear_variable = wet_ai_event_delay
               log = "WET_WARGOAL_CREATED attacker=[ROOT.GetTag] target=[PREV.GetTag]"
             }
             else_if = {
@@ -296,14 +310,41 @@ wet_ai_finish_border_war_preparations = {
               log = "WET_WAR_DECLARED attacker=[ROOT.GetTag] target=[PREV.GetTag]"
               wet_ai_clear_border_campaign = yes
             }
-            else_if = {
-              limit = {
-                NOT = {
-                  has_country_flag = wet_ai_declaration_blocked_logged
+            else = {
+              if = {
+                limit = {
+                  NOT = {
+                    has_country_flag = wet_ai_declaration_blocked_logged
+                  }
                 }
+                log = "WET_WAR_BLOCKED engine_declaration_rules attacker=[ROOT.GetTag] target=[PREV.GetTag]"
+                set_country_flag = wet_ai_declaration_blocked_logged
               }
-              log = "WET_WAR_BLOCKED engine_declaration_rules attacker=[ROOT.GetTag] target=[PREV.GetTag]"
-              set_country_flag = wet_ai_declaration_blocked_logged
+              set_variable = {
+                wet_ai_event_delay = wet_ai_declaration_until
+              }
+              subtract_from_variable = {
+                var = wet_ai_event_delay
+                value = global.num_days
+              }
+              clamp_variable = {
+                var = wet_ai_event_delay
+                min = 1
+                max = 3
+              }
+              set_variable = {
+                var = wet_ai_stage_due
+                value = global.num_days
+              }
+              add_to_variable = {
+                wet_ai_stage_due = wet_ai_event_delay
+              }
+              country_event = {
+                id = wet_alignment_diplomacy.5
+                days = wet_ai_event_delay
+                hours = 1
+              }
+              clear_variable = wet_ai_event_delay
             }
           }
           else = {
@@ -321,7 +362,7 @@ wet_ai_finish_border_war_preparations = {
     }
   }
   else = {
-    log = "WET_WAR_CANCEL attacker_or_saved_target_ineligible attacker=[ROOT.GetTag]"
+    log = "WET_WAR_CANCEL expired_or_ineligible attacker=[ROOT.GetTag]"
     wet_ai_clear_border_campaign = yes
   }
   clear_variable = wet_ai_available_manpower
@@ -331,11 +372,12 @@ wet_ai_clear_border_campaign = {
   if = {
     limit = {
       has_country_flag = wet_ai_wargoal_ready
+      tag = var:wet_ai_campaign_owner
       wet_is_everchosen_leader = no
     }
     for_each_scope_loop = {
       array = wet_ai_war_targets
-      ROOT = {
+      PREV = {
         if = {
           limit = {
             has_wargoal_against = {
@@ -352,170 +394,17 @@ wet_ai_clear_border_campaign = {
     }
   }
   clr_country_flag = wet_ai_war_pending
-  clr_country_flag = wet_ai_campaign_active
   clr_country_flag = wet_ai_war_preparing
   clr_country_flag = wet_ai_wargoal_ready
   clr_country_flag = wet_ai_wargoal_settling
   clr_country_flag = wet_ai_declaration_blocked_logged
   clear_array = wet_ai_war_targets
-  clear_variable = wet_ai_prepare_days
-  clear_variable = wet_ai_pending_days
-  clear_variable = wet_ai_goal_settle_days
+  clear_variable = wet_ai_campaign_owner
+  clear_variable = wet_ai_stage_due
+  clear_variable = wet_ai_declaration_until
 }
-wet_initialize_war_runtime_v2 = {
-  if = {
-    limit = {
-      NOT = {
-        has_country_flag = wet_war_runtime_v2
-      }
-    }
-    wet_ai_clear_border_campaign = yes
-    clr_country_flag = wet_ai_search_scheduled
-    clear_variable = wet_ai_search_days
-    clr_country_flag = wet_ai_war_cooldown
-    clear_variable = wet_ai_cooldown_days
-    set_country_flag = wet_war_runtime_v2
-  }
-}
-wet_ai_daily_war_tick = {
-  wet_initialize_war_runtime_v2 = yes
-  if = {
-    limit = {
-      has_country_flag = wet_ai_war_pending
-      OR = {
-        has_war = yes
-        AND = {
-          is_in_faction = yes
-          is_faction_leader = no
-        }
-      }
-    }
-    log = "WET_WAR_CANCEL attacker_at_war_or_nonleader_member attacker=[ROOT.GetTag]"
-    wet_ai_clear_border_campaign = yes
-  }
-  if = {
-    limit = {
-      has_country_flag = wet_ai_war_cooldown
-    }
-    add_to_variable = {
-      wet_ai_cooldown_days = -1
-    }
-    if = {
-      limit = {
-        check_variable = {
-          wet_ai_cooldown_days
-          <
-          1
-        }
-      }
-      clr_country_flag = wet_ai_war_cooldown
-      clear_variable = wet_ai_cooldown_days
-    }
-  }
-  if = {
-    limit = {
-      has_country_flag = wet_ai_war_pending
-    }
-    add_to_variable = {
-      wet_ai_pending_days = -1
-    }
-    if = {
-      limit = {
-        check_variable = {
-          wet_ai_pending_days
-          <
-          1
-        }
-      }
-      log = "WET_WAR_EXPIRED attacker=[ROOT.GetTag]"
-      wet_ai_clear_border_campaign = yes
-    }
-    else = {
-      if = {
-        limit = {
-          has_country_flag = wet_ai_war_preparing
-        }
-        add_to_variable = {
-          wet_ai_prepare_days = -1
-        }
-        if = {
-          limit = {
-            check_variable = {
-              wet_ai_prepare_days
-              <
-              1
-            }
-          }
-          clr_country_flag = wet_ai_war_preparing
-        }
-      }
-      if = {
-        limit = {
-          has_country_flag = wet_ai_wargoal_settling
-        }
-        add_to_variable = {
-          wet_ai_goal_settle_days = -1
-        }
-        if = {
-          limit = {
-            check_variable = {
-              wet_ai_goal_settle_days
-              <
-              1
-            }
-          }
-          clr_country_flag = wet_ai_wargoal_settling
-        }
-      }
-      if = {
-        limit = {
-          NOT = {
-            has_country_flag = wet_ai_war_preparing
-          }
-          NOT = {
-            has_country_flag = wet_ai_wargoal_settling
-          }
-        }
-        wet_ai_finish_border_war_preparations = yes
-      }
-    }
-  }
-  if = {
-    limit = {
-      has_country_flag = wet_ai_search_scheduled
-    }
-    if = {
-      limit = {
-        wet_ai_ready_for_border_war = yes
-        NOT = {
-          has_country_flag = wet_ai_war_pending
-        }
-        NOT = {
-          has_country_flag = wet_ai_war_cooldown
-        }
-      }
-      add_to_variable = {
-        wet_ai_search_days = -1
-      }
-      if = {
-        limit = {
-          check_variable = {
-            wet_ai_search_days
-            <
-            1
-          }
-        }
-        clr_country_flag = wet_ai_search_scheduled
-        clear_variable = wet_ai_search_days
-        wet_ai_seek_border_war = yes
-      }
-    }
-    else = {
-      clr_country_flag = wet_ai_search_scheduled
-      clear_variable = wet_ai_search_days
-    }
-  }
-}
+
+
 wet_ai_order_alliance = {
   if = {
     limit = {
@@ -529,6 +418,13 @@ wet_ai_order_alliance = {
         faction_leader = {
           is_ai = yes
           has_government = democratic
+        }
+      }
+      NOT = {
+        AND = {
+          tag = H12
+          is_ai = yes
+          is_in_faction = no
         }
       }
     }
@@ -554,6 +450,15 @@ wet_ai_order_alliance = {
       ROOT = {
         is_in_faction = no
         wet_can_join_faction = yes
+      }
+      ROOT = {
+        NOT = {
+          AND = {
+            tag = H12
+            is_ai = yes
+            is_in_faction = no
+          }
+        }
       }
     }
     faction_leader = {
@@ -633,5 +538,167 @@ wet_join_the_waaagh_complete = {
         }
       }
     }
+  }
+}
+wet_evi_initialize = {
+  B99 = {
+    if = {
+      limit = {
+        is_faction_leader = yes
+        NOT = {
+          has_global_flag = wet_everchosen_identity_initialized
+        }
+      }
+      set_country_flag = wet_everchosen_leader
+      set_global_flag = wet_everchosen_identity_initialized
+      wet_nd_queue_relationships = yes
+    }
+  }
+  set_global_flag = wet_evi_initialized
+}
+wet_evi_queue_cleanup = {
+  if = {
+    limit = {
+      has_country_flag = wet_everchosen_leader
+    }
+    set_country_flag = wet_evi_check_pending
+    if = {
+      limit = {
+        NOT = {
+          has_global_flag = wet_evi_cleanup_queued
+        }
+      }
+      set_global_flag = wet_evi_cleanup_queued
+      WST = {
+        country_event = {
+          id = wet_alignment_diplomacy.2
+          hours = 2
+        }
+      }
+    }
+  }
+}
+wet_evi_cleanup = {
+  clr_global_flag = wet_evi_cleanup_queued
+  every_possible_country = {
+    limit = {
+      has_country_flag = wet_evi_check_pending
+    }
+    clr_country_flag = wet_evi_check_pending
+    if = {
+      limit = {
+        OR = {
+          exists = no
+          is_faction_leader = no
+        }
+      }
+      clr_country_flag = wet_everchosen_leader
+      wet_nd_queue_relationships = yes
+    }
+  }
+}
+wet_evi_clear_joiner = {
+  if = {
+    limit = {
+      has_country_flag = wet_everchosen_leader
+      is_faction_leader = no
+    }
+    clr_country_flag = wet_everchosen_leader
+    wet_nd_queue_relationships = yes
+  }
+}
+wet_ai_roll_border_war = {
+  if = {
+    limit = {
+      wet_ai_can_roll_border_war = yes
+    }
+    if = {
+      limit = {
+        tag = A13
+      }
+      random = {
+        chance = 70
+        wet_ai_seek_border_war = yes
+      }
+    }
+    else_if = {
+      limit = {
+        wet_name_is_greenskin = yes
+      }
+      random = {
+        chance = 30
+        wet_ai_seek_border_war = yes
+      }
+    }
+    else_if = {
+      limit = {
+        has_government = fascism
+      }
+      random = {
+        chance = 15
+        wet_ai_seek_border_war = yes
+      }
+    }
+    else_if = {
+      limit = {
+        has_government = waaagh
+      }
+      random = {
+        chance = 30
+        wet_ai_seek_border_war = yes
+      }
+    }
+    else_if = {
+      limit = {
+        has_government = horned_rat
+      }
+      random = {
+        chance = 15
+        wet_ai_seek_border_war = yes
+      }
+    }
+    else_if = {
+      limit = {
+        has_government = communism
+      }
+      random = {
+        chance = 5
+        wet_ai_seek_border_war = yes
+      }
+    }
+    else_if = {
+      limit = {
+        has_government = neutrality
+      }
+      random = {
+        chance = 15
+        wet_ai_seek_border_war = yes
+      }
+    }
+  }
+}
+wet_ai_cancel_border_campaign = {
+  if = {
+    limit = {
+      has_country_flag = wet_ai_war_pending
+    }
+    log = "WET_WAR_CANCEL country_lifecycle attacker=[THIS.GetTag]"
+    wet_ai_clear_border_campaign = yes
+  }
+}
+wet_ai_refresh_border_campaign = {
+  if = {
+    limit = {
+      has_country_flag = wet_ai_war_pending
+      OR = {
+        NOT = {
+          tag = var:wet_ai_campaign_owner
+        }
+        NOT = {
+          wet_ai_ready_for_border_war = yes
+        }
+      }
+    }
+    wet_ai_cancel_border_campaign = yes
   }
 }

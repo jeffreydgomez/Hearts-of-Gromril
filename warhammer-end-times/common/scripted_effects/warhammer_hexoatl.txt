@@ -1,98 +1,47 @@
-wet_hex_build_C02_industrial_complex_place = {
-  if = {
+wet_hex_build_C02_industrial_complex_redeem = {
+  while_loop_effect = {
     limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          industrial_complex
-          >
-          9
-        }
-      }
-      V04 = {
-        check_variable = {
-          wet_hex_build_C02_industrial_complex
-          >
-          0
-        }
+      check_variable = {
+        wet_hex_build_C02_industrial_complex
+        >
+        0
       }
     }
-    if = {
+    random_owned_controlled_state = {
+      prioritize = {
+        392
+      }
       limit = {
+        is_owned_by = V04
+        is_fully_controlled_by = V04
+        impassable = no
         NOT = {
-          free_building_slots = {
-            building = industrial_complex
-            size
+          OR = {
+            industrial_complex
             >
-            0
-            include_locked = yes
+            9
           }
         }
-      }
-      add_extra_state_shared_building_slots = 1
-    }
-    if = {
-      limit = {
         free_building_slots = {
           building = industrial_complex
           size
           >
           0
-          include_locked = no
+          include_locked = yes
         }
       }
+      add_extra_state_shared_building_slots = 1
       add_building_construction = {
         type = industrial_complex
         level = 1
         instant_build = yes
       }
-      V04 = {
-        subtract_from_variable = {
-          wet_hex_build_C02_industrial_complex = 1
-        }
-      }
+    }
+    subtract_from_variable = {
+      wet_hex_build_C02_industrial_complex = 1
     }
   }
-}
-wet_hex_build_C02_industrial_complex_redeem = {
-  392 = {
-    wet_hex_build_C02_industrial_complex_place = yes
-  }
-  every_owned_state = {
-    limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          industrial_complex
-          >
-          9
-        }
-      }
-    }
-    wet_hex_build_C02_industrial_complex_place = yes
-  }
-  392 = {
-    wet_hex_build_C02_industrial_complex_place = yes
-  }
-  every_owned_state = {
-    limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          industrial_complex
-          >
-          9
-        }
-      }
-    }
-    wet_hex_build_C02_industrial_complex_place = yes
-  }
+  clear_variable = wet_hex_build_C02_industrial_complex
 }
 wet_hex_build_C04_infrastructure_place = {
   if = {
@@ -137,60 +86,95 @@ wet_hex_build_C04_infrastructure_place = {
   }
 }
 wet_hex_build_C04_infrastructure_redeem = {
-  every_owned_state = {
+  set_variable = {
+    wet_once_progress_wet_hex_build_C04_infrastructure = 1
+  }
+  while_loop_effect = {
     limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          infrastructure
-          >
-          4
-        }
+      check_variable = {
+        wet_hex_build_C04_infrastructure
+        >
+        0
       }
-      NOT = {
-        has_state_flag = wet_hex_build_C04_infrastructure_placed
+      check_variable = {
+        wet_once_progress_wet_hex_build_C04_infrastructure
+        >
+        0
       }
     }
-    wet_hex_build_C04_infrastructure_place = yes
-  }
-  every_owned_state = {
-    limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          infrastructure
-          >
-          4
+    set_variable = {
+      wet_once_before_wet_hex_build_C04_infrastructure = wet_hex_build_C04_infrastructure
+    }
+    every_owned_state = {
+      limit = {
+        is_owned_by = V04
+        is_fully_controlled_by = V04
+        impassable = no
+        NOT = {
+          OR = {
+            infrastructure
+            >
+            4
+          }
+        }
+        NOT = {
+          has_state_flag = wet_hex_build_C04_infrastructure_placed
         }
       }
-      NOT = {
-        has_state_flag = wet_hex_build_C04_infrastructure_placed
-      }
+      wet_hex_build_C04_infrastructure_place = yes
     }
-    wet_hex_build_C04_infrastructure_place = yes
-  }
-  every_owned_state = {
-    limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          infrastructure
-          >
-          4
+    every_owned_state = {
+      limit = {
+        is_owned_by = V04
+        is_fully_controlled_by = V04
+        impassable = no
+        NOT = {
+          OR = {
+            infrastructure
+            >
+            4
+          }
+        }
+        NOT = {
+          has_state_flag = wet_hex_build_C04_infrastructure_placed
         }
       }
-      NOT = {
-        has_state_flag = wet_hex_build_C04_infrastructure_placed
+      wet_hex_build_C04_infrastructure_place = yes
+    }
+    every_owned_state = {
+      limit = {
+        is_owned_by = V04
+        is_fully_controlled_by = V04
+        impassable = no
+        NOT = {
+          OR = {
+            infrastructure
+            >
+            4
+          }
+        }
+        NOT = {
+          has_state_flag = wet_hex_build_C04_infrastructure_placed
+        }
+      }
+      wet_hex_build_C04_infrastructure_place = yes
+    }
+    if = {
+      limit = {
+        check_variable = {
+          var = wet_hex_build_C04_infrastructure
+          value = wet_once_before_wet_hex_build_C04_infrastructure
+          compare = greater_than_or_equals
+        }
+      }
+      set_variable = {
+        wet_once_progress_wet_hex_build_C04_infrastructure = 0
       }
     }
-    wet_hex_build_C04_infrastructure_place = yes
   }
+  clear_variable = wet_hex_build_C04_infrastructure
+  clear_variable = wet_once_before_wet_hex_build_C04_infrastructure
+  clear_variable = wet_once_progress_wet_hex_build_C04_infrastructure
 }
 wet_hex_build_C07_infrastructure_place = {
   if = {
@@ -235,831 +219,486 @@ wet_hex_build_C07_infrastructure_place = {
   }
 }
 wet_hex_build_C07_infrastructure_redeem = {
-  488 = {
-    wet_hex_build_C07_infrastructure_place = yes
+  set_variable = {
+    wet_once_progress_wet_hex_build_C07_infrastructure = 1
   }
-  491 = {
-    wet_hex_build_C07_infrastructure_place = yes
-  }
-  493 = {
-    wet_hex_build_C07_infrastructure_place = yes
-  }
-  525 = {
-    wet_hex_build_C07_infrastructure_place = yes
-  }
-  526 = {
-    wet_hex_build_C07_infrastructure_place = yes
-  }
-  700 = {
-    wet_hex_build_C07_infrastructure_place = yes
-  }
-  701 = {
-    wet_hex_build_C07_infrastructure_place = yes
-  }
-  704 = {
-    wet_hex_build_C07_infrastructure_place = yes
-  }
-  710 = {
-    wet_hex_build_C07_infrastructure_place = yes
-  }
-  every_owned_state = {
+  while_loop_effect = {
     limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          infrastructure
-          >
-          4
-        }
+      check_variable = {
+        wet_hex_build_C07_infrastructure
+        >
+        0
       }
-      NOT = {
-        has_state_flag = wet_hex_build_C07_infrastructure_placed
+      check_variable = {
+        wet_once_progress_wet_hex_build_C07_infrastructure
+        >
+        0
       }
     }
-    wet_hex_build_C07_infrastructure_place = yes
-  }
-  488 = {
-    wet_hex_build_C07_infrastructure_place = yes
-  }
-  491 = {
-    wet_hex_build_C07_infrastructure_place = yes
-  }
-  493 = {
-    wet_hex_build_C07_infrastructure_place = yes
-  }
-  525 = {
-    wet_hex_build_C07_infrastructure_place = yes
-  }
-  526 = {
-    wet_hex_build_C07_infrastructure_place = yes
-  }
-  700 = {
-    wet_hex_build_C07_infrastructure_place = yes
-  }
-  701 = {
-    wet_hex_build_C07_infrastructure_place = yes
-  }
-  704 = {
-    wet_hex_build_C07_infrastructure_place = yes
-  }
-  710 = {
-    wet_hex_build_C07_infrastructure_place = yes
-  }
-  every_owned_state = {
-    limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          infrastructure
-          >
-          4
-        }
-      }
-      NOT = {
-        has_state_flag = wet_hex_build_C07_infrastructure_placed
-      }
+    set_variable = {
+      wet_once_before_wet_hex_build_C07_infrastructure = wet_hex_build_C07_infrastructure
     }
-    wet_hex_build_C07_infrastructure_place = yes
-  }
-  488 = {
-    wet_hex_build_C07_infrastructure_place = yes
-  }
-  491 = {
-    wet_hex_build_C07_infrastructure_place = yes
-  }
-  493 = {
-    wet_hex_build_C07_infrastructure_place = yes
-  }
-  525 = {
-    wet_hex_build_C07_infrastructure_place = yes
-  }
-  526 = {
-    wet_hex_build_C07_infrastructure_place = yes
-  }
-  700 = {
-    wet_hex_build_C07_infrastructure_place = yes
-  }
-  701 = {
-    wet_hex_build_C07_infrastructure_place = yes
-  }
-  704 = {
-    wet_hex_build_C07_infrastructure_place = yes
-  }
-  710 = {
-    wet_hex_build_C07_infrastructure_place = yes
-  }
-  every_owned_state = {
-    limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          infrastructure
-          >
-          4
-        }
-      }
-      NOT = {
-        has_state_flag = wet_hex_build_C07_infrastructure_placed
-      }
+    488 = {
+      wet_hex_build_C07_infrastructure_place = yes
     }
-    wet_hex_build_C07_infrastructure_place = yes
-  }
-}
-wet_hex_build_C08_arms_factory_place = {
-  if = {
-    limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          arms_factory
-          >
-          9
-        }
-      }
-      V04 = {
-        check_variable = {
-          wet_hex_build_C08_arms_factory
-          >
-          0
-        }
-      }
+    491 = {
+      wet_hex_build_C07_infrastructure_place = yes
     }
-    if = {
+    493 = {
+      wet_hex_build_C07_infrastructure_place = yes
+    }
+    525 = {
+      wet_hex_build_C07_infrastructure_place = yes
+    }
+    526 = {
+      wet_hex_build_C07_infrastructure_place = yes
+    }
+    700 = {
+      wet_hex_build_C07_infrastructure_place = yes
+    }
+    701 = {
+      wet_hex_build_C07_infrastructure_place = yes
+    }
+    704 = {
+      wet_hex_build_C07_infrastructure_place = yes
+    }
+    710 = {
+      wet_hex_build_C07_infrastructure_place = yes
+    }
+    every_owned_state = {
       limit = {
+        is_owned_by = V04
+        is_fully_controlled_by = V04
+        impassable = no
         NOT = {
-          free_building_slots = {
-            building = arms_factory
-            size
+          OR = {
+            infrastructure
             >
-            0
-            include_locked = yes
+            4
           }
         }
+        NOT = {
+          has_state_flag = wet_hex_build_C07_infrastructure_placed
+        }
       }
-      add_extra_state_shared_building_slots = 1
+      wet_hex_build_C07_infrastructure_place = yes
+    }
+    488 = {
+      wet_hex_build_C07_infrastructure_place = yes
+    }
+    491 = {
+      wet_hex_build_C07_infrastructure_place = yes
+    }
+    493 = {
+      wet_hex_build_C07_infrastructure_place = yes
+    }
+    525 = {
+      wet_hex_build_C07_infrastructure_place = yes
+    }
+    526 = {
+      wet_hex_build_C07_infrastructure_place = yes
+    }
+    700 = {
+      wet_hex_build_C07_infrastructure_place = yes
+    }
+    701 = {
+      wet_hex_build_C07_infrastructure_place = yes
+    }
+    704 = {
+      wet_hex_build_C07_infrastructure_place = yes
+    }
+    710 = {
+      wet_hex_build_C07_infrastructure_place = yes
+    }
+    every_owned_state = {
+      limit = {
+        is_owned_by = V04
+        is_fully_controlled_by = V04
+        impassable = no
+        NOT = {
+          OR = {
+            infrastructure
+            >
+            4
+          }
+        }
+        NOT = {
+          has_state_flag = wet_hex_build_C07_infrastructure_placed
+        }
+      }
+      wet_hex_build_C07_infrastructure_place = yes
+    }
+    488 = {
+      wet_hex_build_C07_infrastructure_place = yes
+    }
+    491 = {
+      wet_hex_build_C07_infrastructure_place = yes
+    }
+    493 = {
+      wet_hex_build_C07_infrastructure_place = yes
+    }
+    525 = {
+      wet_hex_build_C07_infrastructure_place = yes
+    }
+    526 = {
+      wet_hex_build_C07_infrastructure_place = yes
+    }
+    700 = {
+      wet_hex_build_C07_infrastructure_place = yes
+    }
+    701 = {
+      wet_hex_build_C07_infrastructure_place = yes
+    }
+    704 = {
+      wet_hex_build_C07_infrastructure_place = yes
+    }
+    710 = {
+      wet_hex_build_C07_infrastructure_place = yes
+    }
+    every_owned_state = {
+      limit = {
+        is_owned_by = V04
+        is_fully_controlled_by = V04
+        impassable = no
+        NOT = {
+          OR = {
+            infrastructure
+            >
+            4
+          }
+        }
+        NOT = {
+          has_state_flag = wet_hex_build_C07_infrastructure_placed
+        }
+      }
+      wet_hex_build_C07_infrastructure_place = yes
     }
     if = {
       limit = {
-        free_building_slots = {
-          building = arms_factory
-          size
-          >
-          0
-          include_locked = no
+        check_variable = {
+          var = wet_hex_build_C07_infrastructure
+          value = wet_once_before_wet_hex_build_C07_infrastructure
+          compare = greater_than_or_equals
         }
       }
-      add_building_construction = {
-        type = arms_factory
-        level = 1
-        instant_build = yes
-      }
-      V04 = {
-        subtract_from_variable = {
-          wet_hex_build_C08_arms_factory = 1
-        }
+      set_variable = {
+        wet_once_progress_wet_hex_build_C07_infrastructure = 0
       }
     }
   }
+  clear_variable = wet_hex_build_C07_infrastructure
+  clear_variable = wet_once_before_wet_hex_build_C07_infrastructure
+  clear_variable = wet_once_progress_wet_hex_build_C07_infrastructure
 }
 wet_hex_build_C08_arms_factory_redeem = {
-  every_owned_state = {
+  while_loop_effect = {
     limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          arms_factory
-          >
-          9
-        }
+      check_variable = {
+        wet_hex_build_C08_arms_factory
+        >
+        0
       }
     }
-    wet_hex_build_C08_arms_factory_place = yes
-  }
-  every_owned_state = {
-    limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          arms_factory
-          >
-          9
-        }
-      }
-    }
-    wet_hex_build_C08_arms_factory_place = yes
-  }
-}
-wet_hex_build_C11_industrial_complex_place = {
-  if = {
-    limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          industrial_complex
-          >
-          9
-        }
-      }
-      V04 = {
-        check_variable = {
-          wet_hex_build_C11_industrial_complex
-          >
-          0
-        }
-      }
-    }
-    if = {
+    random_owned_controlled_state = {
       limit = {
+        is_owned_by = V04
+        is_fully_controlled_by = V04
+        impassable = no
         NOT = {
-          free_building_slots = {
-            building = industrial_complex
-            size
+          OR = {
+            arms_factory
             >
-            0
-            include_locked = yes
+            9
           }
         }
-      }
-      add_extra_state_shared_building_slots = 1
-    }
-    if = {
-      limit = {
-        free_building_slots = {
-          building = industrial_complex
-          size
-          >
-          0
-          include_locked = no
-        }
-      }
-      add_building_construction = {
-        type = industrial_complex
-        level = 1
-        instant_build = yes
-      }
-      V04 = {
-        subtract_from_variable = {
-          wet_hex_build_C11_industrial_complex = 1
-        }
-      }
-    }
-  }
-}
-wet_hex_build_C11_industrial_complex_redeem = {
-  392 = {
-    wet_hex_build_C11_industrial_complex_place = yes
-  }
-  every_owned_state = {
-    limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          industrial_complex
-          >
-          9
-        }
-      }
-    }
-    wet_hex_build_C11_industrial_complex_place = yes
-  }
-  392 = {
-    wet_hex_build_C11_industrial_complex_place = yes
-  }
-  every_owned_state = {
-    limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          industrial_complex
-          >
-          9
-        }
-      }
-    }
-    wet_hex_build_C11_industrial_complex_place = yes
-  }
-}
-wet_hex_build_C12_arms_factory_place = {
-  if = {
-    limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          arms_factory
-          >
-          9
-        }
-      }
-      V04 = {
-        check_variable = {
-          wet_hex_build_C12_arms_factory
-          >
-          0
-        }
-      }
-    }
-    if = {
-      limit = {
-        NOT = {
-          free_building_slots = {
-            building = arms_factory
-            size
-            >
-            0
-            include_locked = yes
-          }
-        }
-      }
-      add_extra_state_shared_building_slots = 1
-    }
-    if = {
-      limit = {
         free_building_slots = {
           building = arms_factory
           size
           >
           0
-          include_locked = no
+          include_locked = yes
         }
       }
+      add_extra_state_shared_building_slots = 1
       add_building_construction = {
         type = arms_factory
         level = 1
         instant_build = yes
       }
-      V04 = {
-        subtract_from_variable = {
-          wet_hex_build_C12_arms_factory = 1
-        }
-      }
+    }
+    subtract_from_variable = {
+      wet_hex_build_C08_arms_factory = 1
     }
   }
+  clear_variable = wet_hex_build_C08_arms_factory
+}
+wet_hex_build_C11_industrial_complex_redeem = {
+  while_loop_effect = {
+    limit = {
+      check_variable = {
+        wet_hex_build_C11_industrial_complex
+        >
+        0
+      }
+    }
+    random_owned_controlled_state = {
+      prioritize = {
+        392
+      }
+      limit = {
+        is_owned_by = V04
+        is_fully_controlled_by = V04
+        impassable = no
+        NOT = {
+          OR = {
+            industrial_complex
+            >
+            9
+          }
+        }
+        free_building_slots = {
+          building = industrial_complex
+          size
+          >
+          0
+          include_locked = yes
+        }
+      }
+      add_extra_state_shared_building_slots = 1
+      add_building_construction = {
+        type = industrial_complex
+        level = 1
+        instant_build = yes
+      }
+    }
+    subtract_from_variable = {
+      wet_hex_build_C11_industrial_complex = 1
+    }
+  }
+  clear_variable = wet_hex_build_C11_industrial_complex
 }
 wet_hex_build_C12_arms_factory_redeem = {
-  every_owned_state = {
+  while_loop_effect = {
     limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          arms_factory
-          >
-          9
-        }
+      check_variable = {
+        wet_hex_build_C12_arms_factory
+        >
+        0
       }
     }
-    wet_hex_build_C12_arms_factory_place = yes
-  }
-  every_owned_state = {
-    limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          arms_factory
-          >
-          9
-        }
-      }
-    }
-    wet_hex_build_C12_arms_factory_place = yes
-  }
-}
-wet_hex_build_C13_industrial_complex_place = {
-  if = {
-    limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          industrial_complex
-          >
-          9
-        }
-      }
-      V04 = {
-        check_variable = {
-          wet_hex_build_C13_industrial_complex
-          >
-          0
-        }
-      }
-    }
-    if = {
+    random_owned_controlled_state = {
       limit = {
+        is_owned_by = V04
+        is_fully_controlled_by = V04
+        impassable = no
         NOT = {
-          free_building_slots = {
-            building = industrial_complex
-            size
+          OR = {
+            arms_factory
             >
-            0
-            include_locked = yes
+            9
           }
         }
-      }
-      add_extra_state_shared_building_slots = 1
-    }
-    if = {
-      limit = {
         free_building_slots = {
-          building = industrial_complex
+          building = arms_factory
           size
           >
           0
-          include_locked = no
+          include_locked = yes
         }
       }
+      add_extra_state_shared_building_slots = 1
       add_building_construction = {
-        type = industrial_complex
+        type = arms_factory
         level = 1
         instant_build = yes
       }
-      V04 = {
-        subtract_from_variable = {
-          wet_hex_build_C13_industrial_complex = 1
-        }
-      }
+    }
+    subtract_from_variable = {
+      wet_hex_build_C12_arms_factory = 1
     }
   }
+  clear_variable = wet_hex_build_C12_arms_factory
 }
 wet_hex_build_C13_industrial_complex_redeem = {
-  487 = {
-    wet_hex_build_C13_industrial_complex_place = yes
-  }
-  489 = {
-    wet_hex_build_C13_industrial_complex_place = yes
-  }
-  496 = {
-    wet_hex_build_C13_industrial_complex_place = yes
-  }
-  506 = {
-    wet_hex_build_C13_industrial_complex_place = yes
-  }
-  every_owned_state = {
+  while_loop_effect = {
     limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          industrial_complex
-          >
-          9
-        }
+      check_variable = {
+        wet_hex_build_C13_industrial_complex
+        >
+        0
       }
     }
-    wet_hex_build_C13_industrial_complex_place = yes
-  }
-  487 = {
-    wet_hex_build_C13_industrial_complex_place = yes
-  }
-  489 = {
-    wet_hex_build_C13_industrial_complex_place = yes
-  }
-  496 = {
-    wet_hex_build_C13_industrial_complex_place = yes
-  }
-  506 = {
-    wet_hex_build_C13_industrial_complex_place = yes
-  }
-  every_owned_state = {
-    limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          industrial_complex
-          >
-          9
-        }
+    random_owned_controlled_state = {
+      prioritize = {
+        487
+        489
+        496
+        506
       }
-    }
-    wet_hex_build_C13_industrial_complex_place = yes
-  }
-}
-wet_hex_build_C16_industrial_complex_place = {
-  if = {
-    limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          industrial_complex
-          >
-          9
-        }
-      }
-      V04 = {
-        check_variable = {
-          wet_hex_build_C16_industrial_complex
-          >
-          0
-        }
-      }
-    }
-    if = {
       limit = {
+        is_owned_by = V04
+        is_fully_controlled_by = V04
+        impassable = no
         NOT = {
-          free_building_slots = {
-            building = industrial_complex
-            size
+          OR = {
+            industrial_complex
             >
-            0
-            include_locked = yes
+            9
           }
         }
-      }
-      add_extra_state_shared_building_slots = 1
-    }
-    if = {
-      limit = {
         free_building_slots = {
           building = industrial_complex
           size
           >
           0
-          include_locked = no
+          include_locked = yes
         }
       }
+      add_extra_state_shared_building_slots = 1
       add_building_construction = {
         type = industrial_complex
         level = 1
         instant_build = yes
       }
-      V04 = {
-        subtract_from_variable = {
-          wet_hex_build_C16_industrial_complex = 1
-        }
-      }
+    }
+    subtract_from_variable = {
+      wet_hex_build_C13_industrial_complex = 1
     }
   }
+  clear_variable = wet_hex_build_C13_industrial_complex
 }
 wet_hex_build_C16_industrial_complex_redeem = {
-  every_owned_state = {
+  while_loop_effect = {
     limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          industrial_complex
-          >
-          9
-        }
+      check_variable = {
+        wet_hex_build_C16_industrial_complex
+        >
+        0
       }
     }
-    wet_hex_build_C16_industrial_complex_place = yes
-  }
-  every_owned_state = {
-    limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          industrial_complex
-          >
-          9
+    random_owned_controlled_state = {
+      limit = {
+        is_owned_by = V04
+        is_fully_controlled_by = V04
+        impassable = no
+        NOT = {
+          OR = {
+            industrial_complex
+            >
+            9
+          }
         }
-      }
-    }
-    wet_hex_build_C16_industrial_complex_place = yes
-  }
-  every_owned_state = {
-    limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          industrial_complex
-          >
-          9
-        }
-      }
-    }
-    wet_hex_build_C16_industrial_complex_place = yes
-  }
-}
-wet_hex_build_X07_dockyard_place = {
-  if = {
-    limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          dockyard
-          >
-          9
-        }
-      }
-      is_coastal = yes
-      V04 = {
-        check_variable = {
-          wet_hex_build_X07_dockyard
+        free_building_slots = {
+          building = industrial_complex
+          size
           >
           0
-        }
-      }
-    }
-    if = {
-      limit = {
-        NOT = {
-          free_building_slots = {
-            building = dockyard
-            size
-            >
-            0
-            include_locked = yes
-          }
+          include_locked = yes
         }
       }
       add_extra_state_shared_building_slots = 1
+      add_building_construction = {
+        type = industrial_complex
+        level = 1
+        instant_build = yes
+      }
     }
-    if = {
+    subtract_from_variable = {
+      wet_hex_build_C16_industrial_complex = 1
+    }
+  }
+  clear_variable = wet_hex_build_C16_industrial_complex
+}
+wet_hex_build_X07_dockyard_redeem = {
+  while_loop_effect = {
+    limit = {
+      check_variable = {
+        wet_hex_build_X07_dockyard
+        >
+        0
+      }
+    }
+    random_owned_controlled_state = {
+      prioritize = {
+        693
+      }
       limit = {
+        is_owned_by = V04
+        is_fully_controlled_by = V04
+        impassable = no
+        NOT = {
+          OR = {
+            dockyard
+            >
+            9
+          }
+        }
+        is_coastal = yes
         free_building_slots = {
           building = dockyard
           size
           >
           0
-          include_locked = no
+          include_locked = yes
         }
       }
+      add_extra_state_shared_building_slots = 1
       add_building_construction = {
         type = dockyard
         level = 1
         instant_build = yes
       }
-      V04 = {
-        subtract_from_variable = {
-          wet_hex_build_X07_dockyard = 1
-        }
-      }
+    }
+    subtract_from_variable = {
+      wet_hex_build_X07_dockyard = 1
     }
   }
+  clear_variable = wet_hex_build_X07_dockyard
 }
-wet_hex_build_X07_dockyard_redeem = {
-  693 = {
-    wet_hex_build_X07_dockyard_place = yes
-  }
-  every_owned_state = {
+wet_hex_build_X09_industrial_complex_redeem = {
+  while_loop_effect = {
     limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          dockyard
-          >
-          9
-        }
-      }
-      is_coastal = yes
-    }
-    wet_hex_build_X07_dockyard_place = yes
-  }
-  693 = {
-    wet_hex_build_X07_dockyard_place = yes
-  }
-  every_owned_state = {
-    limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          dockyard
-          >
-          9
-        }
-      }
-      is_coastal = yes
-    }
-    wet_hex_build_X07_dockyard_place = yes
-  }
-}
-wet_hex_build_X09_industrial_complex_place = {
-  if = {
-    limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          industrial_complex
-          >
-          9
-        }
-      }
-      V04 = {
-        check_variable = {
-          wet_hex_build_X09_industrial_complex
-          >
-          0
-        }
+      check_variable = {
+        wet_hex_build_X09_industrial_complex
+        >
+        0
       }
     }
-    if = {
+    random_owned_controlled_state = {
+      prioritize = {
+        873
+      }
       limit = {
+        is_owned_by = V04
+        is_fully_controlled_by = V04
+        impassable = no
         NOT = {
-          free_building_slots = {
-            building = industrial_complex
-            size
+          OR = {
+            industrial_complex
             >
-            0
-            include_locked = yes
+            9
           }
         }
-      }
-      add_extra_state_shared_building_slots = 1
-    }
-    if = {
-      limit = {
         free_building_slots = {
           building = industrial_complex
           size
           >
           0
-          include_locked = no
+          include_locked = yes
         }
       }
+      add_extra_state_shared_building_slots = 1
       add_building_construction = {
         type = industrial_complex
         level = 1
         instant_build = yes
       }
-      V04 = {
-        subtract_from_variable = {
-          wet_hex_build_X09_industrial_complex = 1
-        }
-      }
+    }
+    subtract_from_variable = {
+      wet_hex_build_X09_industrial_complex = 1
     }
   }
-}
-wet_hex_build_X09_industrial_complex_redeem = {
-  873 = {
-    wet_hex_build_X09_industrial_complex_place = yes
-  }
-  every_owned_state = {
-    limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          industrial_complex
-          >
-          9
-        }
-      }
-    }
-    wet_hex_build_X09_industrial_complex_place = yes
-  }
-  873 = {
-    wet_hex_build_X09_industrial_complex_place = yes
-  }
-  every_owned_state = {
-    limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          industrial_complex
-          >
-          9
-        }
-      }
-    }
-    wet_hex_build_X09_industrial_complex_place = yes
-  }
+  clear_variable = wet_hex_build_X09_industrial_complex
 }
 wet_hex_build_X11_infrastructure_place = {
   if = {
@@ -1104,69 +743,104 @@ wet_hex_build_X11_infrastructure_place = {
   }
 }
 wet_hex_build_X11_infrastructure_redeem = {
-  706 = {
-    wet_hex_build_X11_infrastructure_place = yes
+  set_variable = {
+    wet_once_progress_wet_hex_build_X11_infrastructure = 1
   }
-  every_owned_state = {
+  while_loop_effect = {
     limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          infrastructure
-          >
-          4
-        }
+      check_variable = {
+        wet_hex_build_X11_infrastructure
+        >
+        0
       }
-      NOT = {
-        has_state_flag = wet_hex_build_X11_infrastructure_placed
+      check_variable = {
+        wet_once_progress_wet_hex_build_X11_infrastructure
+        >
+        0
       }
     }
-    wet_hex_build_X11_infrastructure_place = yes
-  }
-  706 = {
-    wet_hex_build_X11_infrastructure_place = yes
-  }
-  every_owned_state = {
-    limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          infrastructure
-          >
-          4
+    set_variable = {
+      wet_once_before_wet_hex_build_X11_infrastructure = wet_hex_build_X11_infrastructure
+    }
+    706 = {
+      wet_hex_build_X11_infrastructure_place = yes
+    }
+    every_owned_state = {
+      limit = {
+        is_owned_by = V04
+        is_fully_controlled_by = V04
+        impassable = no
+        NOT = {
+          OR = {
+            infrastructure
+            >
+            4
+          }
+        }
+        NOT = {
+          has_state_flag = wet_hex_build_X11_infrastructure_placed
         }
       }
-      NOT = {
-        has_state_flag = wet_hex_build_X11_infrastructure_placed
-      }
+      wet_hex_build_X11_infrastructure_place = yes
     }
-    wet_hex_build_X11_infrastructure_place = yes
-  }
-  706 = {
-    wet_hex_build_X11_infrastructure_place = yes
-  }
-  every_owned_state = {
-    limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          infrastructure
-          >
-          4
+    706 = {
+      wet_hex_build_X11_infrastructure_place = yes
+    }
+    every_owned_state = {
+      limit = {
+        is_owned_by = V04
+        is_fully_controlled_by = V04
+        impassable = no
+        NOT = {
+          OR = {
+            infrastructure
+            >
+            4
+          }
+        }
+        NOT = {
+          has_state_flag = wet_hex_build_X11_infrastructure_placed
         }
       }
-      NOT = {
-        has_state_flag = wet_hex_build_X11_infrastructure_placed
+      wet_hex_build_X11_infrastructure_place = yes
+    }
+    706 = {
+      wet_hex_build_X11_infrastructure_place = yes
+    }
+    every_owned_state = {
+      limit = {
+        is_owned_by = V04
+        is_fully_controlled_by = V04
+        impassable = no
+        NOT = {
+          OR = {
+            infrastructure
+            >
+            4
+          }
+        }
+        NOT = {
+          has_state_flag = wet_hex_build_X11_infrastructure_placed
+        }
+      }
+      wet_hex_build_X11_infrastructure_place = yes
+    }
+    if = {
+      limit = {
+        check_variable = {
+          var = wet_hex_build_X11_infrastructure
+          value = wet_once_before_wet_hex_build_X11_infrastructure
+          compare = greater_than_or_equals
+        }
+      }
+      set_variable = {
+        wet_once_progress_wet_hex_build_X11_infrastructure = 0
       }
     }
-    wet_hex_build_X11_infrastructure_place = yes
   }
+  clear_variable = wet_hex_build_X11_infrastructure
+  clear_variable = wet_once_before_wet_hex_build_X11_infrastructure
+  clear_variable = wet_once_progress_wet_hex_build_X11_infrastructure
 }
 wet_hex_build_X13_naval_base_place = {
   if = {
@@ -1208,854 +882,373 @@ wet_hex_build_X13_naval_base_place = {
   }
 }
 wet_hex_build_X13_naval_base_redeem = {
-  508 = {
-    wet_hex_build_X13_naval_base_place = yes
+  set_variable = {
+    wet_once_progress_wet_hex_build_X13_naval_base = 1
   }
-  every_owned_state = {
+  while_loop_effect = {
     limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          naval_base
-          >
-          9
-        }
+      check_variable = {
+        wet_hex_build_X13_naval_base
+        >
+        0
       }
-      is_coastal = yes
-    }
-    wet_hex_build_X13_naval_base_place = yes
-  }
-}
-wet_hex_build_P11_industrial_complex_place = {
-  if = {
-    limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          industrial_complex
-          >
-          9
-        }
-      }
-      V04 = {
-        check_variable = {
-          wet_hex_build_P11_industrial_complex
-          >
-          0
-        }
+      check_variable = {
+        wet_once_progress_wet_hex_build_X13_naval_base
+        >
+        0
       }
     }
-    if = {
+    set_variable = {
+      wet_once_before_wet_hex_build_X13_naval_base = wet_hex_build_X13_naval_base
+    }
+    508 = {
+      wet_hex_build_X13_naval_base_place = yes
+    }
+    every_owned_state = {
       limit = {
+        is_owned_by = V04
+        is_fully_controlled_by = V04
+        impassable = no
         NOT = {
-          free_building_slots = {
-            building = industrial_complex
-            size
+          OR = {
+            naval_base
             >
-            0
-            include_locked = yes
+            9
           }
         }
+        is_coastal = yes
       }
-      add_extra_state_shared_building_slots = 1
+      wet_hex_build_X13_naval_base_place = yes
     }
     if = {
       limit = {
+        check_variable = {
+          var = wet_hex_build_X13_naval_base
+          value = wet_once_before_wet_hex_build_X13_naval_base
+          compare = greater_than_or_equals
+        }
+      }
+      set_variable = {
+        wet_once_progress_wet_hex_build_X13_naval_base = 0
+      }
+    }
+  }
+  clear_variable = wet_hex_build_X13_naval_base
+  clear_variable = wet_once_before_wet_hex_build_X13_naval_base
+  clear_variable = wet_once_progress_wet_hex_build_X13_naval_base
+}
+wet_hex_build_P11_industrial_complex_redeem = {
+  while_loop_effect = {
+    limit = {
+      check_variable = {
+        wet_hex_build_P11_industrial_complex
+        >
+        0
+      }
+    }
+    random_owned_controlled_state = {
+      prioritize = {
+        421
+        497
+        500
+      }
+      limit = {
+        is_owned_by = V04
+        is_fully_controlled_by = V04
+        impassable = no
+        NOT = {
+          OR = {
+            industrial_complex
+            >
+            9
+          }
+        }
         free_building_slots = {
           building = industrial_complex
           size
           >
           0
-          include_locked = no
+          include_locked = yes
         }
       }
+      add_extra_state_shared_building_slots = 1
       add_building_construction = {
         type = industrial_complex
         level = 1
         instant_build = yes
       }
-      V04 = {
-        subtract_from_variable = {
-          wet_hex_build_P11_industrial_complex = 1
-        }
-      }
+    }
+    subtract_from_variable = {
+      wet_hex_build_P11_industrial_complex = 1
     }
   }
+  clear_variable = wet_hex_build_P11_industrial_complex
 }
-wet_hex_build_P11_industrial_complex_redeem = {
-  421 = {
-    wet_hex_build_P11_industrial_complex_place = yes
-  }
-  497 = {
-    wet_hex_build_P11_industrial_complex_place = yes
-  }
-  500 = {
-    wet_hex_build_P11_industrial_complex_place = yes
-  }
-  every_owned_state = {
+wet_hex_build_F02_dockyard_redeem = {
+  while_loop_effect = {
     limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          industrial_complex
-          >
-          9
-        }
+      check_variable = {
+        wet_hex_build_F02_dockyard
+        >
+        0
       }
     }
-    wet_hex_build_P11_industrial_complex_place = yes
-  }
-  421 = {
-    wet_hex_build_P11_industrial_complex_place = yes
-  }
-  497 = {
-    wet_hex_build_P11_industrial_complex_place = yes
-  }
-  500 = {
-    wet_hex_build_P11_industrial_complex_place = yes
-  }
-  every_owned_state = {
-    limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          industrial_complex
-          >
-          9
-        }
-      }
-    }
-    wet_hex_build_P11_industrial_complex_place = yes
-  }
-}
-wet_hex_build_F02_dockyard_place = {
-  if = {
-    limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          dockyard
-          >
-          9
-        }
-      }
-      is_coastal = yes
-      V04 = {
-        check_variable = {
-          wet_hex_build_F02_dockyard
-          >
-          0
-        }
-      }
-    }
-    if = {
+    random_owned_controlled_state = {
       limit = {
+        is_owned_by = V04
+        is_fully_controlled_by = V04
+        impassable = no
         NOT = {
-          free_building_slots = {
-            building = dockyard
-            size
+          OR = {
+            dockyard
             >
-            0
-            include_locked = yes
+            9
           }
         }
-      }
-      add_extra_state_shared_building_slots = 1
-    }
-    if = {
-      limit = {
+        is_coastal = yes
         free_building_slots = {
           building = dockyard
           size
           >
           0
-          include_locked = no
+          include_locked = yes
         }
       }
+      add_extra_state_shared_building_slots = 1
       add_building_construction = {
         type = dockyard
         level = 1
         instant_build = yes
       }
-      V04 = {
-        subtract_from_variable = {
-          wet_hex_build_F02_dockyard = 1
-        }
-      }
+    }
+    subtract_from_variable = {
+      wet_hex_build_F02_dockyard = 1
     }
   }
-}
-wet_hex_build_F02_dockyard_redeem = {
-  every_owned_state = {
-    limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          dockyard
-          >
-          9
-        }
-      }
-      is_coastal = yes
-    }
-    wet_hex_build_F02_dockyard_place = yes
-  }
-  every_owned_state = {
-    limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          dockyard
-          >
-          9
-        }
-      }
-      is_coastal = yes
-    }
-    wet_hex_build_F02_dockyard_place = yes
-  }
-  every_owned_state = {
-    limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          dockyard
-          >
-          9
-        }
-      }
-      is_coastal = yes
-    }
-    wet_hex_build_F02_dockyard_place = yes
-  }
+  clear_variable = wet_hex_build_F02_dockyard
 }
 wet_hex_monster_sites_B01_redeem = {
-  every_owned_state = {
+  set_variable = {
+    wet_once_progress_wet_hex_monster_sites_B01 = 1
+  }
+  while_loop_effect = {
     limit = {
-      is_fully_controlled_by = V04
-      has_resources_amount = {
-        resource = rubber
-        amount
+      check_variable = {
+        wet_hex_monster_sites_B01
         >
         0
       }
-      NOT = {
-        has_state_flag = wet_hex_monster_sites_B01_paid
+      check_variable = {
+        wet_once_progress_wet_hex_monster_sites_B01
+        >
+        0
       }
-      V04 = {
-        check_variable = {
-          wet_hex_monster_sites_B01
+    }
+    set_variable = {
+      wet_once_before_wet_hex_monster_sites_B01 = wet_hex_monster_sites_B01
+    }
+    every_owned_state = {
+      limit = {
+        is_fully_controlled_by = V04
+        has_resources_amount = {
+          resource = rubber
+          amount
           >
           0
         }
+        NOT = {
+          has_state_flag = wet_hex_monster_sites_B01_paid
+        }
+        V04 = {
+          check_variable = {
+            wet_hex_monster_sites_B01
+            >
+            0
+          }
+        }
+      }
+      add_resource = {
+        type = rubber
+        amount = 5
+      }
+      set_state_flag = wet_hex_monster_sites_B01_paid
+      V04 = {
+        subtract_from_variable = {
+          wet_hex_monster_sites_B01 = 1
+        }
       }
     }
-    add_resource = {
-      type = rubber
-      amount = 5
-    }
-    set_state_flag = wet_hex_monster_sites_B01_paid
-    V04 = {
-      subtract_from_variable = {
-        wet_hex_monster_sites_B01 = 1
+    if = {
+      limit = {
+        check_variable = {
+          var = wet_hex_monster_sites_B01
+          value = wet_once_before_wet_hex_monster_sites_B01
+          compare = greater_than_or_equals
+        }
+      }
+      set_variable = {
+        wet_once_progress_wet_hex_monster_sites_B01 = 0
       }
     }
   }
+  clear_variable = wet_hex_monster_sites_B01
+  clear_variable = wet_once_before_wet_hex_monster_sites_B01
+  clear_variable = wet_once_progress_wet_hex_monster_sites_B01
 }
 wet_hex_monster_sites_B07_redeem = {
-  every_owned_state = {
+  set_variable = {
+    wet_once_progress_wet_hex_monster_sites_B07 = 1
+  }
+  while_loop_effect = {
     limit = {
-      is_fully_controlled_by = V04
-      has_resources_amount = {
-        resource = rubber
-        amount
+      check_variable = {
+        wet_hex_monster_sites_B07
         >
         0
       }
-      NOT = {
-        has_state_flag = wet_hex_monster_sites_B07_paid
-      }
-      V04 = {
-        check_variable = {
-          wet_hex_monster_sites_B07
-          >
-          0
-        }
+      check_variable = {
+        wet_once_progress_wet_hex_monster_sites_B07
+        >
+        0
       }
     }
-    add_resource = {
-      type = rubber
-      amount = 5
+    set_variable = {
+      wet_once_before_wet_hex_monster_sites_B07 = wet_hex_monster_sites_B07
     }
-    set_state_flag = wet_hex_monster_sites_B07_paid
-    V04 = {
-      subtract_from_variable = {
-        wet_hex_monster_sites_B07 = 1
-      }
-    }
-  }
-}
-wet_hex_build_M01_industrial_complex_place = {
-  if = {
-    limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          industrial_complex
-          >
-          9
-        }
-      }
-      V04 = {
-        check_variable = {
-          wet_hex_build_M01_industrial_complex
-          >
-          0
-        }
-      }
-    }
-    if = {
+    every_owned_state = {
       limit = {
+        is_fully_controlled_by = V04
+        has_resources_amount = {
+          resource = rubber
+          amount
+          >
+          0
+        }
         NOT = {
-          free_building_slots = {
-            building = industrial_complex
-            size
+          has_state_flag = wet_hex_monster_sites_B07_paid
+        }
+        V04 = {
+          check_variable = {
+            wet_hex_monster_sites_B07
             >
             0
-            include_locked = yes
           }
         }
       }
-      add_extra_state_shared_building_slots = 1
+      add_resource = {
+        type = rubber
+        amount = 5
+      }
+      set_state_flag = wet_hex_monster_sites_B07_paid
+      V04 = {
+        subtract_from_variable = {
+          wet_hex_monster_sites_B07 = 1
+        }
+      }
     }
     if = {
       limit = {
-        free_building_slots = {
-          building = industrial_complex
-          size
-          >
-          0
-          include_locked = no
+        check_variable = {
+          var = wet_hex_monster_sites_B07
+          value = wet_once_before_wet_hex_monster_sites_B07
+          compare = greater_than_or_equals
         }
       }
-      add_building_construction = {
-        type = industrial_complex
-        level = 1
-        instant_build = yes
-      }
-      V04 = {
-        subtract_from_variable = {
-          wet_hex_build_M01_industrial_complex = 1
-        }
+      set_variable = {
+        wet_once_progress_wet_hex_monster_sites_B07 = 0
       }
     }
   }
+  clear_variable = wet_hex_monster_sites_B07
+  clear_variable = wet_once_before_wet_hex_monster_sites_B07
+  clear_variable = wet_once_progress_wet_hex_monster_sites_B07
 }
 wet_hex_build_M01_industrial_complex_redeem = {
-  every_owned_state = {
+  while_loop_effect = {
     limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          industrial_complex
-          >
-          9
-        }
+      check_variable = {
+        wet_hex_build_M01_industrial_complex
+        >
+        0
       }
     }
-    wet_hex_build_M01_industrial_complex_place = yes
-  }
-  every_owned_state = {
-    limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          industrial_complex
-          >
-          9
-        }
-      }
-    }
-    wet_hex_build_M01_industrial_complex_place = yes
-  }
-}
-wet_hex_build_M03_industrial_complex_place = {
-  if = {
-    limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          industrial_complex
-          >
-          9
-        }
-      }
-      V04 = {
-        check_variable = {
-          wet_hex_build_M03_industrial_complex
-          >
-          0
-        }
-      }
-    }
-    if = {
+    random_owned_controlled_state = {
       limit = {
+        is_owned_by = V04
+        is_fully_controlled_by = V04
+        impassable = no
         NOT = {
-          free_building_slots = {
-            building = industrial_complex
-            size
+          OR = {
+            industrial_complex
             >
-            0
-            include_locked = yes
+            9
           }
         }
-      }
-      add_extra_state_shared_building_slots = 1
-    }
-    if = {
-      limit = {
         free_building_slots = {
           building = industrial_complex
           size
           >
           0
-          include_locked = no
+          include_locked = yes
         }
       }
+      add_extra_state_shared_building_slots = 1
       add_building_construction = {
         type = industrial_complex
         level = 1
         instant_build = yes
       }
-      V04 = {
-        subtract_from_variable = {
-          wet_hex_build_M03_industrial_complex = 1
-        }
-      }
+    }
+    subtract_from_variable = {
+      wet_hex_build_M01_industrial_complex = 1
     }
   }
+  clear_variable = wet_hex_build_M01_industrial_complex
 }
 wet_hex_build_M03_industrial_complex_redeem = {
-  every_owned_state = {
+  while_loop_effect = {
     limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          industrial_complex
+      check_variable = {
+        wet_hex_build_M03_industrial_complex
+        >
+        0
+      }
+    }
+    random_owned_controlled_state = {
+      limit = {
+        is_owned_by = V04
+        is_fully_controlled_by = V04
+        impassable = no
+        NOT = {
+          OR = {
+            industrial_complex
+            >
+            9
+          }
+        }
+        free_building_slots = {
+          building = industrial_complex
+          size
           >
-          9
+          0
+          include_locked = yes
         }
       }
-    }
-    wet_hex_build_M03_industrial_complex_place = yes
-  }
-  every_owned_state = {
-    limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          industrial_complex
-          >
-          9
-        }
+      add_extra_state_shared_building_slots = 1
+      add_building_construction = {
+        type = industrial_complex
+        level = 1
+        instant_build = yes
       }
     }
-    wet_hex_build_M03_industrial_complex_place = yes
-  }
-  every_owned_state = {
-    limit = {
-      is_owned_by = V04
-      is_fully_controlled_by = V04
-      impassable = no
-      NOT = {
-        OR = {
-          industrial_complex
-          >
-          9
-        }
-      }
-    }
-    wet_hex_build_M03_industrial_complex_place = yes
-  }
-}
-wet_hex_count_industry = {
-  set_variable = {
-    wet_hex_factories = 0
-  }
-  every_owned_state = {
-    PREV = {
-      add_to_variable = {
-        wet_hex_factories = PREV.building_level@industrial_complex
-      }
-      add_to_variable = {
-        wet_hex_factories = PREV.building_level@arms_factory
-      }
-      add_to_variable = {
-        wet_hex_factories = PREV.building_level@dockyard
-      }
+    subtract_from_variable = {
+      wet_hex_build_M03_industrial_complex = 1
     }
   }
+  clear_variable = wet_hex_build_M03_industrial_complex
 }
 wet_hex_count_union = {
-  set_variable = {
-    wet_hex_subjects = 0
-  }
-  set_variable = {
-    wet_hex_union_realms = 0
-  }
-  if = {
-    limit = {
-      V03 = {
-        wet_hex_temple = yes
-        is_subject_of = V04
-      }
-    }
-    add_to_variable = {
-      wet_hex_subjects = 1
-    }
-  }
-  if = {
-    limit = {
-      OR = {
-        has_country_flag = wet_hex_integrated_V03
-        V03 = {
-          wet_hex_temple = yes
-          is_subject_of = V04
-        }
-      }
-    }
-    add_to_variable = {
-      wet_hex_union_realms = 1
-    }
-  }
-  if = {
-    limit = {
-      V06 = {
-        wet_hex_temple = yes
-        is_subject_of = V04
-      }
-    }
-    add_to_variable = {
-      wet_hex_subjects = 1
-    }
-  }
-  if = {
-    limit = {
-      OR = {
-        has_country_flag = wet_hex_integrated_V06
-        V06 = {
-          wet_hex_temple = yes
-          is_subject_of = V04
-        }
-      }
-    }
-    add_to_variable = {
-      wet_hex_union_realms = 1
-    }
-  }
-  if = {
-    limit = {
-      V07 = {
-        wet_hex_temple = yes
-        is_subject_of = V04
-      }
-    }
-    add_to_variable = {
-      wet_hex_subjects = 1
-    }
-  }
-  if = {
-    limit = {
-      OR = {
-        has_country_flag = wet_hex_integrated_V07
-        V07 = {
-          wet_hex_temple = yes
-          is_subject_of = V04
-        }
-      }
-    }
-    add_to_variable = {
-      wet_hex_union_realms = 1
-    }
-  }
-  if = {
-    limit = {
-      V08 = {
-        wet_hex_temple = yes
-        is_subject_of = V04
-      }
-    }
-    add_to_variable = {
-      wet_hex_subjects = 1
-    }
-  }
-  if = {
-    limit = {
-      OR = {
-        has_country_flag = wet_hex_integrated_V08
-        V08 = {
-          wet_hex_temple = yes
-          is_subject_of = V04
-        }
-      }
-    }
-    add_to_variable = {
-      wet_hex_union_realms = 1
-    }
-  }
-  if = {
-    limit = {
-      V09 = {
-        wet_hex_temple = yes
-        is_subject_of = V04
-      }
-    }
-    add_to_variable = {
-      wet_hex_subjects = 1
-    }
-  }
-  if = {
-    limit = {
-      OR = {
-        has_country_flag = wet_hex_integrated_V09
-        V09 = {
-          wet_hex_temple = yes
-          is_subject_of = V04
-        }
-      }
-    }
-    add_to_variable = {
-      wet_hex_union_realms = 1
-    }
-  }
-  if = {
-    limit = {
-      V10 = {
-        wet_hex_temple = yes
-        is_subject_of = V04
-      }
-    }
-    add_to_variable = {
-      wet_hex_subjects = 1
-    }
-  }
-  if = {
-    limit = {
-      OR = {
-        has_country_flag = wet_hex_integrated_V10
-        V10 = {
-          wet_hex_temple = yes
-          is_subject_of = V04
-        }
-      }
-    }
-    add_to_variable = {
-      wet_hex_union_realms = 1
-    }
-  }
-  if = {
-    limit = {
-      V11 = {
-        wet_hex_temple = yes
-        is_subject_of = V04
-      }
-    }
-    add_to_variable = {
-      wet_hex_subjects = 1
-    }
-  }
-  if = {
-    limit = {
-      OR = {
-        has_country_flag = wet_hex_integrated_V11
-        V11 = {
-          wet_hex_temple = yes
-          is_subject_of = V04
-        }
-      }
-    }
-    add_to_variable = {
-      wet_hex_union_realms = 1
-    }
-  }
-  if = {
-    limit = {
-      V12 = {
-        wet_hex_temple = yes
-        is_subject_of = V04
-      }
-    }
-    add_to_variable = {
-      wet_hex_subjects = 1
-    }
-  }
-  if = {
-    limit = {
-      OR = {
-        has_country_flag = wet_hex_integrated_V12
-        V12 = {
-          wet_hex_temple = yes
-          is_subject_of = V04
-        }
-      }
-    }
-    add_to_variable = {
-      wet_hex_union_realms = 1
-    }
-  }
-  if = {
-    limit = {
-      V13 = {
-        wet_hex_temple = yes
-        is_subject_of = V04
-      }
-    }
-    add_to_variable = {
-      wet_hex_subjects = 1
-    }
-  }
-  if = {
-    limit = {
-      OR = {
-        has_country_flag = wet_hex_integrated_V13
-        V13 = {
-          wet_hex_temple = yes
-          is_subject_of = V04
-        }
-      }
-    }
-    add_to_variable = {
-      wet_hex_union_realms = 1
-    }
-  }
-  if = {
-    limit = {
-      V14 = {
-        wet_hex_temple = yes
-        is_subject_of = V04
-      }
-    }
-    add_to_variable = {
-      wet_hex_subjects = 1
-    }
-  }
-  if = {
-    limit = {
-      OR = {
-        has_country_flag = wet_hex_integrated_V14
-        V14 = {
-          wet_hex_temple = yes
-          is_subject_of = V04
-        }
-      }
-    }
-    add_to_variable = {
-      wet_hex_union_realms = 1
-    }
-  }
-  if = {
-    limit = {
-      V15 = {
-        wet_hex_temple = yes
-        is_subject_of = V04
-      }
-    }
-    add_to_variable = {
-      wet_hex_subjects = 1
-    }
-  }
-  if = {
-    limit = {
-      OR = {
-        has_country_flag = wet_hex_integrated_V15
-        V15 = {
-          wet_hex_temple = yes
-          is_subject_of = V04
-        }
-      }
-    }
-    add_to_variable = {
-      wet_hex_union_realms = 1
-    }
-  }
-  if = {
-    limit = {
-      V16 = {
-        wet_hex_temple = yes
-        is_subject_of = V04
-      }
-    }
-    add_to_variable = {
-      wet_hex_subjects = 1
-    }
-  }
-  if = {
-    limit = {
-      OR = {
-        has_country_flag = wet_hex_integrated_V16
-        V16 = {
-          wet_hex_temple = yes
-          is_subject_of = V04
-        }
-      }
-    }
-    add_to_variable = {
-      wet_hex_union_realms = 1
-    }
-  }
-  if = {
-    limit = {
-      V18 = {
-        wet_hex_temple = yes
-        is_subject_of = V04
-      }
-    }
-    add_to_variable = {
-      wet_hex_subjects = 1
-    }
-  }
-  if = {
-    limit = {
-      OR = {
-        has_country_flag = wet_hex_integrated_V18
-        V18 = {
-          wet_hex_temple = yes
-          is_subject_of = V04
-        }
-      }
-    }
-    add_to_variable = {
-      wet_hex_union_realms = 1
-    }
-  }
+
 }
 wet_hex_send_protection = {
   if = {
@@ -2072,23 +1265,8 @@ wet_hex_send_protection = {
       }
     }
     set_country_flag = wet_hex_pending_protection
-    set_variable = {
-      wet_hex_offer_days_protection = 30
-    }
-    V04 = {
-      if = {
-        limit = {
-          NOT = {
-            is_in_array = {
-              wet_hex_active_recipients = PREV
-            }
-          }
-        }
-        add_to_array = {
-          wet_hex_active_recipients = PREV
-        }
-      }
-    }
+    wet_nd_register_recipient = yes
+    set_country_flag = wet_nd_pending_hexoatl_4
     country_event = {
       id = wet_hexoatl.4
     }
@@ -2109,23 +1287,8 @@ wet_hex_send_integration = {
       }
     }
     set_country_flag = wet_hex_pending_integration
-    set_variable = {
-      wet_hex_offer_days_integration = 30
-    }
-    V04 = {
-      if = {
-        limit = {
-          NOT = {
-            is_in_array = {
-              wet_hex_active_recipients = PREV
-            }
-          }
-        }
-        add_to_array = {
-          wet_hex_active_recipients = PREV
-        }
-      }
-    }
+    wet_nd_register_recipient = yes
+    set_country_flag = wet_nd_pending_hexoatl_8
     country_event = {
       id = wet_hexoatl.8
     }
@@ -2153,23 +1316,8 @@ wet_hex_send_restitution = {
       }
     }
     set_country_flag = wet_hex_pending_restitution
-    set_variable = {
-      wet_hex_offer_days_restitution = 30
-    }
-    V04 = {
-      if = {
-        limit = {
-          NOT = {
-            is_in_array = {
-              wet_hex_active_recipients = PREV
-            }
-          }
-        }
-        add_to_array = {
-          wet_hex_active_recipients = PREV
-        }
-      }
-    }
+    wet_nd_register_recipient = yes
+    set_country_flag = wet_nd_pending_hexoatl_12
     country_event = {
       id = wet_hexoatl.12
     }
@@ -2201,23 +1349,8 @@ wet_hex_send_charter = {
       }
     }
     set_country_flag = wet_hex_pending_charter
-    set_variable = {
-      wet_hex_offer_days_charter = 30
-    }
-    V04 = {
-      if = {
-        limit = {
-          NOT = {
-            is_in_array = {
-              wet_hex_active_recipients = PREV
-            }
-          }
-        }
-        add_to_array = {
-          wet_hex_active_recipients = PREV
-        }
-      }
-    }
+    wet_nd_register_recipient = yes
+    set_country_flag = wet_nd_pending_hexoatl_16
     country_event = {
       id = wet_hexoatl.16
     }
@@ -2248,23 +1381,8 @@ wet_hex_send_shared_seas = {
       }
     }
     set_country_flag = wet_hex_pending_shared_seas
-    set_variable = {
-      wet_hex_offer_days_shared_seas = 30
-    }
-    V04 = {
-      if = {
-        limit = {
-          NOT = {
-            is_in_array = {
-              wet_hex_active_recipients = PREV
-            }
-          }
-        }
-        add_to_array = {
-          wet_hex_active_recipients = PREV
-        }
-      }
-    }
+    wet_nd_register_recipient = yes
+    set_country_flag = wet_nd_pending_hexoatl_20
     country_event = {
       id = wet_hexoatl.20
     }
@@ -2299,23 +1417,8 @@ wet_hex_send_alliance = {
       }
     }
     set_country_flag = wet_hex_pending_alliance
-    set_variable = {
-      wet_hex_offer_days_alliance = 30
-    }
-    V04 = {
-      if = {
-        limit = {
-          NOT = {
-            is_in_array = {
-              wet_hex_active_recipients = PREV
-            }
-          }
-        }
-        add_to_array = {
-          wet_hex_active_recipients = PREV
-        }
-      }
-    }
+    wet_nd_register_recipient = yes
+    set_country_flag = wet_nd_pending_hexoatl_24
     country_event = {
       id = wet_hexoatl.24
     }
@@ -2351,491 +1454,10 @@ wet_hex_send_ports = {
       }
     }
     set_country_flag = wet_hex_pending_ports
-    set_variable = {
-      wet_hex_offer_days_ports = 30
-    }
-    V04 = {
-      if = {
-        limit = {
-          NOT = {
-            is_in_array = {
-              wet_hex_active_recipients = PREV
-            }
-          }
-        }
-        add_to_array = {
-          wet_hex_active_recipients = PREV
-        }
-      }
-    }
+    wet_nd_register_recipient = yes
+    set_country_flag = wet_nd_pending_hexoatl_28
     country_event = {
       id = wet_hexoatl.28
-    }
-  }
-}
-wet_hex_tick_offers = {
-  wet_hex_count_industry = yes
-  if = {
-    limit = {
-      has_country_flag = wet_hex_pending_protection
-    }
-    if = {
-      limit = {
-        NOT = {
-          AND = {
-            wet_hex_smaller_temple = yes
-            V04 = {
-              has_country_flag = wet_hex_reward_L03
-            }
-          }
-        }
-      }
-      clr_country_flag = wet_hex_pending_protection
-      set_variable = {
-        wet_hex_offer_days_protection = 0
-      }
-      set_country_flag = {
-        flag = wet_hex_retry_protection
-        days = 180
-      }
-      V04 = {
-        add_political_power = 50
-        country_event = {
-          id = wet_hexoatl.3
-        }
-      }
-    }
-    else = {
-      subtract_from_variable = {
-        wet_hex_offer_days_protection = 1
-      }
-      if = {
-        limit = {
-          check_variable = {
-            wet_hex_offer_days_protection
-            <
-            1
-          }
-        }
-        clr_country_flag = wet_hex_pending_protection
-        set_variable = {
-          wet_hex_offer_days_protection = 0
-        }
-        set_country_flag = {
-          flag = wet_hex_retry_protection
-          days = 180
-        }
-        V04 = {
-          country_event = {
-            id = wet_hexoatl.2
-          }
-        }
-      }
-    }
-  }
-  if = {
-    limit = {
-      has_country_flag = wet_hex_pending_integration
-    }
-    if = {
-      limit = {
-        NOT = {
-          AND = {
-            wet_hex_integrable_temple = yes
-            V04 = {
-              has_country_flag = wet_hex_reward_L14
-            }
-          }
-        }
-      }
-      clr_country_flag = wet_hex_pending_integration
-      set_variable = {
-        wet_hex_offer_days_integration = 0
-      }
-      set_country_flag = {
-        flag = wet_hex_retry_integration
-        days = 180
-      }
-      V04 = {
-        add_political_power = 100
-        country_event = {
-          id = wet_hexoatl.7
-        }
-      }
-    }
-    else = {
-      subtract_from_variable = {
-        wet_hex_offer_days_integration = 1
-      }
-      if = {
-        limit = {
-          check_variable = {
-            wet_hex_offer_days_integration
-            <
-            1
-          }
-        }
-        clr_country_flag = wet_hex_pending_integration
-        set_variable = {
-          wet_hex_offer_days_integration = 0
-        }
-        set_country_flag = {
-          flag = wet_hex_retry_integration
-          days = 180
-        }
-        V04 = {
-          country_event = {
-            id = wet_hexoatl.6
-          }
-        }
-      }
-    }
-  }
-  if = {
-    limit = {
-      has_country_flag = wet_hex_pending_restitution
-    }
-    if = {
-      limit = {
-        NOT = {
-          AND = {
-            exists = yes
-            tag = H12
-            is_subject = no
-            NOT = {
-              has_war_with = V04
-            }
-            wet_nag_clean_court = yes
-            V04 = {
-              exists = yes
-              is_subject = no
-            }
-          }
-        }
-      }
-      clr_country_flag = wet_hex_pending_restitution
-      set_variable = {
-        wet_hex_offer_days_restitution = 0
-      }
-      set_country_flag = {
-        flag = wet_hex_retry_restitution
-        days = 180
-      }
-      V04 = {
-        add_political_power = 0
-        country_event = {
-          id = wet_hexoatl.11
-        }
-      }
-    }
-    else = {
-      subtract_from_variable = {
-        wet_hex_offer_days_restitution = 1
-      }
-      if = {
-        limit = {
-          check_variable = {
-            wet_hex_offer_days_restitution
-            <
-            1
-          }
-        }
-        clr_country_flag = wet_hex_pending_restitution
-        set_variable = {
-          wet_hex_offer_days_restitution = 0
-        }
-        set_country_flag = {
-          flag = wet_hex_retry_restitution
-          days = 180
-        }
-        V04 = {
-          country_event = {
-            id = wet_hexoatl.10
-          }
-        }
-      }
-    }
-  }
-  if = {
-    limit = {
-      has_country_flag = wet_hex_pending_charter
-    }
-    if = {
-      limit = {
-        NOT = {
-          AND = {
-            exists = yes
-            tag = H12
-            is_subject = no
-            NOT = {
-              has_war_with = V04
-            }
-            wet_nag_clean_court = yes
-            V04 = {
-              exists = yes
-              is_subject = no
-            }
-            wet_nag_compact_active = yes
-            V04 = {
-              has_country_flag = wet_hex_restitution
-            }
-          }
-        }
-      }
-      clr_country_flag = wet_hex_pending_charter
-      set_variable = {
-        wet_hex_offer_days_charter = 0
-      }
-      set_country_flag = {
-        flag = wet_hex_retry_charter
-        days = 180
-      }
-      V04 = {
-        add_political_power = 0
-        country_event = {
-          id = wet_hexoatl.15
-        }
-      }
-    }
-    else = {
-      subtract_from_variable = {
-        wet_hex_offer_days_charter = 1
-      }
-      if = {
-        limit = {
-          check_variable = {
-            wet_hex_offer_days_charter
-            <
-            1
-          }
-        }
-        clr_country_flag = wet_hex_pending_charter
-        set_variable = {
-          wet_hex_offer_days_charter = 0
-        }
-        set_country_flag = {
-          flag = wet_hex_retry_charter
-          days = 180
-        }
-        V04 = {
-          country_event = {
-            id = wet_hexoatl.14
-          }
-        }
-      }
-    }
-  }
-  if = {
-    limit = {
-      has_country_flag = wet_hex_pending_shared_seas
-    }
-    if = {
-      limit = {
-        NOT = {
-          AND = {
-            exists = yes
-            tag = H12
-            is_subject = no
-            NOT = {
-              has_war_with = V04
-            }
-            wet_nag_clean_court = yes
-            V04 = {
-              exists = yes
-              is_subject = no
-            }
-            V04 = {
-              wet_nag_protected_partner = yes
-            }
-          }
-        }
-      }
-      clr_country_flag = wet_hex_pending_shared_seas
-      set_variable = {
-        wet_hex_offer_days_shared_seas = 0
-      }
-      set_country_flag = {
-        flag = wet_hex_retry_shared_seas
-        days = 180
-      }
-      V04 = {
-        add_political_power = 0
-        country_event = {
-          id = wet_hexoatl.19
-        }
-      }
-    }
-    else = {
-      subtract_from_variable = {
-        wet_hex_offer_days_shared_seas = 1
-      }
-      if = {
-        limit = {
-          check_variable = {
-            wet_hex_offer_days_shared_seas
-            <
-            1
-          }
-        }
-        clr_country_flag = wet_hex_pending_shared_seas
-        set_variable = {
-          wet_hex_offer_days_shared_seas = 0
-        }
-        set_country_flag = {
-          flag = wet_hex_retry_shared_seas
-          days = 180
-        }
-        V04 = {
-          country_event = {
-            id = wet_hexoatl.18
-          }
-        }
-      }
-    }
-  }
-  if = {
-    limit = {
-      has_country_flag = wet_hex_pending_alliance
-    }
-    if = {
-      limit = {
-        NOT = {
-          AND = {
-            exists = yes
-            is_faction_leader = yes
-            is_in_faction_with = A01
-            wet_can_join_faction = yes
-            V04 = {
-              exists = yes
-              is_subject = no
-              is_in_faction = no
-              wet_can_join_faction = yes
-            }
-            NOT = {
-              has_war_with = V04
-            }
-            NOT = {
-              any_enemy_country = {
-                is_in_faction_with = V04
-              }
-            }
-          }
-        }
-      }
-      clr_country_flag = wet_hex_pending_alliance
-      set_variable = {
-        wet_hex_offer_days_alliance = 0
-      }
-      set_country_flag = {
-        flag = wet_hex_retry_alliance
-        days = 180
-      }
-      V04 = {
-        add_political_power = 0
-        country_event = {
-          id = wet_hexoatl.23
-        }
-      }
-    }
-    else = {
-      subtract_from_variable = {
-        wet_hex_offer_days_alliance = 1
-      }
-      if = {
-        limit = {
-          check_variable = {
-            wet_hex_offer_days_alliance
-            <
-            1
-          }
-        }
-        clr_country_flag = wet_hex_pending_alliance
-        set_variable = {
-          wet_hex_offer_days_alliance = 0
-        }
-        set_country_flag = {
-          flag = wet_hex_retry_alliance
-          days = 180
-        }
-        V04 = {
-          country_event = {
-            id = wet_hexoatl.22
-          }
-        }
-      }
-    }
-  }
-  if = {
-    limit = {
-      has_country_flag = wet_hex_pending_ports
-    }
-    if = {
-      limit = {
-        NOT = {
-          AND = {
-            exists = yes
-            is_subject = no
-            has_government = democratic
-            NOT = {
-              tag = V04
-            }
-            NOT = {
-              has_war_with = V04
-            }
-            any_owned_state = {
-              is_coastal = yes
-              naval_base
-              >
-              0
-            }
-            V04 = {
-              exists = yes
-              is_subject = no
-            }
-          }
-        }
-      }
-      clr_country_flag = wet_hex_pending_ports
-      set_variable = {
-        wet_hex_offer_days_ports = 0
-      }
-      set_country_flag = {
-        flag = wet_hex_retry_ports
-        days = 180
-      }
-      V04 = {
-        add_political_power = 0
-        country_event = {
-          id = wet_hexoatl.27
-        }
-      }
-    }
-    else = {
-      subtract_from_variable = {
-        wet_hex_offer_days_ports = 1
-      }
-      if = {
-        limit = {
-          check_variable = {
-            wet_hex_offer_days_ports
-            <
-            1
-          }
-        }
-        clr_country_flag = wet_hex_pending_ports
-        set_variable = {
-          wet_hex_offer_days_ports = 0
-        }
-        set_country_flag = {
-          flag = wet_hex_retry_ports
-          days = 180
-        }
-        V04 = {
-          country_event = {
-            id = wet_hexoatl.26
-          }
-        }
-      }
     }
   }
 }
@@ -2851,6 +1473,15 @@ wet_hex_award_W00 = {
     set_country_flag = wet_hex_reward_W00
     army_experience = 50
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_W00
+      NOT = {
+        has_country_flag = wet_hex_reward_W00
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_C00 = {
   if = {
@@ -2865,6 +1496,15 @@ wet_hex_award_C00 = {
     add_political_power = 75
     add_stability = 0.05
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_C00
+      NOT = {
+        has_country_flag = wet_hex_reward_C00
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_C01 = {
   if = {
@@ -2878,6 +1518,15 @@ wet_hex_award_C01 = {
     set_country_flag = wet_hex_reward_C01
     add_ideas = wet_hex_c01
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_C01
+      NOT = {
+        has_country_flag = wet_hex_reward_C01
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_C02 = {
   if = {
@@ -2889,10 +1538,19 @@ wet_hex_award_C02 = {
       }
     }
     set_country_flag = wet_hex_reward_C02
-    add_to_variable = {
+    set_variable = {
       wet_hex_build_C02_industrial_complex = 2
     }
     wet_hex_build_C02_industrial_complex_redeem = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_C02
+      NOT = {
+        has_country_flag = wet_hex_reward_C02
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_C03 = {
@@ -2907,6 +1565,15 @@ wet_hex_award_C03 = {
     set_country_flag = wet_hex_reward_C03
     add_ideas = wet_hex_c03
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_C03
+      NOT = {
+        has_country_flag = wet_hex_reward_C03
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_C04 = {
   if = {
@@ -2918,10 +1585,19 @@ wet_hex_award_C04 = {
       }
     }
     set_country_flag = wet_hex_reward_C04
-    add_to_variable = {
+    set_variable = {
       wet_hex_build_C04_infrastructure = 3
     }
     wet_hex_build_C04_infrastructure_redeem = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_C04
+      NOT = {
+        has_country_flag = wet_hex_reward_C04
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_C05 = {
@@ -2936,6 +1612,15 @@ wet_hex_award_C05 = {
     set_country_flag = wet_hex_reward_C05
     add_ideas = wet_hex_c05
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_C05
+      NOT = {
+        has_country_flag = wet_hex_reward_C05
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_C06 = {
   if = {
@@ -2949,6 +1634,15 @@ wet_hex_award_C06 = {
     set_country_flag = wet_hex_reward_C06
     add_ideas = wet_hex_c06
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_C06
+      NOT = {
+        has_country_flag = wet_hex_reward_C06
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_C07 = {
   if = {
@@ -2961,10 +1655,19 @@ wet_hex_award_C07 = {
     }
     set_country_flag = wet_hex_reward_C07
     army_experience = 25
-    add_to_variable = {
+    set_variable = {
       wet_hex_build_C07_infrastructure = 3
     }
     wet_hex_build_C07_infrastructure_redeem = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_C07
+      NOT = {
+        has_country_flag = wet_hex_reward_C07
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_C08 = {
@@ -2977,10 +1680,19 @@ wet_hex_award_C08 = {
       }
     }
     set_country_flag = wet_hex_reward_C08
-    add_to_variable = {
+    set_variable = {
       wet_hex_build_C08_arms_factory = 2
     }
     wet_hex_build_C08_arms_factory_redeem = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_C08
+      NOT = {
+        has_country_flag = wet_hex_reward_C08
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_C09 = {
@@ -3000,6 +1712,15 @@ wet_hex_award_C09 = {
       category = industry
     }
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_C09
+      NOT = {
+        has_country_flag = wet_hex_reward_C09
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_C10 = {
   if = {
@@ -3014,6 +1735,15 @@ wet_hex_award_C10 = {
     add_stability = 0.05
     add_ideas = wet_hex_c10
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_C10
+      NOT = {
+        has_country_flag = wet_hex_reward_C10
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_C11 = {
   if = {
@@ -3026,10 +1756,19 @@ wet_hex_award_C11 = {
     }
     set_country_flag = wet_hex_reward_C11
     add_ideas = wet_hex_c11
-    add_to_variable = {
+    set_variable = {
       wet_hex_build_C11_industrial_complex = 2
     }
     wet_hex_build_C11_industrial_complex_redeem = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_C11
+      NOT = {
+        has_country_flag = wet_hex_reward_C11
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_C12 = {
@@ -3043,10 +1782,19 @@ wet_hex_award_C12 = {
     }
     set_country_flag = wet_hex_reward_C12
     add_ideas = wet_hex_c12
-    add_to_variable = {
+    set_variable = {
       wet_hex_build_C12_arms_factory = 2
     }
     wet_hex_build_C12_arms_factory_redeem = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_C12
+      NOT = {
+        has_country_flag = wet_hex_reward_C12
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_C13 = {
@@ -3059,10 +1807,19 @@ wet_hex_award_C13 = {
       }
     }
     set_country_flag = wet_hex_reward_C13
-    add_to_variable = {
+    set_variable = {
       wet_hex_build_C13_industrial_complex = 2
     }
     wet_hex_build_C13_industrial_complex_redeem = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_C13
+      NOT = {
+        has_country_flag = wet_hex_reward_C13
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_C14 = {
@@ -3076,6 +1833,15 @@ wet_hex_award_C14 = {
     }
     set_country_flag = wet_hex_reward_C14
     add_ideas = wet_hex_c14
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_C14
+      NOT = {
+        has_country_flag = wet_hex_reward_C14
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_C15 = {
@@ -3097,6 +1863,15 @@ wet_hex_award_C15 = {
       category = wet_rr_research
     }
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_C15
+      NOT = {
+        has_country_flag = wet_hex_reward_C15
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_C16 = {
   if = {
@@ -3108,10 +1883,19 @@ wet_hex_award_C16 = {
       }
     }
     set_country_flag = wet_hex_reward_C16
-    add_to_variable = {
+    set_variable = {
       wet_hex_build_C16_industrial_complex = 3
     }
     wet_hex_build_C16_industrial_complex_redeem = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_C16
+      NOT = {
+        has_country_flag = wet_hex_reward_C16
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_C17 = {
@@ -3126,6 +1910,15 @@ wet_hex_award_C17 = {
     set_country_flag = wet_hex_reward_C17
     add_stability = 0.1
     add_political_power = 50
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_C17
+      NOT = {
+        has_country_flag = wet_hex_reward_C17
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_X00 = {
@@ -3148,6 +1941,15 @@ wet_hex_award_X00 = {
       expire = 365
     }
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_X00
+      NOT = {
+        has_country_flag = wet_hex_reward_X00
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_X02 = {
   if = {
@@ -3168,6 +1970,15 @@ wet_hex_award_X02 = {
       target = X29
       expire = 365
     }
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_X02
+      NOT = {
+        has_country_flag = wet_hex_reward_X02
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_X04 = {
@@ -3190,6 +2001,15 @@ wet_hex_award_X04 = {
       expire = 365
     }
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_X04
+      NOT = {
+        has_country_flag = wet_hex_reward_X04
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_X06 = {
   if = {
@@ -3210,6 +2030,15 @@ wet_hex_award_X06 = {
       target = V05
       expire = 365
     }
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_X06
+      NOT = {
+        has_country_flag = wet_hex_reward_X06
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_X08 = {
@@ -3232,6 +2061,15 @@ wet_hex_award_X08 = {
       expire = 365
     }
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_X08
+      NOT = {
+        has_country_flag = wet_hex_reward_X08
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_X10 = {
   if = {
@@ -3253,6 +2091,15 @@ wet_hex_award_X10 = {
       expire = 365
     }
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_X10
+      NOT = {
+        has_country_flag = wet_hex_reward_X10
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_X12 = {
   if = {
@@ -3273,6 +2120,15 @@ wet_hex_award_X12 = {
       target = X04
       expire = 365
     }
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_X12
+      NOT = {
+        has_country_flag = wet_hex_reward_X12
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_N05 = {
@@ -3296,6 +2152,15 @@ wet_hex_award_N05 = {
     }
     army_experience = 25
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_N05
+      NOT = {
+        has_country_flag = wet_hex_reward_N05
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_P04 = {
   if = {
@@ -3317,6 +2182,15 @@ wet_hex_award_P04 = {
       expire = 365
     }
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_P04
+      NOT = {
+        has_country_flag = wet_hex_reward_P04
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_E09 = {
   if = {
@@ -3337,6 +2211,15 @@ wet_hex_award_E09 = {
       target = B99
       expire = 365
     }
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_E09
+      NOT = {
+        has_country_flag = wet_hex_reward_E09
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_X01 = {
@@ -3370,6 +2253,15 @@ wet_hex_award_X01 = {
     army_experience = 25
     add_ideas = wet_hex_x01
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_X01
+      NOT = {
+        has_country_flag = wet_hex_reward_X01
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_X03 = {
   if = {
@@ -3401,6 +2293,15 @@ wet_hex_award_X03 = {
     set_country_flag = wet_hex_reward_X03
     army_experience = 25
     add_ideas = wet_hex_x03
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_X03
+      NOT = {
+        has_country_flag = wet_hex_reward_X03
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_X05 = {
@@ -3437,6 +2338,15 @@ wet_hex_award_X05 = {
       days = 730
     }
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_X05
+      NOT = {
+        has_country_flag = wet_hex_reward_X05
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_X07 = {
   if = {
@@ -3467,10 +2377,19 @@ wet_hex_award_X07 = {
     }
     set_country_flag = wet_hex_reward_X07
     navy_experience = 25
-    add_to_variable = {
+    set_variable = {
       wet_hex_build_X07_dockyard = 2
     }
     wet_hex_build_X07_dockyard_redeem = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_X07
+      NOT = {
+        has_country_flag = wet_hex_reward_X07
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_X09 = {
@@ -3502,10 +2421,19 @@ wet_hex_award_X09 = {
     }
     set_country_flag = wet_hex_reward_X09
     add_stability = 0.05
-    add_to_variable = {
+    set_variable = {
       wet_hex_build_X09_industrial_complex = 2
     }
     wet_hex_build_X09_industrial_complex_redeem = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_X09
+      NOT = {
+        has_country_flag = wet_hex_reward_X09
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_X11 = {
@@ -3537,10 +2465,19 @@ wet_hex_award_X11 = {
     }
     set_country_flag = wet_hex_reward_X11
     army_experience = 25
-    add_to_variable = {
+    set_variable = {
       wet_hex_build_X11_infrastructure = 3
     }
     wet_hex_build_X11_infrastructure_redeem = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_X11
+      NOT = {
+        has_country_flag = wet_hex_reward_X11
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_X13 = {
@@ -3572,10 +2509,19 @@ wet_hex_award_X13 = {
     }
     set_country_flag = wet_hex_reward_X13
     navy_experience = 25
-    add_to_variable = {
+    set_variable = {
       wet_hex_build_X13_naval_base = 1
     }
     wet_hex_build_X13_naval_base_redeem = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_X13
+      NOT = {
+        has_country_flag = wet_hex_reward_X13
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_N00 = {
@@ -3590,6 +2536,15 @@ wet_hex_award_N00 = {
     set_country_flag = wet_hex_reward_N00
     army_experience = 25
     add_ideas = wet_hex_n00
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_N00
+      NOT = {
+        has_country_flag = wet_hex_reward_N00
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_N01 = {
@@ -3609,35 +2564,50 @@ wet_hex_award_N01 = {
       limit = {
         controls_province = 1049
       }
-      add_building_construction = {
-        type = bunker
-        level = 2
-        province = 1049
-        instant_build = yes
+      95 = {
+        add_building_construction = {
+          type = bunker
+          level = 2
+          province = 1049
+          instant_build = yes
+        }
       }
     }
     if = {
       limit = {
         controls_province = 3156
       }
-      add_building_construction = {
-        type = bunker
-        level = 2
-        province = 3156
-        instant_build = yes
+      95 = {
+        add_building_construction = {
+          type = bunker
+          level = 2
+          province = 3156
+          instant_build = yes
+        }
       }
     }
     if = {
       limit = {
         controls_province = 3233
       }
-      add_building_construction = {
-        type = bunker
-        level = 2
-        province = 3233
-        instant_build = yes
+      391 = {
+        add_building_construction = {
+          type = bunker
+          level = 2
+          province = 3233
+          instant_build = yes
+        }
       }
     }
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_N01
+      NOT = {
+        has_country_flag = wet_hex_reward_N01
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_N03 = {
@@ -3657,36 +2627,51 @@ wet_hex_award_N03 = {
       limit = {
         controls_province = 1049
       }
-      add_building_construction = {
-        type = bunker
-        level = 2
-        province = 1049
-        instant_build = yes
+      95 = {
+        add_building_construction = {
+          type = bunker
+          level = 2
+          province = 1049
+          instant_build = yes
+        }
       }
     }
     if = {
       limit = {
         controls_province = 3156
       }
-      add_building_construction = {
-        type = bunker
-        level = 2
-        province = 3156
-        instant_build = yes
+      95 = {
+        add_building_construction = {
+          type = bunker
+          level = 2
+          province = 3156
+          instant_build = yes
+        }
       }
     }
     if = {
       limit = {
         controls_province = 3233
       }
-      add_building_construction = {
-        type = bunker
-        level = 2
-        province = 3233
-        instant_build = yes
+      391 = {
+        add_building_construction = {
+          type = bunker
+          level = 2
+          province = 3233
+          instant_build = yes
+        }
       }
     }
     add_ideas = wet_hex_n03
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_N03
+      NOT = {
+        has_country_flag = wet_hex_reward_N03
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_N02 = {
@@ -3707,6 +2692,15 @@ wet_hex_award_N02 = {
       category = electronics
     }
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_N02
+      NOT = {
+        has_country_flag = wet_hex_reward_N02
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_N07 = {
   if = {
@@ -3720,6 +2714,15 @@ wet_hex_award_N07 = {
     set_country_flag = wet_hex_reward_N07
     add_ideas = wet_hex_n07
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_N07
+      NOT = {
+        has_country_flag = wet_hex_reward_N07
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_N09 = {
   if = {
@@ -3732,10 +2735,19 @@ wet_hex_award_N09 = {
       has_war_with = H12
     }
     set_country_flag = wet_hex_reward_N09
-    add_dynamic_modifier = {
-      modifier = wet_hex_naggaroth_campaign
+    add_timed_idea = {
+      idea = wet_hex_naggaroth_campaign
       days = 180
     }
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_N09
+      NOT = {
+        has_country_flag = wet_hex_reward_N09
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_N10 = {
@@ -3765,6 +2777,15 @@ wet_hex_award_N10 = {
     add_stability = 0.1
     add_political_power = 75
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_N10
+      NOT = {
+        has_country_flag = wet_hex_reward_N10
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_N11 = {
   if = {
@@ -3783,6 +2804,15 @@ wet_hex_award_N11 = {
     army_experience = 25
     add_ideas = wet_hex_n11
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_N11
+      NOT = {
+        has_country_flag = wet_hex_reward_N11
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_P00 = {
   if = {
@@ -3797,6 +2827,15 @@ wet_hex_award_P00 = {
     army_experience = 25
     add_ideas = wet_hex_p00
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_P00
+      NOT = {
+        has_country_flag = wet_hex_reward_P00
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_P01 = {
   if = {
@@ -3810,6 +2849,15 @@ wet_hex_award_P01 = {
     set_country_flag = wet_hex_reward_P01
     add_ideas = wet_hex_p01
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_P01
+      NOT = {
+        has_country_flag = wet_hex_reward_P01
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_P02 = {
   if = {
@@ -3822,6 +2870,15 @@ wet_hex_award_P02 = {
     }
     set_country_flag = wet_hex_reward_P02
     add_ideas = wet_hex_p02
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_P02
+      NOT = {
+        has_country_flag = wet_hex_reward_P02
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_P03 = {
@@ -3837,6 +2894,15 @@ wet_hex_award_P03 = {
     add_stability = 0.05
     add_ideas = wet_hex_p03
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_P03
+      NOT = {
+        has_country_flag = wet_hex_reward_P03
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_P05 = {
   if = {
@@ -3849,6 +2915,15 @@ wet_hex_award_P05 = {
     }
     set_country_flag = wet_hex_reward_P05
     add_ideas = wet_hex_p05
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_P05
+      NOT = {
+        has_country_flag = wet_hex_reward_P05
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_P06 = {
@@ -3864,6 +2939,15 @@ wet_hex_award_P06 = {
     army_experience = 25
     add_ideas = wet_hex_p06
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_P06
+      NOT = {
+        has_country_flag = wet_hex_reward_P06
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_P07 = {
   if = {
@@ -3878,6 +2962,15 @@ wet_hex_award_P07 = {
     add_stability = 0.05
     add_ideas = wet_hex_p07
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_P07
+      NOT = {
+        has_country_flag = wet_hex_reward_P07
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_P08 = {
   if = {
@@ -3890,10 +2983,19 @@ wet_hex_award_P08 = {
       has_war_with = U29
     }
     set_country_flag = wet_hex_reward_P08
-    add_dynamic_modifier = {
-      modifier = wet_hex_pestilens_campaign
+    add_timed_idea = {
+      idea = wet_hex_pestilens_campaign
       days = 180
     }
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_P08
+      NOT = {
+        has_country_flag = wet_hex_reward_P08
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_P09 = {
@@ -3911,6 +3013,15 @@ wet_hex_award_P09 = {
     set_country_flag = wet_hex_reward_P09
     add_political_power = 50
     army_experience = 25
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_P09
+      NOT = {
+        has_country_flag = wet_hex_reward_P09
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_P10 = {
@@ -3949,6 +3060,15 @@ wet_hex_award_P10 = {
     add_stability = 0.1
     add_ideas = wet_hex_p10
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_P10
+      NOT = {
+        has_country_flag = wet_hex_reward_P10
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_P11 = {
   if = {
@@ -3961,10 +3081,19 @@ wet_hex_award_P11 = {
     }
     set_country_flag = wet_hex_reward_P11
     add_ideas = wet_hex_p11
-    add_to_variable = {
+    set_variable = {
       wet_hex_build_P11_industrial_complex = 2
     }
     wet_hex_build_P11_industrial_complex_redeem = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_P11
+      NOT = {
+        has_country_flag = wet_hex_reward_P11
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_F00 = {
@@ -3985,6 +3114,15 @@ wet_hex_award_F00 = {
       category = naval_equipment
     }
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_F00
+      NOT = {
+        has_country_flag = wet_hex_reward_F00
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_F01 = {
   if = {
@@ -4003,6 +3141,15 @@ wet_hex_award_F01 = {
     }
     add_ideas = wet_hex_f01
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_F01
+      NOT = {
+        has_country_flag = wet_hex_reward_F01
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_F02 = {
   if = {
@@ -4014,10 +3161,19 @@ wet_hex_award_F02 = {
       }
     }
     set_country_flag = wet_hex_reward_F02
-    add_to_variable = {
+    set_variable = {
       wet_hex_build_F02_dockyard = 3
     }
     wet_hex_build_F02_dockyard_redeem = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_F02
+      NOT = {
+        has_country_flag = wet_hex_reward_F02
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_F03 = {
@@ -4032,6 +3188,15 @@ wet_hex_award_F03 = {
     set_country_flag = wet_hex_reward_F03
     navy_experience = 25
     add_ideas = wet_hex_f03
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_F03
+      NOT = {
+        has_country_flag = wet_hex_reward_F03
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_F04 = {
@@ -4050,6 +3215,15 @@ wet_hex_award_F04 = {
       producer = V04
     }
     add_ideas = wet_hex_f04
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_F04
+      NOT = {
+        has_country_flag = wet_hex_reward_F04
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_F05 = {
@@ -4070,6 +3244,15 @@ wet_hex_award_F05 = {
     }
     add_ideas = wet_hex_f05
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_F05
+      NOT = {
+        has_country_flag = wet_hex_reward_F05
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_F06 = {
   if = {
@@ -4083,6 +3266,15 @@ wet_hex_award_F06 = {
     set_country_flag = wet_hex_reward_F06
     add_ideas = wet_hex_f06
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_F06
+      NOT = {
+        has_country_flag = wet_hex_reward_F06
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_F07 = {
   if = {
@@ -4095,6 +3287,15 @@ wet_hex_award_F07 = {
     }
     set_country_flag = wet_hex_reward_F07
     add_ideas = wet_hex_f07
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_F07
+      NOT = {
+        has_country_flag = wet_hex_reward_F07
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_F08 = {
@@ -4110,6 +3311,15 @@ wet_hex_award_F08 = {
     navy_experience = 25
     add_ideas = wet_hex_f08
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_F08
+      NOT = {
+        has_country_flag = wet_hex_reward_F08
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_F09 = {
   if = {
@@ -4122,6 +3332,15 @@ wet_hex_award_F09 = {
     }
     set_country_flag = wet_hex_reward_F09
     add_ideas = wet_hex_f09
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_F09
+      NOT = {
+        has_country_flag = wet_hex_reward_F09
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_F10 = {
@@ -4136,6 +3355,15 @@ wet_hex_award_F10 = {
     set_country_flag = wet_hex_reward_F10
     add_ideas = wet_hex_f10
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_F10
+      NOT = {
+        has_country_flag = wet_hex_reward_F10
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_F11 = {
   if = {
@@ -4148,6 +3376,15 @@ wet_hex_award_F11 = {
     }
     set_country_flag = wet_hex_reward_F11
     add_ideas = wet_hex_f11
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_F11
+      NOT = {
+        has_country_flag = wet_hex_reward_F11
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_F12 = {
@@ -4167,6 +3404,15 @@ wet_hex_award_F12 = {
     }
     add_ideas = wet_hex_f12
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_F12
+      NOT = {
+        has_country_flag = wet_hex_reward_F12
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_F13 = {
   if = {
@@ -4179,6 +3425,15 @@ wet_hex_award_F13 = {
     }
     set_country_flag = wet_hex_reward_F13
     add_ideas = wet_hex_f13
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_F13
+      NOT = {
+        has_country_flag = wet_hex_reward_F13
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_E00 = {
@@ -4194,6 +3449,15 @@ wet_hex_award_E00 = {
     add_war_support = 0.1
     army_experience = 25
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_E00
+      NOT = {
+        has_country_flag = wet_hex_reward_E00
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_E01 = {
   if = {
@@ -4206,6 +3470,15 @@ wet_hex_award_E01 = {
     }
     set_country_flag = wet_hex_reward_E01
     add_ideas = wet_hex_e01
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_E01
+      NOT = {
+        has_country_flag = wet_hex_reward_E01
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_E03 = {
@@ -4220,6 +3493,15 @@ wet_hex_award_E03 = {
     set_country_flag = wet_hex_reward_E03
     add_political_power = 75
     add_ideas = wet_hex_e03
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_E03
+      NOT = {
+        has_country_flag = wet_hex_reward_E03
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_E04 = {
@@ -4236,6 +3518,15 @@ wet_hex_award_E04 = {
     army_experience = 25
     add_ideas = wet_hex_e04
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_E04
+      NOT = {
+        has_country_flag = wet_hex_reward_E04
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_E06 = {
   if = {
@@ -4248,6 +3539,15 @@ wet_hex_award_E06 = {
     }
     set_country_flag = wet_hex_reward_E06
     add_ideas = wet_hex_e06
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_E06
+      NOT = {
+        has_country_flag = wet_hex_reward_E06
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_E07 = {
@@ -4263,6 +3563,15 @@ wet_hex_award_E07 = {
     army_experience = 25
     add_ideas = wet_hex_e07
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_E07
+      NOT = {
+        has_country_flag = wet_hex_reward_E07
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_E08 = {
   if = {
@@ -4276,6 +3585,15 @@ wet_hex_award_E08 = {
     }
     set_country_flag = wet_hex_reward_E08
     add_ideas = wet_hex_e08
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_E08
+      NOT = {
+        has_country_flag = wet_hex_reward_E08
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_E10 = {
@@ -4292,6 +3610,15 @@ wet_hex_award_E10 = {
     army_experience = 25
     add_ideas = wet_hex_e10
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_E10
+      NOT = {
+        has_country_flag = wet_hex_reward_E10
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_E11 = {
   if = {
@@ -4304,10 +3631,19 @@ wet_hex_award_E11 = {
       has_war_with = B99
     }
     set_country_flag = wet_hex_reward_E11
-    add_dynamic_modifier = {
-      modifier = wet_hex_everchosen_campaign
+    add_timed_idea = {
+      idea = wet_hex_everchosen_campaign
       days = 180
     }
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_E11
+      NOT = {
+        has_country_flag = wet_hex_reward_E11
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_E12 = {
@@ -4323,6 +3659,15 @@ wet_hex_award_E12 = {
     set_country_flag = wet_hex_reward_E12
     add_war_support = 0.05
     add_ideas = wet_hex_e12
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_E12
+      NOT = {
+        has_country_flag = wet_hex_reward_E12
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_E13 = {
@@ -4354,6 +3699,15 @@ wet_hex_award_E13 = {
     add_war_support = 0.1
     add_ideas = wet_hex_e13
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_E13
+      NOT = {
+        has_country_flag = wet_hex_reward_E13
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_B00 = {
   if = {
@@ -4372,6 +3726,15 @@ wet_hex_award_B00 = {
       uses = 1
       category = armor
     }
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_B00
+      NOT = {
+        has_country_flag = wet_hex_reward_B00
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_B01 = {
@@ -4393,10 +3756,19 @@ wet_hex_award_B01 = {
       }
     }
     set_country_flag = wet_hex_reward_B01
-    add_to_variable = {
+    set_variable = {
       wet_hex_monster_sites_B01 = 2
     }
     wet_hex_monster_sites_B01_redeem = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_B01
+      NOT = {
+        has_country_flag = wet_hex_reward_B01
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_B07 = {
@@ -4418,11 +3790,20 @@ wet_hex_award_B07 = {
       }
     }
     set_country_flag = wet_hex_reward_B07
-    add_to_variable = {
+    set_variable = {
       wet_hex_monster_sites_B07 = 1
     }
     wet_hex_monster_sites_B07_redeem = yes
     add_ideas = wet_hex_b07
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_B07
+      NOT = {
+        has_country_flag = wet_hex_reward_B07
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_B02 = {
@@ -4436,6 +3817,15 @@ wet_hex_award_B02 = {
     }
     set_country_flag = wet_hex_reward_B02
     add_ideas = wet_hex_b02
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_B02
+      NOT = {
+        has_country_flag = wet_hex_reward_B02
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_B03 = {
@@ -4455,6 +3845,15 @@ wet_hex_award_B03 = {
       category = electronics
     }
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_B03
+      NOT = {
+        has_country_flag = wet_hex_reward_B03
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_B04 = {
   if = {
@@ -4467,6 +3866,15 @@ wet_hex_award_B04 = {
     }
     set_country_flag = wet_hex_reward_B04
     add_ideas = wet_hex_b04
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_B04
+      NOT = {
+        has_country_flag = wet_hex_reward_B04
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_B05 = {
@@ -4481,6 +3889,15 @@ wet_hex_award_B05 = {
     set_country_flag = wet_hex_reward_B05
     add_ideas = wet_hex_b05
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_B05
+      NOT = {
+        has_country_flag = wet_hex_reward_B05
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_B06 = {
   if = {
@@ -4493,6 +3910,15 @@ wet_hex_award_B06 = {
     }
     set_country_flag = wet_hex_reward_B06
     add_ideas = wet_hex_b06
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_B06
+      NOT = {
+        has_country_flag = wet_hex_reward_B06
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_B08 = {
@@ -4507,6 +3933,15 @@ wet_hex_award_B08 = {
     set_country_flag = wet_hex_reward_B08
     add_ideas = wet_hex_b08
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_B08
+      NOT = {
+        has_country_flag = wet_hex_reward_B08
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_B09 = {
   if = {
@@ -4519,6 +3954,15 @@ wet_hex_award_B09 = {
     }
     set_country_flag = wet_hex_reward_B09
     add_ideas = wet_hex_b09
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_B09
+      NOT = {
+        has_country_flag = wet_hex_reward_B09
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_B10 = {
@@ -4534,6 +3978,15 @@ wet_hex_award_B10 = {
     army_experience = 25
     add_ideas = wet_hex_b10
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_B10
+      NOT = {
+        has_country_flag = wet_hex_reward_B10
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_B11 = {
   if = {
@@ -4547,6 +4000,15 @@ wet_hex_award_B11 = {
     set_country_flag = wet_hex_reward_B11
     add_ideas = wet_hex_b11
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_B11
+      NOT = {
+        has_country_flag = wet_hex_reward_B11
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_B12 = {
   if = {
@@ -4559,6 +4021,15 @@ wet_hex_award_B12 = {
     }
     set_country_flag = wet_hex_reward_B12
     add_ideas = wet_hex_b12
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_B12
+      NOT = {
+        has_country_flag = wet_hex_reward_B12
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_B13 = {
@@ -4574,6 +4045,15 @@ wet_hex_award_B13 = {
     army_experience = 25
     add_ideas = wet_hex_b13
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_B13
+      NOT = {
+        has_country_flag = wet_hex_reward_B13
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_B14 = {
   if = {
@@ -4587,6 +4067,15 @@ wet_hex_award_B14 = {
     set_country_flag = wet_hex_reward_B14
     add_ideas = wet_hex_b14
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_B14
+      NOT = {
+        has_country_flag = wet_hex_reward_B14
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_B15 = {
   if = {
@@ -4599,6 +4088,15 @@ wet_hex_award_B15 = {
     }
     set_country_flag = wet_hex_reward_B15
     add_ideas = wet_hex_b15
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_B15
+      NOT = {
+        has_country_flag = wet_hex_reward_B15
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_B16 = {
@@ -4622,6 +4120,15 @@ wet_hex_award_B16 = {
       add_unit_leader_trait = wet_hex_zlaaq
     }
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_B16
+      NOT = {
+        has_country_flag = wet_hex_reward_B16
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_B17 = {
   if = {
@@ -4634,6 +4141,15 @@ wet_hex_award_B17 = {
     }
     set_country_flag = wet_hex_reward_B17
     add_ideas = wet_hex_b17
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_B17
+      NOT = {
+        has_country_flag = wet_hex_reward_B17
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_B18 = {
@@ -4648,6 +4164,15 @@ wet_hex_award_B18 = {
     set_country_flag = wet_hex_reward_B18
     add_ideas = wet_hex_b18
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_B18
+      NOT = {
+        has_country_flag = wet_hex_reward_B18
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_B19 = {
   if = {
@@ -4660,6 +4185,15 @@ wet_hex_award_B19 = {
     }
     set_country_flag = wet_hex_reward_B19
     add_ideas = wet_hex_b19
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_B19
+      NOT = {
+        has_country_flag = wet_hex_reward_B19
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_M00 = {
@@ -4674,6 +4208,15 @@ wet_hex_award_M00 = {
     set_country_flag = wet_hex_reward_M00
     add_ideas = wet_hex_m00
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_M00
+      NOT = {
+        has_country_flag = wet_hex_reward_M00
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_M01 = {
   if = {
@@ -4685,10 +4228,19 @@ wet_hex_award_M01 = {
       }
     }
     set_country_flag = wet_hex_reward_M01
-    add_to_variable = {
+    set_variable = {
       wet_hex_build_M01_industrial_complex = 2
     }
     wet_hex_build_M01_industrial_complex_redeem = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_M01
+      NOT = {
+        has_country_flag = wet_hex_reward_M01
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_M02 = {
@@ -4703,6 +4255,15 @@ wet_hex_award_M02 = {
     set_country_flag = wet_hex_reward_M02
     add_ideas = wet_hex_m02
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_M02
+      NOT = {
+        has_country_flag = wet_hex_reward_M02
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_M03 = {
   if = {
@@ -4715,10 +4276,19 @@ wet_hex_award_M03 = {
     }
     set_country_flag = wet_hex_reward_M03
     add_political_power = 50
-    add_to_variable = {
+    set_variable = {
       wet_hex_build_M03_industrial_complex = 3
     }
     wet_hex_build_M03_industrial_complex_redeem = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_M03
+      NOT = {
+        has_country_flag = wet_hex_reward_M03
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_L00 = {
@@ -4731,15 +4301,22 @@ wet_hex_award_L00 = {
       }
       custom_trigger_tooltip = {
         tooltip = wet_hex_fifty_tt
-        check_variable = {
-          wet_hex_factories
-          >
-          49
-        }
+        num_of_factories
+        >
+        49
       }
     }
     set_country_flag = wet_hex_reward_L00
     add_political_power = 75
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_L00
+      NOT = {
+        has_country_flag = wet_hex_reward_L00
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_L01 = {
@@ -4910,6 +4487,15 @@ wet_hex_award_L01 = {
       }
     }
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_L01
+      NOT = {
+        has_country_flag = wet_hex_reward_L01
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_L02 = {
   if = {
@@ -4923,6 +4509,15 @@ wet_hex_award_L02 = {
     set_country_flag = wet_hex_reward_L02
     add_stability = 0.05
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_L02
+      NOT = {
+        has_country_flag = wet_hex_reward_L02
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_L03 = {
   if = {
@@ -4935,6 +4530,15 @@ wet_hex_award_L03 = {
     }
     set_country_flag = wet_hex_reward_L03
     set_country_flag = wet_hex_protection_open
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_L03
+      NOT = {
+        has_country_flag = wet_hex_reward_L03
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_L04 = {
@@ -4972,6 +4576,15 @@ wet_hex_award_L04 = {
         }
       }
     }
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_L04
+      NOT = {
+        has_country_flag = wet_hex_reward_L04
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_L05 = {
@@ -5118,6 +4731,15 @@ wet_hex_award_L05 = {
       }
     }
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_L05
+      NOT = {
+        has_country_flag = wet_hex_reward_L05
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_L06 = {
   if = {
@@ -5131,6 +4753,15 @@ wet_hex_award_L06 = {
     set_country_flag = wet_hex_reward_L06
     add_ideas = wet_hex_banner_l06
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_L06
+      NOT = {
+        has_country_flag = wet_hex_reward_L06
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_L07 = {
   if = {
@@ -5143,6 +4774,15 @@ wet_hex_award_L07 = {
     }
     set_country_flag = wet_hex_reward_L07
     add_ideas = wet_hex_banner_l07
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_L07
+      NOT = {
+        has_country_flag = wet_hex_reward_L07
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_L09 = {
@@ -5158,6 +4798,15 @@ wet_hex_award_L09 = {
     army_experience = 25
     add_ideas = wet_hex_banner_l09
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_L09
+      NOT = {
+        has_country_flag = wet_hex_reward_L09
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_L11 = {
   if = {
@@ -5170,6 +4819,15 @@ wet_hex_award_L11 = {
     }
     set_country_flag = wet_hex_reward_L11
     add_ideas = wet_hex_banner_l11
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_L11
+      NOT = {
+        has_country_flag = wet_hex_reward_L11
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_L08 = {
@@ -5316,6 +4974,15 @@ wet_hex_award_L08 = {
       }
     }
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_L08
+      NOT = {
+        has_country_flag = wet_hex_reward_L08
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_L10 = {
   if = {
@@ -5325,19 +4992,20 @@ wet_hex_award_L10 = {
       NOT = {
         has_country_flag = wet_hex_reward_L10
       }
-      custom_trigger_tooltip = {
-        tooltip = wet_hex_two_subjects_tt
-        check_variable = {
-          wet_hex_subjects
-          >
-          1
-        }
-      }
     }
     set_country_flag = wet_hex_reward_L10
     wet_review_announce_temples = yes
     add_stability = 0.05
     add_political_power = 50
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_L10
+      NOT = {
+        has_country_flag = wet_hex_reward_L10
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_L12 = {
@@ -5351,6 +5019,15 @@ wet_hex_award_L12 = {
     }
     set_country_flag = wet_hex_reward_L12
     add_ideas = wet_hex_l12
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_L12
+      NOT = {
+        has_country_flag = wet_hex_reward_L12
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_L13 = {
@@ -5368,6 +5045,15 @@ wet_hex_award_L13 = {
       gain_xp = 100
     }
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_L13
+      NOT = {
+        has_country_flag = wet_hex_reward_L13
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_L14 = {
   if = {
@@ -5381,6 +5067,15 @@ wet_hex_award_L14 = {
     set_country_flag = wet_hex_reward_L14
     set_country_flag = wet_hex_integration_open
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_L14
+      NOT = {
+        has_country_flag = wet_hex_reward_L14
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_L15 = {
   if = {
@@ -5390,18 +5085,19 @@ wet_hex_award_L15 = {
       NOT = {
         has_country_flag = wet_hex_reward_L15
       }
-      custom_trigger_tooltip = {
-        tooltip = wet_hex_three_realms_tt
-        check_variable = {
-          wet_hex_union_realms
-          >
-          2
-        }
-      }
     }
     set_country_flag = wet_hex_reward_L15
     add_stability = 0.1
     add_ideas = wet_hex_l15
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_L15
+      NOT = {
+        has_country_flag = wet_hex_reward_L15
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_N04 = {
@@ -5422,6 +5118,15 @@ wet_hex_award_N04 = {
       wet_hex_send_restitution = yes
     }
   }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_N04
+      NOT = {
+        has_country_flag = wet_hex_reward_N04
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_hex_award_N06 = {
   if = {
@@ -5439,6 +5144,15 @@ wet_hex_award_N06 = {
     H12 = {
       wet_hex_send_charter = yes
     }
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_N06
+      NOT = {
+        has_country_flag = wet_hex_reward_N06
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_N08 = {
@@ -5458,6 +5172,15 @@ wet_hex_award_N08 = {
     H12 = {
       wet_hex_send_shared_seas = yes
     }
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_N08
+      NOT = {
+        has_country_flag = wet_hex_reward_N08
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_E02 = {
@@ -5482,6 +5205,15 @@ wet_hex_award_E02 = {
         wet_hex_send_alliance = yes
       }
     }
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_E02
+      NOT = {
+        has_country_flag = wet_hex_reward_E02
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_award_E05 = {
@@ -5529,6 +5261,15 @@ wet_hex_award_E05 = {
         wet_hex_send_ports = yes
       }
     }
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_hex_earned_E05
+      NOT = {
+        has_country_flag = wet_hex_reward_E05
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_hex_resolve_earned = {
@@ -6659,335 +6400,11 @@ wet_hex_resolve_earned = {
   }
 }
 wet_hex_daily = {
-  if = {
-    limit = {
-      tag = V04
-      exists = yes
-    }
-    if = {
-      limit = {
-        check_variable = {
-          wet_hex_build_C02_industrial_complex
-          >
-          0
-        }
-      }
-      wet_hex_build_C02_industrial_complex_redeem = yes
-    }
-    if = {
-      limit = {
-        check_variable = {
-          wet_hex_build_C04_infrastructure
-          >
-          0
-        }
-      }
-      wet_hex_build_C04_infrastructure_redeem = yes
-    }
-    if = {
-      limit = {
-        check_variable = {
-          wet_hex_build_C07_infrastructure
-          >
-          0
-        }
-      }
-      wet_hex_build_C07_infrastructure_redeem = yes
-    }
-    if = {
-      limit = {
-        check_variable = {
-          wet_hex_build_C08_arms_factory
-          >
-          0
-        }
-      }
-      wet_hex_build_C08_arms_factory_redeem = yes
-    }
-    if = {
-      limit = {
-        check_variable = {
-          wet_hex_build_C11_industrial_complex
-          >
-          0
-        }
-      }
-      wet_hex_build_C11_industrial_complex_redeem = yes
-    }
-    if = {
-      limit = {
-        check_variable = {
-          wet_hex_build_C12_arms_factory
-          >
-          0
-        }
-      }
-      wet_hex_build_C12_arms_factory_redeem = yes
-    }
-    if = {
-      limit = {
-        check_variable = {
-          wet_hex_build_C13_industrial_complex
-          >
-          0
-        }
-      }
-      wet_hex_build_C13_industrial_complex_redeem = yes
-    }
-    if = {
-      limit = {
-        check_variable = {
-          wet_hex_build_C16_industrial_complex
-          >
-          0
-        }
-      }
-      wet_hex_build_C16_industrial_complex_redeem = yes
-    }
-    if = {
-      limit = {
-        check_variable = {
-          wet_hex_build_X07_dockyard
-          >
-          0
-        }
-      }
-      wet_hex_build_X07_dockyard_redeem = yes
-    }
-    if = {
-      limit = {
-        check_variable = {
-          wet_hex_build_X09_industrial_complex
-          >
-          0
-        }
-      }
-      wet_hex_build_X09_industrial_complex_redeem = yes
-    }
-    if = {
-      limit = {
-        check_variable = {
-          wet_hex_build_X11_infrastructure
-          >
-          0
-        }
-      }
-      wet_hex_build_X11_infrastructure_redeem = yes
-    }
-    if = {
-      limit = {
-        check_variable = {
-          wet_hex_build_X13_naval_base
-          >
-          0
-        }
-      }
-      wet_hex_build_X13_naval_base_redeem = yes
-    }
-    if = {
-      limit = {
-        check_variable = {
-          wet_hex_build_P11_industrial_complex
-          >
-          0
-        }
-      }
-      wet_hex_build_P11_industrial_complex_redeem = yes
-    }
-    if = {
-      limit = {
-        check_variable = {
-          wet_hex_build_F02_dockyard
-          >
-          0
-        }
-      }
-      wet_hex_build_F02_dockyard_redeem = yes
-    }
-    if = {
-      limit = {
-        check_variable = {
-          wet_hex_monster_sites_B01
-          >
-          0
-        }
-      }
-      wet_hex_monster_sites_B01_redeem = yes
-    }
-    if = {
-      limit = {
-        check_variable = {
-          wet_hex_monster_sites_B07
-          >
-          0
-        }
-      }
-      wet_hex_monster_sites_B07_redeem = yes
-    }
-    if = {
-      limit = {
-        check_variable = {
-          wet_hex_build_M01_industrial_complex
-          >
-          0
-        }
-      }
-      wet_hex_build_M01_industrial_complex_redeem = yes
-    }
-    if = {
-      limit = {
-        check_variable = {
-          wet_hex_build_M03_industrial_complex
-          >
-          0
-        }
-      }
-      wet_hex_build_M03_industrial_complex_redeem = yes
-    }
-    wet_hex_count_industry = yes
-    wet_hex_count_union = yes
-    if = {
-      limit = {
-        has_war_with = B99
-      }
-      set_country_flag = wet_hex_fought_everchosen
-    }
-    for_each_scope_loop = {
-      array = wet_hex_active_recipients
-      wet_hex_tick_offers = yes
-    }
-    wet_hex_resolve_earned = yes
-    if = {
-      limit = {
-        has_country_flag = wet_hex_reward_B16
-        has_character = WET_V04_leader
-        WET_V04_leader = {
-          OR = {
-            is_army_leader = yes
-            is_field_marshal = yes
-          }
-          NOT = {
-            has_trait = wet_hex_zlaaq
-          }
-        }
-      }
-      WET_V04_leader = {
-        add_unit_leader_trait = wet_hex_zlaaq
-      }
-    }
-  }
+
 }
-wet_hex_member_daily = {
-  wet_hex_count_industry = yes
-  if = {
-    limit = {
-      is_subject_of = V04
-    }
-    add_to_variable = {
-      wet_hex_subject_days = 1
-    }
-  }
-  else = {
-    set_variable = {
-      wet_hex_subject_days = 0
-    }
-  }
-  if = {
-    limit = {
-      wet_hex_temple = yes
-      is_subject_of = V04
-      V04 = {
-        exists = yes
-        has_country_flag = wet_hex_reward_L06
-      }
-    }
-    if = {
-      limit = {
-        NOT = {
-          has_idea = wet_hex_banner_l06
-        }
-      }
-      add_ideas = wet_hex_banner_l06
-    }
-  }
-  else = {
-    remove_ideas = wet_hex_banner_l06
-  }
-  if = {
-    limit = {
-      wet_hex_temple = yes
-      is_subject_of = V04
-      V04 = {
-        exists = yes
-        has_country_flag = wet_hex_reward_L07
-      }
-    }
-    if = {
-      limit = {
-        NOT = {
-          has_idea = wet_hex_banner_l07
-        }
-      }
-      add_ideas = wet_hex_banner_l07
-    }
-  }
-  else = {
-    remove_ideas = wet_hex_banner_l07
-  }
-  if = {
-    limit = {
-      wet_hex_temple = yes
-      is_subject_of = V04
-      V04 = {
-        exists = yes
-        has_country_flag = wet_hex_reward_L09
-      }
-    }
-    if = {
-      limit = {
-        NOT = {
-          has_idea = wet_hex_banner_l09
-        }
-      }
-      add_ideas = wet_hex_banner_l09
-    }
-  }
-  else = {
-    remove_ideas = wet_hex_banner_l09
-  }
-  if = {
-    limit = {
-      wet_hex_temple = yes
-      is_subject_of = V04
-      V04 = {
-        exists = yes
-        has_country_flag = wet_hex_reward_L11
-      }
-    }
-    if = {
-      limit = {
-        NOT = {
-          has_idea = wet_hex_banner_l11
-        }
-      }
-      add_ideas = wet_hex_banner_l11
-    }
-  }
-  else = {
-    remove_ideas = wet_hex_banner_l11
-  }
-  if = {
-    limit = {
-      wet_hex_temple = yes
-      is_subject_of = V04
-      V04 = {
-        exists = yes
-        has_country_flag = wet_hex_reward_L12
-      }
-    }
-    add_ideas = wet_hex_union_administration
-  }
-  else = {
-    remove_ideas = wet_hex_union_administration
-  }
+wet_hk_hex_benefits = {
+
+}
+wet_hk_construction_hexoatl = {
+
 }

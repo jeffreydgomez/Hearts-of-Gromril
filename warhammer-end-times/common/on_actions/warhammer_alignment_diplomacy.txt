@@ -1,11 +1,4 @@
 on_actions = {
-  on_startup = {
-    effect = {
-      every_country = {
-        wet_initialize_war_runtime_v2 = yes
-      }
-    }
-  }
   on_assume_faction_leadership = {
     effect = {
       if = {
@@ -16,115 +9,15 @@ on_actions = {
         }
         FROM = {
           clr_country_flag = wet_everchosen_leader
+          wet_nd_queue_relationships = yes
         }
         set_country_flag = wet_everchosen_leader
+        wet_nd_queue_relationships = yes
       }
-    }
-  }
-  on_daily = {
-    effect = {
-      if = {
-        limit = {
-          tag = B99
-          is_faction_leader = yes
-          NOT = {
-            has_global_flag = wet_everchosen_identity_initialized
-          }
-        }
-        set_country_flag = wet_everchosen_leader
-        set_global_flag = wet_everchosen_identity_initialized
-        log = "WET_EVERCHOSEN_IDENTITY_INITIALIZED leader=[ROOT.GetTag]"
-      }
-      if = {
-        limit = {
-          has_country_flag = wet_everchosen_leader
-          is_in_faction = no
-        }
-        clr_country_flag = wet_everchosen_leader
-      }
-      wet_ai_daily_war_tick = yes
     }
   }
   on_monthly = {
     effect = {
-      wet_initialize_war_runtime_v2 = yes
-      if = {
-        limit = {
-          wet_ai_ready_for_border_war = yes
-          NOT = {
-            has_country_flag = wet_ai_war_pending
-          }
-          NOT = {
-            has_country_flag = wet_ai_search_scheduled
-          }
-          NOT = {
-            has_country_flag = wet_ai_war_cooldown
-          }
-        }
-        if = {
-          limit = {
-            tag = A13
-          }
-          random = {
-            chance = 70
-            wet_ai_schedule_border_war_search = yes
-          }
-        }
-        else_if = {
-          limit = {
-            wet_name_is_greenskin = yes
-          }
-          random = {
-            chance = 30
-            wet_ai_schedule_border_war_search = yes
-          }
-        }
-        else_if = {
-          limit = {
-            has_government = fascism
-          }
-          random = {
-            chance = 15
-            wet_ai_schedule_border_war_search = yes
-          }
-        }
-        else_if = {
-          limit = {
-            has_government = waaagh
-          }
-          random = {
-            chance = 30
-            wet_ai_schedule_border_war_search = yes
-          }
-        }
-        else_if = {
-          limit = {
-            has_government = horned_rat
-          }
-          random = {
-            chance = 15
-            wet_ai_schedule_border_war_search = yes
-          }
-        }
-        else_if = {
-          limit = {
-            has_government = communism
-          }
-          random = {
-            chance = 5
-            wet_ai_schedule_border_war_search = yes
-          }
-        }
-        else_if = {
-          limit = {
-            has_government = neutrality
-          }
-          random = {
-            chance = 15
-            wet_ai_schedule_border_war_search = yes
-          }
-        }
-      }
       if = {
         limit = {
           is_ai = yes
@@ -138,6 +31,110 @@ on_actions = {
           wet_ai_order_diplomacy = yes
         }
       }
+    }
+  }
+  on_startup = {
+    effect = {
+      WST = {
+        wet_evi_initialize = yes
+      }
+    }
+  }
+  on_leave_faction = {
+    effect = {
+      wet_evi_queue_cleanup = yes
+      FROM = {
+        wet_evi_queue_cleanup = yes
+      }
+    }
+  }
+  on_annex = {
+    effect = {
+      FROM = {
+        wet_evi_queue_cleanup = yes
+      }
+    }
+  }
+  on_peaceconference_ended = {
+    effect = {
+      wet_evi_queue_cleanup = yes
+      FROM = {
+        wet_evi_queue_cleanup = yes
+      }
+    }
+  }
+  on_join_faction = {
+    effect = {
+      wet_evi_clear_joiner = yes
+    }
+  }
+  on_offer_join_faction = {
+    effect = {
+      FROM = {
+        wet_evi_clear_joiner = yes
+      }
+    }
+  }
+  on_faction_formed = {
+    effect = {
+      if = {
+        limit = {
+          has_global_flag = wet_evi_initialized
+          has_country_flag = wet_everchosen_leader
+        }
+        clr_country_flag = wet_everchosen_leader
+        wet_nd_queue_relationships = yes
+      }
+    }
+  }
+  on_government_change = {
+    effect = {
+      wet_evi_queue_cleanup = yes
+    }
+  }
+  on_war_relation_added = {
+    effect = {
+      wet_ai_cancel_border_campaign = yes
+      FROM = {
+        wet_ai_cancel_border_campaign = yes
+      }
+    }
+  }
+  on_annex = {
+    effect = {
+      FROM = {
+        wet_ai_cancel_border_campaign = yes
+      }
+    }
+  }
+  on_join_faction = {
+    effect = {
+      wet_ai_refresh_border_campaign = yes
+    }
+  }
+  on_offer_join_faction = {
+    effect = {
+      FROM = {
+        wet_ai_refresh_border_campaign = yes
+      }
+    }
+  }
+  on_assume_faction_leadership = {
+    effect = {
+      wet_ai_refresh_border_campaign = yes
+      FROM = {
+        wet_ai_refresh_border_campaign = yes
+      }
+    }
+  }
+  on_faction_formed = {
+    effect = {
+      wet_ai_refresh_border_campaign = yes
+    }
+  }
+  on_puppet = {
+    effect = {
+      wet_ai_refresh_border_campaign = yes
     }
   }
 }

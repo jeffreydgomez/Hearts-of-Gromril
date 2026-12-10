@@ -52,6 +52,17 @@ country_event = {
   is_triggered_only = yes
   timeout_days = 30
   option = {
+    name = wet_sylvania.103.1
+    custom_effect_tooltip = wet_event_option_wet_sylvania_103_wet_sylvania_103_1_tt
+    ai_chance = {
+      factor = 20
+    }
+    hidden_effect = {
+      wet_nd_decline_sylvania_103 = yes
+      wet_nd_queue_relationships = yes
+    }
+  }
+  option = {
     name = wet_sylvania.103.0
     custom_effect_tooltip = wet_event_option_wet_sylvania_103_wet_sylvania_103_0_tt
     ai_chance = {
@@ -78,11 +89,7 @@ country_event = {
         check_variable = {
           wet_syl_admission_kind = 1
         }
-        check_variable = {
-          wet_syl_admission_days
-          >
-          0
-        }
+        has_country_flag = wet_syl_admission_pending
         wet_syl_nagash_admission_legal = yes
         has_country_flag = wet_syl_leader_reply
         is_in_array = {
@@ -93,108 +100,77 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          exists = yes
-          is_subject = no
-          OR = {
-            AND = {
-              tag = U24
-              is_in_faction = no
-            }
-            AND = {
-              is_faction_leader = yes
-              OR = {
+          has_country_flag = wet_nd_pending_sylvania_103
+        }
+        if = {
+          limit = {
+            exists = yes
+            is_subject = no
+            OR = {
+              AND = {
                 tag = U24
-                is_in_faction_with = U24
+                is_in_faction = no
+              }
+              AND = {
+                is_faction_leader = yes
+                OR = {
+                  tag = U24
+                  is_in_faction_with = U24
+                }
               }
             }
-          }
-          A13 = {
-            has_country_flag = wet_syl_admission_pending
-            check_variable = {
-              wet_syl_admission_kind = 1
-            }
-            check_variable = {
-              wet_syl_admission_days
-              >
-              0
-            }
-            wet_syl_nagash_admission_legal = yes
-            has_country_flag = wet_syl_leader_reply
-            is_in_array = {
-              wet_syl_admission_leader = PREV
-            }
-          }
-        }
-        wet_syl_admit_nagash = yes
-      }
-    }
-  }
-  option = {
-    name = wet_sylvania.103.1
-    custom_effect_tooltip = wet_event_option_wet_sylvania_103_wet_sylvania_103_1_tt
-    ai_chance = {
-      factor = 20
-    }
-    hidden_effect = {
-      if = {
-        limit = {
-          exists = yes
-          is_subject = no
-          OR = {
-            AND = {
-              tag = U24
-              is_in_faction = no
-            }
-            AND = {
-              is_faction_leader = yes
-              OR = {
-                tag = U24
-                is_in_faction_with = U24
-              }
-            }
-          }
-          A13 = {
-            has_country_flag = wet_syl_admission_pending
-            check_variable = {
-              wet_syl_admission_kind = 1
-            }
-            check_variable = {
-              wet_syl_admission_days
-              >
-              0
-            }
-            wet_syl_nagash_admission_legal = yes
-            has_country_flag = wet_syl_leader_reply
-            is_in_array = {
-              wet_syl_admission_leader = PREV
-            }
-          }
-        }
-        A13 = {
-          if = {
-            limit = {
+            A13 = {
               has_country_flag = wet_syl_admission_pending
               check_variable = {
                 wet_syl_admission_kind = 1
               }
-              check_variable = {
-                wet_syl_admission_days
-                >
-                0
-              }
+              has_country_flag = wet_syl_admission_pending
               wet_syl_nagash_admission_legal = yes
-            }
-            wet_syl_clear_admission = yes
-            uncomplete_national_focus = {
-              focus = WET_SYL_N01
-              uncomplete_children = no
-            }
-            country_event = {
-              id = wet_sylvania.101
+              has_country_flag = wet_syl_leader_reply
+              is_in_array = {
+                wet_syl_admission_leader = PREV
+              }
             }
           }
+          clr_country_flag = wet_nd_pending_sylvania_103
+          if = {
+            limit = {
+              exists = yes
+              is_subject = no
+              OR = {
+                AND = {
+                  tag = U24
+                  is_in_faction = no
+                }
+                AND = {
+                  is_faction_leader = yes
+                  OR = {
+                    tag = U24
+                    is_in_faction_with = U24
+                  }
+                }
+              }
+              A13 = {
+                has_country_flag = wet_syl_admission_pending
+                check_variable = {
+                  wet_syl_admission_kind = 1
+                }
+                has_country_flag = wet_syl_admission_pending
+                wet_syl_nagash_admission_legal = yes
+                has_country_flag = wet_syl_leader_reply
+                is_in_array = {
+                  wet_syl_admission_leader = PREV
+                }
+              }
+            }
+            wet_syl_admit_nagash = yes
+          }
+        }
+        else = {
+          wet_nd_decline_sylvania_103 = yes
         }
       }
+      wet_nd_queue_relationships = yes
     }
   }
 }
@@ -205,6 +181,17 @@ country_event = {
   picture = GFX_wet_event_undead_court
   is_triggered_only = yes
   timeout_days = 30
+  option = {
+    name = wet_sylvania.104.1
+    custom_effect_tooltip = wet_event_option_wet_sylvania_104_wet_sylvania_104_1_tt
+    ai_chance = {
+      factor = 0
+    }
+    hidden_effect = {
+      wet_nd_decline_sylvania_104 = yes
+      wet_nd_queue_relationships = yes
+    }
+  }
   option = {
     name = wet_sylvania.104.0
     ai_chance = {
@@ -217,11 +204,7 @@ country_event = {
         check_variable = {
           wet_syl_admission_kind = 1
         }
-        check_variable = {
-          wet_syl_admission_days
-          >
-          0
-        }
+        has_country_flag = wet_syl_admission_pending
         wet_syl_nagash_admission_legal = yes
         NOT = {
           has_country_flag = wet_syl_leader_reply
@@ -234,99 +217,70 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          tag = U24
-          A13 = {
-            has_country_flag = wet_syl_admission_pending
-            check_variable = {
-              wet_syl_admission_kind = 1
-            }
-            check_variable = {
-              wet_syl_admission_days
-              >
-              0
-            }
-            wet_syl_nagash_admission_legal = yes
-            NOT = {
-              has_country_flag = wet_syl_leader_reply
-            }
-          }
+          has_country_flag = wet_nd_pending_sylvania_104
         }
         if = {
           limit = {
-            OR = {
-              is_in_faction = no
-              is_faction_leader = yes
-            }
-          }
-          wet_syl_admit_nagash = yes
-        }
-        else = {
-          faction_leader = {
+            tag = U24
             A13 = {
-              set_country_flag = wet_syl_leader_reply
-              add_to_array = {
-                wet_syl_admission_leader = PREV
-              }
-            }
-            country_event = {
-              id = wet_sylvania.103
-            }
-          }
-        }
-      }
-    }
-  }
-  option = {
-    name = wet_sylvania.104.1
-    custom_effect_tooltip = wet_event_option_wet_sylvania_104_wet_sylvania_104_1_tt
-    ai_chance = {
-      factor = 0
-    }
-    hidden_effect = {
-      if = {
-        limit = {
-          tag = U24
-          A13 = {
-            has_country_flag = wet_syl_admission_pending
-            check_variable = {
-              wet_syl_admission_kind = 1
-            }
-            check_variable = {
-              wet_syl_admission_days
-              >
-              0
-            }
-            wet_syl_nagash_admission_legal = yes
-            NOT = {
-              has_country_flag = wet_syl_leader_reply
-            }
-          }
-        }
-        A13 = {
-          if = {
-            limit = {
               has_country_flag = wet_syl_admission_pending
               check_variable = {
                 wet_syl_admission_kind = 1
               }
-              check_variable = {
-                wet_syl_admission_days
-                >
-                0
-              }
+              has_country_flag = wet_syl_admission_pending
               wet_syl_nagash_admission_legal = yes
+              NOT = {
+                has_country_flag = wet_syl_leader_reply
+              }
             }
-            wet_syl_clear_admission = yes
-            uncomplete_national_focus = {
-              focus = WET_SYL_N01
-              uncomplete_children = no
+          }
+          clr_country_flag = wet_nd_pending_sylvania_104
+          if = {
+            limit = {
+              tag = U24
+              A13 = {
+                has_country_flag = wet_syl_admission_pending
+                check_variable = {
+                  wet_syl_admission_kind = 1
+                }
+                has_country_flag = wet_syl_admission_pending
+                wet_syl_nagash_admission_legal = yes
+                NOT = {
+                  has_country_flag = wet_syl_leader_reply
+                }
+              }
             }
-            country_event = {
-              id = wet_sylvania.101
+            if = {
+              limit = {
+                OR = {
+                  is_in_faction = no
+                  is_faction_leader = yes
+                }
+              }
+              wet_syl_admit_nagash = yes
+            }
+            else = {
+              faction_leader = {
+                A13 = {
+                  set_country_flag = wet_syl_leader_reply
+                  add_to_array = {
+                    wet_syl_admission_leader = PREV
+                  }
+                }
+                wet_nd_register_recipient = yes
+                set_country_flag = wet_nd_pending_sylvania_103
+                country_event = {
+                  id = wet_sylvania.103
+                }
+              }
             }
           }
         }
+        else = {
+          wet_nd_decline_sylvania_104 = yes
+        }
       }
+      wet_nd_queue_relationships = yes
     }
   }
 }
@@ -383,6 +337,17 @@ country_event = {
   is_triggered_only = yes
   timeout_days = 30
   option = {
+    name = wet_sylvania.108.1
+    custom_effect_tooltip = wet_event_option_wet_sylvania_108_wet_sylvania_108_1_tt
+    ai_chance = {
+      factor = 20
+    }
+    hidden_effect = {
+      wet_nd_decline_sylvania_108 = yes
+      wet_nd_queue_relationships = yes
+    }
+  }
+  option = {
     name = wet_sylvania.108.0
     custom_effect_tooltip = wet_event_option_wet_sylvania_108_wet_sylvania_108_0_tt
     ai_chance = {
@@ -409,11 +374,7 @@ country_event = {
         check_variable = {
           wet_syl_admission_kind = 2
         }
-        check_variable = {
-          wet_syl_admission_days
-          >
-          0
-        }
+        has_country_flag = wet_syl_admission_pending
         wet_syl_empire_admission_legal = yes
         has_country_flag = wet_syl_leader_reply
         is_in_array = {
@@ -424,108 +385,77 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          exists = yes
-          is_subject = no
-          OR = {
-            AND = {
-              tag = A01
-              is_in_faction = no
-            }
-            AND = {
-              is_faction_leader = yes
-              OR = {
+          has_country_flag = wet_nd_pending_sylvania_108
+        }
+        if = {
+          limit = {
+            exists = yes
+            is_subject = no
+            OR = {
+              AND = {
                 tag = A01
-                is_in_faction_with = A01
+                is_in_faction = no
+              }
+              AND = {
+                is_faction_leader = yes
+                OR = {
+                  tag = A01
+                  is_in_faction_with = A01
+                }
               }
             }
-          }
-          A13 = {
-            has_country_flag = wet_syl_admission_pending
-            check_variable = {
-              wet_syl_admission_kind = 2
-            }
-            check_variable = {
-              wet_syl_admission_days
-              >
-              0
-            }
-            wet_syl_empire_admission_legal = yes
-            has_country_flag = wet_syl_leader_reply
-            is_in_array = {
-              wet_syl_admission_leader = PREV
-            }
-          }
-        }
-        wet_syl_admit_empire = yes
-      }
-    }
-  }
-  option = {
-    name = wet_sylvania.108.1
-    custom_effect_tooltip = wet_event_option_wet_sylvania_108_wet_sylvania_108_1_tt
-    ai_chance = {
-      factor = 20
-    }
-    hidden_effect = {
-      if = {
-        limit = {
-          exists = yes
-          is_subject = no
-          OR = {
-            AND = {
-              tag = A01
-              is_in_faction = no
-            }
-            AND = {
-              is_faction_leader = yes
-              OR = {
-                tag = A01
-                is_in_faction_with = A01
-              }
-            }
-          }
-          A13 = {
-            has_country_flag = wet_syl_admission_pending
-            check_variable = {
-              wet_syl_admission_kind = 2
-            }
-            check_variable = {
-              wet_syl_admission_days
-              >
-              0
-            }
-            wet_syl_empire_admission_legal = yes
-            has_country_flag = wet_syl_leader_reply
-            is_in_array = {
-              wet_syl_admission_leader = PREV
-            }
-          }
-        }
-        A13 = {
-          if = {
-            limit = {
+            A13 = {
               has_country_flag = wet_syl_admission_pending
               check_variable = {
                 wet_syl_admission_kind = 2
               }
-              check_variable = {
-                wet_syl_admission_days
-                >
-                0
-              }
+              has_country_flag = wet_syl_admission_pending
               wet_syl_empire_admission_legal = yes
-            }
-            wet_syl_clear_admission = yes
-            uncomplete_national_focus = {
-              focus = WET_SYL_E00
-              uncomplete_children = no
-            }
-            country_event = {
-              id = wet_sylvania.106
+              has_country_flag = wet_syl_leader_reply
+              is_in_array = {
+                wet_syl_admission_leader = PREV
+              }
             }
           }
+          clr_country_flag = wet_nd_pending_sylvania_108
+          if = {
+            limit = {
+              exists = yes
+              is_subject = no
+              OR = {
+                AND = {
+                  tag = A01
+                  is_in_faction = no
+                }
+                AND = {
+                  is_faction_leader = yes
+                  OR = {
+                    tag = A01
+                    is_in_faction_with = A01
+                  }
+                }
+              }
+              A13 = {
+                has_country_flag = wet_syl_admission_pending
+                check_variable = {
+                  wet_syl_admission_kind = 2
+                }
+                has_country_flag = wet_syl_admission_pending
+                wet_syl_empire_admission_legal = yes
+                has_country_flag = wet_syl_leader_reply
+                is_in_array = {
+                  wet_syl_admission_leader = PREV
+                }
+              }
+            }
+            wet_syl_admit_empire = yes
+          }
+        }
+        else = {
+          wet_nd_decline_sylvania_108 = yes
         }
       }
+      wet_nd_queue_relationships = yes
     }
   }
 }
@@ -536,6 +466,17 @@ country_event = {
   picture = GFX_wet_event_undead_court
   is_triggered_only = yes
   timeout_days = 30
+  option = {
+    name = wet_sylvania.109.1
+    custom_effect_tooltip = wet_event_option_wet_sylvania_109_wet_sylvania_109_1_tt
+    ai_chance = {
+      factor = 0
+    }
+    hidden_effect = {
+      wet_nd_decline_sylvania_109 = yes
+      wet_nd_queue_relationships = yes
+    }
+  }
   option = {
     name = wet_sylvania.109.0
     ai_chance = {
@@ -548,11 +489,7 @@ country_event = {
         check_variable = {
           wet_syl_admission_kind = 2
         }
-        check_variable = {
-          wet_syl_admission_days
-          >
-          0
-        }
+        has_country_flag = wet_syl_admission_pending
         wet_syl_empire_admission_legal = yes
         NOT = {
           has_country_flag = wet_syl_leader_reply
@@ -565,99 +502,70 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          tag = A01
-          A13 = {
-            has_country_flag = wet_syl_admission_pending
-            check_variable = {
-              wet_syl_admission_kind = 2
-            }
-            check_variable = {
-              wet_syl_admission_days
-              >
-              0
-            }
-            wet_syl_empire_admission_legal = yes
-            NOT = {
-              has_country_flag = wet_syl_leader_reply
-            }
-          }
+          has_country_flag = wet_nd_pending_sylvania_109
         }
         if = {
           limit = {
-            OR = {
-              is_in_faction = no
-              is_faction_leader = yes
-            }
-          }
-          wet_syl_admit_empire = yes
-        }
-        else = {
-          faction_leader = {
+            tag = A01
             A13 = {
-              set_country_flag = wet_syl_leader_reply
-              add_to_array = {
-                wet_syl_admission_leader = PREV
-              }
-            }
-            country_event = {
-              id = wet_sylvania.108
-            }
-          }
-        }
-      }
-    }
-  }
-  option = {
-    name = wet_sylvania.109.1
-    custom_effect_tooltip = wet_event_option_wet_sylvania_109_wet_sylvania_109_1_tt
-    ai_chance = {
-      factor = 0
-    }
-    hidden_effect = {
-      if = {
-        limit = {
-          tag = A01
-          A13 = {
-            has_country_flag = wet_syl_admission_pending
-            check_variable = {
-              wet_syl_admission_kind = 2
-            }
-            check_variable = {
-              wet_syl_admission_days
-              >
-              0
-            }
-            wet_syl_empire_admission_legal = yes
-            NOT = {
-              has_country_flag = wet_syl_leader_reply
-            }
-          }
-        }
-        A13 = {
-          if = {
-            limit = {
               has_country_flag = wet_syl_admission_pending
               check_variable = {
                 wet_syl_admission_kind = 2
               }
-              check_variable = {
-                wet_syl_admission_days
-                >
-                0
-              }
+              has_country_flag = wet_syl_admission_pending
               wet_syl_empire_admission_legal = yes
+              NOT = {
+                has_country_flag = wet_syl_leader_reply
+              }
             }
-            wet_syl_clear_admission = yes
-            uncomplete_national_focus = {
-              focus = WET_SYL_E00
-              uncomplete_children = no
+          }
+          clr_country_flag = wet_nd_pending_sylvania_109
+          if = {
+            limit = {
+              tag = A01
+              A13 = {
+                has_country_flag = wet_syl_admission_pending
+                check_variable = {
+                  wet_syl_admission_kind = 2
+                }
+                has_country_flag = wet_syl_admission_pending
+                wet_syl_empire_admission_legal = yes
+                NOT = {
+                  has_country_flag = wet_syl_leader_reply
+                }
+              }
             }
-            country_event = {
-              id = wet_sylvania.106
+            if = {
+              limit = {
+                OR = {
+                  is_in_faction = no
+                  is_faction_leader = yes
+                }
+              }
+              wet_syl_admit_empire = yes
+            }
+            else = {
+              faction_leader = {
+                A13 = {
+                  set_country_flag = wet_syl_leader_reply
+                  add_to_array = {
+                    wet_syl_admission_leader = PREV
+                  }
+                }
+                wet_nd_register_recipient = yes
+                set_country_flag = wet_nd_pending_sylvania_108
+                country_event = {
+                  id = wet_sylvania.108
+                }
+              }
             }
           }
         }
+        else = {
+          wet_nd_decline_sylvania_109 = yes
+        }
       }
+      wet_nd_queue_relationships = yes
     }
   }
 }
@@ -714,17 +622,24 @@ country_event = {
   is_triggered_only = yes
   timeout_days = 30
   option = {
+    name = wet_sylvania.113.1
+    custom_effect_tooltip = wet_event_option_wet_sylvania_113_wet_sylvania_113_1_tt
+    ai_chance = {
+      factor = 20
+    }
+    hidden_effect = {
+      wet_nd_decline_sylvania_113 = yes
+      wet_nd_queue_relationships = yes
+    }
+  }
+  option = {
     name = wet_sylvania.113.0
     ai_chance = {
       factor = 80
     }
     trigger = {
       has_country_flag = wet_syl_offer_invite_A76
-      check_variable = {
-        wet_syl_offer_invite_A76_days
-        >
-        0
-      }
+      has_country_flag = wet_syl_offer_invite_A76
       exists = yes
       wet_rr_vampires_access = yes
       has_idea = wet_deathless_hosts
@@ -752,113 +667,114 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          has_country_flag = wet_syl_offer_invite_A76
-          check_variable = {
-            wet_syl_offer_invite_A76_days
-            >
-            0
-          }
-          exists = yes
-          wet_rr_vampires_access = yes
-          has_idea = wet_deathless_hosts
-          OR = {
-            is_subject = no
-            is_subject_of = A13
-          }
-          is_in_faction = no
-          NOT = {
-            has_war_with = A13
-          }
-          NOT = {
-            any_enemy_country = {
-              is_in_faction_with = A13
-            }
-          }
-          A13 = {
+          has_country_flag = wet_nd_pending_sylvania_113
+        }
+        if = {
+          limit = {
+            has_country_flag = wet_syl_offer_invite_A76
+            has_country_flag = wet_syl_offer_invite_A76
             exists = yes
-            wet_syl_concord_active = yes
-          }
-        }
-        A13 = {
-          add_to_faction = PREV
-        }
-        if = {
-          limit = {
-            is_in_faction_with = A13
-          }
-          set_country_flag = wet_syl_concord_invited
-          add_ideas = wet_syl_concord_member
-        }
-        if = {
-          limit = {
-            is_in_faction_with = A13
-          }
-          clr_country_flag = wet_syl_offer_invite_A76
-          set_variable = {
-            wet_syl_offer_invite_A76_days = 0
-          }
-          A13 = {
-            country_event = {
-              id = wet_sylvania.110
+            wet_rr_vampires_access = yes
+            has_idea = wet_deathless_hosts
+            OR = {
+              is_subject = no
+              is_subject_of = A13
+            }
+            is_in_faction = no
+            NOT = {
+              has_war_with = A13
+            }
+            NOT = {
+              any_enemy_country = {
+                is_in_faction_with = A13
+              }
+            }
+            A13 = {
+              exists = yes
+              wet_syl_concord_active = yes
             }
           }
-        }
-        else = {
+          clr_country_flag = wet_nd_pending_sylvania_113
           if = {
             limit = {
               has_country_flag = wet_syl_offer_invite_A76
-            }
-            clr_country_flag = wet_syl_offer_invite_A76
-            set_variable = {
-              wet_syl_offer_invite_A76_days = 0
+              has_country_flag = wet_syl_offer_invite_A76
+              exists = yes
+              wet_rr_vampires_access = yes
+              has_idea = wet_deathless_hosts
+              OR = {
+                is_subject = no
+                is_subject_of = A13
+              }
+              is_in_faction = no
+              NOT = {
+                has_war_with = A13
+              }
+              NOT = {
+                any_enemy_country = {
+                  is_in_faction_with = A13
+                }
+              }
+              A13 = {
+                exists = yes
+                wet_syl_concord_active = yes
+              }
             }
             A13 = {
-              country_event = {
-                id = wet_sylvania.112
+              add_to_faction = PREV
+            }
+            if = {
+              limit = {
+                is_in_faction_with = A13
+              }
+              set_country_flag = wet_syl_concord_invited
+              add_ideas = wet_syl_concord_member
+              wet_nd_queue_relationships = yes
+            }
+            if = {
+              limit = {
+                is_in_faction_with = A13
+              }
+              clr_country_flag = wet_syl_offer_invite_A76
+              A13 = {
+                country_event = {
+                  id = wet_sylvania.110
+                }
+              }
+            }
+            else = {
+              if = {
+                limit = {
+                  has_country_flag = wet_syl_offer_invite_A76
+                }
+                clr_country_flag = wet_syl_offer_invite_A76
+                A13 = {
+                  country_event = {
+                    id = wet_sylvania.112
+                  }
+                }
+              }
+            }
+          }
+          else = {
+            if = {
+              limit = {
+                has_country_flag = wet_syl_offer_invite_A76
+              }
+              clr_country_flag = wet_syl_offer_invite_A76
+              A13 = {
+                country_event = {
+                  id = wet_sylvania.112
+                }
               }
             }
           }
         }
-      }
-      else = {
-        if = {
-          limit = {
-            has_country_flag = wet_syl_offer_invite_A76
-          }
-          clr_country_flag = wet_syl_offer_invite_A76
-          set_variable = {
-            wet_syl_offer_invite_A76_days = 0
-          }
-          A13 = {
-            country_event = {
-              id = wet_sylvania.112
-            }
-          }
+        else = {
+          wet_nd_decline_sylvania_113 = yes
         }
       }
-    }
-  }
-  option = {
-    name = wet_sylvania.113.1
-    custom_effect_tooltip = wet_event_option_wet_sylvania_113_wet_sylvania_113_1_tt
-    ai_chance = {
-      factor = 20
-    }
-    hidden_effect = {
-      if = {
-        limit = {
-          has_country_flag = wet_syl_offer_invite_A76
-        }
-        clr_country_flag = wet_syl_offer_invite_A76
-        set_variable = {
-          wet_syl_offer_invite_A76_days = 0
-        }
-        A13 = {
-          country_event = {
-            id = wet_sylvania.111
-          }
-        }
-      }
+      wet_nd_queue_relationships = yes
     }
   }
 }
@@ -915,17 +831,24 @@ country_event = {
   is_triggered_only = yes
   timeout_days = 30
   option = {
+    name = wet_sylvania.117.1
+    custom_effect_tooltip = wet_event_option_wet_sylvania_117_wet_sylvania_117_1_tt
+    ai_chance = {
+      factor = 20
+    }
+    hidden_effect = {
+      wet_nd_decline_sylvania_117 = yes
+      wet_nd_queue_relationships = yes
+    }
+  }
+  option = {
     name = wet_sylvania.117.0
     ai_chance = {
       factor = 80
     }
     trigger = {
       has_country_flag = wet_syl_offer_invite_A20
-      check_variable = {
-        wet_syl_offer_invite_A20_days
-        >
-        0
-      }
+      has_country_flag = wet_syl_offer_invite_A20
       exists = yes
       wet_rr_vampires_access = yes
       has_idea = wet_deathless_hosts
@@ -953,113 +876,114 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          has_country_flag = wet_syl_offer_invite_A20
-          check_variable = {
-            wet_syl_offer_invite_A20_days
-            >
-            0
-          }
-          exists = yes
-          wet_rr_vampires_access = yes
-          has_idea = wet_deathless_hosts
-          OR = {
-            is_subject = no
-            is_subject_of = A13
-          }
-          is_in_faction = no
-          NOT = {
-            has_war_with = A13
-          }
-          NOT = {
-            any_enemy_country = {
-              is_in_faction_with = A13
-            }
-          }
-          A13 = {
+          has_country_flag = wet_nd_pending_sylvania_117
+        }
+        if = {
+          limit = {
+            has_country_flag = wet_syl_offer_invite_A20
+            has_country_flag = wet_syl_offer_invite_A20
             exists = yes
-            wet_syl_concord_active = yes
-          }
-        }
-        A13 = {
-          add_to_faction = PREV
-        }
-        if = {
-          limit = {
-            is_in_faction_with = A13
-          }
-          set_country_flag = wet_syl_concord_invited
-          add_ideas = wet_syl_concord_member
-        }
-        if = {
-          limit = {
-            is_in_faction_with = A13
-          }
-          clr_country_flag = wet_syl_offer_invite_A20
-          set_variable = {
-            wet_syl_offer_invite_A20_days = 0
-          }
-          A13 = {
-            country_event = {
-              id = wet_sylvania.114
+            wet_rr_vampires_access = yes
+            has_idea = wet_deathless_hosts
+            OR = {
+              is_subject = no
+              is_subject_of = A13
+            }
+            is_in_faction = no
+            NOT = {
+              has_war_with = A13
+            }
+            NOT = {
+              any_enemy_country = {
+                is_in_faction_with = A13
+              }
+            }
+            A13 = {
+              exists = yes
+              wet_syl_concord_active = yes
             }
           }
-        }
-        else = {
+          clr_country_flag = wet_nd_pending_sylvania_117
           if = {
             limit = {
               has_country_flag = wet_syl_offer_invite_A20
-            }
-            clr_country_flag = wet_syl_offer_invite_A20
-            set_variable = {
-              wet_syl_offer_invite_A20_days = 0
+              has_country_flag = wet_syl_offer_invite_A20
+              exists = yes
+              wet_rr_vampires_access = yes
+              has_idea = wet_deathless_hosts
+              OR = {
+                is_subject = no
+                is_subject_of = A13
+              }
+              is_in_faction = no
+              NOT = {
+                has_war_with = A13
+              }
+              NOT = {
+                any_enemy_country = {
+                  is_in_faction_with = A13
+                }
+              }
+              A13 = {
+                exists = yes
+                wet_syl_concord_active = yes
+              }
             }
             A13 = {
-              country_event = {
-                id = wet_sylvania.116
+              add_to_faction = PREV
+            }
+            if = {
+              limit = {
+                is_in_faction_with = A13
+              }
+              set_country_flag = wet_syl_concord_invited
+              add_ideas = wet_syl_concord_member
+              wet_nd_queue_relationships = yes
+            }
+            if = {
+              limit = {
+                is_in_faction_with = A13
+              }
+              clr_country_flag = wet_syl_offer_invite_A20
+              A13 = {
+                country_event = {
+                  id = wet_sylvania.114
+                }
+              }
+            }
+            else = {
+              if = {
+                limit = {
+                  has_country_flag = wet_syl_offer_invite_A20
+                }
+                clr_country_flag = wet_syl_offer_invite_A20
+                A13 = {
+                  country_event = {
+                    id = wet_sylvania.116
+                  }
+                }
+              }
+            }
+          }
+          else = {
+            if = {
+              limit = {
+                has_country_flag = wet_syl_offer_invite_A20
+              }
+              clr_country_flag = wet_syl_offer_invite_A20
+              A13 = {
+                country_event = {
+                  id = wet_sylvania.116
+                }
               }
             }
           }
         }
-      }
-      else = {
-        if = {
-          limit = {
-            has_country_flag = wet_syl_offer_invite_A20
-          }
-          clr_country_flag = wet_syl_offer_invite_A20
-          set_variable = {
-            wet_syl_offer_invite_A20_days = 0
-          }
-          A13 = {
-            country_event = {
-              id = wet_sylvania.116
-            }
-          }
+        else = {
+          wet_nd_decline_sylvania_117 = yes
         }
       }
-    }
-  }
-  option = {
-    name = wet_sylvania.117.1
-    custom_effect_tooltip = wet_event_option_wet_sylvania_117_wet_sylvania_117_1_tt
-    ai_chance = {
-      factor = 20
-    }
-    hidden_effect = {
-      if = {
-        limit = {
-          has_country_flag = wet_syl_offer_invite_A20
-        }
-        clr_country_flag = wet_syl_offer_invite_A20
-        set_variable = {
-          wet_syl_offer_invite_A20_days = 0
-        }
-        A13 = {
-          country_event = {
-            id = wet_sylvania.115
-          }
-        }
-      }
+      wet_nd_queue_relationships = yes
     }
   }
 }
@@ -1116,17 +1040,24 @@ country_event = {
   is_triggered_only = yes
   timeout_days = 30
   option = {
+    name = wet_sylvania.121.1
+    custom_effect_tooltip = wet_event_option_wet_sylvania_121_wet_sylvania_121_1_tt
+    ai_chance = {
+      factor = 20
+    }
+    hidden_effect = {
+      wet_nd_decline_sylvania_121 = yes
+      wet_nd_queue_relationships = yes
+    }
+  }
+  option = {
     name = wet_sylvania.121.0
     ai_chance = {
       factor = 80
     }
     trigger = {
       has_country_flag = wet_syl_offer_invite_B16
-      check_variable = {
-        wet_syl_offer_invite_B16_days
-        >
-        0
-      }
+      has_country_flag = wet_syl_offer_invite_B16
       exists = yes
       wet_rr_vampires_access = yes
       has_idea = wet_deathless_hosts
@@ -1154,113 +1085,114 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          has_country_flag = wet_syl_offer_invite_B16
-          check_variable = {
-            wet_syl_offer_invite_B16_days
-            >
-            0
-          }
-          exists = yes
-          wet_rr_vampires_access = yes
-          has_idea = wet_deathless_hosts
-          OR = {
-            is_subject = no
-            is_subject_of = A13
-          }
-          is_in_faction = no
-          NOT = {
-            has_war_with = A13
-          }
-          NOT = {
-            any_enemy_country = {
-              is_in_faction_with = A13
-            }
-          }
-          A13 = {
+          has_country_flag = wet_nd_pending_sylvania_121
+        }
+        if = {
+          limit = {
+            has_country_flag = wet_syl_offer_invite_B16
+            has_country_flag = wet_syl_offer_invite_B16
             exists = yes
-            wet_syl_concord_active = yes
-          }
-        }
-        A13 = {
-          add_to_faction = PREV
-        }
-        if = {
-          limit = {
-            is_in_faction_with = A13
-          }
-          set_country_flag = wet_syl_concord_invited
-          add_ideas = wet_syl_concord_member
-        }
-        if = {
-          limit = {
-            is_in_faction_with = A13
-          }
-          clr_country_flag = wet_syl_offer_invite_B16
-          set_variable = {
-            wet_syl_offer_invite_B16_days = 0
-          }
-          A13 = {
-            country_event = {
-              id = wet_sylvania.118
+            wet_rr_vampires_access = yes
+            has_idea = wet_deathless_hosts
+            OR = {
+              is_subject = no
+              is_subject_of = A13
+            }
+            is_in_faction = no
+            NOT = {
+              has_war_with = A13
+            }
+            NOT = {
+              any_enemy_country = {
+                is_in_faction_with = A13
+              }
+            }
+            A13 = {
+              exists = yes
+              wet_syl_concord_active = yes
             }
           }
-        }
-        else = {
+          clr_country_flag = wet_nd_pending_sylvania_121
           if = {
             limit = {
               has_country_flag = wet_syl_offer_invite_B16
-            }
-            clr_country_flag = wet_syl_offer_invite_B16
-            set_variable = {
-              wet_syl_offer_invite_B16_days = 0
+              has_country_flag = wet_syl_offer_invite_B16
+              exists = yes
+              wet_rr_vampires_access = yes
+              has_idea = wet_deathless_hosts
+              OR = {
+                is_subject = no
+                is_subject_of = A13
+              }
+              is_in_faction = no
+              NOT = {
+                has_war_with = A13
+              }
+              NOT = {
+                any_enemy_country = {
+                  is_in_faction_with = A13
+                }
+              }
+              A13 = {
+                exists = yes
+                wet_syl_concord_active = yes
+              }
             }
             A13 = {
-              country_event = {
-                id = wet_sylvania.120
+              add_to_faction = PREV
+            }
+            if = {
+              limit = {
+                is_in_faction_with = A13
+              }
+              set_country_flag = wet_syl_concord_invited
+              add_ideas = wet_syl_concord_member
+              wet_nd_queue_relationships = yes
+            }
+            if = {
+              limit = {
+                is_in_faction_with = A13
+              }
+              clr_country_flag = wet_syl_offer_invite_B16
+              A13 = {
+                country_event = {
+                  id = wet_sylvania.118
+                }
+              }
+            }
+            else = {
+              if = {
+                limit = {
+                  has_country_flag = wet_syl_offer_invite_B16
+                }
+                clr_country_flag = wet_syl_offer_invite_B16
+                A13 = {
+                  country_event = {
+                    id = wet_sylvania.120
+                  }
+                }
+              }
+            }
+          }
+          else = {
+            if = {
+              limit = {
+                has_country_flag = wet_syl_offer_invite_B16
+              }
+              clr_country_flag = wet_syl_offer_invite_B16
+              A13 = {
+                country_event = {
+                  id = wet_sylvania.120
+                }
               }
             }
           }
         }
-      }
-      else = {
-        if = {
-          limit = {
-            has_country_flag = wet_syl_offer_invite_B16
-          }
-          clr_country_flag = wet_syl_offer_invite_B16
-          set_variable = {
-            wet_syl_offer_invite_B16_days = 0
-          }
-          A13 = {
-            country_event = {
-              id = wet_sylvania.120
-            }
-          }
+        else = {
+          wet_nd_decline_sylvania_121 = yes
         }
       }
-    }
-  }
-  option = {
-    name = wet_sylvania.121.1
-    custom_effect_tooltip = wet_event_option_wet_sylvania_121_wet_sylvania_121_1_tt
-    ai_chance = {
-      factor = 20
-    }
-    hidden_effect = {
-      if = {
-        limit = {
-          has_country_flag = wet_syl_offer_invite_B16
-        }
-        clr_country_flag = wet_syl_offer_invite_B16
-        set_variable = {
-          wet_syl_offer_invite_B16_days = 0
-        }
-        A13 = {
-          country_event = {
-            id = wet_sylvania.119
-          }
-        }
-      }
+      wet_nd_queue_relationships = yes
     }
   }
 }
@@ -1317,17 +1249,24 @@ country_event = {
   is_triggered_only = yes
   timeout_days = 30
   option = {
+    name = wet_sylvania.125.1
+    custom_effect_tooltip = wet_event_option_wet_sylvania_125_wet_sylvania_125_1_tt
+    ai_chance = {
+      factor = 20
+    }
+    hidden_effect = {
+      wet_nd_decline_sylvania_125 = yes
+      wet_nd_queue_relationships = yes
+    }
+  }
+  option = {
     name = wet_sylvania.125.0
     ai_chance = {
       factor = 80
     }
     trigger = {
       has_country_flag = wet_syl_offer_invite_B27
-      check_variable = {
-        wet_syl_offer_invite_B27_days
-        >
-        0
-      }
+      has_country_flag = wet_syl_offer_invite_B27
       exists = yes
       wet_rr_vampires_access = yes
       has_idea = wet_deathless_hosts
@@ -1355,113 +1294,114 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          has_country_flag = wet_syl_offer_invite_B27
-          check_variable = {
-            wet_syl_offer_invite_B27_days
-            >
-            0
-          }
-          exists = yes
-          wet_rr_vampires_access = yes
-          has_idea = wet_deathless_hosts
-          OR = {
-            is_subject = no
-            is_subject_of = A13
-          }
-          is_in_faction = no
-          NOT = {
-            has_war_with = A13
-          }
-          NOT = {
-            any_enemy_country = {
-              is_in_faction_with = A13
-            }
-          }
-          A13 = {
+          has_country_flag = wet_nd_pending_sylvania_125
+        }
+        if = {
+          limit = {
+            has_country_flag = wet_syl_offer_invite_B27
+            has_country_flag = wet_syl_offer_invite_B27
             exists = yes
-            wet_syl_concord_active = yes
-          }
-        }
-        A13 = {
-          add_to_faction = PREV
-        }
-        if = {
-          limit = {
-            is_in_faction_with = A13
-          }
-          set_country_flag = wet_syl_concord_invited
-          add_ideas = wet_syl_concord_member
-        }
-        if = {
-          limit = {
-            is_in_faction_with = A13
-          }
-          clr_country_flag = wet_syl_offer_invite_B27
-          set_variable = {
-            wet_syl_offer_invite_B27_days = 0
-          }
-          A13 = {
-            country_event = {
-              id = wet_sylvania.122
+            wet_rr_vampires_access = yes
+            has_idea = wet_deathless_hosts
+            OR = {
+              is_subject = no
+              is_subject_of = A13
+            }
+            is_in_faction = no
+            NOT = {
+              has_war_with = A13
+            }
+            NOT = {
+              any_enemy_country = {
+                is_in_faction_with = A13
+              }
+            }
+            A13 = {
+              exists = yes
+              wet_syl_concord_active = yes
             }
           }
-        }
-        else = {
+          clr_country_flag = wet_nd_pending_sylvania_125
           if = {
             limit = {
               has_country_flag = wet_syl_offer_invite_B27
-            }
-            clr_country_flag = wet_syl_offer_invite_B27
-            set_variable = {
-              wet_syl_offer_invite_B27_days = 0
+              has_country_flag = wet_syl_offer_invite_B27
+              exists = yes
+              wet_rr_vampires_access = yes
+              has_idea = wet_deathless_hosts
+              OR = {
+                is_subject = no
+                is_subject_of = A13
+              }
+              is_in_faction = no
+              NOT = {
+                has_war_with = A13
+              }
+              NOT = {
+                any_enemy_country = {
+                  is_in_faction_with = A13
+                }
+              }
+              A13 = {
+                exists = yes
+                wet_syl_concord_active = yes
+              }
             }
             A13 = {
-              country_event = {
-                id = wet_sylvania.124
+              add_to_faction = PREV
+            }
+            if = {
+              limit = {
+                is_in_faction_with = A13
+              }
+              set_country_flag = wet_syl_concord_invited
+              add_ideas = wet_syl_concord_member
+              wet_nd_queue_relationships = yes
+            }
+            if = {
+              limit = {
+                is_in_faction_with = A13
+              }
+              clr_country_flag = wet_syl_offer_invite_B27
+              A13 = {
+                country_event = {
+                  id = wet_sylvania.122
+                }
+              }
+            }
+            else = {
+              if = {
+                limit = {
+                  has_country_flag = wet_syl_offer_invite_B27
+                }
+                clr_country_flag = wet_syl_offer_invite_B27
+                A13 = {
+                  country_event = {
+                    id = wet_sylvania.124
+                  }
+                }
+              }
+            }
+          }
+          else = {
+            if = {
+              limit = {
+                has_country_flag = wet_syl_offer_invite_B27
+              }
+              clr_country_flag = wet_syl_offer_invite_B27
+              A13 = {
+                country_event = {
+                  id = wet_sylvania.124
+                }
               }
             }
           }
         }
-      }
-      else = {
-        if = {
-          limit = {
-            has_country_flag = wet_syl_offer_invite_B27
-          }
-          clr_country_flag = wet_syl_offer_invite_B27
-          set_variable = {
-            wet_syl_offer_invite_B27_days = 0
-          }
-          A13 = {
-            country_event = {
-              id = wet_sylvania.124
-            }
-          }
+        else = {
+          wet_nd_decline_sylvania_125 = yes
         }
       }
-    }
-  }
-  option = {
-    name = wet_sylvania.125.1
-    custom_effect_tooltip = wet_event_option_wet_sylvania_125_wet_sylvania_125_1_tt
-    ai_chance = {
-      factor = 20
-    }
-    hidden_effect = {
-      if = {
-        limit = {
-          has_country_flag = wet_syl_offer_invite_B27
-        }
-        clr_country_flag = wet_syl_offer_invite_B27
-        set_variable = {
-          wet_syl_offer_invite_B27_days = 0
-        }
-        A13 = {
-          country_event = {
-            id = wet_sylvania.123
-          }
-        }
-      }
+      wet_nd_queue_relationships = yes
     }
   }
 }
@@ -1518,17 +1458,24 @@ country_event = {
   is_triggered_only = yes
   timeout_days = 30
   option = {
+    name = wet_sylvania.129.1
+    custom_effect_tooltip = wet_event_option_wet_sylvania_129_wet_sylvania_129_1_tt
+    ai_chance = {
+      factor = 20
+    }
+    hidden_effect = {
+      wet_nd_decline_sylvania_129 = yes
+      wet_nd_queue_relationships = yes
+    }
+  }
+  option = {
     name = wet_sylvania.129.0
     ai_chance = {
       factor = 80
     }
     trigger = {
       has_country_flag = wet_syl_offer_invite_U18
-      check_variable = {
-        wet_syl_offer_invite_U18_days
-        >
-        0
-      }
+      has_country_flag = wet_syl_offer_invite_U18
       exists = yes
       wet_rr_vampires_access = yes
       has_idea = wet_deathless_hosts
@@ -1556,113 +1503,114 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          has_country_flag = wet_syl_offer_invite_U18
-          check_variable = {
-            wet_syl_offer_invite_U18_days
-            >
-            0
-          }
-          exists = yes
-          wet_rr_vampires_access = yes
-          has_idea = wet_deathless_hosts
-          OR = {
-            is_subject = no
-            is_subject_of = A13
-          }
-          is_in_faction = no
-          NOT = {
-            has_war_with = A13
-          }
-          NOT = {
-            any_enemy_country = {
-              is_in_faction_with = A13
-            }
-          }
-          A13 = {
+          has_country_flag = wet_nd_pending_sylvania_129
+        }
+        if = {
+          limit = {
+            has_country_flag = wet_syl_offer_invite_U18
+            has_country_flag = wet_syl_offer_invite_U18
             exists = yes
-            wet_syl_concord_active = yes
-          }
-        }
-        A13 = {
-          add_to_faction = PREV
-        }
-        if = {
-          limit = {
-            is_in_faction_with = A13
-          }
-          set_country_flag = wet_syl_concord_invited
-          add_ideas = wet_syl_concord_member
-        }
-        if = {
-          limit = {
-            is_in_faction_with = A13
-          }
-          clr_country_flag = wet_syl_offer_invite_U18
-          set_variable = {
-            wet_syl_offer_invite_U18_days = 0
-          }
-          A13 = {
-            country_event = {
-              id = wet_sylvania.126
+            wet_rr_vampires_access = yes
+            has_idea = wet_deathless_hosts
+            OR = {
+              is_subject = no
+              is_subject_of = A13
+            }
+            is_in_faction = no
+            NOT = {
+              has_war_with = A13
+            }
+            NOT = {
+              any_enemy_country = {
+                is_in_faction_with = A13
+              }
+            }
+            A13 = {
+              exists = yes
+              wet_syl_concord_active = yes
             }
           }
-        }
-        else = {
+          clr_country_flag = wet_nd_pending_sylvania_129
           if = {
             limit = {
               has_country_flag = wet_syl_offer_invite_U18
-            }
-            clr_country_flag = wet_syl_offer_invite_U18
-            set_variable = {
-              wet_syl_offer_invite_U18_days = 0
+              has_country_flag = wet_syl_offer_invite_U18
+              exists = yes
+              wet_rr_vampires_access = yes
+              has_idea = wet_deathless_hosts
+              OR = {
+                is_subject = no
+                is_subject_of = A13
+              }
+              is_in_faction = no
+              NOT = {
+                has_war_with = A13
+              }
+              NOT = {
+                any_enemy_country = {
+                  is_in_faction_with = A13
+                }
+              }
+              A13 = {
+                exists = yes
+                wet_syl_concord_active = yes
+              }
             }
             A13 = {
-              country_event = {
-                id = wet_sylvania.128
+              add_to_faction = PREV
+            }
+            if = {
+              limit = {
+                is_in_faction_with = A13
+              }
+              set_country_flag = wet_syl_concord_invited
+              add_ideas = wet_syl_concord_member
+              wet_nd_queue_relationships = yes
+            }
+            if = {
+              limit = {
+                is_in_faction_with = A13
+              }
+              clr_country_flag = wet_syl_offer_invite_U18
+              A13 = {
+                country_event = {
+                  id = wet_sylvania.126
+                }
+              }
+            }
+            else = {
+              if = {
+                limit = {
+                  has_country_flag = wet_syl_offer_invite_U18
+                }
+                clr_country_flag = wet_syl_offer_invite_U18
+                A13 = {
+                  country_event = {
+                    id = wet_sylvania.128
+                  }
+                }
+              }
+            }
+          }
+          else = {
+            if = {
+              limit = {
+                has_country_flag = wet_syl_offer_invite_U18
+              }
+              clr_country_flag = wet_syl_offer_invite_U18
+              A13 = {
+                country_event = {
+                  id = wet_sylvania.128
+                }
               }
             }
           }
         }
-      }
-      else = {
-        if = {
-          limit = {
-            has_country_flag = wet_syl_offer_invite_U18
-          }
-          clr_country_flag = wet_syl_offer_invite_U18
-          set_variable = {
-            wet_syl_offer_invite_U18_days = 0
-          }
-          A13 = {
-            country_event = {
-              id = wet_sylvania.128
-            }
-          }
+        else = {
+          wet_nd_decline_sylvania_129 = yes
         }
       }
-    }
-  }
-  option = {
-    name = wet_sylvania.129.1
-    custom_effect_tooltip = wet_event_option_wet_sylvania_129_wet_sylvania_129_1_tt
-    ai_chance = {
-      factor = 20
-    }
-    hidden_effect = {
-      if = {
-        limit = {
-          has_country_flag = wet_syl_offer_invite_U18
-        }
-        clr_country_flag = wet_syl_offer_invite_U18
-        set_variable = {
-          wet_syl_offer_invite_U18_days = 0
-        }
-        A13 = {
-          country_event = {
-            id = wet_sylvania.127
-          }
-        }
-      }
+      wet_nd_queue_relationships = yes
     }
   }
 }
@@ -1719,17 +1667,24 @@ country_event = {
   is_triggered_only = yes
   timeout_days = 30
   option = {
+    name = wet_sylvania.133.1
+    custom_effect_tooltip = wet_event_option_wet_sylvania_133_wet_sylvania_133_1_tt
+    ai_chance = {
+      factor = 20
+    }
+    hidden_effect = {
+      wet_nd_decline_sylvania_133 = yes
+      wet_nd_queue_relationships = yes
+    }
+  }
+  option = {
     name = wet_sylvania.133.0
     ai_chance = {
       factor = 80
     }
     trigger = {
       has_country_flag = wet_syl_offer_invite_V01
-      check_variable = {
-        wet_syl_offer_invite_V01_days
-        >
-        0
-      }
+      has_country_flag = wet_syl_offer_invite_V01
       exists = yes
       wet_rr_vampires_access = yes
       has_idea = wet_deathless_hosts
@@ -1757,113 +1712,114 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          has_country_flag = wet_syl_offer_invite_V01
-          check_variable = {
-            wet_syl_offer_invite_V01_days
-            >
-            0
-          }
-          exists = yes
-          wet_rr_vampires_access = yes
-          has_idea = wet_deathless_hosts
-          OR = {
-            is_subject = no
-            is_subject_of = A13
-          }
-          is_in_faction = no
-          NOT = {
-            has_war_with = A13
-          }
-          NOT = {
-            any_enemy_country = {
-              is_in_faction_with = A13
-            }
-          }
-          A13 = {
+          has_country_flag = wet_nd_pending_sylvania_133
+        }
+        if = {
+          limit = {
+            has_country_flag = wet_syl_offer_invite_V01
+            has_country_flag = wet_syl_offer_invite_V01
             exists = yes
-            wet_syl_concord_active = yes
-          }
-        }
-        A13 = {
-          add_to_faction = PREV
-        }
-        if = {
-          limit = {
-            is_in_faction_with = A13
-          }
-          set_country_flag = wet_syl_concord_invited
-          add_ideas = wet_syl_concord_member
-        }
-        if = {
-          limit = {
-            is_in_faction_with = A13
-          }
-          clr_country_flag = wet_syl_offer_invite_V01
-          set_variable = {
-            wet_syl_offer_invite_V01_days = 0
-          }
-          A13 = {
-            country_event = {
-              id = wet_sylvania.130
+            wet_rr_vampires_access = yes
+            has_idea = wet_deathless_hosts
+            OR = {
+              is_subject = no
+              is_subject_of = A13
+            }
+            is_in_faction = no
+            NOT = {
+              has_war_with = A13
+            }
+            NOT = {
+              any_enemy_country = {
+                is_in_faction_with = A13
+              }
+            }
+            A13 = {
+              exists = yes
+              wet_syl_concord_active = yes
             }
           }
-        }
-        else = {
+          clr_country_flag = wet_nd_pending_sylvania_133
           if = {
             limit = {
               has_country_flag = wet_syl_offer_invite_V01
-            }
-            clr_country_flag = wet_syl_offer_invite_V01
-            set_variable = {
-              wet_syl_offer_invite_V01_days = 0
+              has_country_flag = wet_syl_offer_invite_V01
+              exists = yes
+              wet_rr_vampires_access = yes
+              has_idea = wet_deathless_hosts
+              OR = {
+                is_subject = no
+                is_subject_of = A13
+              }
+              is_in_faction = no
+              NOT = {
+                has_war_with = A13
+              }
+              NOT = {
+                any_enemy_country = {
+                  is_in_faction_with = A13
+                }
+              }
+              A13 = {
+                exists = yes
+                wet_syl_concord_active = yes
+              }
             }
             A13 = {
-              country_event = {
-                id = wet_sylvania.132
+              add_to_faction = PREV
+            }
+            if = {
+              limit = {
+                is_in_faction_with = A13
+              }
+              set_country_flag = wet_syl_concord_invited
+              add_ideas = wet_syl_concord_member
+              wet_nd_queue_relationships = yes
+            }
+            if = {
+              limit = {
+                is_in_faction_with = A13
+              }
+              clr_country_flag = wet_syl_offer_invite_V01
+              A13 = {
+                country_event = {
+                  id = wet_sylvania.130
+                }
+              }
+            }
+            else = {
+              if = {
+                limit = {
+                  has_country_flag = wet_syl_offer_invite_V01
+                }
+                clr_country_flag = wet_syl_offer_invite_V01
+                A13 = {
+                  country_event = {
+                    id = wet_sylvania.132
+                  }
+                }
+              }
+            }
+          }
+          else = {
+            if = {
+              limit = {
+                has_country_flag = wet_syl_offer_invite_V01
+              }
+              clr_country_flag = wet_syl_offer_invite_V01
+              A13 = {
+                country_event = {
+                  id = wet_sylvania.132
+                }
               }
             }
           }
         }
-      }
-      else = {
-        if = {
-          limit = {
-            has_country_flag = wet_syl_offer_invite_V01
-          }
-          clr_country_flag = wet_syl_offer_invite_V01
-          set_variable = {
-            wet_syl_offer_invite_V01_days = 0
-          }
-          A13 = {
-            country_event = {
-              id = wet_sylvania.132
-            }
-          }
+        else = {
+          wet_nd_decline_sylvania_133 = yes
         }
       }
-    }
-  }
-  option = {
-    name = wet_sylvania.133.1
-    custom_effect_tooltip = wet_event_option_wet_sylvania_133_wet_sylvania_133_1_tt
-    ai_chance = {
-      factor = 20
-    }
-    hidden_effect = {
-      if = {
-        limit = {
-          has_country_flag = wet_syl_offer_invite_V01
-        }
-        clr_country_flag = wet_syl_offer_invite_V01
-        set_variable = {
-          wet_syl_offer_invite_V01_days = 0
-        }
-        A13 = {
-          country_event = {
-            id = wet_sylvania.131
-          }
-        }
-      }
+      wet_nd_queue_relationships = yes
     }
   }
 }
@@ -1920,17 +1876,24 @@ country_event = {
   is_triggered_only = yes
   timeout_days = 30
   option = {
+    name = wet_sylvania.137.1
+    custom_effect_tooltip = wet_event_option_wet_sylvania_137_wet_sylvania_137_1_tt
+    ai_chance = {
+      factor = 20
+    }
+    hidden_effect = {
+      wet_nd_decline_sylvania_137 = yes
+      wet_nd_queue_relationships = yes
+    }
+  }
+  option = {
     name = wet_sylvania.137.0
     ai_chance = {
       factor = 80
     }
     trigger = {
       has_country_flag = wet_syl_offer_invite_V19
-      check_variable = {
-        wet_syl_offer_invite_V19_days
-        >
-        0
-      }
+      has_country_flag = wet_syl_offer_invite_V19
       exists = yes
       wet_rr_vampires_access = yes
       has_idea = wet_deathless_hosts
@@ -1958,113 +1921,114 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          has_country_flag = wet_syl_offer_invite_V19
-          check_variable = {
-            wet_syl_offer_invite_V19_days
-            >
-            0
-          }
-          exists = yes
-          wet_rr_vampires_access = yes
-          has_idea = wet_deathless_hosts
-          OR = {
-            is_subject = no
-            is_subject_of = A13
-          }
-          is_in_faction = no
-          NOT = {
-            has_war_with = A13
-          }
-          NOT = {
-            any_enemy_country = {
-              is_in_faction_with = A13
-            }
-          }
-          A13 = {
+          has_country_flag = wet_nd_pending_sylvania_137
+        }
+        if = {
+          limit = {
+            has_country_flag = wet_syl_offer_invite_V19
+            has_country_flag = wet_syl_offer_invite_V19
             exists = yes
-            wet_syl_concord_active = yes
-          }
-        }
-        A13 = {
-          add_to_faction = PREV
-        }
-        if = {
-          limit = {
-            is_in_faction_with = A13
-          }
-          set_country_flag = wet_syl_concord_invited
-          add_ideas = wet_syl_concord_member
-        }
-        if = {
-          limit = {
-            is_in_faction_with = A13
-          }
-          clr_country_flag = wet_syl_offer_invite_V19
-          set_variable = {
-            wet_syl_offer_invite_V19_days = 0
-          }
-          A13 = {
-            country_event = {
-              id = wet_sylvania.134
+            wet_rr_vampires_access = yes
+            has_idea = wet_deathless_hosts
+            OR = {
+              is_subject = no
+              is_subject_of = A13
+            }
+            is_in_faction = no
+            NOT = {
+              has_war_with = A13
+            }
+            NOT = {
+              any_enemy_country = {
+                is_in_faction_with = A13
+              }
+            }
+            A13 = {
+              exists = yes
+              wet_syl_concord_active = yes
             }
           }
-        }
-        else = {
+          clr_country_flag = wet_nd_pending_sylvania_137
           if = {
             limit = {
               has_country_flag = wet_syl_offer_invite_V19
-            }
-            clr_country_flag = wet_syl_offer_invite_V19
-            set_variable = {
-              wet_syl_offer_invite_V19_days = 0
+              has_country_flag = wet_syl_offer_invite_V19
+              exists = yes
+              wet_rr_vampires_access = yes
+              has_idea = wet_deathless_hosts
+              OR = {
+                is_subject = no
+                is_subject_of = A13
+              }
+              is_in_faction = no
+              NOT = {
+                has_war_with = A13
+              }
+              NOT = {
+                any_enemy_country = {
+                  is_in_faction_with = A13
+                }
+              }
+              A13 = {
+                exists = yes
+                wet_syl_concord_active = yes
+              }
             }
             A13 = {
-              country_event = {
-                id = wet_sylvania.136
+              add_to_faction = PREV
+            }
+            if = {
+              limit = {
+                is_in_faction_with = A13
+              }
+              set_country_flag = wet_syl_concord_invited
+              add_ideas = wet_syl_concord_member
+              wet_nd_queue_relationships = yes
+            }
+            if = {
+              limit = {
+                is_in_faction_with = A13
+              }
+              clr_country_flag = wet_syl_offer_invite_V19
+              A13 = {
+                country_event = {
+                  id = wet_sylvania.134
+                }
+              }
+            }
+            else = {
+              if = {
+                limit = {
+                  has_country_flag = wet_syl_offer_invite_V19
+                }
+                clr_country_flag = wet_syl_offer_invite_V19
+                A13 = {
+                  country_event = {
+                    id = wet_sylvania.136
+                  }
+                }
+              }
+            }
+          }
+          else = {
+            if = {
+              limit = {
+                has_country_flag = wet_syl_offer_invite_V19
+              }
+              clr_country_flag = wet_syl_offer_invite_V19
+              A13 = {
+                country_event = {
+                  id = wet_sylvania.136
+                }
               }
             }
           }
         }
-      }
-      else = {
-        if = {
-          limit = {
-            has_country_flag = wet_syl_offer_invite_V19
-          }
-          clr_country_flag = wet_syl_offer_invite_V19
-          set_variable = {
-            wet_syl_offer_invite_V19_days = 0
-          }
-          A13 = {
-            country_event = {
-              id = wet_sylvania.136
-            }
-          }
+        else = {
+          wet_nd_decline_sylvania_137 = yes
         }
       }
-    }
-  }
-  option = {
-    name = wet_sylvania.137.1
-    custom_effect_tooltip = wet_event_option_wet_sylvania_137_wet_sylvania_137_1_tt
-    ai_chance = {
-      factor = 20
-    }
-    hidden_effect = {
-      if = {
-        limit = {
-          has_country_flag = wet_syl_offer_invite_V19
-        }
-        clr_country_flag = wet_syl_offer_invite_V19
-        set_variable = {
-          wet_syl_offer_invite_V19_days = 0
-        }
-        A13 = {
-          country_event = {
-            id = wet_sylvania.135
-          }
-        }
-      }
+      wet_nd_queue_relationships = yes
     }
   }
 }
@@ -2121,17 +2085,24 @@ country_event = {
   is_triggered_only = yes
   timeout_days = 30
   option = {
+    name = wet_sylvania.141.1
+    custom_effect_tooltip = wet_event_option_wet_sylvania_141_wet_sylvania_141_1_tt
+    ai_chance = {
+      factor = 20
+    }
+    hidden_effect = {
+      wet_nd_decline_sylvania_141 = yes
+      wet_nd_queue_relationships = yes
+    }
+  }
+  option = {
     name = wet_sylvania.141.0
     ai_chance = {
       factor = 80
     }
     trigger = {
       has_country_flag = wet_syl_offer_invite_I33
-      check_variable = {
-        wet_syl_offer_invite_I33_days
-        >
-        0
-      }
+      has_country_flag = wet_syl_offer_invite_I33
       exists = yes
       wet_rr_vampires_access = yes
       has_idea = wet_deathless_hosts
@@ -2159,113 +2130,114 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          has_country_flag = wet_syl_offer_invite_I33
-          check_variable = {
-            wet_syl_offer_invite_I33_days
-            >
-            0
-          }
-          exists = yes
-          wet_rr_vampires_access = yes
-          has_idea = wet_deathless_hosts
-          OR = {
-            is_subject = no
-            is_subject_of = A13
-          }
-          is_in_faction = no
-          NOT = {
-            has_war_with = A13
-          }
-          NOT = {
-            any_enemy_country = {
-              is_in_faction_with = A13
-            }
-          }
-          A13 = {
+          has_country_flag = wet_nd_pending_sylvania_141
+        }
+        if = {
+          limit = {
+            has_country_flag = wet_syl_offer_invite_I33
+            has_country_flag = wet_syl_offer_invite_I33
             exists = yes
-            wet_syl_concord_active = yes
-          }
-        }
-        A13 = {
-          add_to_faction = PREV
-        }
-        if = {
-          limit = {
-            is_in_faction_with = A13
-          }
-          set_country_flag = wet_syl_concord_invited
-          add_ideas = wet_syl_concord_member
-        }
-        if = {
-          limit = {
-            is_in_faction_with = A13
-          }
-          clr_country_flag = wet_syl_offer_invite_I33
-          set_variable = {
-            wet_syl_offer_invite_I33_days = 0
-          }
-          A13 = {
-            country_event = {
-              id = wet_sylvania.138
+            wet_rr_vampires_access = yes
+            has_idea = wet_deathless_hosts
+            OR = {
+              is_subject = no
+              is_subject_of = A13
+            }
+            is_in_faction = no
+            NOT = {
+              has_war_with = A13
+            }
+            NOT = {
+              any_enemy_country = {
+                is_in_faction_with = A13
+              }
+            }
+            A13 = {
+              exists = yes
+              wet_syl_concord_active = yes
             }
           }
-        }
-        else = {
+          clr_country_flag = wet_nd_pending_sylvania_141
           if = {
             limit = {
               has_country_flag = wet_syl_offer_invite_I33
-            }
-            clr_country_flag = wet_syl_offer_invite_I33
-            set_variable = {
-              wet_syl_offer_invite_I33_days = 0
+              has_country_flag = wet_syl_offer_invite_I33
+              exists = yes
+              wet_rr_vampires_access = yes
+              has_idea = wet_deathless_hosts
+              OR = {
+                is_subject = no
+                is_subject_of = A13
+              }
+              is_in_faction = no
+              NOT = {
+                has_war_with = A13
+              }
+              NOT = {
+                any_enemy_country = {
+                  is_in_faction_with = A13
+                }
+              }
+              A13 = {
+                exists = yes
+                wet_syl_concord_active = yes
+              }
             }
             A13 = {
-              country_event = {
-                id = wet_sylvania.140
+              add_to_faction = PREV
+            }
+            if = {
+              limit = {
+                is_in_faction_with = A13
+              }
+              set_country_flag = wet_syl_concord_invited
+              add_ideas = wet_syl_concord_member
+              wet_nd_queue_relationships = yes
+            }
+            if = {
+              limit = {
+                is_in_faction_with = A13
+              }
+              clr_country_flag = wet_syl_offer_invite_I33
+              A13 = {
+                country_event = {
+                  id = wet_sylvania.138
+                }
+              }
+            }
+            else = {
+              if = {
+                limit = {
+                  has_country_flag = wet_syl_offer_invite_I33
+                }
+                clr_country_flag = wet_syl_offer_invite_I33
+                A13 = {
+                  country_event = {
+                    id = wet_sylvania.140
+                  }
+                }
+              }
+            }
+          }
+          else = {
+            if = {
+              limit = {
+                has_country_flag = wet_syl_offer_invite_I33
+              }
+              clr_country_flag = wet_syl_offer_invite_I33
+              A13 = {
+                country_event = {
+                  id = wet_sylvania.140
+                }
               }
             }
           }
         }
-      }
-      else = {
-        if = {
-          limit = {
-            has_country_flag = wet_syl_offer_invite_I33
-          }
-          clr_country_flag = wet_syl_offer_invite_I33
-          set_variable = {
-            wet_syl_offer_invite_I33_days = 0
-          }
-          A13 = {
-            country_event = {
-              id = wet_sylvania.140
-            }
-          }
+        else = {
+          wet_nd_decline_sylvania_141 = yes
         }
       }
-    }
-  }
-  option = {
-    name = wet_sylvania.141.1
-    custom_effect_tooltip = wet_event_option_wet_sylvania_141_wet_sylvania_141_1_tt
-    ai_chance = {
-      factor = 20
-    }
-    hidden_effect = {
-      if = {
-        limit = {
-          has_country_flag = wet_syl_offer_invite_I33
-        }
-        clr_country_flag = wet_syl_offer_invite_I33
-        set_variable = {
-          wet_syl_offer_invite_I33_days = 0
-        }
-        A13 = {
-          country_event = {
-            id = wet_sylvania.139
-          }
-        }
-      }
+      wet_nd_queue_relationships = yes
     }
   }
 }
@@ -2322,17 +2294,24 @@ country_event = {
   is_triggered_only = yes
   timeout_days = 30
   option = {
+    name = wet_sylvania.145.1
+    custom_effect_tooltip = wet_event_option_wet_sylvania_145_wet_sylvania_145_1_tt
+    ai_chance = {
+      factor = 0
+    }
+    hidden_effect = {
+      wet_nd_decline_sylvania_145 = yes
+      wet_nd_queue_relationships = yes
+    }
+  }
+  option = {
     name = wet_sylvania.145.0
     ai_chance = {
       factor = 100
     }
     trigger = {
       has_country_flag = wet_syl_offer_marriage
-      check_variable = {
-        wet_syl_offer_marriage_days
-        >
-        0
-      }
+      has_country_flag = wet_syl_offer_marriage
       A13 = {
         wet_syl_marriage_legal = yes
       }
@@ -2343,108 +2322,91 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          has_country_flag = wet_syl_offer_marriage
-          check_variable = {
-            wet_syl_offer_marriage_days
-            >
-            0
-          }
-          A13 = {
-            wet_syl_marriage_legal = yes
-          }
-        }
-        A13 = {
-          set_autonomy = {
-            target = U18
-            autonomy_state = autonomy_puppet
-          }
+          has_country_flag = wet_nd_pending_sylvania_145
         }
         if = {
           limit = {
-            is_subject_of = A13
+            has_country_flag = wet_syl_offer_marriage
+            has_country_flag = wet_syl_offer_marriage
+            A13 = {
+              wet_syl_marriage_legal = yes
+            }
           }
-          A13 = {
-            set_country_flag = wet_syl_married
+          clr_country_flag = wet_nd_pending_sylvania_145
+          if = {
+            limit = {
+              has_country_flag = wet_syl_offer_marriage
+              has_country_flag = wet_syl_offer_marriage
+              A13 = {
+                wet_syl_marriage_legal = yes
+              }
+            }
+            A13 = {
+              set_autonomy = {
+                target = U18
+                autonomy_state = autonomy_puppet
+              }
+            }
             if = {
               limit = {
-                is_in_faction = yes
+                is_subject_of = A13
               }
-              faction_leader = {
-                add_to_faction = U18
+              A13 = {
+                set_country_flag = wet_syl_married
+                if = {
+                  limit = {
+                    is_in_faction = yes
+                  }
+                  faction_leader = {
+                    add_to_faction = U18
+                  }
+                }
+              }
+            }
+            if = {
+              limit = {
+                is_subject_of = A13
+              }
+              clr_country_flag = wet_syl_offer_marriage
+              A13 = {
+                country_event = {
+                  id = wet_sylvania.142
+                }
+              }
+            }
+            else = {
+              if = {
+                limit = {
+                  has_country_flag = wet_syl_offer_marriage
+                }
+                clr_country_flag = wet_syl_offer_marriage
+                A13 = {
+                  country_event = {
+                    id = wet_sylvania.144
+                  }
+                }
               }
             }
           }
-        }
-        if = {
-          limit = {
-            is_subject_of = A13
-          }
-          clr_country_flag = wet_syl_offer_marriage
-          set_variable = {
-            wet_syl_offer_marriage_days = 0
-          }
-          A13 = {
-            country_event = {
-              id = wet_sylvania.142
+          else = {
+            if = {
+              limit = {
+                has_country_flag = wet_syl_offer_marriage
+              }
+              clr_country_flag = wet_syl_offer_marriage
+              A13 = {
+                country_event = {
+                  id = wet_sylvania.144
+                }
+              }
             }
           }
         }
         else = {
-          if = {
-            limit = {
-              has_country_flag = wet_syl_offer_marriage
-            }
-            clr_country_flag = wet_syl_offer_marriage
-            set_variable = {
-              wet_syl_offer_marriage_days = 0
-            }
-            A13 = {
-              country_event = {
-                id = wet_sylvania.144
-              }
-            }
-          }
+          wet_nd_decline_sylvania_145 = yes
         }
       }
-      else = {
-        if = {
-          limit = {
-            has_country_flag = wet_syl_offer_marriage
-          }
-          clr_country_flag = wet_syl_offer_marriage
-          set_variable = {
-            wet_syl_offer_marriage_days = 0
-          }
-          A13 = {
-            country_event = {
-              id = wet_sylvania.144
-            }
-          }
-        }
-      }
-    }
-  }
-  option = {
-    name = wet_sylvania.145.1
-    custom_effect_tooltip = wet_event_option_wet_sylvania_145_wet_sylvania_145_1_tt
-    ai_chance = {
-      factor = 0
-    }
-    hidden_effect = {
-      if = {
-        limit = {
-          has_country_flag = wet_syl_offer_marriage
-        }
-        clr_country_flag = wet_syl_offer_marriage
-        set_variable = {
-          wet_syl_offer_marriage_days = 0
-        }
-        A13 = {
-          country_event = {
-            id = wet_sylvania.143
-          }
-        }
-      }
+      wet_nd_queue_relationships = yes
     }
   }
 }
@@ -2533,6 +2495,17 @@ country_event = {
   is_triggered_only = yes
   timeout_days = 30
   option = {
+    name = wet_sylvania.151.1
+    custom_effect_tooltip = wet_event_option_wet_sylvania_151_wet_sylvania_151_1_tt
+    ai_chance = {
+      factor = 0
+    }
+    hidden_effect = {
+      wet_nd_decline_sylvania_151 = yes
+      wet_nd_queue_relationships = yes
+    }
+  }
+  option = {
     name = wet_sylvania.151.0
     custom_effect_tooltip = wet_event_option_wet_sylvania_151_wet_sylvania_151_0_tt
     ai_chance = {
@@ -2560,11 +2533,7 @@ country_event = {
           wet_syl_human_government = yes
         }
         has_country_flag = wet_syl_offer_stirland
-        check_variable = {
-          wet_syl_offer_stirland_days
-          >
-          0
-        }
+        has_country_flag = wet_syl_offer_stirland
         has_country_flag = wet_syl_stirland_overlord_reply
         is_subject_of = PREV
         is_in_array = {
@@ -2575,106 +2544,81 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          exists = yes
-          A05 = {
-            tag = A05
+          has_country_flag = wet_nd_pending_sylvania_151
+        }
+        if = {
+          limit = {
             exists = yes
-            NOT = {
-              has_war_with = A13
-            }
-            OR = {
-              is_subject = no
-              overlord = {
-                NOT = {
-                  has_war_with = A13
+            A05 = {
+              tag = A05
+              exists = yes
+              NOT = {
+                has_war_with = A13
+              }
+              OR = {
+                is_subject = no
+                overlord = {
+                  NOT = {
+                    has_war_with = A13
+                  }
                 }
               }
-            }
-            A13 = {
-              exists = yes
-              is_subject = no
-              wet_syl_human_government = yes
-            }
-            has_country_flag = wet_syl_offer_stirland
-            check_variable = {
-              wet_syl_offer_stirland_days
-              >
-              0
-            }
-            has_country_flag = wet_syl_stirland_overlord_reply
-            is_subject_of = PREV
-            is_in_array = {
-              wet_syl_stirland_overlord = PREV
-            }
-          }
-        }
-        A05 = {
-          wet_syl_ratify_stirland = yes
-        }
-      }
-    }
-  }
-  option = {
-    name = wet_sylvania.151.1
-    custom_effect_tooltip = wet_event_option_wet_sylvania_151_wet_sylvania_151_1_tt
-    ai_chance = {
-      factor = 0
-    }
-    hidden_effect = {
-      if = {
-        limit = {
-          exists = yes
-          A05 = {
-            tag = A05
-            exists = yes
-            NOT = {
-              has_war_with = A13
-            }
-            OR = {
-              is_subject = no
-              overlord = {
-                NOT = {
-                  has_war_with = A13
-                }
+              A13 = {
+                exists = yes
+                is_subject = no
+                wet_syl_human_government = yes
+              }
+              has_country_flag = wet_syl_offer_stirland
+              has_country_flag = wet_syl_offer_stirland
+              has_country_flag = wet_syl_stirland_overlord_reply
+              is_subject_of = PREV
+              is_in_array = {
+                wet_syl_stirland_overlord = PREV
               }
             }
-            A13 = {
-              exists = yes
-              is_subject = no
-              wet_syl_human_government = yes
-            }
-            has_country_flag = wet_syl_offer_stirland
-            check_variable = {
-              wet_syl_offer_stirland_days
-              >
-              0
-            }
-            has_country_flag = wet_syl_stirland_overlord_reply
-            is_subject_of = PREV
-            is_in_array = {
-              wet_syl_stirland_overlord = PREV
-            }
           }
-        }
-        A05 = {
+          clr_country_flag = wet_nd_pending_sylvania_151
           if = {
             limit = {
-              has_country_flag = wet_syl_offer_stirland
-            }
-            clr_country_flag = wet_syl_offer_stirland
-            clr_country_flag = wet_syl_stirland_overlord_reply
-            set_variable = {
-              wet_syl_offer_stirland_days = 0
-            }
-            clear_array = wet_syl_stirland_overlord
-            A13 = {
-              country_event = {
-                id = wet_sylvania.150
+              exists = yes
+              A05 = {
+                tag = A05
+                exists = yes
+                NOT = {
+                  has_war_with = A13
+                }
+                OR = {
+                  is_subject = no
+                  overlord = {
+                    NOT = {
+                      has_war_with = A13
+                    }
+                  }
+                }
+                A13 = {
+                  exists = yes
+                  is_subject = no
+                  wet_syl_human_government = yes
+                }
+                has_country_flag = wet_syl_offer_stirland
+                has_country_flag = wet_syl_offer_stirland
+                has_country_flag = wet_syl_stirland_overlord_reply
+                is_subject_of = PREV
+                is_in_array = {
+                  wet_syl_stirland_overlord = PREV
+                }
               }
+            }
+            A05 = {
+              wet_syl_ratify_stirland = yes
             }
           }
         }
+        else = {
+          wet_nd_decline_sylvania_151 = yes
+        }
       }
+      wet_nd_queue_relationships = yes
     }
   }
 }
@@ -2685,6 +2629,17 @@ country_event = {
   picture = GFX_wet_event_imperial_council
   is_triggered_only = yes
   timeout_days = 30
+  option = {
+    name = wet_sylvania.152.1
+    custom_effect_tooltip = wet_event_option_wet_sylvania_152_wet_sylvania_152_1_tt
+    ai_chance = {
+      factor = 0
+    }
+    hidden_effect = {
+      wet_nd_decline_sylvania_152 = yes
+      wet_nd_queue_relationships = yes
+    }
+  }
   option = {
     name = wet_sylvania.152.0
     ai_chance = {
@@ -2710,11 +2665,7 @@ country_event = {
         wet_syl_human_government = yes
       }
       has_country_flag = wet_syl_offer_stirland
-      check_variable = {
-        wet_syl_offer_stirland_days
-        >
-        0
-      }
+      has_country_flag = wet_syl_offer_stirland
       NOT = {
         has_country_flag = wet_syl_stirland_overlord_reply
       }
@@ -2725,81 +2676,89 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          tag = A05
-          exists = yes
-          NOT = {
-            has_war_with = A13
+          has_country_flag = wet_nd_pending_sylvania_152
+        }
+        if = {
+          limit = {
+            tag = A05
+            exists = yes
+            NOT = {
+              has_war_with = A13
+            }
+            OR = {
+              is_subject = no
+              overlord = {
+                NOT = {
+                  has_war_with = A13
+                }
+              }
+            }
+            A13 = {
+              exists = yes
+              is_subject = no
+              wet_syl_human_government = yes
+            }
+            has_country_flag = wet_syl_offer_stirland
+            has_country_flag = wet_syl_offer_stirland
+            NOT = {
+              has_country_flag = wet_syl_stirland_overlord_reply
+            }
           }
-          OR = {
-            is_subject = no
-            overlord = {
+          clr_country_flag = wet_nd_pending_sylvania_152
+          if = {
+            limit = {
+              tag = A05
+              exists = yes
               NOT = {
                 has_war_with = A13
               }
-            }
-          }
-          A13 = {
-            exists = yes
-            is_subject = no
-            wet_syl_human_government = yes
-          }
-          has_country_flag = wet_syl_offer_stirland
-          check_variable = {
-            wet_syl_offer_stirland_days
-            >
-            0
-          }
-          NOT = {
-            has_country_flag = wet_syl_stirland_overlord_reply
-          }
-        }
-        if = {
-          limit = {
-            is_subject = no
-          }
-          wet_syl_ratify_stirland = yes
-        }
-        else = {
-          set_country_flag = wet_syl_stirland_overlord_reply
-          overlord = {
-            A05 = {
-              add_to_array = {
-                wet_syl_stirland_overlord = PREV
+              OR = {
+                is_subject = no
+                overlord = {
+                  NOT = {
+                    has_war_with = A13
+                  }
+                }
+              }
+              A13 = {
+                exists = yes
+                is_subject = no
+                wet_syl_human_government = yes
+              }
+              has_country_flag = wet_syl_offer_stirland
+              has_country_flag = wet_syl_offer_stirland
+              NOT = {
+                has_country_flag = wet_syl_stirland_overlord_reply
               }
             }
-            country_event = {
-              id = wet_sylvania.151
+            if = {
+              limit = {
+                is_subject = no
+              }
+              wet_syl_ratify_stirland = yes
+            }
+            else = {
+              set_country_flag = wet_syl_stirland_overlord_reply
+              overlord = {
+                A05 = {
+                  add_to_array = {
+                    wet_syl_stirland_overlord = PREV
+                  }
+                }
+                wet_nd_register_recipient = yes
+                set_country_flag = wet_nd_pending_sylvania_151
+                country_event = {
+                  id = wet_sylvania.151
+                }
+              }
             }
           }
         }
-      }
-    }
-  }
-  option = {
-    name = wet_sylvania.152.1
-    custom_effect_tooltip = wet_event_option_wet_sylvania_152_wet_sylvania_152_1_tt
-    ai_chance = {
-      factor = 0
-    }
-    hidden_effect = {
-      A05 = {
-        if = {
-          limit = {
-            has_country_flag = wet_syl_offer_stirland
-          }
-          clr_country_flag = wet_syl_offer_stirland
-          clr_country_flag = wet_syl_stirland_overlord_reply
-          set_variable = {
-            wet_syl_offer_stirland_days = 0
-          }
-          clear_array = wet_syl_stirland_overlord
-          A13 = {
-            country_event = {
-              id = wet_sylvania.150
-            }
-          }
+        else = {
+          wet_nd_decline_sylvania_152 = yes
         }
       }
+      wet_nd_queue_relationships = yes
     }
   }
 }

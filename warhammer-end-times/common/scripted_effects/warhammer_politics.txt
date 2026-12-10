@@ -1,23 +1,26 @@
 wet_apply_political_permissions = {
-  wet_apply_order_war_permissions = yes
-  if = {
-    limit = {
-      wet_faction_membership_permitted = yes
-    }
-    set_rule = {
-      can_join_factions = yes
-      can_join_opposite_factions = yes
-    }
-  }
-  else = {
-    set_rule = {
-      can_join_factions = no
-      can_join_opposite_factions = no
-    }
+  clear_rule = {
+    can_join_factions = yes
+    can_join_opposite_factions = yes
+    can_only_justify_war_on_threat_country = yes
   }
   if = {
     limit = {
-      wet_can_create_faction = yes
+      OR = {
+        wet_curated_major = yes
+        has_country_flag = wet_syl_faction_transaction
+        AND = {
+          OR = {
+            tag = Z01
+            tag = U24
+          }
+          has_country_flag = wet_neh_faction_transaction
+        }
+        AND = {
+          tag = U04
+          has_country_flag = wet_karaz_faction_transaction
+        }
+      }
     }
     set_rule = {
       can_create_factions = yes
@@ -36,55 +39,67 @@ wet_apply_political_permissions = {
       limit = {
         has_government = democratic
       }
+      log = "WET_POLITICAL_REQUEST country=[THIS.GetTag] source=wet_apply_political_permissions action=set_politics target=democratic"
       set_politics = {
         ruling_party = democratic
         elections_allowed = no
       }
+      wet_nd_queue_relationships = yes
     }
     else_if = {
       limit = {
         has_government = fascism
       }
+      log = "WET_POLITICAL_REQUEST country=[THIS.GetTag] source=wet_apply_political_permissions action=set_politics target=fascism"
       set_politics = {
         ruling_party = fascism
         elections_allowed = no
       }
+      wet_nd_queue_relationships = yes
     }
     else_if = {
       limit = {
         has_government = communism
       }
+      log = "WET_POLITICAL_REQUEST country=[THIS.GetTag] source=wet_apply_political_permissions action=set_politics target=communism"
       set_politics = {
         ruling_party = communism
         elections_allowed = no
       }
+      wet_nd_queue_relationships = yes
     }
     else_if = {
       limit = {
         has_government = neutrality
       }
+      log = "WET_POLITICAL_REQUEST country=[THIS.GetTag] source=wet_apply_political_permissions action=set_politics target=neutrality"
       set_politics = {
         ruling_party = neutrality
         elections_allowed = no
       }
+      wet_nd_queue_relationships = yes
     }
     else_if = {
       limit = {
         has_government = waaagh
       }
+      log = "WET_POLITICAL_REQUEST country=[THIS.GetTag] source=wet_apply_political_permissions action=set_politics target=waaagh"
       set_politics = {
         ruling_party = waaagh
         elections_allowed = no
       }
+      wet_nd_queue_relationships = yes
     }
     else_if = {
       limit = {
         has_government = horned_rat
       }
+      log = "WET_POLITICAL_REQUEST country=[THIS.GetTag] source=wet_apply_political_permissions action=set_politics target=horned_rat"
       set_politics = {
         ruling_party = horned_rat
         elections_allowed = no
       }
+      wet_nd_queue_relationships = yes
     }
   }
   if = {
@@ -92,19 +107,60 @@ wet_apply_political_permissions = {
       tag = B01
       has_country_flag = wet_ath_haven_committed
     }
-    set_rule = {
-      can_join_factions = no
-      can_create_factions = no
+    clear_rule = {
       can_not_declare_war = yes
-      can_only_justify_war_on_threat_country = yes
     }
     if = {
       limit = {
         has_country_flag = wet_ath_volunteers
       }
-      set_rule = {
+      clear_rule = {
         can_send_volunteers = yes
       }
+      if = {
+        limit = {
+          has_idea = wet_pol_hidden_haven
+        }
+        remove_ideas = wet_pol_hidden_haven
+      }
+      if = {
+        limit = {
+          NOT = {
+            has_idea = wet_pol_hidden_haven_volunteers
+          }
+        }
+        add_ideas = wet_pol_hidden_haven_volunteers
+      }
+    }
+    else = {
+      if = {
+        limit = {
+          has_idea = wet_pol_hidden_haven_volunteers
+        }
+        remove_ideas = wet_pol_hidden_haven_volunteers
+      }
+      if = {
+        limit = {
+          NOT = {
+            has_idea = wet_pol_hidden_haven
+          }
+        }
+        add_ideas = wet_pol_hidden_haven
+      }
+    }
+  }
+  else = {
+    if = {
+      limit = {
+        has_idea = wet_pol_hidden_haven
+      }
+      remove_ideas = wet_pol_hidden_haven
+    }
+    if = {
+      limit = {
+        has_idea = wet_pol_hidden_haven_volunteers
+      }
+      remove_ideas = wet_pol_hidden_haven_volunteers
     }
   }
 }

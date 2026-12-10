@@ -1,21 +1,64 @@
 add_namespace = wet_identity
 country_event = {
-id = wet_identity.1
-hidden = yes
-is_triggered_only = yes
-immediate = {
-if = { limit = { has_country_flag = wet_id_busy } wet_id_daily = yes }
-if = { limit = { has_country_flag = wet_id_offer_pending } wet_id_offer_daily = yes }
-}
-
+  id = wet_identity.1
+  hidden = yes
+  is_triggered_only = yes
+  immediate = {
+    if = {
+      limit = {
+        OR = {
+          NOT = {
+            has_country_flag = wet_hk_identity_ticked
+          }
+          NOT = {
+            check_variable = {
+              var = wet_hk_identity_last_day
+              value = global.num_days
+              compare = equals
+            }
+          }
+        }
+      }
+      set_country_flag = wet_hk_identity_ticked
+      set_variable = {
+        wet_hk_identity_last_day = global.num_days
+      }
+      clr_country_flag = wet_hk_identity_queued
+      if = {
+        limit = {
+          has_country_flag = wet_id_busy
+          NOT = {
+            has_country_flag = wet_id_015_active
+            check_variable = {
+              wet_id_trade_stage = 2
+            }
+          }
+        }
+        wet_id_daily = yes
+      }
+      wet_hk_identity_register = yes
+    }
+  }
 }
 
 country_event = {
   id = wet_identity.15
-	picture = GFX_wet_event_covert_mission
+  picture = GFX_wet_event_covert_mission
   title = wet_identity.15.t
   desc = wet_identity.15.d
   is_triggered_only = yes
+  timeout_days = 14
+  option = {
+    name = wet_identity.15.decline
+    custom_effect_tooltip = wet_event_option_wet_identity_15_wet_identity_15_decline_tt
+    ai_chance = {
+      factor = 40
+    }
+    hidden_effect = {
+      wet_nd_decline_identity_15 = yes
+      wet_nd_queue_relationships = yes
+    }
+  }
   option = {
     name = wet_identity.15.accept
     trigger = {
@@ -26,17 +69,22 @@ country_event = {
     }
     custom_effect_tooltip = wet_id_trade_accept_tt
     hidden_effect = {
-      wet_id_accept_offer = yes
-    }
-  }
-  option = {
-    name = wet_identity.15.decline
-    custom_effect_tooltip = wet_event_option_wet_identity_15_wet_identity_15_decline_tt
-    ai_chance = {
-      factor = 40
-    }
-    hidden_effect = {
-      wet_id_decline_offer = yes
+      if = {
+        limit = {
+          has_country_flag = wet_nd_pending_identity_15
+        }
+        if = {
+          limit = {
+            wet_id_offer_acceptance = yes
+          }
+          clr_country_flag = wet_nd_pending_identity_15
+          wet_id_accept_offer = yes
+        }
+        else = {
+          wet_nd_decline_identity_15 = yes
+        }
+      }
+      wet_nd_queue_relationships = yes
     }
   }
 }

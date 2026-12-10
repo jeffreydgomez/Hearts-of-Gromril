@@ -34,8 +34,8 @@ focus_tree = {
       }
       hidden_effect = {
         add_political_power = 50
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 1000
@@ -68,8 +68,8 @@ focus_tree = {
       hidden_effect = {
         army_experience = 10
         add_stability = 0.03
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 1000
@@ -103,8 +103,8 @@ focus_tree = {
       hidden_effect = {
         add_political_power = 100
         wet_rei_relieve_disunity = yes
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 1000
@@ -193,8 +193,8 @@ focus_tree = {
             wet_rei_relieve_disunity = yes
           }
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 1000
@@ -284,8 +284,8 @@ focus_tree = {
             wet_rei_relieve_disunity = yes
           }
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 1000
@@ -375,8 +375,8 @@ focus_tree = {
             wet_rei_relieve_disunity = yes
           }
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 1000
@@ -466,8 +466,8 @@ focus_tree = {
             wet_rei_relieve_disunity = yes
           }
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 1000
@@ -537,8 +537,8 @@ focus_tree = {
             wet_rei_relieve_disunity = yes
           }
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 1000
@@ -585,8 +585,8 @@ focus_tree = {
           idea = wet_rei_provincial_musters
           days = 365
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 1000
@@ -619,8 +619,8 @@ focus_tree = {
       }
       hidden_effect = {
         add_ideas = wet_rei_federation
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 1000
@@ -653,8 +653,8 @@ focus_tree = {
       }
       hidden_effect = {
         add_ideas = wet_rei_central_chancery
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 1000
@@ -694,10 +694,10 @@ focus_tree = {
         custom_effect_tooltip = wet_rei_settlement_unlock_tt
       }
       hidden_effect = {
-        wet_rei_count_industry = yes
         set_cosmetic_tag = WET_REI_EMPIRE_OF_MAN
         wet_review_announce_empire = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 1000
@@ -741,8 +741,8 @@ focus_tree = {
           idea = wet_rei_parish_relief
           days = 365
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -780,10 +780,8 @@ focus_tree = {
             has_completed_focus = WET_REI_I12
             wet_rei_volkmar_available = yes
             A80 = {
-              check_variable = {
-                wet_rei_offer_volkmar_cooldown
-                <
-                1
+              NOT = {
+                has_country_flag = wet_rei_offer_volkmar_cooldown
               }
             }
             NOT = {
@@ -794,8 +792,8 @@ focus_tree = {
             wet_rei_send_volkmar = yes
           }
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -886,8 +884,8 @@ focus_tree = {
         else = {
           set_country_flag = wet_rei_claim_I13
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -918,12 +916,12 @@ focus_tree = {
         custom_effect_tooltip = WET_REI_I14_special_tt
       }
       hidden_effect = {
-        add_to_variable = {
+        set_variable = {
           wet_rei_border_credits = 2
         }
         wet_rei_place_border_fort = yes
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -961,6 +959,7 @@ focus_tree = {
             always = yes
           }
           set_country_flag = wet_rei_investigate_focus_pending
+          wet_fo_pending_register_reikland = yes
           if = {
             limit = {
               has_country_flag = wet_rei_investigate_focus_pending
@@ -981,15 +980,13 @@ focus_tree = {
               }
               clr_country_flag = wet_rei_investigate_focus_pending
               set_country_flag = wet_rei_investigate_focus_running
-              set_variable = {
-                wet_rei_investigate_focus_days = 60
-              }
+              wet_rei_investigate_fo_start = yes
               set_country_flag = wet_rei_investigate_active
             }
           }
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -1029,8 +1026,8 @@ focus_tree = {
             }
             any_owned_state = {
               OR = {
-                state = 885
-                state = 885
+                state = 565
+                state = 565
                 state = 332
                 state = 547
                 state = 547
@@ -1046,15 +1043,13 @@ focus_tree = {
                 has_completed_focus = WET_REI_I16
                 event_target:wet_focus_recipient = {
                   wet_rei_peaceful_partner = yes
-                  check_variable = {
-                    wet_rei_offer_sites_cooldown
-                    <
-                    1
+                  NOT = {
+                    has_country_flag = wet_rei_offer_sites_cooldown
                   }
                   any_owned_state = {
                     OR = {
-                      state = 885
-                      state = 885
+                      state = 565
+                      state = 565
                       state = 332
                       state = 547
                       state = 547
@@ -1070,8 +1065,8 @@ focus_tree = {
             }
           }
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -1194,8 +1189,8 @@ focus_tree = {
         else = {
           set_country_flag = wet_rei_claim_I17
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -1397,7 +1392,7 @@ focus_tree = {
           414
           513
           573
-          885
+          565
           17
           38
           100
@@ -1567,7 +1562,7 @@ focus_tree = {
           597
           620
           636
-          885
+          565
           711
           713
           714
@@ -1813,7 +1808,7 @@ focus_tree = {
           221
           284
           302
-          885
+          565
           311
           346
           355
@@ -1995,7 +1990,7 @@ focus_tree = {
           613
           702
           718
-          565
+          882
           568
           42
           699
@@ -2099,9 +2094,10 @@ focus_tree = {
             size
             >
             0
-            include_locked = no
+            include_locked = yes
           }
         }
+        add_extra_state_shared_building_slots = 1
         add_building_construction = {
           type = arms_factory
           level = 1
@@ -2277,7 +2273,7 @@ focus_tree = {
           414
           513
           573
-          885
+          565
           17
           38
           100
@@ -2447,7 +2443,7 @@ focus_tree = {
           597
           620
           636
-          885
+          565
           711
           713
           714
@@ -2693,7 +2689,7 @@ focus_tree = {
           221
           284
           302
-          885
+          565
           311
           346
           355
@@ -2875,7 +2871,7 @@ focus_tree = {
           613
           702
           718
-          565
+          882
           568
           42
           699
@@ -2979,9 +2975,10 @@ focus_tree = {
             size
             >
             0
-            include_locked = no
+            include_locked = yes
           }
         }
+        add_extra_state_shared_building_slots = 1
         add_building_construction = {
           type = arms_factory
           level = 1
@@ -3161,7 +3158,7 @@ focus_tree = {
             414
             513
             573
-            885
+            565
             17
             38
             100
@@ -3331,7 +3328,7 @@ focus_tree = {
             597
             620
             636
-            885
+            565
             711
             713
             714
@@ -3577,7 +3574,7 @@ focus_tree = {
             221
             284
             302
-            885
+            565
             311
             346
             355
@@ -3759,7 +3756,7 @@ focus_tree = {
             613
             702
             718
-            565
+            882
             568
             42
             699
@@ -3863,9 +3860,10 @@ focus_tree = {
               size
               >
               0
-              include_locked = no
+              include_locked = yes
             }
           }
+          add_extra_state_shared_building_slots = 1
           add_building_construction = {
             type = arms_factory
             level = 1
@@ -4041,7 +4039,7 @@ focus_tree = {
             414
             513
             573
-            885
+            565
             17
             38
             100
@@ -4211,7 +4209,7 @@ focus_tree = {
             597
             620
             636
-            885
+            565
             711
             713
             714
@@ -4457,7 +4455,7 @@ focus_tree = {
             221
             284
             302
-            885
+            565
             311
             346
             355
@@ -4639,7 +4637,7 @@ focus_tree = {
             613
             702
             718
-            565
+            882
             568
             42
             699
@@ -4743,9 +4741,10 @@ focus_tree = {
               size
               >
               0
-              include_locked = no
+              include_locked = yes
             }
           }
+          add_extra_state_shared_building_slots = 1
           add_building_construction = {
             type = arms_factory
             level = 1
@@ -4754,10 +4753,10 @@ focus_tree = {
         }
       }
       hidden_effect = {
-        add_to_variable = {
+        set_variable = {
           wet_rei_arms_factory_credits = 2
         }
-        wet_rei_spend_construction_credits = yes
+        wet_rei_place_arms_factory = yes
         set_global_flag = wet_story_empire_secular_defence
         if = {
           limit = {
@@ -4769,6 +4768,7 @@ focus_tree = {
             }
           }
           set_country_flag = wet_rei_conventional_focus_pending
+          wet_fo_pending_register_reikland = yes
           if = {
             limit = {
               has_country_flag = wet_rei_conventional_focus_pending
@@ -4794,9 +4794,7 @@ focus_tree = {
               }
               clr_country_flag = wet_rei_conventional_focus_pending
               set_country_flag = wet_rei_conventional_focus_running
-              set_variable = {
-                wet_rei_conventional_focus_days = 120
-              }
+              wet_rei_conventional_fo_start = yes
               set_country_flag = wet_rei_conventional_active
             }
           }
@@ -4809,6 +4807,7 @@ focus_tree = {
             }
           }
           set_country_flag = wet_rei_conventional_dwarf_focus_pending
+          wet_fo_pending_register_reikland = yes
           if = {
             limit = {
               has_country_flag = wet_rei_conventional_dwarf_focus_pending
@@ -4834,15 +4833,13 @@ focus_tree = {
               }
               clr_country_flag = wet_rei_conventional_dwarf_focus_pending
               set_country_flag = wet_rei_conventional_dwarf_focus_running
-              set_variable = {
-                wet_rei_conventional_dwarf_focus_days = 90
-              }
+              wet_rei_conventional_dwarf_fo_start = yes
               set_country_flag = wet_rei_conventional_dwarf_active
             }
           }
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -4889,8 +4886,8 @@ focus_tree = {
           category = electronics
         }
         set_country_flag = wet_rei_project_staff
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -4970,8 +4967,8 @@ focus_tree = {
         else = {
           set_country_flag = wet_rei_claim_I22
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -4996,11 +4993,7 @@ focus_tree = {
         NOT = {
           has_global_flag = wet_story_auric_bastion_broken
         }
-        check_variable = {
-          wet_rei_upkeep_days
-          >
-          0
-        }
+        has_country_flag = wet_lc_rei_upkeep_days
       }
     }
     cancel_if_invalid = no
@@ -5021,19 +5014,14 @@ focus_tree = {
               has_global_flag = wet_story_auric_bastion_broken
             }
             wet_rei_bastion_sites = yes
-            check_variable = {
-              wet_rei_upkeep_days
-              >
-              0
-            }
+            has_country_flag = wet_lc_rei_upkeep_days
           }
-          wet_rei_update_bastion = yes
         }
         else = {
           set_country_flag = wet_rei_claim_I23
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -5083,12 +5071,12 @@ focus_tree = {
           uses = 1
           category = land_doctrine
         }
-        add_to_variable = {
+        set_variable = {
           wet_rei_border_credits = 2
         }
         wet_rei_place_border_fort = yes
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -5282,7 +5270,7 @@ focus_tree = {
           414
           513
           573
-          885
+          565
           17
           38
           100
@@ -5452,7 +5440,7 @@ focus_tree = {
           597
           620
           636
-          885
+          565
           711
           713
           714
@@ -5698,7 +5686,7 @@ focus_tree = {
           221
           284
           302
-          885
+          565
           311
           346
           355
@@ -5880,7 +5868,7 @@ focus_tree = {
           613
           702
           718
-          565
+          882
           568
           42
           699
@@ -6155,7 +6143,7 @@ focus_tree = {
           414
           513
           573
-          885
+          565
           17
           38
           100
@@ -6325,7 +6313,7 @@ focus_tree = {
           597
           620
           636
-          885
+          565
           711
           713
           714
@@ -6571,7 +6559,7 @@ focus_tree = {
           221
           284
           302
-          885
+          565
           311
           346
           355
@@ -6753,7 +6741,7 @@ focus_tree = {
           613
           702
           718
-          565
+          882
           568
           42
           699
@@ -7032,7 +7020,7 @@ focus_tree = {
             414
             513
             573
-            885
+            565
             17
             38
             100
@@ -7202,7 +7190,7 @@ focus_tree = {
             597
             620
             636
-            885
+            565
             711
             713
             714
@@ -7448,7 +7436,7 @@ focus_tree = {
             221
             284
             302
-            885
+            565
             311
             346
             355
@@ -7630,7 +7618,7 @@ focus_tree = {
             613
             702
             718
-            565
+            882
             568
             42
             699
@@ -7905,7 +7893,7 @@ focus_tree = {
             414
             513
             573
-            885
+            565
             17
             38
             100
@@ -8075,7 +8063,7 @@ focus_tree = {
             597
             620
             636
-            885
+            565
             711
             713
             714
@@ -8321,7 +8309,7 @@ focus_tree = {
             221
             284
             302
-            885
+            565
             311
             346
             355
@@ -8503,7 +8491,7 @@ focus_tree = {
             613
             702
             718
-            565
+            882
             568
             42
             699
@@ -8611,15 +8599,16 @@ focus_tree = {
         }
       }
       hidden_effect = {
-        add_to_variable = {
+        set_variable = {
           wet_rei_infrastructure_credits = 2
         }
-        wet_rei_spend_construction_credits = yes
+        wet_rei_place_infrastructure = yes
         if = {
           limit = {
             always = yes
           }
           set_country_flag = wet_rei_corridor_focus_pending
+          wet_fo_pending_register_reikland = yes
           if = {
             limit = {
               has_country_flag = wet_rei_corridor_focus_pending
@@ -8645,15 +8634,13 @@ focus_tree = {
               }
               clr_country_flag = wet_rei_corridor_focus_pending
               set_country_flag = wet_rei_corridor_focus_running
-              set_variable = {
-                wet_rei_corridor_focus_days = 90
-              }
+              wet_rei_corridor_fo_start = yes
               set_country_flag = wet_rei_corridor_active
             }
           }
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -8705,6 +8692,7 @@ focus_tree = {
             always = yes
           }
           set_country_flag = wet_rei_defend_altdorf_focus_pending
+          wet_fo_pending_register_reikland = yes
           if = {
             limit = {
               has_country_flag = wet_rei_defend_altdorf_focus_pending
@@ -8726,15 +8714,13 @@ focus_tree = {
               }
               clr_country_flag = wet_rei_defend_altdorf_focus_pending
               set_country_flag = wet_rei_defend_altdorf_focus_running
-              set_variable = {
-                wet_rei_defend_altdorf_focus_days = 90
-              }
+              wet_rei_defend_altdorf_fo_start = yes
               set_country_flag = wet_rei_defend_altdorf_active
             }
           }
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -8967,7 +8953,7 @@ focus_tree = {
           414
           513
           573
-          885
+          565
           17
           38
           100
@@ -9137,7 +9123,7 @@ focus_tree = {
           597
           620
           636
-          885
+          565
           711
           713
           714
@@ -9383,7 +9369,7 @@ focus_tree = {
           221
           284
           302
-          885
+          565
           311
           346
           355
@@ -9565,7 +9551,7 @@ focus_tree = {
           613
           702
           718
-          565
+          882
           568
           42
           699
@@ -9669,9 +9655,10 @@ focus_tree = {
             size
             >
             0
-            include_locked = no
+            include_locked = yes
           }
         }
+        add_extra_state_shared_building_slots = 1
         add_building_construction = {
           type = industrial_complex
           level = 1
@@ -9847,7 +9834,7 @@ focus_tree = {
           414
           513
           573
-          885
+          565
           17
           38
           100
@@ -10017,7 +10004,7 @@ focus_tree = {
           597
           620
           636
-          885
+          565
           711
           713
           714
@@ -10263,7 +10250,7 @@ focus_tree = {
           221
           284
           302
-          885
+          565
           311
           346
           355
@@ -10445,7 +10432,7 @@ focus_tree = {
           613
           702
           718
-          565
+          882
           568
           42
           699
@@ -10549,9 +10536,10 @@ focus_tree = {
             size
             >
             0
-            include_locked = no
+            include_locked = yes
           }
         }
+        add_extra_state_shared_building_slots = 1
         add_building_construction = {
           type = industrial_complex
           level = 1
@@ -10730,7 +10718,7 @@ focus_tree = {
             414
             513
             573
-            885
+            565
             17
             38
             100
@@ -10900,7 +10888,7 @@ focus_tree = {
             597
             620
             636
-            885
+            565
             711
             713
             714
@@ -11146,7 +11134,7 @@ focus_tree = {
             221
             284
             302
-            885
+            565
             311
             346
             355
@@ -11328,7 +11316,7 @@ focus_tree = {
             613
             702
             718
-            565
+            882
             568
             42
             699
@@ -11432,9 +11420,10 @@ focus_tree = {
               size
               >
               0
-              include_locked = no
+              include_locked = yes
             }
           }
+          add_extra_state_shared_building_slots = 1
           add_building_construction = {
             type = industrial_complex
             level = 1
@@ -11610,7 +11599,7 @@ focus_tree = {
             414
             513
             573
-            885
+            565
             17
             38
             100
@@ -11780,7 +11769,7 @@ focus_tree = {
             597
             620
             636
-            885
+            565
             711
             713
             714
@@ -12026,7 +12015,7 @@ focus_tree = {
             221
             284
             302
-            885
+            565
             311
             346
             355
@@ -12208,7 +12197,7 @@ focus_tree = {
             613
             702
             718
-            565
+            882
             568
             42
             699
@@ -12312,9 +12301,10 @@ focus_tree = {
               size
               >
               0
-              include_locked = no
+              include_locked = yes
             }
           }
+          add_extra_state_shared_building_slots = 1
           add_building_construction = {
             type = industrial_complex
             level = 1
@@ -12358,16 +12348,16 @@ focus_tree = {
               }
             }
           }
-          add_to_variable = {
+          set_variable = {
             wet_rei_industrial_complex_credits = 2
           }
-          wet_rei_spend_construction_credits = yes
+          wet_rei_place_industrial_complex = yes
         }
         else = {
           set_country_flag = wet_rei_claim_I20
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -12419,8 +12409,8 @@ focus_tree = {
         else = {
           set_country_flag = wet_rei_claim_E00
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 30
@@ -12496,7 +12486,6 @@ focus_tree = {
       }
       hidden_effect = {
         set_country_flag = wet_rei_dwarf_contacted
-        wet_rei_count_industry = yes
         add_political_power = 25
         if = {
           limit = {
@@ -12516,6 +12505,7 @@ focus_tree = {
           }
         }
       }
+      wet_nd_queue_relationships = yes
     }
   }
   focus = {
@@ -12541,8 +12531,8 @@ focus_tree = {
         U04 = {
           wet_rei_send_invite_U04 = yes
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -12555,6 +12545,19 @@ focus_tree = {
     }
     search_filters = {
       FOCUS_FILTER_POLITICAL
+    }
+    available = {
+      U04 = {
+        exists = yes
+        NOT = {
+          has_opinion = {
+            target = A01
+            value
+            <
+            50
+          }
+        }
+      }
     }
   }
   focus = {
@@ -12636,8 +12639,8 @@ focus_tree = {
         else = {
           set_country_flag = wet_rei_claim_E03
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -12715,7 +12718,6 @@ focus_tree = {
       }
       hidden_effect = {
         add_political_power = 0
-        wet_rei_count_industry = yes
         add_political_power = 25
         if = {
           limit = {
@@ -12735,6 +12737,7 @@ focus_tree = {
           }
         }
       }
+      wet_nd_queue_relationships = yes
     }
   }
   focus = {
@@ -12760,8 +12763,8 @@ focus_tree = {
         A29 = {
           wet_rei_send_invite_A29 = yes
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -12774,6 +12777,19 @@ focus_tree = {
     }
     search_filters = {
       FOCUS_FILTER_POLITICAL
+    }
+    available = {
+      A29 = {
+        exists = yes
+        NOT = {
+          has_opinion = {
+            target = A01
+            value
+            <
+            50
+          }
+        }
+      }
     }
   }
   focus = {
@@ -12889,8 +12905,8 @@ focus_tree = {
         else = {
           set_country_flag = wet_rei_claim_E06
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -12939,8 +12955,8 @@ focus_tree = {
           uses = 1
           category = naval_equipment
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -13013,8 +13029,8 @@ focus_tree = {
         else = {
           set_country_flag = wet_rei_claim_E08
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -13199,7 +13215,7 @@ focus_tree = {
           246
           513
           743
-          885
+          565
           100
           110
           112
@@ -13297,7 +13313,7 @@ focus_tree = {
           482
           597
           636
-          885
+          565
           711
           713
           54
@@ -13418,7 +13434,7 @@ focus_tree = {
           174
           221
           302
-          885
+          565
           311
           372
           387
@@ -13545,10 +13561,11 @@ focus_tree = {
             size
             >
             0
-            include_locked = no
+            include_locked = yes
           }
           is_coastal = yes
         }
+        add_extra_state_shared_building_slots = 1
         add_building_construction = {
           type = dockyard
           level = 1
@@ -13659,7 +13676,7 @@ focus_tree = {
           246
           513
           743
-          885
+          565
           100
           110
           112
@@ -13757,7 +13774,7 @@ focus_tree = {
           482
           597
           636
-          885
+          565
           711
           713
           54
@@ -13878,7 +13895,7 @@ focus_tree = {
           174
           221
           302
-          885
+          565
           311
           372
           387
@@ -14005,10 +14022,11 @@ focus_tree = {
             size
             >
             0
-            include_locked = no
+            include_locked = yes
           }
           is_coastal = yes
         }
+        add_extra_state_shared_building_slots = 1
         add_building_construction = {
           type = dockyard
           level = 1
@@ -14127,7 +14145,7 @@ focus_tree = {
             246
             513
             743
-            885
+            565
             100
             110
             112
@@ -14225,7 +14243,7 @@ focus_tree = {
             482
             597
             636
-            885
+            565
             711
             713
             54
@@ -14346,7 +14364,7 @@ focus_tree = {
             174
             221
             302
-            885
+            565
             311
             372
             387
@@ -14473,10 +14491,11 @@ focus_tree = {
               size
               >
               0
-              include_locked = no
+              include_locked = yes
             }
             is_coastal = yes
           }
+          add_extra_state_shared_building_slots = 1
           add_building_construction = {
             type = dockyard
             level = 1
@@ -14587,7 +14606,7 @@ focus_tree = {
             246
             513
             743
-            885
+            565
             100
             110
             112
@@ -14685,7 +14704,7 @@ focus_tree = {
             482
             597
             636
-            885
+            565
             711
             713
             54
@@ -14806,7 +14825,7 @@ focus_tree = {
             174
             221
             302
-            885
+            565
             311
             372
             387
@@ -14933,10 +14952,11 @@ focus_tree = {
               size
               >
               0
-              include_locked = no
+              include_locked = yes
             }
             is_coastal = yes
           }
+          add_extra_state_shared_building_slots = 1
           add_building_construction = {
             type = dockyard
             level = 1
@@ -14991,10 +15011,10 @@ focus_tree = {
               }
             }
           }
-          add_to_variable = {
+          set_variable = {
             wet_rei_dockyard_credits = 2
           }
-          wet_rei_spend_construction_credits = yes
+          wet_rei_place_dockyard = yes
           add_equipment_to_stockpile = {
             type = convoy
             amount = 40
@@ -15004,8 +15024,8 @@ focus_tree = {
         else = {
           set_country_flag = wet_rei_claim_E09
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -15082,7 +15102,6 @@ focus_tree = {
       }
       hidden_effect = {
         add_political_power = 0
-        wet_rei_count_industry = yes
         add_political_power = 25
         if = {
           limit = {
@@ -15102,6 +15121,7 @@ focus_tree = {
           }
         }
       }
+      wet_nd_queue_relationships = yes
     }
   }
   focus = {
@@ -15127,8 +15147,8 @@ focus_tree = {
         A15 = {
           wet_rei_send_invite_A15 = yes
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -15141,6 +15161,19 @@ focus_tree = {
     }
     search_filters = {
       FOCUS_FILTER_POLITICAL
+    }
+    available = {
+      A15 = {
+        exists = yes
+        NOT = {
+          has_opinion = {
+            target = A01
+            value
+            <
+            50
+          }
+        }
+      }
     }
   }
   focus = {
@@ -15187,10 +15220,8 @@ focus_tree = {
               controls_state = 1
               A15 = {
                 wet_rei_order_member = yes
-                check_variable = {
-                  wet_rei_offer_bretonnian_aid_cooldown
-                  <
-                  1
+                NOT = {
+                  has_country_flag = wet_rei_offer_bretonnian_aid_cooldown
                 }
               }
             }
@@ -15202,8 +15233,8 @@ focus_tree = {
         else = {
           set_country_flag = wet_rei_claim_E12
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -15234,8 +15265,8 @@ focus_tree = {
       }
       hidden_effect = {
         add_political_power = 75
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -15248,73 +15279,31 @@ focus_tree = {
     id = WET_REI_E14
     icon = GFX_goal_generic_major_alliance
     x = 23
-    y = 3
     cost = 5
-    prerequisite = {
-      focus = WET_REI_E24
-    }
-    available = {
-      custom_trigger_tooltip = {
-        tooltip = wet_focus_gate_wet_rei_e14_93de556f
-        is_subject = no
-        OR = {
-          AND = {
-            is_in_faction = yes
-            faction_leader = {
-              has_government = democratic
-            }
-          }
-          AND = {
-            always = yes
-            any_other_country = {
-              wet_rei_founder_eligible = yes
-            }
-          }
-        }
-      }
-      OR = {
-        is_ai = no
-        NOT = {
-          threat
-          <
-          1.0
-        }
-      }
-    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+    }
+    y = 3
+    prerequisite = {
+      focus = WET_REI_E23
+    }
     complete_tooltip = {
-      custom_effect_tooltip = WET_REI_E14_special_tt
+      add_political_power = 100
     }
     completion_reward = {
       effect_tooltip = {
-        custom_effect_tooltip = WET_REI_E14_special_tt
+        add_political_power = 100
       }
       hidden_effect = {
-        if = {
-          limit = {
-            wet_rei_can_found = yes
-          }
-          wet_rei_found_coalition = yes
-        }
-        else = {
-          set_country_flag = wet_rei_claim_E14
-        }
-        wet_rei_count_industry = yes
+        add_political_power = 100
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
-      modifier = {
-        factor = 0
-        threat
-        <
-        1.0
-      }
-    }
-    search_filters = {
-      FOCUS_FILTER_POLITICAL
     }
   }
   focus = {
@@ -15344,8 +15333,8 @@ focus_tree = {
         U24 = {
           wet_rei_send_nagash = yes
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -15397,8 +15386,8 @@ focus_tree = {
         G24 = {
           wet_rei_send_waaagh = yes
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -15450,7 +15439,6 @@ focus_tree = {
       }
       hidden_effect = {
         add_political_power = 0
-        wet_rei_count_industry = yes
         if = {
           limit = {
             NOT = {
@@ -15462,6 +15450,7 @@ focus_tree = {
           add_war_support = 0.05
         }
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -15532,8 +15521,8 @@ focus_tree = {
         else = {
           set_country_flag = wet_rei_claim_E18
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -15614,8 +15603,8 @@ focus_tree = {
         else = {
           set_country_flag = wet_rei_claim_E19
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -15822,7 +15811,7 @@ focus_tree = {
           414
           513
           573
-          885
+          565
           17
           38
           100
@@ -15992,7 +15981,7 @@ focus_tree = {
           597
           620
           636
-          885
+          565
           711
           713
           714
@@ -16238,7 +16227,7 @@ focus_tree = {
           221
           284
           302
-          885
+          565
           311
           346
           355
@@ -16420,7 +16409,7 @@ focus_tree = {
           613
           702
           718
-          565
+          882
           568
           42
           699
@@ -16524,9 +16513,10 @@ focus_tree = {
             size
             >
             0
-            include_locked = no
+            include_locked = yes
           }
         }
+        add_extra_state_shared_building_slots = 1
         add_building_construction = {
           type = arms_factory
           level = 1
@@ -16706,7 +16696,7 @@ focus_tree = {
             414
             513
             573
-            885
+            565
             17
             38
             100
@@ -16876,7 +16866,7 @@ focus_tree = {
             597
             620
             636
-            885
+            565
             711
             713
             714
@@ -17122,7 +17112,7 @@ focus_tree = {
             221
             284
             302
-            885
+            565
             311
             346
             355
@@ -17304,7 +17294,7 @@ focus_tree = {
             613
             702
             718
-            565
+            882
             568
             42
             699
@@ -17408,9 +17398,10 @@ focus_tree = {
               size
               >
               0
-              include_locked = no
+              include_locked = yes
             }
           }
+          add_extra_state_shared_building_slots = 1
           add_building_construction = {
             type = arms_factory
             level = 1
@@ -17426,16 +17417,16 @@ focus_tree = {
             has_country_flag = wet_rei_nagash_accepted
           }
           add_war_support = 0.10
-          add_to_variable = {
+          set_variable = {
             wet_rei_arms_factory_credits = 1
           }
-          wet_rei_spend_construction_credits = yes
+          wet_rei_place_arms_factory = yes
         }
         else = {
           set_country_flag = wet_rei_claim_E20
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -17526,12 +17517,13 @@ focus_tree = {
               id = wet_reikland.122
             }
           }
+          wet_nd_queue_relationships = yes
         }
         else = {
           set_country_flag = wet_rei_claim_E21
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -17598,8 +17590,8 @@ focus_tree = {
         else = {
           set_country_flag = wet_rei_claim_E22
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -17800,7 +17792,7 @@ focus_tree = {
           414
           513
           573
-          885
+          565
           17
           38
           100
@@ -17970,7 +17962,7 @@ focus_tree = {
           597
           620
           636
-          885
+          565
           711
           713
           714
@@ -18216,7 +18208,7 @@ focus_tree = {
           221
           284
           302
-          885
+          565
           311
           346
           355
@@ -18398,7 +18390,7 @@ focus_tree = {
           613
           702
           718
-          565
+          882
           568
           42
           699
@@ -18502,9 +18494,10 @@ focus_tree = {
             size
             >
             0
-            include_locked = no
+            include_locked = yes
           }
         }
+        add_extra_state_shared_building_slots = 1
         add_building_construction = {
           type = industrial_complex
           level = 1
@@ -18683,7 +18676,7 @@ focus_tree = {
             414
             513
             573
-            885
+            565
             17
             38
             100
@@ -18853,7 +18846,7 @@ focus_tree = {
             597
             620
             636
-            885
+            565
             711
             713
             714
@@ -19099,7 +19092,7 @@ focus_tree = {
             221
             284
             302
-            885
+            565
             311
             346
             355
@@ -19281,7 +19274,7 @@ focus_tree = {
             613
             702
             718
-            565
+            882
             568
             42
             699
@@ -19385,9 +19378,10 @@ focus_tree = {
               size
               >
               0
-              include_locked = no
+              include_locked = yes
             }
           }
+          add_extra_state_shared_building_slots = 1
           add_building_construction = {
             type = industrial_complex
             level = 1
@@ -19396,12 +19390,12 @@ focus_tree = {
         }
       }
       hidden_effect = {
-        add_to_variable = {
+        set_variable = {
           wet_rei_industrial_complex_credits = 1
         }
-        wet_rei_spend_construction_credits = yes
-        wet_rei_count_industry = yes
+        wet_rei_place_industrial_complex = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 30
@@ -19592,7 +19586,7 @@ focus_tree = {
           414
           513
           573
-          885
+          565
           17
           38
           100
@@ -19762,7 +19756,7 @@ focus_tree = {
           597
           620
           636
-          885
+          565
           711
           713
           714
@@ -20008,7 +20002,7 @@ focus_tree = {
           221
           284
           302
-          885
+          565
           311
           346
           355
@@ -20190,7 +20184,7 @@ focus_tree = {
           613
           702
           718
-          565
+          882
           568
           42
           699
@@ -20294,9 +20288,10 @@ focus_tree = {
             size
             >
             0
-            include_locked = no
+            include_locked = yes
           }
         }
+        add_extra_state_shared_building_slots = 1
         add_building_construction = {
           type = industrial_complex
           level = 1
@@ -20472,7 +20467,7 @@ focus_tree = {
           414
           513
           573
-          885
+          565
           17
           38
           100
@@ -20642,7 +20637,7 @@ focus_tree = {
           597
           620
           636
-          885
+          565
           711
           713
           714
@@ -20888,7 +20883,7 @@ focus_tree = {
           221
           284
           302
-          885
+          565
           311
           346
           355
@@ -21070,7 +21065,7 @@ focus_tree = {
           613
           702
           718
-          565
+          882
           568
           42
           699
@@ -21174,9 +21169,10 @@ focus_tree = {
             size
             >
             0
-            include_locked = no
+            include_locked = yes
           }
         }
+        add_extra_state_shared_building_slots = 1
         add_building_construction = {
           type = industrial_complex
           level = 1
@@ -21355,7 +21351,7 @@ focus_tree = {
             414
             513
             573
-            885
+            565
             17
             38
             100
@@ -21525,7 +21521,7 @@ focus_tree = {
             597
             620
             636
-            885
+            565
             711
             713
             714
@@ -21771,7 +21767,7 @@ focus_tree = {
             221
             284
             302
-            885
+            565
             311
             346
             355
@@ -21953,7 +21949,7 @@ focus_tree = {
             613
             702
             718
-            565
+            882
             568
             42
             699
@@ -22057,9 +22053,10 @@ focus_tree = {
               size
               >
               0
-              include_locked = no
+              include_locked = yes
             }
           }
+          add_extra_state_shared_building_slots = 1
           add_building_construction = {
             type = industrial_complex
             level = 1
@@ -22235,7 +22232,7 @@ focus_tree = {
             414
             513
             573
-            885
+            565
             17
             38
             100
@@ -22405,7 +22402,7 @@ focus_tree = {
             597
             620
             636
-            885
+            565
             711
             713
             714
@@ -22651,7 +22648,7 @@ focus_tree = {
             221
             284
             302
-            885
+            565
             311
             346
             355
@@ -22833,7 +22830,7 @@ focus_tree = {
             613
             702
             718
-            565
+            882
             568
             42
             699
@@ -22937,9 +22934,10 @@ focus_tree = {
               size
               >
               0
-              include_locked = no
+              include_locked = yes
             }
           }
+          add_extra_state_shared_building_slots = 1
           add_building_construction = {
             type = industrial_complex
             level = 1
@@ -22948,12 +22946,12 @@ focus_tree = {
         }
       }
       hidden_effect = {
-        add_to_variable = {
+        set_variable = {
           wet_rei_industrial_complex_credits = 2
         }
-        wet_rei_spend_construction_credits = yes
-        wet_rei_count_industry = yes
+        wet_rei_place_industrial_complex = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -22983,8 +22981,8 @@ focus_tree = {
       }
       hidden_effect = {
         add_ideas = wet_rei_extraction
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -23176,7 +23174,7 @@ focus_tree = {
           414
           513
           573
-          885
+          565
           17
           38
           100
@@ -23346,7 +23344,7 @@ focus_tree = {
           597
           620
           636
-          885
+          565
           711
           713
           714
@@ -23592,7 +23590,7 @@ focus_tree = {
           221
           284
           302
-          885
+          565
           311
           346
           355
@@ -23774,7 +23772,7 @@ focus_tree = {
           613
           702
           718
-          565
+          882
           568
           42
           699
@@ -24049,7 +24047,7 @@ focus_tree = {
           414
           513
           573
-          885
+          565
           17
           38
           100
@@ -24219,7 +24217,7 @@ focus_tree = {
           597
           620
           636
-          885
+          565
           711
           713
           714
@@ -24465,7 +24463,7 @@ focus_tree = {
           221
           284
           302
-          885
+          565
           311
           346
           355
@@ -24647,7 +24645,7 @@ focus_tree = {
           613
           702
           718
-          565
+          882
           568
           42
           699
@@ -24926,7 +24924,7 @@ focus_tree = {
             414
             513
             573
-            885
+            565
             17
             38
             100
@@ -25096,7 +25094,7 @@ focus_tree = {
             597
             620
             636
-            885
+            565
             711
             713
             714
@@ -25342,7 +25340,7 @@ focus_tree = {
             221
             284
             302
-            885
+            565
             311
             346
             355
@@ -25524,7 +25522,7 @@ focus_tree = {
             613
             702
             718
-            565
+            882
             568
             42
             699
@@ -25799,7 +25797,7 @@ focus_tree = {
             414
             513
             573
-            885
+            565
             17
             38
             100
@@ -25969,7 +25967,7 @@ focus_tree = {
             597
             620
             636
-            885
+            565
             711
             713
             714
@@ -26215,7 +26213,7 @@ focus_tree = {
             221
             284
             302
-            885
+            565
             311
             346
             355
@@ -26397,7 +26395,7 @@ focus_tree = {
             613
             702
             718
-            565
+            882
             568
             42
             699
@@ -26505,13 +26503,13 @@ focus_tree = {
         }
       }
       hidden_effect = {
-        add_to_variable = {
+        set_variable = {
           wet_rei_infrastructure_credits = 2
         }
-        wet_rei_spend_construction_credits = yes
+        wet_rei_place_infrastructure = yes
         add_ideas = wet_rei_supply_works
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -26703,7 +26701,7 @@ focus_tree = {
           414
           513
           573
-          885
+          565
           17
           38
           100
@@ -26873,7 +26871,7 @@ focus_tree = {
           597
           620
           636
-          885
+          565
           711
           713
           714
@@ -27119,7 +27117,7 @@ focus_tree = {
           221
           284
           302
-          885
+          565
           311
           346
           355
@@ -27301,7 +27299,7 @@ focus_tree = {
           613
           702
           718
-          565
+          882
           568
           42
           699
@@ -27405,9 +27403,10 @@ focus_tree = {
             size
             >
             0
-            include_locked = no
+            include_locked = yes
           }
         }
+        add_extra_state_shared_building_slots = 1
         add_building_construction = {
           type = arms_factory
           level = 1
@@ -27583,7 +27582,7 @@ focus_tree = {
           414
           513
           573
-          885
+          565
           17
           38
           100
@@ -27753,7 +27752,7 @@ focus_tree = {
           597
           620
           636
-          885
+          565
           711
           713
           714
@@ -27999,7 +27998,7 @@ focus_tree = {
           221
           284
           302
-          885
+          565
           311
           346
           355
@@ -28181,7 +28180,7 @@ focus_tree = {
           613
           702
           718
-          565
+          882
           568
           42
           699
@@ -28285,9 +28284,10 @@ focus_tree = {
             size
             >
             0
-            include_locked = no
+            include_locked = yes
           }
         }
+        add_extra_state_shared_building_slots = 1
         add_building_construction = {
           type = arms_factory
           level = 1
@@ -28466,7 +28466,7 @@ focus_tree = {
             414
             513
             573
-            885
+            565
             17
             38
             100
@@ -28636,7 +28636,7 @@ focus_tree = {
             597
             620
             636
-            885
+            565
             711
             713
             714
@@ -28882,7 +28882,7 @@ focus_tree = {
             221
             284
             302
-            885
+            565
             311
             346
             355
@@ -29064,7 +29064,7 @@ focus_tree = {
             613
             702
             718
-            565
+            882
             568
             42
             699
@@ -29168,9 +29168,10 @@ focus_tree = {
               size
               >
               0
-              include_locked = no
+              include_locked = yes
             }
           }
+          add_extra_state_shared_building_slots = 1
           add_building_construction = {
             type = arms_factory
             level = 1
@@ -29346,7 +29347,7 @@ focus_tree = {
             414
             513
             573
-            885
+            565
             17
             38
             100
@@ -29516,7 +29517,7 @@ focus_tree = {
             597
             620
             636
-            885
+            565
             711
             713
             714
@@ -29762,7 +29763,7 @@ focus_tree = {
             221
             284
             302
-            885
+            565
             311
             346
             355
@@ -29944,7 +29945,7 @@ focus_tree = {
             613
             702
             718
-            565
+            882
             568
             42
             699
@@ -30048,9 +30049,10 @@ focus_tree = {
               size
               >
               0
-              include_locked = no
+              include_locked = yes
             }
           }
+          add_extra_state_shared_building_slots = 1
           add_building_construction = {
             type = arms_factory
             level = 1
@@ -30059,12 +30061,12 @@ focus_tree = {
         }
       }
       hidden_effect = {
-        add_to_variable = {
+        set_variable = {
           wet_rei_arms_factory_credits = 2
         }
-        wet_rei_spend_construction_credits = yes
-        wet_rei_count_industry = yes
+        wet_rei_place_arms_factory = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -30097,8 +30099,8 @@ focus_tree = {
       }
       hidden_effect = {
         add_ideas = wet_rei_war_economy
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -30124,7 +30126,7 @@ focus_tree = {
         name = wet_rei_research_bonus
         bonus = 0.5
         uses = 2
-        category = infantry_weapons
+        category = wet_research_infantry
       }
       army_experience = 15
     }
@@ -30134,7 +30136,7 @@ focus_tree = {
           name = wet_rei_research_bonus
           bonus = 0.5
           uses = 2
-          category = infantry_weapons
+          category = wet_research_infantry
         }
         army_experience = 15
       }
@@ -30143,11 +30145,11 @@ focus_tree = {
           name = wet_rei_research_bonus
           bonus = 0.5
           uses = 2
-          category = infantry_weapons
+          category = wet_research_infantry
         }
         army_experience = 15
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -30172,10 +30174,8 @@ focus_tree = {
         always = yes
         A63 = {
           wet_rei_peaceful_partner = yes
-          check_variable = {
-            wet_rei_offer_nuln_cooldown
-            <
-            1
+          NOT = {
+            has_country_flag = wet_rei_offer_nuln_cooldown
           }
         }
       }
@@ -30188,7 +30188,7 @@ focus_tree = {
         name = wet_rei_research_bonus
         bonus = 0.5
         uses = 2
-        category = artillery
+        category = wet_research_artillery
       }
       custom_effect_tooltip = WET_REI_P07_special_tt
     }
@@ -30198,7 +30198,7 @@ focus_tree = {
           name = wet_rei_research_bonus
           bonus = 0.5
           uses = 2
-          category = artillery
+          category = wet_research_artillery
         }
         custom_effect_tooltip = WET_REI_P07_special_tt
       }
@@ -30208,10 +30208,8 @@ focus_tree = {
             always = yes
             A63 = {
               wet_rei_peaceful_partner = yes
-              check_variable = {
-                wet_rei_offer_nuln_cooldown
-                <
-                1
+              NOT = {
+                has_country_flag = wet_rei_offer_nuln_cooldown
               }
             }
           }
@@ -30219,17 +30217,15 @@ focus_tree = {
             name = wet_rei_research_bonus
             bonus = 0.5
             uses = 2
-            category = artillery
+            category = wet_research_artillery
           }
           if = {
             limit = {
               has_completed_focus = WET_REI_P07
               A63 = {
                 wet_rei_peaceful_partner = yes
-                check_variable = {
-                  wet_rei_offer_nuln_cooldown
-                  <
-                  1
+                NOT = {
+                  has_country_flag = wet_rei_offer_nuln_cooldown
                 }
               }
             }
@@ -30241,8 +30237,8 @@ focus_tree = {
         else = {
           set_country_flag = wet_rei_claim_P07
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -30292,8 +30288,8 @@ focus_tree = {
           category = armor
         }
         army_experience = 15
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -30343,8 +30339,8 @@ focus_tree = {
           uses = 1
           category = land_doctrine
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -30378,8 +30374,8 @@ focus_tree = {
       }
       hidden_effect = {
         add_ideas = wet_rei_combined_arms
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -30424,8 +30420,8 @@ focus_tree = {
           uses = 2
           category = electronics
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -30447,16 +30443,37 @@ focus_tree = {
     continue_if_invalid = yes
     available_if_capitulated = no
     complete_tooltip = {
-      add_tech_bonus = { name = WET_REI_P12 bonus = 0.5 uses = 2 category = industry category = electronics category = wet_rr_research }
+      add_tech_bonus = {
+        name = WET_REI_P12
+        bonus = 0.5
+        uses = 2
+        category = industry
+        category = electronics
+        category = wet_rr_research
+      }
     }
     completion_reward = {
       effect_tooltip = {
-        add_tech_bonus = { name = WET_REI_P12 bonus = 0.5 uses = 2 category = industry category = electronics category = wet_rr_research }
+        add_tech_bonus = {
+          name = WET_REI_P12
+          bonus = 0.5
+          uses = 2
+          category = industry
+          category = electronics
+          category = wet_rr_research
+        }
       }
       hidden_effect = {
-        add_tech_bonus = { name = WET_REI_P12 bonus = 0.5 uses = 2 category = industry category = electronics category = wet_rr_research }
-        wet_rei_count_industry = yes
+        add_tech_bonus = {
+          name = WET_REI_P12
+          bonus = 0.5
+          uses = 2
+          category = industry
+          category = electronics
+          category = wet_rr_research
+        }
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -30504,8 +30521,8 @@ focus_tree = {
           category = light_air
         }
         air_experience = 20
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -30703,7 +30720,7 @@ focus_tree = {
           414
           513
           573
-          885
+          565
           17
           38
           100
@@ -30873,7 +30890,7 @@ focus_tree = {
           597
           620
           636
-          885
+          565
           711
           713
           714
@@ -31119,7 +31136,7 @@ focus_tree = {
           221
           284
           302
-          885
+          565
           311
           346
           355
@@ -31301,7 +31318,7 @@ focus_tree = {
           613
           702
           718
-          565
+          882
           568
           42
           699
@@ -31405,9 +31422,10 @@ focus_tree = {
             size
             >
             0
-            include_locked = no
+            include_locked = yes
           }
         }
+        add_extra_state_shared_building_slots = 1
         add_building_construction = {
           type = industrial_complex
           level = 1
@@ -31592,7 +31610,7 @@ focus_tree = {
             414
             513
             573
-            885
+            565
             17
             38
             100
@@ -31762,7 +31780,7 @@ focus_tree = {
             597
             620
             636
-            885
+            565
             711
             713
             714
@@ -32008,7 +32026,7 @@ focus_tree = {
             221
             284
             302
-            885
+            565
             311
             346
             355
@@ -32190,7 +32208,7 @@ focus_tree = {
             613
             702
             718
-            565
+            882
             568
             42
             699
@@ -32294,9 +32312,10 @@ focus_tree = {
               size
               >
               0
-              include_locked = no
+              include_locked = yes
             }
           }
+          add_extra_state_shared_building_slots = 1
           add_building_construction = {
             type = industrial_complex
             level = 1
@@ -32311,12 +32330,12 @@ focus_tree = {
           uses = 1
           category = industry
         }
-        add_to_variable = {
+        set_variable = {
           wet_rei_industrial_complex_credits = 1
         }
-        wet_rei_spend_construction_credits = yes
-        wet_rei_count_industry = yes
+        wet_rei_place_industrial_complex = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -32338,39 +32357,56 @@ focus_tree = {
     available = {
       custom_trigger_tooltip = {
         tooltip = WET_REI_P15_requirement
-        check_variable = {
-          wet_rei_owned_industry
-          >
-          17
-        }
+        num_of_factories
+        >
+        17
       }
     }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
     complete_tooltip = {
-      add_tech_bonus = { name = WET_REI_P15 bonus = 0.5 uses = 2 category = industry category = electronics category = wet_rr_research }
+      add_tech_bonus = {
+        name = WET_REI_P15
+        bonus = 0.5
+        uses = 2
+        category = industry
+        category = electronics
+        category = wet_rr_research
+      }
     }
     completion_reward = {
       effect_tooltip = {
-        add_tech_bonus = { name = WET_REI_P15 bonus = 0.5 uses = 2 category = industry category = electronics category = wet_rr_research }
+        add_tech_bonus = {
+          name = WET_REI_P15
+          bonus = 0.5
+          uses = 2
+          category = industry
+          category = electronics
+          category = wet_rr_research
+        }
       }
       hidden_effect = {
         if = {
           limit = {
-            check_variable = {
-              wet_rei_owned_industry
-              >
-              17
-            }
+            num_of_factories
+            >
+            17
           }
-          add_tech_bonus = { name = WET_REI_P15 bonus = 0.5 uses = 2 category = industry category = electronics category = wet_rr_research }
+          add_tech_bonus = {
+            name = WET_REI_P15
+            bonus = 0.5
+            uses = 2
+            category = industry
+            category = electronics
+            category = wet_rr_research
+          }
         }
         else = {
           set_country_flag = wet_rei_claim_P15
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -32406,12 +32442,12 @@ focus_tree = {
         custom_effect_tooltip = WET_REI_P16_construction_0_tt
       }
       hidden_effect = {
-        add_to_variable = {
+        set_variable = {
           wet_rei_naval_base_credits = 1
         }
-        wet_rei_spend_construction_credits = yes
-        wet_rei_count_industry = yes
+        wet_rei_place_naval_base = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -32538,7 +32574,7 @@ focus_tree = {
           246
           513
           743
-          885
+          565
           100
           110
           112
@@ -32636,7 +32672,7 @@ focus_tree = {
           482
           597
           636
-          885
+          565
           711
           713
           54
@@ -32757,7 +32793,7 @@ focus_tree = {
           174
           221
           302
-          885
+          565
           311
           372
           387
@@ -32884,10 +32920,11 @@ focus_tree = {
             size
             >
             0
-            include_locked = no
+            include_locked = yes
           }
           is_coastal = yes
         }
+        add_extra_state_shared_building_slots = 1
         add_building_construction = {
           type = dockyard
           level = 1
@@ -32998,7 +33035,7 @@ focus_tree = {
           246
           513
           743
-          885
+          565
           100
           110
           112
@@ -33096,7 +33133,7 @@ focus_tree = {
           482
           597
           636
-          885
+          565
           711
           713
           54
@@ -33217,7 +33254,7 @@ focus_tree = {
           174
           221
           302
-          885
+          565
           311
           372
           387
@@ -33344,10 +33381,11 @@ focus_tree = {
             size
             >
             0
-            include_locked = no
+            include_locked = yes
           }
           is_coastal = yes
         }
+        add_extra_state_shared_building_slots = 1
         add_building_construction = {
           type = dockyard
           level = 1
@@ -33461,7 +33499,7 @@ focus_tree = {
             246
             513
             743
-            885
+            565
             100
             110
             112
@@ -33559,7 +33597,7 @@ focus_tree = {
             482
             597
             636
-            885
+            565
             711
             713
             54
@@ -33680,7 +33718,7 @@ focus_tree = {
             174
             221
             302
-            885
+            565
             311
             372
             387
@@ -33807,10 +33845,11 @@ focus_tree = {
               size
               >
               0
-              include_locked = no
+              include_locked = yes
             }
             is_coastal = yes
           }
+          add_extra_state_shared_building_slots = 1
           add_building_construction = {
             type = dockyard
             level = 1
@@ -33921,7 +33960,7 @@ focus_tree = {
             246
             513
             743
-            885
+            565
             100
             110
             112
@@ -34019,7 +34058,7 @@ focus_tree = {
             482
             597
             636
-            885
+            565
             711
             713
             54
@@ -34140,7 +34179,7 @@ focus_tree = {
             174
             221
             302
-            885
+            565
             311
             372
             387
@@ -34267,10 +34306,11 @@ focus_tree = {
               size
               >
               0
-              include_locked = no
+              include_locked = yes
             }
             is_coastal = yes
           }
+          add_extra_state_shared_building_slots = 1
           add_building_construction = {
             type = dockyard
             level = 1
@@ -34279,12 +34319,12 @@ focus_tree = {
         }
       }
       hidden_effect = {
-        add_to_variable = {
+        set_variable = {
           wet_rei_dockyard_credits = 2
         }
-        wet_rei_spend_construction_credits = yes
-        wet_rei_count_industry = yes
+        wet_rei_place_dockyard = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -34331,8 +34371,8 @@ focus_tree = {
           producer = A01
         }
         navy_experience = 15
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -34380,8 +34420,8 @@ focus_tree = {
           category = naval_equipment
         }
         navy_experience = 15
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -34412,8 +34452,8 @@ focus_tree = {
       }
       hidden_effect = {
         add_ideas = wet_rei_provisions
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -34451,8 +34491,8 @@ focus_tree = {
       hidden_effect = {
         add_stability = 0.05
         add_ideas = wet_rei_charter
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -34480,8 +34520,8 @@ focus_tree = {
       }
       hidden_effect = {
         army_experience = 25
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 30
@@ -34531,10 +34571,8 @@ focus_tree = {
                   NOT = {
                     is_guaranteed_by = A01
                   }
-                  check_variable = {
-                    wet_rei_offer_protection_cooldown
-                    <
-                    1
+                  NOT = {
+                    has_country_flag = wet_rei_offer_protection_cooldown
                   }
                 }
               }
@@ -34544,8 +34582,8 @@ focus_tree = {
             }
           }
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -34596,10 +34634,8 @@ focus_tree = {
                       has_idea = wet_rei_disunity
                     }
                   }
-                  check_variable = {
-                    wet_rei_offer_relief_cooldown
-                    <
-                    1
+                  NOT = {
+                    has_country_flag = wet_rei_offer_relief_cooldown
                   }
                 }
               }
@@ -34609,8 +34645,8 @@ focus_tree = {
             }
           }
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -34655,8 +34691,8 @@ focus_tree = {
           uses = 1
           category = decryption_tech
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -34664,52 +34700,6 @@ focus_tree = {
     search_filters = {
       FOCUS_FILTER_POLITICAL
       FOCUS_FILTER_RESEARCH
-    }
-  }
-  focus = {
-    id = WET_REI_E24
-    icon = GFX_focus_generic_self_management
-    x = 23
-    y = 2
-    cost = 5
-    prerequisite = {
-      focus = WET_REI_E23
-    }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
-      custom_effect_tooltip = WET_REI_E24_special_tt
-    }
-    completion_reward = {
-      effect_tooltip = {
-        custom_effect_tooltip = WET_REI_E24_special_tt
-      }
-      hidden_effect = {
-        set_country_flag = wet_rei_coalition_mandate
-        U04 = {
-          wet_rei_send_pledge = yes
-        }
-        A29 = {
-          wet_rei_send_pledge = yes
-        }
-        A15 = {
-          wet_rei_send_pledge = yes
-        }
-        H06 = {
-          wet_rei_send_pledge = yes
-        }
-        I25 = {
-          wet_rei_send_pledge = yes
-        }
-        wet_rei_count_industry = yes
-      }
-    }
-    ai_will_do = {
-      factor = 10
-    }
-    search_filters = {
-      FOCUS_FILTER_POLITICAL
     }
   }
   focus = {
@@ -34779,7 +34769,6 @@ focus_tree = {
       }
       hidden_effect = {
         add_political_power = 0
-        wet_rei_count_industry = yes
         add_political_power = 25
         if = {
           limit = {
@@ -34799,6 +34788,7 @@ focus_tree = {
           }
         }
       }
+      wet_nd_queue_relationships = yes
     }
   }
   focus = {
@@ -34824,8 +34814,8 @@ focus_tree = {
         H06 = {
           wet_rei_send_invite_H06 = yes
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -34838,6 +34828,19 @@ focus_tree = {
     }
     search_filters = {
       FOCUS_FILTER_POLITICAL
+    }
+    available = {
+      H06 = {
+        exists = yes
+        NOT = {
+          has_opinion = {
+            target = A01
+            value
+            <
+            50
+          }
+        }
+      }
     }
   }
   focus = {
@@ -34897,8 +34900,8 @@ focus_tree = {
         else = {
           set_country_flag = wet_rei_claim_E27
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -34975,7 +34978,6 @@ focus_tree = {
       }
       hidden_effect = {
         add_political_power = 0
-        wet_rei_count_industry = yes
         add_political_power = 25
         if = {
           limit = {
@@ -34995,6 +34997,7 @@ focus_tree = {
           }
         }
       }
+      wet_nd_queue_relationships = yes
     }
   }
   focus = {
@@ -35020,8 +35023,8 @@ focus_tree = {
         I25 = {
           wet_rei_send_invite_I25 = yes
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -35034,6 +35037,19 @@ focus_tree = {
     }
     search_filters = {
       FOCUS_FILTER_POLITICAL
+    }
+    available = {
+      I25 = {
+        exists = yes
+        NOT = {
+          has_opinion = {
+            target = A01
+            value
+            <
+            50
+          }
+        }
+      }
     }
   }
   focus = {
@@ -35236,7 +35252,7 @@ focus_tree = {
           414
           513
           573
-          885
+          565
           17
           38
           100
@@ -35406,7 +35422,7 @@ focus_tree = {
           597
           620
           636
-          885
+          565
           711
           713
           714
@@ -35652,7 +35668,7 @@ focus_tree = {
           221
           284
           302
-          885
+          565
           311
           346
           355
@@ -35834,7 +35850,7 @@ focus_tree = {
           613
           702
           718
-          565
+          882
           568
           42
           699
@@ -36109,7 +36125,7 @@ focus_tree = {
           414
           513
           573
-          885
+          565
           17
           38
           100
@@ -36279,7 +36295,7 @@ focus_tree = {
           597
           620
           636
-          885
+          565
           711
           713
           714
@@ -36525,7 +36541,7 @@ focus_tree = {
           221
           284
           302
-          885
+          565
           311
           346
           355
@@ -36707,7 +36723,7 @@ focus_tree = {
           613
           702
           718
-          565
+          882
           568
           42
           699
@@ -36991,7 +37007,7 @@ focus_tree = {
             414
             513
             573
-            885
+            565
             17
             38
             100
@@ -37161,7 +37177,7 @@ focus_tree = {
             597
             620
             636
-            885
+            565
             711
             713
             714
@@ -37407,7 +37423,7 @@ focus_tree = {
             221
             284
             302
-            885
+            565
             311
             346
             355
@@ -37589,7 +37605,7 @@ focus_tree = {
             613
             702
             718
-            565
+            882
             568
             42
             699
@@ -37864,7 +37880,7 @@ focus_tree = {
             414
             513
             573
-            885
+            565
             17
             38
             100
@@ -38034,7 +38050,7 @@ focus_tree = {
             597
             620
             636
-            885
+            565
             711
             713
             714
@@ -38280,7 +38296,7 @@ focus_tree = {
             221
             284
             302
-            885
+            565
             311
             346
             355
@@ -38462,7 +38478,7 @@ focus_tree = {
             613
             702
             718
-            565
+            882
             568
             42
             699
@@ -38582,16 +38598,16 @@ focus_tree = {
             uses = 1
             category = industry
           }
-          add_to_variable = {
+          set_variable = {
             wet_rei_infrastructure_credits = 2
           }
-          wet_rei_spend_construction_credits = yes
+          wet_rei_place_infrastructure = yes
         }
         else = {
           set_country_flag = wet_rei_claim_E30
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -38637,8 +38653,8 @@ focus_tree = {
           uses = 1
           category = construction_tech
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -38672,8 +38688,8 @@ focus_tree = {
       }
       hidden_effect = {
         add_ideas = wet_rei_guild_contracts
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -38706,8 +38722,8 @@ focus_tree = {
       }
       hidden_effect = {
         add_ideas = wet_rei_crown_foundries
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -38758,8 +38774,8 @@ focus_tree = {
           uses = 1
           category = maintenance_company_tech
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -38818,8 +38834,8 @@ focus_tree = {
           amount = 250
           producer = A01
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -38860,18 +38876,18 @@ focus_tree = {
         custom_effect_tooltip = WET_REI_P26_construction_0_tt
       }
       hidden_effect = {
-        add_to_variable = {
+        set_variable = {
           wet_rei_energy_infrastructure_credits = 1
         }
-        wet_rei_spend_construction_credits = yes
+        wet_rei_place_energy_infrastructure = yes
         add_tech_bonus = {
           name = wet_rei_research_bonus
           bonus = 1.0
           uses = 1
           category = excavation_tech
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -38905,8 +38921,8 @@ focus_tree = {
       hidden_effect = {
         add_manpower = 1000
         army_experience = 10
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -38940,8 +38956,8 @@ focus_tree = {
       }
       hidden_effect = {
         add_ideas = wet_rei_citizen_drill
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -38974,8 +38990,8 @@ focus_tree = {
       }
       hidden_effect = {
         add_ideas = wet_rei_professional_cadre
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -39035,8 +39051,8 @@ focus_tree = {
           amount = 100
           producer = A01
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -39084,12 +39100,12 @@ focus_tree = {
           uses = 1
           category = logistics_tech
         }
-        add_to_variable = {
+        set_variable = {
           wet_rei_supply_node_credits = 1
         }
-        wet_rei_spend_construction_credits = yes
-        wet_rei_count_industry = yes
+        wet_rei_place_supply_node = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -39130,8 +39146,8 @@ focus_tree = {
           idea = wet_rei_colleges_charter
           days = 365
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -39178,12 +39194,12 @@ focus_tree = {
           uses = 1
           category = cas_bomber
         }
-        add_to_variable = {
+        set_variable = {
           wet_rei_air_base_credits = 2
         }
-        wet_rei_spend_construction_credits = yes
-        wet_rei_count_industry = yes
+        wet_rei_place_air_base = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -39217,7 +39233,7 @@ focus_tree = {
         name = wet_rei_research_bonus
         bonus = 1.0
         uses = 1
-        category = artillery
+        category = wet_research_artillery
       }
     }
     completion_reward = {
@@ -39232,7 +39248,7 @@ focus_tree = {
           name = wet_rei_research_bonus
           bonus = 1.0
           uses = 1
-          category = artillery
+          category = wet_research_artillery
         }
       }
       hidden_effect = {
@@ -39246,10 +39262,10 @@ focus_tree = {
           name = wet_rei_research_bonus
           bonus = 1.0
           uses = 1
-          category = artillery
+          category = wet_research_artillery
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -39310,8 +39326,8 @@ focus_tree = {
           idea = wet_rei_signals_service
           days = 365
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -39375,8 +39391,8 @@ focus_tree = {
           uses = 1
           category = land_doctrine
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -39425,8 +39441,8 @@ focus_tree = {
           uses = 1
           category = marine_tech
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -39476,8 +39492,8 @@ focus_tree = {
           amount = 20
           producer = A01
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -39510,8 +39526,8 @@ focus_tree = {
       }
       hidden_effect = {
         add_ideas = wet_rei_battle_fleet
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -39552,18 +39568,18 @@ focus_tree = {
         custom_effect_tooltip = WET_REI_P40_construction_0_tt
       }
       hidden_effect = {
-        add_to_variable = {
+        set_variable = {
           wet_rei_fuel_silo_credits = 2
         }
-        wet_rei_spend_construction_credits = yes
+        wet_rei_place_fuel_silo = yes
         add_tech_bonus = {
           name = wet_rei_research_bonus
           bonus = 1.0
           uses = 1
           category = logistics_tech
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -39700,7 +39716,7 @@ focus_tree = {
           246
           513
           743
-          885
+          565
           100
           110
           112
@@ -39798,7 +39814,7 @@ focus_tree = {
           482
           597
           636
-          885
+          565
           711
           713
           54
@@ -39919,7 +39935,7 @@ focus_tree = {
           174
           221
           302
-          885
+          565
           311
           372
           387
@@ -40046,10 +40062,11 @@ focus_tree = {
             size
             >
             0
-            include_locked = no
+            include_locked = yes
           }
           is_coastal = yes
         }
+        add_extra_state_shared_building_slots = 1
         add_building_construction = {
           type = dockyard
           level = 1
@@ -40169,7 +40186,7 @@ focus_tree = {
             246
             513
             743
-            885
+            565
             100
             110
             112
@@ -40267,7 +40284,7 @@ focus_tree = {
             482
             597
             636
-            885
+            565
             711
             713
             54
@@ -40388,7 +40405,7 @@ focus_tree = {
             174
             221
             302
-            885
+            565
             311
             372
             387
@@ -40515,10 +40532,11 @@ focus_tree = {
               size
               >
               0
-              include_locked = no
+              include_locked = yes
             }
             is_coastal = yes
           }
+          add_extra_state_shared_building_slots = 1
           add_building_construction = {
             type = dockyard
             level = 1
@@ -40527,18 +40545,18 @@ focus_tree = {
         }
       }
       hidden_effect = {
-        add_to_variable = {
+        set_variable = {
           wet_rei_dockyard_credits = 1
         }
-        wet_rei_spend_construction_credits = yes
+        wet_rei_place_dockyard = yes
         add_doctrine_cost_reduction = {
           name = wet_rei_doctrine_bonus
           cost_reduction = 0.5
           uses = 1
           category = naval_doctrine
         }
-        wet_rei_count_industry = yes
       }
+      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -40547,6 +40565,141 @@ focus_tree = {
       FOCUS_FILTER_RESEARCH
       FOCUS_FILTER_INDUSTRY
       FOCUS_FILTER_NAVY
+    }
+  }
+  focus = {
+    id = WET_REI_E31
+    icon = GFX_goal_generic_major_war
+    x = 25
+    y = 8
+    cost = 5
+    prerequisite = {
+      focus = WET_REI_E17
+    }
+    available = {
+      NOT = {
+        has_war_support
+        <
+        0.60
+      }
+      NOT = {
+        threat
+        <
+        0.80
+      }
+      custom_trigger_tooltip = {
+        tooltip = WET_REI_E31_target_tt
+        any_other_country = {
+          exists = yes
+          is_subject = no
+          has_country_flag = wet_everchosen_leader
+          NOT = {
+            tag = ROOT
+          }
+          NOT = {
+            has_war_with = ROOT
+          }
+          NOT = {
+            is_in_faction_with = ROOT
+          }
+          NOT = {
+            ROOT = {
+              is_subject_of = PREV
+            }
+          }
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      custom_effect_tooltip = WET_REI_E31_special_tt
+    }
+    completion_reward = {
+      effect_tooltip = {
+        custom_effect_tooltip = WET_REI_E31_special_tt
+      }
+      hidden_effect = {
+        if = {
+          limit = {
+            NOT = {
+              has_war_support
+              <
+              0.60
+            }
+            NOT = {
+              threat
+              <
+              0.80
+            }
+            any_other_country = {
+              exists = yes
+              is_subject = no
+              has_country_flag = wet_everchosen_leader
+              NOT = {
+                tag = ROOT
+              }
+              NOT = {
+                has_war_with = ROOT
+              }
+              NOT = {
+                is_in_faction_with = ROOT
+              }
+              NOT = {
+                ROOT = {
+                  is_subject_of = PREV
+                }
+              }
+            }
+          }
+          random_other_country = {
+            limit = {
+              exists = yes
+              is_subject = no
+              has_country_flag = wet_everchosen_leader
+              NOT = {
+                tag = ROOT
+              }
+              NOT = {
+                has_war_with = ROOT
+              }
+              NOT = {
+                is_in_faction_with = ROOT
+              }
+              NOT = {
+                ROOT = {
+                  is_subject_of = PREV
+                }
+              }
+            }
+            ROOT = {
+              create_wargoal = {
+                type = annex_everything
+                target = PREV
+                expire = 180
+              }
+            }
+          }
+        }
+        else = {
+          set_country_flag = wet_rei_claim_E31
+        }
+      }
+      wet_nd_queue_relationships = yes
+    }
+    ai_will_do = {
+      factor = 10
+      modifier = {
+        factor = 0.05
+        any_neighbor_country = {
+          has_war_with = PREV
+        }
+      }
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+      FOCUS_FILTER_ANNEXATION
     }
   }
 }

@@ -50,7 +50,18 @@ country_event = {
   desc = wet_athel_loren.4.d
   picture = GFX_wet_event_wood_elf_council
   is_triggered_only = yes
-  timeout_days = 35
+  timeout_days = 30
+  option = {
+    name = wet_athel_loren.4.1
+    custom_effect_tooltip = wet_event_option_wet_athel_loren_4_wet_athel_loren_4_1_tt
+    ai_chance = {
+      factor = 0
+    }
+    hidden_effect = {
+      wet_nd_decline_athel_loren_4 = yes
+      wet_nd_queue_relationships = yes
+    }
+  }
   option = {
     name = wet_athel_loren.4.0
     ai_chance = {
@@ -59,11 +70,7 @@ country_event = {
     trigger = {
       B01 = {
         has_country_flag = wet_ath_offer_merger
-        check_variable = {
-          wet_ath_offer_merger_days
-          >
-          0
-        }
+        has_country_flag = wet_ath_offer_merger
         is_in_array = {
           wet_ath_offer_merger_target = PREV
         }
@@ -97,233 +104,267 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          B01 = {
-            has_country_flag = wet_ath_offer_merger
-            check_variable = {
-              wet_ath_offer_merger_days
-              >
-              0
-            }
-            is_in_array = {
-              wet_ath_offer_merger_target = PREV
-            }
-          }
-          exists = yes
-          has_character = WET_H08_leader
-          NOT = {
-            has_country_leader = {
-              character = WET_H08_leader
-              ruling_only = yes
-            }
-          }
-          NOT = {
-            has_war_with = B01
-          }
-          WET_H08_leader = {
-            NOT = {
-              has_character_flag = wet_ruler_command_suspended
-            }
-          }
-          B01 = {
-            exists = yes
-            NOT = {
-              has_country_flag = wet_ath_succession_settled
-            }
-          }
-        }
-        WET_H08_leader = {
-          set_nationality = B01
-        }
-        B01 = {
-          wet_ath_release_ariel_wind = yes
-          WET_B01_leader = {
-            set_character_flag = wet_ruler_command_suspended
-            remove_unit_leader_role = yes
-          }
-          retire_character = WET_B01_leader
-          if = {
-            limit = {
-              has_government = neutrality
-              has_character = WET_H08_leader
-            }
-            add_country_leader_role = {
-              character = WET_H08_leader
-              promote_leader = yes
-              country_leader = {
-                ideology = wet_unaligned_asrai_cadai
-                expire = "2902.1.31.1"
-                traits = {
-                  wet_ruler_h08_leader
-                }
-              }
-            }
-            hidden_effect = {
-              WET_H08_leader = {
-                wet_ruler_enable_field_marshal = yes
-              }
-            }
-          }
-          if = {
-            limit = {
-              has_government = democratic
-              has_character = WET_H08_leader
-            }
-            add_country_leader_role = {
-              character = WET_H08_leader
-              promote_leader = yes
-              country_leader = {
-                ideology = wet_order_cadai
-                expire = "2902.1.31.1"
-                traits = {
-                  wet_ruler_h08_leader
-                }
-              }
-            }
-            hidden_effect = {
-              WET_H08_leader = {
-                wet_ruler_enable_field_marshal = yes
-              }
-            }
-          }
-          if = {
-            limit = {
-              has_government = fascism
-              has_character = WET_H08_leader
-            }
-            add_country_leader_role = {
-              character = WET_H08_leader
-              promote_leader = yes
-              country_leader = {
-                ideology = wet_chaos_generic
-                expire = "2902.1.31.1"
-                traits = {
-                  wet_ruler_h08_leader
-                }
-              }
-            }
-            hidden_effect = {
-              WET_H08_leader = {
-                wet_ruler_enable_field_marshal = yes
-              }
-            }
-          }
-          if = {
-            limit = {
-              has_government = communism
-              has_character = WET_H08_leader
-            }
-            add_country_leader_role = {
-              character = WET_H08_leader
-              promote_leader = yes
-              country_leader = {
-                ideology = wet_undead_generic
-                expire = "2902.1.31.1"
-                traits = {
-                  wet_ruler_h08_leader
-                }
-              }
-            }
-            hidden_effect = {
-              WET_H08_leader = {
-                wet_ruler_enable_field_marshal = yes
-              }
-            }
-          }
-          if = {
-            limit = {
-              has_government = waaagh
-              has_character = WET_H08_leader
-            }
-            add_country_leader_role = {
-              character = WET_H08_leader
-              promote_leader = yes
-              country_leader = {
-                ideology = wet_waaagh_generic
-                expire = "2902.1.31.1"
-                traits = {
-                  wet_ruler_h08_leader
-                }
-              }
-            }
-            hidden_effect = {
-              WET_H08_leader = {
-                wet_ruler_enable_field_marshal = yes
-              }
-            }
-          }
-          if = {
-            limit = {
-              has_government = horned_rat
-              has_character = WET_H08_leader
-            }
-            add_country_leader_role = {
-              character = WET_H08_leader
-              promote_leader = yes
-              country_leader = {
-                ideology = wet_horned_rat_generic
-                expire = "2902.1.31.1"
-                traits = {
-                  wet_ruler_h08_leader
-                }
-              }
-            }
-            hidden_effect = {
-              WET_H08_leader = {
-                wet_ruler_enable_field_marshal = yes
-              }
-            }
-          }
-          remove_ideas = wet_ath_withering
-          set_country_flag = wet_ath_succession_settled
-          set_country_flag = wet_ath_merger_accepted
-          add_stability = 0.05
-          wet_vortex_restore_incarnate_traits = yes
+          has_country_flag = wet_nd_pending_athel_loren_4
         }
         if = {
           limit = {
             B01 = {
-              has_character = WET_H08_leader
-              has_country_flag = wet_ath_merger_accepted
+              has_country_flag = wet_ath_offer_merger
+              has_country_flag = wet_ath_offer_merger
+              is_in_array = {
+                wet_ath_offer_merger_target = PREV
+              }
+            }
+            exists = yes
+            has_character = WET_H08_leader
+            NOT = {
+              has_country_leader = {
+                character = WET_H08_leader
+                ruling_only = yes
+              }
+            }
+            NOT = {
+              has_war_with = B01
+            }
+            WET_H08_leader = {
+              NOT = {
+                has_character_flag = wet_ruler_command_suspended
+              }
+            }
+            B01 = {
+              exists = yes
+              NOT = {
+                has_country_flag = wet_ath_succession_settled
+              }
             }
           }
-          B01 = {
-            clr_country_flag = wet_ath_offer_merger
-            set_variable = {
-              wet_ath_offer_merger_days = 0
+          clr_country_flag = wet_nd_pending_athel_loren_4
+          if = {
+            limit = {
+              B01 = {
+                has_country_flag = wet_ath_offer_merger
+                has_country_flag = wet_ath_offer_merger
+                is_in_array = {
+                  wet_ath_offer_merger_target = PREV
+                }
+              }
+              exists = yes
+              has_character = WET_H08_leader
+              NOT = {
+                has_country_leader = {
+                  character = WET_H08_leader
+                  ruling_only = yes
+                }
+              }
+              NOT = {
+                has_war_with = B01
+              }
+              WET_H08_leader = {
+                NOT = {
+                  has_character_flag = wet_ruler_command_suspended
+                }
+              }
+              B01 = {
+                exists = yes
+                NOT = {
+                  has_country_flag = wet_ath_succession_settled
+                }
+              }
             }
-            for_each_scope_loop = {
-              array = wet_ath_offer_merger_target
-              save_event_target_as = wet_offer_ath_merger
+            WET_H08_leader = {
+              set_nationality = B01
+              wet_vortex_restore_character = yes
             }
-            clear_array = wet_ath_offer_merger_target
-            country_event = {
-              id = wet_athel_loren.2
+            B01 = {
+              wet_ath_release_ariel_wind = yes
+              WET_B01_leader = {
+                set_character_flag = wet_ruler_command_suspended
+                remove_unit_leader_role = yes
+              }
+              retire_character = WET_B01_leader
+              if = {
+                limit = {
+                  has_government = neutrality
+                  has_character = WET_H08_leader
+                }
+                add_country_leader_role = {
+                  character = WET_H08_leader
+                  promote_leader = yes
+                  country_leader = {
+                    ideology = wet_unaligned_asrai_cadai
+                    expire = "2902.1.31.1"
+                    traits = {
+                      wet_ruler_h08_leader
+                    }
+                  }
+                }
+                hidden_effect = {
+                  WET_H08_leader = {
+                    wet_ruler_enable_field_marshal = yes
+                  }
+                }
+                wet_nd_queue_relationships = yes
+              }
+              if = {
+                limit = {
+                  has_government = democratic
+                  has_character = WET_H08_leader
+                }
+                add_country_leader_role = {
+                  character = WET_H08_leader
+                  promote_leader = yes
+                  country_leader = {
+                    ideology = wet_order_cadai
+                    expire = "2902.1.31.1"
+                    traits = {
+                      wet_ruler_h08_leader
+                    }
+                  }
+                }
+                hidden_effect = {
+                  WET_H08_leader = {
+                    wet_ruler_enable_field_marshal = yes
+                  }
+                }
+                wet_nd_queue_relationships = yes
+              }
+              if = {
+                limit = {
+                  has_government = fascism
+                  has_character = WET_H08_leader
+                }
+                add_country_leader_role = {
+                  character = WET_H08_leader
+                  promote_leader = yes
+                  country_leader = {
+                    ideology = wet_chaos_generic
+                    expire = "2902.1.31.1"
+                    traits = {
+                      wet_ruler_h08_leader
+                    }
+                  }
+                }
+                hidden_effect = {
+                  WET_H08_leader = {
+                    wet_ruler_enable_field_marshal = yes
+                  }
+                }
+                wet_nd_queue_relationships = yes
+              }
+              if = {
+                limit = {
+                  has_government = communism
+                  has_character = WET_H08_leader
+                }
+                add_country_leader_role = {
+                  character = WET_H08_leader
+                  promote_leader = yes
+                  country_leader = {
+                    ideology = wet_undead_generic
+                    expire = "2902.1.31.1"
+                    traits = {
+                      wet_ruler_h08_leader
+                    }
+                  }
+                }
+                hidden_effect = {
+                  WET_H08_leader = {
+                    wet_ruler_enable_field_marshal = yes
+                  }
+                }
+                wet_nd_queue_relationships = yes
+              }
+              if = {
+                limit = {
+                  has_government = waaagh
+                  has_character = WET_H08_leader
+                }
+                add_country_leader_role = {
+                  character = WET_H08_leader
+                  promote_leader = yes
+                  country_leader = {
+                    ideology = wet_waaagh_generic
+                    expire = "2902.1.31.1"
+                    traits = {
+                      wet_ruler_h08_leader
+                    }
+                  }
+                }
+                hidden_effect = {
+                  WET_H08_leader = {
+                    wet_ruler_enable_field_marshal = yes
+                  }
+                }
+                wet_nd_queue_relationships = yes
+              }
+              if = {
+                limit = {
+                  has_government = horned_rat
+                  has_character = WET_H08_leader
+                }
+                add_country_leader_role = {
+                  character = WET_H08_leader
+                  promote_leader = yes
+                  country_leader = {
+                    ideology = wet_horned_rat_generic
+                    expire = "2902.1.31.1"
+                    traits = {
+                      wet_ruler_h08_leader
+                    }
+                  }
+                }
+                hidden_effect = {
+                  WET_H08_leader = {
+                    wet_ruler_enable_field_marshal = yes
+                  }
+                }
+                wet_nd_queue_relationships = yes
+              }
+              remove_ideas = wet_ath_withering
+              set_country_flag = wet_ath_succession_settled
+              set_country_flag = wet_ath_merger_accepted
+              add_stability = 0.05
+              WET_H08_leader = {
+                wet_vortex_restore_character = yes
+              }
+              wet_nd_queue_relationships = yes
+            }
+            if = {
+              limit = {
+                B01 = {
+                  has_character = WET_H08_leader
+                  has_country_flag = wet_ath_merger_accepted
+                }
+              }
+              B01 = {
+                clr_country_flag = wet_ath_offer_merger
+                for_each_scope_loop = {
+                  array = wet_ath_offer_merger_target
+                  save_event_target_as = wet_offer_ath_merger
+                }
+                clear_array = wet_ath_offer_merger_target
+                country_event = {
+                  id = wet_athel_loren.2
+                }
+              }
+            }
+            else = {
+              B01 = {
+                wet_ath_offer_merger_fail = yes
+              }
+            }
+          }
+          else = {
+            B01 = {
+              wet_ath_offer_merger_fail = yes
             }
           }
         }
         else = {
-          B01 = {
-            wet_ath_offer_merger_fail = yes
-          }
+          wet_nd_decline_athel_loren_4 = yes
         }
       }
-      else = {
-        B01 = {
-          wet_ath_offer_merger_fail = yes
-        }
-      }
-    }
-  }
-  option = {
-    name = wet_athel_loren.4.1
-    custom_effect_tooltip = wet_event_option_wet_athel_loren_4_wet_athel_loren_4_1_tt
-    ai_chance = {
-      factor = 0
-    }
-    hidden_effect = {
-      B01 = {
-        wet_ath_offer_merger_fail = yes
-      }
+      wet_nd_queue_relationships = yes
     }
   }
 }
@@ -363,7 +404,18 @@ country_event = {
   desc = wet_athel_loren.7.d
   picture = GFX_wet_event_wood_elf_council
   is_triggered_only = yes
-  timeout_days = 35
+  timeout_days = 30
+  option = {
+    name = wet_athel_loren.7.1
+    custom_effect_tooltip = wet_event_option_wet_athel_loren_7_wet_athel_loren_7_1_tt
+    ai_chance = {
+      factor = 0
+    }
+    hidden_effect = {
+      wet_nd_decline_athel_loren_7 = yes
+      wet_nd_queue_relationships = yes
+    }
+  }
   option = {
     name = wet_athel_loren.7.0
     ai_chance = {
@@ -372,11 +424,7 @@ country_event = {
     trigger = {
       B01 = {
         has_country_flag = wet_ath_offer_grand
-        check_variable = {
-          wet_ath_offer_grand_days
-          >
-          0
-        }
+        has_country_flag = wet_ath_offer_grand
         is_in_array = {
           wet_ath_offer_grand_target = PREV
         }
@@ -406,91 +454,112 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          B01 = {
-            has_country_flag = wet_ath_offer_grand
-            check_variable = {
-              wet_ath_offer_grand_days
-              >
-              0
-            }
-            is_in_array = {
-              wet_ath_offer_grand_target = PREV
-            }
-          }
-          wet_ath_grand_leader = yes
-          is_subject = no
-          has_government = democratic
-          NOT = {
-            has_war_with = B01
-          }
-          B01 = {
-            exists = yes
-            is_subject = no
-            is_in_faction = no
-            has_government = democratic
-            wet_can_join_faction = yes
-            NOT = {
-              any_enemy_country = {
-                is_in_faction_with = PREV.PREV
-              }
-            }
-          }
+          has_country_flag = wet_nd_pending_athel_loren_7
         }
-        add_to_faction = B01
         if = {
           limit = {
-            is_in_faction_with = B01
-          }
-          B01 = {
-            clr_country_flag = wet_ath_offer_grand
-            set_variable = {
-              wet_ath_offer_grand_days = 0
+            B01 = {
+              has_country_flag = wet_ath_offer_grand
+              has_country_flag = wet_ath_offer_grand
+              is_in_array = {
+                wet_ath_offer_grand_target = PREV
+              }
             }
-            for_each_scope_loop = {
-              array = wet_ath_offer_grand_target
-              save_event_target_as = wet_offer_ath_grand
+            wet_ath_grand_leader = yes
+            is_subject = no
+            has_government = democratic
+            NOT = {
+              has_war_with = B01
             }
-            clear_array = wet_ath_offer_grand_target
-            set_country_flag = wet_ath_sovereign_compact
-            if = {
-              limit = {
-                NOT = {
-                  has_country_flag = wet_ath_alliance_unrest
+            B01 = {
+              exists = yes
+              is_subject = no
+              is_in_faction = no
+              has_government = democratic
+              wet_can_join_faction = yes
+              NOT = {
+                any_enemy_country = {
+                  is_in_faction_with = PREV.PREV
                 }
               }
-              set_country_flag = wet_ath_alliance_unrest
-              add_to_variable = {
-                wet_ath_unrest = 10
+            }
+          }
+          clr_country_flag = wet_nd_pending_athel_loren_7
+          if = {
+            limit = {
+              B01 = {
+                has_country_flag = wet_ath_offer_grand
+                has_country_flag = wet_ath_offer_grand
+                is_in_array = {
+                  wet_ath_offer_grand_target = PREV
+                }
+              }
+              wet_ath_grand_leader = yes
+              is_subject = no
+              has_government = democratic
+              NOT = {
+                has_war_with = B01
+              }
+              B01 = {
+                exists = yes
+                is_subject = no
+                is_in_faction = no
+                has_government = democratic
+                wet_can_join_faction = yes
+                NOT = {
+                  any_enemy_country = {
+                    is_in_faction_with = PREV.PREV
+                  }
+                }
               }
             }
-            country_event = {
-              id = wet_athel_loren.5
+            add_to_faction = B01
+            if = {
+              limit = {
+                is_in_faction_with = B01
+              }
+              B01 = {
+                clr_country_flag = wet_ath_offer_grand
+                for_each_scope_loop = {
+                  array = wet_ath_offer_grand_target
+                  save_event_target_as = wet_offer_ath_grand
+                }
+                clear_array = wet_ath_offer_grand_target
+                set_country_flag = wet_ath_sovereign_compact
+                if = {
+                  limit = {
+                    NOT = {
+                      has_country_flag = wet_ath_alliance_unrest
+                    }
+                  }
+                  set_country_flag = wet_ath_alliance_unrest
+                  add_to_variable = {
+                    wet_ath_unrest = 10
+                  }
+                }
+                country_event = {
+                  id = wet_athel_loren.5
+                }
+                wet_nd_queue_relationships = yes
+              }
+            }
+            else = {
+              B01 = {
+                wet_ath_offer_grand_fail = yes
+              }
+            }
+          }
+          else = {
+            B01 = {
+              wet_ath_offer_grand_fail = yes
             }
           }
         }
         else = {
-          B01 = {
-            wet_ath_offer_grand_fail = yes
-          }
+          wet_nd_decline_athel_loren_7 = yes
         }
       }
-      else = {
-        B01 = {
-          wet_ath_offer_grand_fail = yes
-        }
-      }
-    }
-  }
-  option = {
-    name = wet_athel_loren.7.1
-    custom_effect_tooltip = wet_event_option_wet_athel_loren_7_wet_athel_loren_7_1_tt
-    ai_chance = {
-      factor = 0
-    }
-    hidden_effect = {
-      B01 = {
-        wet_ath_offer_grand_fail = yes
-      }
+      wet_nd_queue_relationships = yes
     }
   }
 }
@@ -530,7 +599,18 @@ country_event = {
   desc = wet_athel_loren.10.d
   picture = GFX_wet_event_wood_elf_council
   is_triggered_only = yes
-  timeout_days = 35
+  timeout_days = 30
+  option = {
+    name = wet_athel_loren.10.1
+    custom_effect_tooltip = wet_event_option_wet_athel_loren_10_wet_athel_loren_10_1_tt
+    ai_chance = {
+      factor = 0
+    }
+    hidden_effect = {
+      wet_nd_decline_athel_loren_10 = yes
+      wet_nd_queue_relationships = yes
+    }
+  }
   option = {
     name = wet_athel_loren.10.0
     ai_chance = {
@@ -539,11 +619,7 @@ country_event = {
     trigger = {
       B01 = {
         has_country_flag = wet_ath_offer_phoenix
-        check_variable = {
-          wet_ath_offer_phoenix_days
-          >
-          0
-        }
+        has_country_flag = wet_ath_offer_phoenix
         is_in_array = {
           wet_ath_offer_phoenix_target = PREV
         }
@@ -573,91 +649,112 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          B01 = {
-            has_country_flag = wet_ath_offer_phoenix
-            check_variable = {
-              wet_ath_offer_phoenix_days
-              >
-              0
-            }
-            is_in_array = {
-              wet_ath_offer_phoenix_target = PREV
-            }
-          }
-          wet_ath_phoenix_leader = yes
-          is_subject = no
-          has_government = democratic
-          NOT = {
-            has_war_with = B01
-          }
-          B01 = {
-            exists = yes
-            is_subject = no
-            is_in_faction = no
-            has_government = democratic
-            wet_can_join_faction = yes
-            NOT = {
-              any_enemy_country = {
-                is_in_faction_with = PREV.PREV
-              }
-            }
-          }
+          has_country_flag = wet_nd_pending_athel_loren_10
         }
-        add_to_faction = B01
         if = {
           limit = {
-            is_in_faction_with = B01
-          }
-          B01 = {
-            clr_country_flag = wet_ath_offer_phoenix
-            set_variable = {
-              wet_ath_offer_phoenix_days = 0
+            B01 = {
+              has_country_flag = wet_ath_offer_phoenix
+              has_country_flag = wet_ath_offer_phoenix
+              is_in_array = {
+                wet_ath_offer_phoenix_target = PREV
+              }
             }
-            for_each_scope_loop = {
-              array = wet_ath_offer_phoenix_target
-              save_event_target_as = wet_offer_ath_phoenix
+            wet_ath_phoenix_leader = yes
+            is_subject = no
+            has_government = democratic
+            NOT = {
+              has_war_with = B01
             }
-            clear_array = wet_ath_offer_phoenix_target
-            set_country_flag = wet_ath_sovereign_compact
-            if = {
-              limit = {
-                NOT = {
-                  has_country_flag = wet_ath_alliance_unrest
+            B01 = {
+              exists = yes
+              is_subject = no
+              is_in_faction = no
+              has_government = democratic
+              wet_can_join_faction = yes
+              NOT = {
+                any_enemy_country = {
+                  is_in_faction_with = PREV.PREV
                 }
               }
-              set_country_flag = wet_ath_alliance_unrest
-              add_to_variable = {
-                wet_ath_unrest = 10
+            }
+          }
+          clr_country_flag = wet_nd_pending_athel_loren_10
+          if = {
+            limit = {
+              B01 = {
+                has_country_flag = wet_ath_offer_phoenix
+                has_country_flag = wet_ath_offer_phoenix
+                is_in_array = {
+                  wet_ath_offer_phoenix_target = PREV
+                }
+              }
+              wet_ath_phoenix_leader = yes
+              is_subject = no
+              has_government = democratic
+              NOT = {
+                has_war_with = B01
+              }
+              B01 = {
+                exists = yes
+                is_subject = no
+                is_in_faction = no
+                has_government = democratic
+                wet_can_join_faction = yes
+                NOT = {
+                  any_enemy_country = {
+                    is_in_faction_with = PREV.PREV
+                  }
+                }
               }
             }
-            country_event = {
-              id = wet_athel_loren.8
+            add_to_faction = B01
+            if = {
+              limit = {
+                is_in_faction_with = B01
+              }
+              B01 = {
+                clr_country_flag = wet_ath_offer_phoenix
+                for_each_scope_loop = {
+                  array = wet_ath_offer_phoenix_target
+                  save_event_target_as = wet_offer_ath_phoenix
+                }
+                clear_array = wet_ath_offer_phoenix_target
+                set_country_flag = wet_ath_sovereign_compact
+                if = {
+                  limit = {
+                    NOT = {
+                      has_country_flag = wet_ath_alliance_unrest
+                    }
+                  }
+                  set_country_flag = wet_ath_alliance_unrest
+                  add_to_variable = {
+                    wet_ath_unrest = 10
+                  }
+                }
+                country_event = {
+                  id = wet_athel_loren.8
+                }
+                wet_nd_queue_relationships = yes
+              }
+            }
+            else = {
+              B01 = {
+                wet_ath_offer_phoenix_fail = yes
+              }
+            }
+          }
+          else = {
+            B01 = {
+              wet_ath_offer_phoenix_fail = yes
             }
           }
         }
         else = {
-          B01 = {
-            wet_ath_offer_phoenix_fail = yes
-          }
+          wet_nd_decline_athel_loren_10 = yes
         }
       }
-      else = {
-        B01 = {
-          wet_ath_offer_phoenix_fail = yes
-        }
-      }
-    }
-  }
-  option = {
-    name = wet_athel_loren.10.1
-    custom_effect_tooltip = wet_event_option_wet_athel_loren_10_wet_athel_loren_10_1_tt
-    ai_chance = {
-      factor = 0
-    }
-    hidden_effect = {
-      B01 = {
-        wet_ath_offer_phoenix_fail = yes
-      }
+      wet_nd_queue_relationships = yes
     }
   }
 }
@@ -788,11 +885,7 @@ country_event = {
     trigger = {
       B01 = {
         has_country_flag = wet_ath_wind_pending_aqshy
-        check_variable = {
-          wet_ath_wind_pending_aqshy_days
-          >
-          0
-        }
+        has_active_mission = wet_lc_wind_aqshy
         is_in_array = {
           wet_ath_wind_pending_aqshy_donor = PREV
         }
@@ -825,11 +918,7 @@ country_event = {
         limit = {
           B01 = {
             has_country_flag = wet_ath_wind_pending_aqshy
-            check_variable = {
-              wet_ath_wind_pending_aqshy_days
-              >
-              0
-            }
+            has_active_mission = wet_lc_wind_aqshy
             is_in_array = {
               wet_ath_wind_pending_aqshy_donor = PREV
             }
@@ -868,12 +957,8 @@ country_event = {
           save_global_event_target_as = wet_incarnate_aqshy_country
           clear_global_event_target = wet_incarnate_aqshy_character
           clr_country_flag = wet_ath_wind_pending_aqshy
-          set_variable = {
-            wet_ath_wind_pending_aqshy_days = 0
-          }
+          remove_mission = wet_lc_wind_aqshy
           clear_array = wet_ath_wind_pending_aqshy_donor
-          wet_ath_count_winds = yes
-          wet_ath_apply_programmes = yes
           every_country = {
             country_event = {
               id = wet_athel_loren.16
@@ -931,11 +1016,7 @@ country_event = {
     trigger = {
       B01 = {
         has_country_flag = wet_ath_wind_pending_azyr
-        check_variable = {
-          wet_ath_wind_pending_azyr_days
-          >
-          0
-        }
+        has_active_mission = wet_lc_wind_azyr
         is_in_array = {
           wet_ath_wind_pending_azyr_donor = PREV
         }
@@ -968,11 +1049,7 @@ country_event = {
         limit = {
           B01 = {
             has_country_flag = wet_ath_wind_pending_azyr
-            check_variable = {
-              wet_ath_wind_pending_azyr_days
-              >
-              0
-            }
+            has_active_mission = wet_lc_wind_azyr
             is_in_array = {
               wet_ath_wind_pending_azyr_donor = PREV
             }
@@ -1011,12 +1088,8 @@ country_event = {
           save_global_event_target_as = wet_incarnate_azyr_country
           clear_global_event_target = wet_incarnate_azyr_character
           clr_country_flag = wet_ath_wind_pending_azyr
-          set_variable = {
-            wet_ath_wind_pending_azyr_days = 0
-          }
+          remove_mission = wet_lc_wind_azyr
           clear_array = wet_ath_wind_pending_azyr_donor
-          wet_ath_count_winds = yes
-          wet_ath_apply_programmes = yes
           every_country = {
             country_event = {
               id = wet_athel_loren.18
@@ -1074,11 +1147,7 @@ country_event = {
     trigger = {
       B01 = {
         has_country_flag = wet_ath_wind_pending_chamon
-        check_variable = {
-          wet_ath_wind_pending_chamon_days
-          >
-          0
-        }
+        has_active_mission = wet_lc_wind_chamon
         is_in_array = {
           wet_ath_wind_pending_chamon_donor = PREV
         }
@@ -1111,11 +1180,7 @@ country_event = {
         limit = {
           B01 = {
             has_country_flag = wet_ath_wind_pending_chamon
-            check_variable = {
-              wet_ath_wind_pending_chamon_days
-              >
-              0
-            }
+            has_active_mission = wet_lc_wind_chamon
             is_in_array = {
               wet_ath_wind_pending_chamon_donor = PREV
             }
@@ -1154,12 +1219,8 @@ country_event = {
           save_global_event_target_as = wet_incarnate_chamon_country
           clear_global_event_target = wet_incarnate_chamon_character
           clr_country_flag = wet_ath_wind_pending_chamon
-          set_variable = {
-            wet_ath_wind_pending_chamon_days = 0
-          }
+          remove_mission = wet_lc_wind_chamon
           clear_array = wet_ath_wind_pending_chamon_donor
-          wet_ath_count_winds = yes
-          wet_ath_apply_programmes = yes
           every_country = {
             country_event = {
               id = wet_athel_loren.20
@@ -1217,11 +1278,7 @@ country_event = {
     trigger = {
       B01 = {
         has_country_flag = wet_ath_wind_pending_ghur
-        check_variable = {
-          wet_ath_wind_pending_ghur_days
-          >
-          0
-        }
+        has_active_mission = wet_lc_wind_ghur
         is_in_array = {
           wet_ath_wind_pending_ghur_donor = PREV
         }
@@ -1254,11 +1311,7 @@ country_event = {
         limit = {
           B01 = {
             has_country_flag = wet_ath_wind_pending_ghur
-            check_variable = {
-              wet_ath_wind_pending_ghur_days
-              >
-              0
-            }
+            has_active_mission = wet_lc_wind_ghur
             is_in_array = {
               wet_ath_wind_pending_ghur_donor = PREV
             }
@@ -1297,12 +1350,8 @@ country_event = {
           save_global_event_target_as = wet_incarnate_ghur_country
           clear_global_event_target = wet_incarnate_ghur_character
           clr_country_flag = wet_ath_wind_pending_ghur
-          set_variable = {
-            wet_ath_wind_pending_ghur_days = 0
-          }
+          remove_mission = wet_lc_wind_ghur
           clear_array = wet_ath_wind_pending_ghur_donor
-          wet_ath_count_winds = yes
-          wet_ath_apply_programmes = yes
           every_country = {
             country_event = {
               id = wet_athel_loren.22
@@ -1360,11 +1409,7 @@ country_event = {
     trigger = {
       B01 = {
         has_country_flag = wet_ath_wind_pending_ghyran
-        check_variable = {
-          wet_ath_wind_pending_ghyran_days
-          >
-          0
-        }
+        has_active_mission = wet_lc_wind_ghyran
         is_in_array = {
           wet_ath_wind_pending_ghyran_donor = PREV
         }
@@ -1397,11 +1442,7 @@ country_event = {
         limit = {
           B01 = {
             has_country_flag = wet_ath_wind_pending_ghyran
-            check_variable = {
-              wet_ath_wind_pending_ghyran_days
-              >
-              0
-            }
+            has_active_mission = wet_lc_wind_ghyran
             is_in_array = {
               wet_ath_wind_pending_ghyran_donor = PREV
             }
@@ -1440,12 +1481,8 @@ country_event = {
           save_global_event_target_as = wet_incarnate_ghyran_country
           clear_global_event_target = wet_incarnate_ghyran_character
           clr_country_flag = wet_ath_wind_pending_ghyran
-          set_variable = {
-            wet_ath_wind_pending_ghyran_days = 0
-          }
+          remove_mission = wet_lc_wind_ghyran
           clear_array = wet_ath_wind_pending_ghyran_donor
-          wet_ath_count_winds = yes
-          wet_ath_apply_programmes = yes
           every_country = {
             country_event = {
               id = wet_athel_loren.24
@@ -1503,11 +1540,7 @@ country_event = {
     trigger = {
       B01 = {
         has_country_flag = wet_ath_wind_pending_hysh
-        check_variable = {
-          wet_ath_wind_pending_hysh_days
-          >
-          0
-        }
+        has_active_mission = wet_lc_wind_hysh
         is_in_array = {
           wet_ath_wind_pending_hysh_donor = PREV
         }
@@ -1540,11 +1573,7 @@ country_event = {
         limit = {
           B01 = {
             has_country_flag = wet_ath_wind_pending_hysh
-            check_variable = {
-              wet_ath_wind_pending_hysh_days
-              >
-              0
-            }
+            has_active_mission = wet_lc_wind_hysh
             is_in_array = {
               wet_ath_wind_pending_hysh_donor = PREV
             }
@@ -1583,12 +1612,8 @@ country_event = {
           save_global_event_target_as = wet_incarnate_hysh_country
           clear_global_event_target = wet_incarnate_hysh_character
           clr_country_flag = wet_ath_wind_pending_hysh
-          set_variable = {
-            wet_ath_wind_pending_hysh_days = 0
-          }
+          remove_mission = wet_lc_wind_hysh
           clear_array = wet_ath_wind_pending_hysh_donor
-          wet_ath_count_winds = yes
-          wet_ath_apply_programmes = yes
           every_country = {
             country_event = {
               id = wet_athel_loren.26
@@ -1646,11 +1671,7 @@ country_event = {
     trigger = {
       B01 = {
         has_country_flag = wet_ath_wind_pending_shyish
-        check_variable = {
-          wet_ath_wind_pending_shyish_days
-          >
-          0
-        }
+        has_active_mission = wet_lc_wind_shyish
         is_in_array = {
           wet_ath_wind_pending_shyish_donor = PREV
         }
@@ -1683,11 +1704,7 @@ country_event = {
         limit = {
           B01 = {
             has_country_flag = wet_ath_wind_pending_shyish
-            check_variable = {
-              wet_ath_wind_pending_shyish_days
-              >
-              0
-            }
+            has_active_mission = wet_lc_wind_shyish
             is_in_array = {
               wet_ath_wind_pending_shyish_donor = PREV
             }
@@ -1726,12 +1743,8 @@ country_event = {
           save_global_event_target_as = wet_incarnate_shyish_country
           clear_global_event_target = wet_incarnate_shyish_character
           clr_country_flag = wet_ath_wind_pending_shyish
-          set_variable = {
-            wet_ath_wind_pending_shyish_days = 0
-          }
+          remove_mission = wet_lc_wind_shyish
           clear_array = wet_ath_wind_pending_shyish_donor
-          wet_ath_count_winds = yes
-          wet_ath_apply_programmes = yes
           every_country = {
             country_event = {
               id = wet_athel_loren.28
@@ -1789,11 +1802,7 @@ country_event = {
     trigger = {
       B01 = {
         has_country_flag = wet_ath_wind_pending_ulgu
-        check_variable = {
-          wet_ath_wind_pending_ulgu_days
-          >
-          0
-        }
+        has_active_mission = wet_lc_wind_ulgu
         is_in_array = {
           wet_ath_wind_pending_ulgu_donor = PREV
         }
@@ -1826,11 +1835,7 @@ country_event = {
         limit = {
           B01 = {
             has_country_flag = wet_ath_wind_pending_ulgu
-            check_variable = {
-              wet_ath_wind_pending_ulgu_days
-              >
-              0
-            }
+            has_active_mission = wet_lc_wind_ulgu
             is_in_array = {
               wet_ath_wind_pending_ulgu_donor = PREV
             }
@@ -1869,12 +1874,8 @@ country_event = {
           save_global_event_target_as = wet_incarnate_ulgu_country
           clear_global_event_target = wet_incarnate_ulgu_character
           clr_country_flag = wet_ath_wind_pending_ulgu
-          set_variable = {
-            wet_ath_wind_pending_ulgu_days = 0
-          }
+          remove_mission = wet_lc_wind_ulgu
           clear_array = wet_ath_wind_pending_ulgu_donor
-          wet_ath_count_winds = yes
-          wet_ath_apply_programmes = yes
           every_country = {
             country_event = {
               id = wet_athel_loren.30

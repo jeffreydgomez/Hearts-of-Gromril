@@ -1,22 +1,4 @@
 on_actions = {
-  on_startup = {
-    effect = {
-      U24 = {
-        wet_ngs_count_agents = yes
-        wet_ngs_reconcile_benefits = yes
-      }
-    }
-  }
-  on_daily_U24 = {
-    effect = {
-      wet_ngs_daily = yes
-    }
-  }
-  on_monthly_U24 = {
-    effect = {
-      wet_ngs_monthly = yes
-    }
-  }
   on_state_control_changed = {
     effect = {
       U24 = {
@@ -24,8 +6,6 @@ on_actions = {
           limit = {
             wet_ngs_operational = yes
           }
-          wet_ngs_reconcile_custody = yes
-          wet_ngs_check_settra = yes
         }
       }
     }
@@ -37,8 +17,6 @@ on_actions = {
           limit = {
             wet_ngs_operational = yes
           }
-          wet_ngs_reconcile_custody = yes
-          wet_ngs_check_settra = yes
         }
       }
     }
@@ -72,16 +50,25 @@ on_actions = {
             }
           }
         }
-        remove_country_leader_role = {
-          character = WET_Z01_leader
-          ideology = wet_unaligned_nehekharan_pantheon
+        if = {
+          limit = {
+            WET_Z01_leader = {
+              has_ideology = wet_unaligned_nehekharan_pantheon
+            }
+          }
+          remove_country_leader_role = {
+            character = WET_Z01_leader
+            ideology = wet_unaligned_nehekharan_pantheon
+          }
         }
         WET_Z01_leader = {
           set_nationality = U24
+          wet_vortex_restore_character = yes
         }
         U24 = {
           set_country_flag = wet_ngs_settra_captive
         }
+        wet_nd_queue_relationships = yes
       }
       if = {
         limit = {
@@ -101,7 +88,7 @@ on_actions = {
       }
     }
   }
-  on_daily = {
+  on_government_change = {
     effect = {
       if = {
         limit = {
@@ -111,132 +98,6 @@ on_actions = {
           has_country_flag = wet_ngs_enabled
         }
         wet_ngs_rebel_cleanup = yes
-      }
-    }
-  }
-  on_weekly_U24 = {
-    effect = {
-      U24 = {
-        if = {
-          limit = {
-            OR = {
-              check_variable = {
-                wet_ngs_claim_H01_arms_factory
-                >
-                0
-              }
-              check_variable = {
-                wet_ngs_claim_H02_infrastructure_287
-                >
-                0
-              }
-              check_variable = {
-                wet_ngs_claim_H02_infrastructure_301
-                >
-                0
-              }
-              check_variable = {
-                wet_ngs_claim_H05_industrial_complex
-                >
-                0
-              }
-              check_variable = {
-                wet_ngs_claim_H09_dockyard
-                >
-                0
-              }
-              check_variable = {
-                wet_ngs_claim_H10_industrial_complex
-                >
-                0
-              }
-              check_variable = {
-                wet_ngs_claim_H11_arms_factory
-                >
-                0
-              }
-              check_variable = {
-                wet_ngs_claim_R05_arms_factory
-                >
-                0
-              }
-              check_variable = {
-                wet_ngs_claim_R08_industrial_complex
-                >
-                0
-              }
-              check_variable = {
-                wet_ngs_claim_N02_infrastructure_643
-                >
-                0
-              }
-              check_variable = {
-                wet_ngs_claim_N02_infrastructure_647
-                >
-                0
-              }
-              check_variable = {
-                wet_ngs_claim_N06_dockyard
-                >
-                0
-              }
-              check_variable = {
-                wet_ngs_claim_N14_industrial_complex
-                >
-                0
-              }
-              check_variable = {
-                wet_ngs_claim_N14_arms_factory
-                >
-                0
-              }
-              check_variable = {
-                wet_ngs_claim_E13_industrial_complex
-                >
-                0
-              }
-              check_variable = {
-                wet_ngs_claim_E13_arms_factory
-                >
-                0
-              }
-              check_variable = {
-                wet_ngs_claim_D16_arms_factory
-                >
-                0
-              }
-              check_variable = {
-                wet_ngs_claim_H06_infrastructure
-                >
-                0
-              }
-              check_variable = {
-                wet_ngs_claim_H08_arms_factory
-                >
-                0
-              }
-            }
-          }
-          wet_ngs_spend_H01_arms_factory = yes
-          wet_ngs_spend_H02_infrastructure_287 = yes
-          wet_ngs_spend_H02_infrastructure_301 = yes
-          wet_ngs_spend_H05_industrial_complex = yes
-          wet_ngs_spend_H09_dockyard = yes
-          wet_ngs_spend_H10_industrial_complex = yes
-          wet_ngs_spend_H11_arms_factory = yes
-          wet_ngs_spend_R05_arms_factory = yes
-          wet_ngs_spend_R08_industrial_complex = yes
-          wet_ngs_spend_N02_infrastructure_643 = yes
-          wet_ngs_spend_N02_infrastructure_647 = yes
-          wet_ngs_spend_N06_dockyard = yes
-          wet_ngs_spend_N14_industrial_complex = yes
-          wet_ngs_spend_N14_arms_factory = yes
-          wet_ngs_spend_E13_industrial_complex = yes
-          wet_ngs_spend_E13_arms_factory = yes
-          wet_ngs_spend_D16_arms_factory = yes
-          wet_ngs_spend_H06_infrastructure = yes
-          wet_ngs_spend_H08_arms_factory = yes
-        }
       }
     }
   }

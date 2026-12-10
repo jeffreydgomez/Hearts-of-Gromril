@@ -1,9 +1,64 @@
 add_namespace = wet_alignment_diplomacy
 country_event = {
- id = wet_alignment_diplomacy.1
- hidden = yes
- is_triggered_only = yes
- # Compatibility with delayed events already queued in pre-fix saves.
- # Daily processing now owns preparation and declaration timing.
- immediate = { }
+  id = wet_alignment_diplomacy.2
+  hidden = yes
+  is_triggered_only = yes
+  immediate = {
+    wet_evi_cleanup = yes
+  }
+}
+country_event = {
+  id = wet_alignment_diplomacy.3
+  hidden = yes
+  trigger = {
+    wet_ai_can_roll_border_war = yes
+  }
+  mean_time_to_happen = {
+    days = 33
+  }
+  immediate = {
+    wet_ai_refresh_border_campaign = yes
+    wet_ai_roll_border_war = yes
+  }
+}
+country_event = {
+  id = wet_alignment_diplomacy.4
+  hidden = yes
+  is_triggered_only = yes
+  trigger = {
+    has_country_flag = wet_ai_war_pending
+    tag = var:wet_ai_campaign_owner
+    has_country_flag = wet_ai_war_preparing
+    check_variable = {
+      var = global.num_days
+      value = wet_ai_stage_due
+      compare = greater_than_or_equals
+    }
+  }
+  immediate = {
+    clr_country_flag = wet_ai_war_preparing
+    wet_ai_finish_border_war_preparations = yes
+  }
+}
+country_event = {
+  id = wet_alignment_diplomacy.5
+  hidden = yes
+  is_triggered_only = yes
+  trigger = {
+    has_country_flag = wet_ai_war_pending
+    tag = var:wet_ai_campaign_owner
+    has_country_flag = wet_ai_wargoal_ready
+    NOT = {
+      has_country_flag = wet_ai_war_preparing
+    }
+    check_variable = {
+      var = global.num_days
+      value = wet_ai_stage_due
+      compare = greater_than_or_equals
+    }
+  }
+  immediate = {
+    clr_country_flag = wet_ai_wargoal_settling
+    wet_ai_finish_border_war_preparations = yes
+  }
 }

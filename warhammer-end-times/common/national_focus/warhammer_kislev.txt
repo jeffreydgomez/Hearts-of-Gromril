@@ -873,10 +873,8 @@ focus_tree = {
         any_controlled_state = {
           wet_kis_home = yes
         }
-        check_variable = {
-          wet_kis_frostward_cooldown
-          <
-          1
+        NOT = {
+          has_country_flag = wet_kis_frostward_cooldown
         }
       }
     }
@@ -1209,7 +1207,7 @@ focus_tree = {
         name = wet_kis_research_bonus
         bonus = 0.5
         uses = 1
-        category = infantry_weapons
+        category = wet_research_infantry
       }
     }
     completion_reward = {
@@ -1219,7 +1217,7 @@ focus_tree = {
           name = wet_kis_research_bonus
           bonus = 0.5
           uses = 1
-          category = infantry_weapons
+          category = wet_research_infantry
         }
       }
       hidden_effect = {
@@ -1299,7 +1297,7 @@ focus_tree = {
         name = wet_kis_research_bonus
         bonus = 0.5
         uses = 1
-        category = artillery
+        category = wet_research_artillery
       }
     }
     completion_reward = {
@@ -1309,7 +1307,7 @@ focus_tree = {
           name = wet_kis_research_bonus
           bonus = 0.5
           uses = 1
-          category = artillery
+          category = wet_research_artillery
         }
       }
       hidden_effect = {
@@ -1553,7 +1551,9 @@ focus_tree = {
         }
       }
       random_owned_controlled_state = {
-        prioritize = { 276 }
+        prioritize = {
+          276
+        }
         limit = {
           is_owned_by = A29
           is_fully_controlled_by = A29
@@ -1581,7 +1581,9 @@ focus_tree = {
           }
         }
         random_owned_controlled_state = {
-          prioritize = { 276 }
+          prioritize = {
+            276
+          }
           limit = {
             is_owned_by = A29
             is_fully_controlled_by = A29
@@ -1817,7 +1819,9 @@ focus_tree = {
     }
     complete_tooltip = {
       random_owned_controlled_state = {
-        prioritize = { 449 }
+        prioritize = {
+          449
+        }
         limit = {
           is_owned_by = A29
           is_fully_controlled_by = A29
@@ -1835,7 +1839,9 @@ focus_tree = {
         }
       }
       random_owned_controlled_state = {
-        prioritize = { 251 }
+        prioritize = {
+          251
+        }
         limit = {
           is_owned_by = A29
           is_fully_controlled_by = A29
@@ -1856,7 +1862,9 @@ focus_tree = {
     completion_reward = {
       effect_tooltip = {
         random_owned_controlled_state = {
-          prioritize = { 449 }
+          prioritize = {
+            449
+          }
           limit = {
             is_owned_by = A29
             is_fully_controlled_by = A29
@@ -1874,7 +1882,9 @@ focus_tree = {
           }
         }
         random_owned_controlled_state = {
-          prioritize = { 251 }
+          prioritize = {
+            251
+          }
           limit = {
             is_owned_by = A29
             is_fully_controlled_by = A29
@@ -1920,26 +1930,6 @@ focus_tree = {
       controls_state = 215
       custom_trigger_tooltip = {
         tooltip = WET_KIS_D08_requirement
-        check_variable = {
-          wet_kis_claim_D01
-          <
-          1
-        }
-        check_variable = {
-          wet_kis_claim_D02_infra
-          <
-          1
-        }
-        check_variable = {
-          wet_kis_claim_D02_port
-          <
-          1
-        }
-        check_variable = {
-          wet_kis_claim_D03
-          <
-          1
-        }
       }
     }
     cancel_if_invalid = no
@@ -2065,7 +2055,9 @@ focus_tree = {
     }
     complete_tooltip = {
       random_owned_controlled_state = {
-        prioritize = { 276 }
+        prioritize = {
+          276
+        }
         limit = {
           is_owned_by = A29
           is_fully_controlled_by = A29
@@ -2080,9 +2072,10 @@ focus_tree = {
             size
             >
             0
-            include_locked = no
+            include_locked = yes
           }
         }
+        add_extra_state_shared_building_slots = 1
         add_building_construction = {
           type = industrial_complex
           level = 1
@@ -2093,7 +2086,9 @@ focus_tree = {
     completion_reward = {
       effect_tooltip = {
         random_owned_controlled_state = {
-          prioritize = { 276 }
+          prioritize = {
+            276
+          }
           limit = {
             is_owned_by = A29
             is_fully_controlled_by = A29
@@ -2108,9 +2103,10 @@ focus_tree = {
               size
               >
               0
-              include_locked = no
+              include_locked = yes
             }
           }
+          add_extra_state_shared_building_slots = 1
           add_building_construction = {
             type = industrial_complex
             level = 1
@@ -2147,7 +2143,9 @@ focus_tree = {
     }
     complete_tooltip = {
       random_owned_controlled_state = {
-        prioritize = { 449 }
+        prioritize = {
+          449
+        }
         limit = {
           is_owned_by = A29
           is_fully_controlled_by = A29
@@ -2162,9 +2160,10 @@ focus_tree = {
             size
             >
             0
-            include_locked = no
+            include_locked = yes
           }
         }
+        add_extra_state_shared_building_slots = 1
         add_building_construction = {
           type = arms_factory
           level = 1
@@ -2175,7 +2174,9 @@ focus_tree = {
     completion_reward = {
       effect_tooltip = {
         random_owned_controlled_state = {
-          prioritize = { 449 }
+          prioritize = {
+            449
+          }
           limit = {
             is_owned_by = A29
             is_fully_controlled_by = A29
@@ -2190,9 +2191,10 @@ focus_tree = {
               size
               >
               0
-              include_locked = no
+              include_locked = yes
             }
           }
+          add_extra_state_shared_building_slots = 1
           add_building_construction = {
             type = arms_factory
             level = 1
@@ -2346,11 +2348,25 @@ focus_tree = {
     continue_if_invalid = yes
     available_if_capitulated = no
     complete_tooltip = {
-      add_tech_bonus = { name = WET_KIS_P06 bonus = 0.5 uses = 2 category = industry category = electronics category = wet_rr_research }
+      add_tech_bonus = {
+        name = WET_KIS_P06
+        bonus = 0.5
+        uses = 2
+        category = industry
+        category = electronics
+        category = wet_rr_research
+      }
     }
     completion_reward = {
       effect_tooltip = {
-        add_tech_bonus = { name = WET_KIS_P06 bonus = 0.5 uses = 2 category = industry category = electronics category = wet_rr_research }
+        add_tech_bonus = {
+          name = WET_KIS_P06
+          bonus = 0.5
+          uses = 2
+          category = industry
+          category = electronics
+          category = wet_rr_research
+        }
       }
       hidden_effect = {
         set_country_flag = wet_kis_earned_P06
@@ -2856,9 +2872,10 @@ focus_tree = {
             size
             >
             0
-            include_locked = no
+            include_locked = yes
           }
         }
+        add_extra_state_shared_building_slots = 1
         add_building_construction = {
           type = industrial_complex
           level = 1
@@ -2898,9 +2915,10 @@ focus_tree = {
               size
               >
               0
-              include_locked = no
+              include_locked = yes
             }
           }
+          add_extra_state_shared_building_slots = 1
           add_building_construction = {
             type = industrial_complex
             level = 1
@@ -3004,43 +3022,43 @@ focus_tree = {
     }
   }
   focus = {
-  id = WET_KIS_H04
-  icon = GFX_goal_generic_occupy_start_war
-  x = 47
-  y = 4
-  cost = 5
-  prerequisite = {
-    focus = WET_KIS_H03
-  }
-  cancel_if_invalid = no
-  continue_if_invalid = yes
-  available_if_capitulated = no
-  complete_tooltip = {
-    custom_effect_tooltip = WET_KIS_H04_special_tt
-  }
-  completion_reward = {
-    effect_tooltip = {
+    id = WET_KIS_H04
+    icon = GFX_goal_generic_occupy_start_war
+    x = 47
+    y = 4
+    cost = 5
+    prerequisite = {
+      focus = WET_KIS_H03
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
       custom_effect_tooltip = WET_KIS_H04_special_tt
     }
-    hidden_effect = {
-      set_country_flag = wet_kis_earned_H04
-      wet_kis_award_H04 = yes
+    completion_reward = {
+      effect_tooltip = {
+        custom_effect_tooltip = WET_KIS_H04_special_tt
+      }
+      hidden_effect = {
+        set_country_flag = wet_kis_earned_H04
+        wet_kis_award_H04 = yes
+      }
     }
-  }
-  search_filters = {
-    FOCUS_FILTER_ARMY
-    FOCUS_FILTER_ANNEXATION
-  }
-  ai_will_do = {
-    factor = 10
-    modifier = {
-      factor = 0.05
-      any_neighbor_country = {
-        has_war_with = PREV
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_ANNEXATION
+    }
+    ai_will_do = {
+      factor = 10
+      modifier = {
+        factor = 0.05
+        any_neighbor_country = {
+          has_war_with = PREV
+        }
       }
     }
   }
-}
   focus = {
     id = WET_KIS_X00
     icon = GFX_focus_generic_government_in_exile
@@ -3409,7 +3427,16 @@ focus_tree = {
       }
       custom_effect_tooltip = wet_auto_other_WET_KIS_X07_special_tt
       random_owned_controlled_state = {
-        prioritize = { 83 215 665 251 276 449 653 276 }
+        prioritize = {
+          83
+          215
+          665
+          251
+          276
+          449
+          653
+          276
+        }
         limit = {
           is_owned_by = A29
           is_fully_controlled_by = A29
@@ -3427,7 +3454,16 @@ focus_tree = {
         }
       }
       random_owned_controlled_state = {
-        prioritize = { 83 215 665 251 276 449 653 276 }
+        prioritize = {
+          83
+          215
+          665
+          251
+          276
+          449
+          653
+          276
+        }
         limit = {
           is_owned_by = A29
           is_fully_controlled_by = A29
@@ -3453,7 +3489,16 @@ focus_tree = {
         }
         custom_effect_tooltip = wet_auto_other_WET_KIS_X07_special_tt
         random_owned_controlled_state = {
-          prioritize = { 83 215 665 251 276 449 653 276 }
+          prioritize = {
+            83
+            215
+            665
+            251
+            276
+            449
+            653
+            276
+          }
           limit = {
             is_owned_by = A29
             is_fully_controlled_by = A29
@@ -3471,7 +3516,16 @@ focus_tree = {
           }
         }
         random_owned_controlled_state = {
-          prioritize = { 83 215 665 251 276 449 653 276 }
+          prioritize = {
+            83
+            215
+            665
+            251
+            276
+            449
+            653
+            276
+          }
           limit = {
             is_owned_by = A29
             is_fully_controlled_by = A29
@@ -3731,7 +3785,7 @@ focus_tree = {
         name = wet_kis_research_bonus
         bonus = 0.5
         uses = 1
-        category = artillery
+        category = wet_research_artillery
       }
     }
     completion_reward = {
@@ -3741,7 +3795,7 @@ focus_tree = {
           name = wet_kis_research_bonus
           bonus = 0.5
           uses = 1
-          category = artillery
+          category = wet_research_artillery
         }
       }
       hidden_effect = {
@@ -3783,7 +3837,9 @@ focus_tree = {
         }
       }
       random_owned_controlled_state = {
-        prioritize = { 83 }
+        prioritize = {
+          83
+        }
         limit = {
           is_owned_by = A29
           is_fully_controlled_by = A29
@@ -3811,7 +3867,9 @@ focus_tree = {
           }
         }
         random_owned_controlled_state = {
-          prioritize = { 83 }
+          prioritize = {
+            83
+          }
           limit = {
             is_owned_by = A29
             is_fully_controlled_by = A29
@@ -4889,6 +4947,1144 @@ focus_tree = {
     }
     search_filters = {
       FOCUS_FILTER_ARMY
+    }
+  }
+  focus = {
+    id = WET_KIS_P11
+    icon = GFX_goal_generic_construct_civ_factory
+    x = 9
+    y = 5
+    cost = 5
+    prerequisite = {
+      focus = WET_KIS_P10
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      random_owned_controlled_state = {
+        prioritize = {
+          276
+          449
+          83
+          215
+          665
+          251
+          653
+        }
+        limit = {
+          is_owned_by = A29
+          is_fully_controlled_by = A29
+          impassable = no
+          NOT = {
+            industrial_complex
+            >
+            9
+          }
+          free_building_slots = {
+            building = industrial_complex
+            size
+            >
+            0
+            include_locked = yes
+          }
+        }
+        add_extra_state_shared_building_slots = 1
+        add_building_construction = {
+          type = industrial_complex
+          level = 1
+          instant_build = yes
+        }
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        random_owned_controlled_state = {
+          prioritize = {
+            276
+            449
+            83
+            215
+            665
+            251
+            653
+          }
+          limit = {
+            is_owned_by = A29
+            is_fully_controlled_by = A29
+            impassable = no
+            NOT = {
+              industrial_complex
+              >
+              9
+            }
+            free_building_slots = {
+              building = industrial_complex
+              size
+              >
+              0
+              include_locked = yes
+            }
+          }
+          add_extra_state_shared_building_slots = 1
+          add_building_construction = {
+            type = industrial_complex
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_kis_earned_P11
+        wet_kis_award_P11 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_KIS_P12
+    icon = GFX_goal_generic_construct_mil_factory
+    x = 11
+    y = 5
+    cost = 5
+    prerequisite = {
+      focus = WET_KIS_P10
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      random_owned_controlled_state = {
+        prioritize = {
+          449
+          276
+          83
+          215
+          665
+          251
+          653
+        }
+        limit = {
+          is_owned_by = A29
+          is_fully_controlled_by = A29
+          impassable = no
+          NOT = {
+            arms_factory
+            >
+            9
+          }
+          free_building_slots = {
+            building = arms_factory
+            size
+            >
+            0
+            include_locked = yes
+          }
+        }
+        add_extra_state_shared_building_slots = 1
+        add_building_construction = {
+          type = arms_factory
+          level = 1
+          instant_build = yes
+        }
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        random_owned_controlled_state = {
+          prioritize = {
+            449
+            276
+            83
+            215
+            665
+            251
+            653
+          }
+          limit = {
+            is_owned_by = A29
+            is_fully_controlled_by = A29
+            impassable = no
+            NOT = {
+              arms_factory
+              >
+              9
+            }
+            free_building_slots = {
+              building = arms_factory
+              size
+              >
+              0
+              include_locked = yes
+            }
+          }
+          add_extra_state_shared_building_slots = 1
+          add_building_construction = {
+            type = arms_factory
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_kis_earned_P12
+        wet_kis_award_P12 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_KIS_P13
+    icon = GFX_focus_generic_industry_1
+    x = 9
+    y = 6
+    cost = 5
+    prerequisite = {
+      focus = WET_KIS_P11
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      random_owned_controlled_state = {
+        prioritize = {
+          276
+          449
+          83
+          215
+          665
+          251
+          653
+        }
+        limit = {
+          is_owned_by = A29
+          is_fully_controlled_by = A29
+          impassable = no
+          NOT = {
+            industrial_complex
+            >
+            9
+          }
+          free_building_slots = {
+            building = industrial_complex
+            size
+            >
+            0
+            include_locked = yes
+          }
+        }
+        add_extra_state_shared_building_slots = 1
+        add_building_construction = {
+          type = industrial_complex
+          level = 1
+          instant_build = yes
+        }
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        random_owned_controlled_state = {
+          prioritize = {
+            276
+            449
+            83
+            215
+            665
+            251
+            653
+          }
+          limit = {
+            is_owned_by = A29
+            is_fully_controlled_by = A29
+            impassable = no
+            NOT = {
+              industrial_complex
+              >
+              9
+            }
+            free_building_slots = {
+              building = industrial_complex
+              size
+              >
+              0
+              include_locked = yes
+            }
+          }
+          add_extra_state_shared_building_slots = 1
+          add_building_construction = {
+            type = industrial_complex
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_kis_earned_P13
+        wet_kis_award_P13 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_KIS_P14
+    icon = GFX_goal_generic_production2
+    x = 11
+    y = 6
+    cost = 5
+    prerequisite = {
+      focus = WET_KIS_P12
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      random_owned_controlled_state = {
+        prioritize = {
+          449
+          276
+          83
+          215
+          665
+          251
+          653
+        }
+        limit = {
+          is_owned_by = A29
+          is_fully_controlled_by = A29
+          impassable = no
+          NOT = {
+            arms_factory
+            >
+            9
+          }
+          free_building_slots = {
+            building = arms_factory
+            size
+            >
+            0
+            include_locked = yes
+          }
+        }
+        add_extra_state_shared_building_slots = 1
+        add_building_construction = {
+          type = arms_factory
+          level = 1
+          instant_build = yes
+        }
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        random_owned_controlled_state = {
+          prioritize = {
+            449
+            276
+            83
+            215
+            665
+            251
+            653
+          }
+          limit = {
+            is_owned_by = A29
+            is_fully_controlled_by = A29
+            impassable = no
+            NOT = {
+              arms_factory
+              >
+              9
+            }
+            free_building_slots = {
+              building = arms_factory
+              size
+              >
+              0
+              include_locked = yes
+            }
+          }
+          add_extra_state_shared_building_slots = 1
+          add_building_construction = {
+            type = arms_factory
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_kis_earned_P14
+        wet_kis_award_P14 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_KIS_P15
+    icon = GFX_focus_generic_industry_investment
+    x = 9
+    y = 7
+    cost = 5
+    prerequisite = {
+      focus = WET_KIS_P13
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      random_owned_controlled_state = {
+        prioritize = {
+          276
+          449
+          83
+          215
+          665
+          251
+          653
+        }
+        limit = {
+          is_owned_by = A29
+          is_fully_controlled_by = A29
+          impassable = no
+          NOT = {
+            industrial_complex
+            >
+            9
+          }
+          free_building_slots = {
+            building = industrial_complex
+            size
+            >
+            0
+            include_locked = yes
+          }
+        }
+        add_extra_state_shared_building_slots = 1
+        add_building_construction = {
+          type = industrial_complex
+          level = 1
+          instant_build = yes
+        }
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        random_owned_controlled_state = {
+          prioritize = {
+            276
+            449
+            83
+            215
+            665
+            251
+            653
+          }
+          limit = {
+            is_owned_by = A29
+            is_fully_controlled_by = A29
+            impassable = no
+            NOT = {
+              industrial_complex
+              >
+              9
+            }
+            free_building_slots = {
+              building = industrial_complex
+              size
+              >
+              0
+              include_locked = yes
+            }
+          }
+          add_extra_state_shared_building_slots = 1
+          add_building_construction = {
+            type = industrial_complex
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_kis_earned_P15
+        wet_kis_award_P15 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_KIS_P16
+    icon = GFX_goal_generic_construction2
+    x = 11
+    y = 7
+    cost = 5
+    prerequisite = {
+      focus = WET_KIS_P14
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      random_owned_controlled_state = {
+        prioritize = {
+          449
+          276
+          83
+          215
+          665
+          251
+          653
+        }
+        limit = {
+          is_owned_by = A29
+          is_fully_controlled_by = A29
+          impassable = no
+          NOT = {
+            arms_factory
+            >
+            9
+          }
+          free_building_slots = {
+            building = arms_factory
+            size
+            >
+            0
+            include_locked = yes
+          }
+        }
+        add_extra_state_shared_building_slots = 1
+        add_building_construction = {
+          type = arms_factory
+          level = 1
+          instant_build = yes
+        }
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        random_owned_controlled_state = {
+          prioritize = {
+            449
+            276
+            83
+            215
+            665
+            251
+            653
+          }
+          limit = {
+            is_owned_by = A29
+            is_fully_controlled_by = A29
+            impassable = no
+            NOT = {
+              arms_factory
+              >
+              9
+            }
+            free_building_slots = {
+              building = arms_factory
+              size
+              >
+              0
+              include_locked = yes
+            }
+          }
+          add_extra_state_shared_building_slots = 1
+          add_building_construction = {
+            type = arms_factory
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_kis_earned_P16
+        wet_kis_award_P16 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_KIS_P17
+    icon = GFX_focus_generic_industry_2
+    x = 9
+    y = 8
+    cost = 5
+    prerequisite = {
+      focus = WET_KIS_P15
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      random_owned_controlled_state = {
+        prioritize = {
+          276
+          449
+          83
+          215
+          665
+          251
+          653
+        }
+        limit = {
+          is_owned_by = A29
+          is_fully_controlled_by = A29
+          impassable = no
+          NOT = {
+            industrial_complex
+            >
+            9
+          }
+          free_building_slots = {
+            building = industrial_complex
+            size
+            >
+            0
+            include_locked = yes
+          }
+        }
+        add_extra_state_shared_building_slots = 1
+        add_building_construction = {
+          type = industrial_complex
+          level = 1
+          instant_build = yes
+        }
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        random_owned_controlled_state = {
+          prioritize = {
+            276
+            449
+            83
+            215
+            665
+            251
+            653
+          }
+          limit = {
+            is_owned_by = A29
+            is_fully_controlled_by = A29
+            impassable = no
+            NOT = {
+              industrial_complex
+              >
+              9
+            }
+            free_building_slots = {
+              building = industrial_complex
+              size
+              >
+              0
+              include_locked = yes
+            }
+          }
+          add_extra_state_shared_building_slots = 1
+          add_building_construction = {
+            type = industrial_complex
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_kis_earned_P17
+        wet_kis_award_P17 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_KIS_P18
+    icon = GFX_goal_generic_production
+    x = 11
+    y = 8
+    cost = 5
+    prerequisite = {
+      focus = WET_KIS_P16
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      random_owned_controlled_state = {
+        prioritize = {
+          449
+          276
+          83
+          215
+          665
+          251
+          653
+        }
+        limit = {
+          is_owned_by = A29
+          is_fully_controlled_by = A29
+          impassable = no
+          NOT = {
+            arms_factory
+            >
+            9
+          }
+          free_building_slots = {
+            building = arms_factory
+            size
+            >
+            0
+            include_locked = yes
+          }
+        }
+        add_extra_state_shared_building_slots = 1
+        add_building_construction = {
+          type = arms_factory
+          level = 1
+          instant_build = yes
+        }
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        random_owned_controlled_state = {
+          prioritize = {
+            449
+            276
+            83
+            215
+            665
+            251
+            653
+          }
+          limit = {
+            is_owned_by = A29
+            is_fully_controlled_by = A29
+            impassable = no
+            NOT = {
+              arms_factory
+              >
+              9
+            }
+            free_building_slots = {
+              building = arms_factory
+              size
+              >
+              0
+              include_locked = yes
+            }
+          }
+          add_extra_state_shared_building_slots = 1
+          add_building_construction = {
+            type = arms_factory
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_kis_earned_P18
+        wet_kis_award_P18 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_KIS_P19
+    icon = GFX_goal_generic_construction
+    x = 9
+    y = 9
+    cost = 5
+    prerequisite = {
+      focus = WET_KIS_P17
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      random_owned_controlled_state = {
+        prioritize = {
+          276
+          449
+          83
+          215
+          665
+          251
+          653
+        }
+        limit = {
+          is_owned_by = A29
+          is_fully_controlled_by = A29
+          impassable = no
+          NOT = {
+            industrial_complex
+            >
+            9
+          }
+          free_building_slots = {
+            building = industrial_complex
+            size
+            >
+            0
+            include_locked = yes
+          }
+        }
+        add_extra_state_shared_building_slots = 1
+        add_building_construction = {
+          type = industrial_complex
+          level = 1
+          instant_build = yes
+        }
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        random_owned_controlled_state = {
+          prioritize = {
+            276
+            449
+            83
+            215
+            665
+            251
+            653
+          }
+          limit = {
+            is_owned_by = A29
+            is_fully_controlled_by = A29
+            impassable = no
+            NOT = {
+              industrial_complex
+              >
+              9
+            }
+            free_building_slots = {
+              building = industrial_complex
+              size
+              >
+              0
+              include_locked = yes
+            }
+          }
+          add_extra_state_shared_building_slots = 1
+          add_building_construction = {
+            type = industrial_complex
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_kis_earned_P19
+        wet_kis_award_P19 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_KIS_P20
+    icon = GFX_focus_generic_military_industry
+    x = 11
+    y = 9
+    cost = 5
+    prerequisite = {
+      focus = WET_KIS_P18
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      random_owned_controlled_state = {
+        prioritize = {
+          449
+          276
+          83
+          215
+          665
+          251
+          653
+        }
+        limit = {
+          is_owned_by = A29
+          is_fully_controlled_by = A29
+          impassable = no
+          NOT = {
+            arms_factory
+            >
+            9
+          }
+          free_building_slots = {
+            building = arms_factory
+            size
+            >
+            0
+            include_locked = yes
+          }
+        }
+        add_extra_state_shared_building_slots = 1
+        add_building_construction = {
+          type = arms_factory
+          level = 1
+          instant_build = yes
+        }
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        random_owned_controlled_state = {
+          prioritize = {
+            449
+            276
+            83
+            215
+            665
+            251
+            653
+          }
+          limit = {
+            is_owned_by = A29
+            is_fully_controlled_by = A29
+            impassable = no
+            NOT = {
+              arms_factory
+              >
+              9
+            }
+            free_building_slots = {
+              building = arms_factory
+              size
+              >
+              0
+              include_locked = yes
+            }
+          }
+          add_extra_state_shared_building_slots = 1
+          add_building_construction = {
+            type = arms_factory
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_kis_earned_P20
+        wet_kis_award_P20 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_KIS_P21
+    icon = GFX_focus_generic_industry_3
+    x = 10
+    y = 10
+    cost = 7
+    prerequisite = {
+      focus = WET_KIS_P19
+    }
+    prerequisite = {
+      focus = WET_KIS_P20
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      random_owned_controlled_state = {
+        prioritize = {
+          276
+          449
+          83
+          215
+          665
+          251
+          653
+        }
+        limit = {
+          is_owned_by = A29
+          is_fully_controlled_by = A29
+          impassable = no
+          NOT = {
+            industrial_complex
+            >
+            9
+          }
+          free_building_slots = {
+            building = industrial_complex
+            size
+            >
+            0
+            include_locked = yes
+          }
+        }
+        add_extra_state_shared_building_slots = 1
+        add_building_construction = {
+          type = industrial_complex
+          level = 1
+          instant_build = yes
+        }
+      }
+      random_owned_controlled_state = {
+        prioritize = {
+          449
+          276
+          83
+          215
+          665
+          251
+          653
+        }
+        limit = {
+          is_owned_by = A29
+          is_fully_controlled_by = A29
+          impassable = no
+          NOT = {
+            arms_factory
+            >
+            9
+          }
+          free_building_slots = {
+            building = arms_factory
+            size
+            >
+            0
+            include_locked = yes
+          }
+        }
+        add_extra_state_shared_building_slots = 1
+        add_building_construction = {
+          type = arms_factory
+          level = 1
+          instant_build = yes
+        }
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        random_owned_controlled_state = {
+          prioritize = {
+            276
+            449
+            83
+            215
+            665
+            251
+            653
+          }
+          limit = {
+            is_owned_by = A29
+            is_fully_controlled_by = A29
+            impassable = no
+            NOT = {
+              industrial_complex
+              >
+              9
+            }
+            free_building_slots = {
+              building = industrial_complex
+              size
+              >
+              0
+              include_locked = yes
+            }
+          }
+          add_extra_state_shared_building_slots = 1
+          add_building_construction = {
+            type = industrial_complex
+            level = 1
+            instant_build = yes
+          }
+        }
+        random_owned_controlled_state = {
+          prioritize = {
+            449
+            276
+            83
+            215
+            665
+            251
+            653
+          }
+          limit = {
+            is_owned_by = A29
+            is_fully_controlled_by = A29
+            impassable = no
+            NOT = {
+              arms_factory
+              >
+              9
+            }
+            free_building_slots = {
+              building = arms_factory
+              size
+              >
+              0
+              include_locked = yes
+            }
+          }
+          add_extra_state_shared_building_slots = 1
+          add_building_construction = {
+            type = arms_factory
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      hidden_effect = {
+        set_country_flag = wet_kis_earned_P21
+        wet_kis_award_P21 = yes
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
     }
   }
 }

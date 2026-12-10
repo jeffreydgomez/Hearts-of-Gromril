@@ -1,0 +1,215 @@
+add_namespace = wet_national_lifecycle
+country_event = {
+  id = wet_national_lifecycle.11
+  hidden = yes
+  is_triggered_only = yes
+  immediate = {
+    if = {
+      limit = {
+        tag = A29
+        exists = yes
+        has_country_flag = wet_kis_warning_1_in_flight
+        NOT = {
+          has_country_flag = wet_lc_kis_warning_1_travel
+        }
+        check_variable = {
+          var = global.num_days
+          value = wet_lc_kis_warning_1_due
+          compare = greater_than_or_equals
+        }
+      }
+      if = {
+        limit = {
+          NOT = {
+            any_of_scopes = {
+              array = wet_kis_warning_1_actor
+              wet_kis_hostile_actor = yes
+            }
+          }
+        }
+        clr_country_flag = wet_kis_warning_1_pending
+        clr_country_flag = wet_kis_warning_1_in_flight
+        set_country_flag = wet_kis_warning_1_resolved
+        add_political_power = 25
+        army_experience = 10
+      }
+      else_if = {
+        limit = {
+          any_of_scopes = {
+            array = wet_kis_warning_1_recipient
+            exists = yes
+            has_government = democratic
+            NOT = {
+              has_war_with = A29
+            }
+          }
+        }
+        wet_kis_warning_1_deliver = yes
+      }
+      else = {
+        clr_country_flag = wet_kis_warning_1_in_flight
+        clear_array = wet_kis_warning_1_recipient
+      }
+      clear_variable = wet_lc_kis_warning_1_due
+    }
+  }
+}
+country_event = {
+  id = wet_national_lifecycle.12
+  hidden = yes
+  is_triggered_only = yes
+  immediate = {
+    if = {
+      limit = {
+        tag = A29
+        exists = yes
+        has_country_flag = wet_kis_warning_2_in_flight
+        NOT = {
+          has_country_flag = wet_lc_kis_warning_2_travel
+        }
+        check_variable = {
+          var = global.num_days
+          value = wet_lc_kis_warning_2_due
+          compare = greater_than_or_equals
+        }
+      }
+      if = {
+        limit = {
+          NOT = {
+            any_of_scopes = {
+              array = wet_kis_warning_2_actor
+              wet_kis_hostile_actor = yes
+            }
+          }
+        }
+        clr_country_flag = wet_kis_warning_2_pending
+        clr_country_flag = wet_kis_warning_2_in_flight
+        set_country_flag = wet_kis_warning_2_resolved
+        add_political_power = 25
+        army_experience = 10
+      }
+      else_if = {
+        limit = {
+          any_of_scopes = {
+            array = wet_kis_warning_2_recipient
+            exists = yes
+            has_government = democratic
+            NOT = {
+              has_war_with = A29
+            }
+          }
+        }
+        wet_kis_warning_2_deliver = yes
+      }
+      else = {
+        clr_country_flag = wet_kis_warning_2_in_flight
+        clear_array = wet_kis_warning_2_recipient
+      }
+      clear_variable = wet_lc_kis_warning_2_due
+    }
+  }
+}
+country_event = {
+  id = wet_national_lifecycle.13
+  hidden = yes
+  is_triggered_only = yes
+  immediate = {
+    if = {
+      limit = {
+        tag = A29
+        exists = yes
+        has_country_flag = wet_kis_warning_3_in_flight
+        NOT = {
+          has_country_flag = wet_lc_kis_warning_3_travel
+        }
+        check_variable = {
+          var = global.num_days
+          value = wet_lc_kis_warning_3_due
+          compare = greater_than_or_equals
+        }
+      }
+      if = {
+        limit = {
+          NOT = {
+            any_of_scopes = {
+              array = wet_kis_warning_3_actor
+              wet_kis_hostile_actor = yes
+            }
+          }
+        }
+        clr_country_flag = wet_kis_warning_3_pending
+        clr_country_flag = wet_kis_warning_3_in_flight
+        set_country_flag = wet_kis_warning_3_resolved
+        add_political_power = 25
+        army_experience = 10
+      }
+      else_if = {
+        limit = {
+          any_of_scopes = {
+            array = wet_kis_warning_3_recipient
+            exists = yes
+            has_government = democratic
+            NOT = {
+              has_war_with = A29
+            }
+          }
+        }
+        wet_kis_warning_3_deliver = yes
+      }
+      else = {
+        clr_country_flag = wet_kis_warning_3_in_flight
+        clear_array = wet_kis_warning_3_recipient
+      }
+      clear_variable = wet_lc_kis_warning_3_due
+    }
+  }
+}
+country_event = {
+  id = wet_national_lifecycle.1
+  hidden = yes
+  is_triggered_only = yes
+  immediate = {
+    if = {
+      limit = {
+        tag = Z01
+        NOT = {
+          has_country_flag = wet_lc_neh_badlands_days
+        }
+      }
+      wet_lc_neh_changed = yes
+    }
+  }
+}
+country_event = {
+  id = wet_national_lifecycle.2
+  hidden = yes
+  is_triggered_only = yes
+  immediate = {
+    set_global_flag = wet_lc_change_queued
+    wet_lc_brt_changed = yes
+    Z01 = {
+      wet_lc_neh_changed = yes
+    }
+    clr_global_flag = wet_lc_change_queued
+  }
+}
+country_event = {
+  id = wet_national_lifecycle.3
+  hidden = yes
+  is_triggered_only = yes
+  immediate = {
+    if = {
+      limit = {
+        tag = U04
+        has_country_flag = wet_karaz_project_selected
+        NOT = {
+          has_country_flag = wet_karaz_pending_fort
+        }
+        NOT = {
+          has_country_flag = wet_karaz_project_active
+        }
+      }
+      wet_karaz_project_cleanup = yes
+    }
+  }
+}

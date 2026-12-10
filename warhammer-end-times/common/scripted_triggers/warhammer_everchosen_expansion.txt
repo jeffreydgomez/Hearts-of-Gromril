@@ -11,9 +11,7 @@ wet_ev_impatient_actor = {
 }
 wet_ev_impatient_has_goals = {
   any_other_country = {
-    ROOT = {
-      has_wargoal_against = PREV
-    }
+    wet_ev_impatient_goal_target = yes
   }
 }
 wet_ev_impatient_lawful_target = {
@@ -45,6 +43,14 @@ wet_ev_impatient_lawful_target = {
   NOT = {
     has_truce_with = ROOT
   }
+  OR = {
+    is_in_faction = no
+    faction_leader = {
+      NOT = {
+        has_non_aggression_pact_with = ROOT
+      }
+    }
+  }
   ROOT = {
     NOT = {
       is_subject_of = PREV
@@ -60,18 +66,6 @@ wet_ev_impatient_goal_target = {
 }
 wet_ev_impatient_new_target = {
   wet_ev_impatient_lawful_target = yes
-  OR = {
-    AND = {
-      B99 = {
-        exists = yes
-      }
-      is_neighbor_of = B99
-    }
-    any_neighbor_country = {
-      exists = yes
-      is_in_faction_with = ROOT
-    }
-  }
 }
 wet_ev_impatient_tier_1 = {
   wet_ev_impatient_new_target = yes
@@ -104,4 +98,11 @@ wet_ev_impatient_tier_4 = {
     exists = yes
     is_in_faction_with = ROOT
   }
+}
+wet_ev_impatient_tier_5 = {
+  wet_ev_impatient_new_target = yes
+  is_in_faction = no
+}
+wet_ev_impatient_tier_6 = {
+  wet_ev_impatient_new_target = yes
 }

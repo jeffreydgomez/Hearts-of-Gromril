@@ -126,182 +126,173 @@ wet_ath_build_D05_B01_infrastructure_place = {
   }
 }
 wet_ath_build_D05_B01_infrastructure_redeem = {
-  752 = {
-    wet_ath_build_D05_B01_infrastructure_place = yes
+  set_variable = {
+    wet_once_progress_wet_ath_build_D05_B01_infrastructure_pending = 1
   }
-  58 = {
-    wet_ath_build_D05_B01_infrastructure_place = yes
-  }
-  every_owned_state = {
+  while_loop_effect = {
     limit = {
-      is_owned_by = B01
-      is_fully_controlled_by = B01
-      impassable = no
-      NOT = {
-        OR = {
-          infrastructure
-          >
-          4
-        }
-      }
-    }
-    wet_ath_build_D05_B01_infrastructure_place = yes
-  }
-  752 = {
-    wet_ath_build_D05_B01_infrastructure_place = yes
-  }
-  58 = {
-    wet_ath_build_D05_B01_infrastructure_place = yes
-  }
-  every_owned_state = {
-    limit = {
-      is_owned_by = B01
-      is_fully_controlled_by = B01
-      impassable = no
-      NOT = {
-        OR = {
-          infrastructure
-          >
-          4
-        }
-      }
-    }
-    wet_ath_build_D05_B01_infrastructure_place = yes
-  }
-}
-wet_ath_build_D08_B01_arms_factory_place = {
-  if = {
-    limit = {
-      is_owned_by = B01
-      is_fully_controlled_by = B01
-      impassable = no
-      NOT = {
-        OR = {
-          arms_factory
-          >
-          9
-        }
-      }
-      free_building_slots = {
-        building = arms_factory
-        size
+      check_variable = {
+        wet_ath_build_D05_B01_infrastructure_pending
         >
         0
-        include_locked = no
       }
-      B01 = {
-        check_variable = {
-          wet_ath_build_D08_B01_arms_factory_pending
-          >
-          0
+      check_variable = {
+        wet_once_progress_wet_ath_build_D05_B01_infrastructure_pending
+        >
+        0
+      }
+    }
+    set_variable = {
+      wet_once_before_wet_ath_build_D05_B01_infrastructure_pending = wet_ath_build_D05_B01_infrastructure_pending
+    }
+    752 = {
+      wet_ath_build_D05_B01_infrastructure_place = yes
+    }
+    58 = {
+      wet_ath_build_D05_B01_infrastructure_place = yes
+    }
+    every_owned_state = {
+      limit = {
+        is_owned_by = B01
+        is_fully_controlled_by = B01
+        impassable = no
+        NOT = {
+          OR = {
+            infrastructure
+            >
+            4
+          }
         }
       }
+      wet_ath_build_D05_B01_infrastructure_place = yes
     }
-    add_building_construction = {
-      type = arms_factory
-      level = 1
-      instant_build = yes
+    752 = {
+      wet_ath_build_D05_B01_infrastructure_place = yes
     }
-    B01 = {
-      subtract_from_variable = {
-        wet_ath_build_D08_B01_arms_factory_pending = 1
+    58 = {
+      wet_ath_build_D05_B01_infrastructure_place = yes
+    }
+    every_owned_state = {
+      limit = {
+        is_owned_by = B01
+        is_fully_controlled_by = B01
+        impassable = no
+        NOT = {
+          OR = {
+            infrastructure
+            >
+            4
+          }
+        }
+      }
+      wet_ath_build_D05_B01_infrastructure_place = yes
+    }
+    if = {
+      limit = {
+        check_variable = {
+          var = wet_ath_build_D05_B01_infrastructure_pending
+          value = wet_once_before_wet_ath_build_D05_B01_infrastructure_pending
+          compare = greater_than_or_equals
+        }
+      }
+      set_variable = {
+        wet_once_progress_wet_ath_build_D05_B01_infrastructure_pending = 0
       }
     }
   }
+  clear_variable = wet_ath_build_D05_B01_infrastructure_pending
+  clear_variable = wet_once_before_wet_ath_build_D05_B01_infrastructure_pending
+  clear_variable = wet_once_progress_wet_ath_build_D05_B01_infrastructure_pending
 }
 wet_ath_build_D08_B01_arms_factory_redeem = {
-  752 = {
-    wet_ath_build_D08_B01_arms_factory_place = yes
-  }
-  every_owned_state = {
+  while_loop_effect = {
     limit = {
-      is_owned_by = B01
-      is_fully_controlled_by = B01
-      impassable = no
-      NOT = {
-        OR = {
-          arms_factory
-          >
-          9
-        }
-      }
-      free_building_slots = {
-        building = arms_factory
-        size
+      check_variable = {
+        wet_ath_build_D08_B01_arms_factory_pending
         >
         0
-        include_locked = no
       }
     }
-    wet_ath_build_D08_B01_arms_factory_place = yes
-  }
-}
-wet_ath_build_D15_B01_arms_factory_place = {
-  if = {
-    limit = {
-      is_owned_by = B01
-      is_fully_controlled_by = B01
-      impassable = no
-      NOT = {
-        OR = {
-          arms_factory
-          >
-          9
+    random_owned_controlled_state = {
+      prioritize = {
+        752
+      }
+      limit = {
+        is_owned_by = B01
+        is_fully_controlled_by = B01
+        impassable = no
+        NOT = {
+          OR = {
+            arms_factory
+            >
+            9
+          }
         }
-      }
-      free_building_slots = {
-        building = arms_factory
-        size
-        >
-        0
-        include_locked = no
-      }
-      B01 = {
-        check_variable = {
-          wet_ath_build_D15_B01_arms_factory_pending
+        free_building_slots = {
+          building = arms_factory
+          size
           >
           0
+          include_locked = yes
         }
       }
-    }
-    add_building_construction = {
-      type = arms_factory
-      level = 1
-      instant_build = yes
-    }
-    B01 = {
-      subtract_from_variable = {
-        wet_ath_build_D15_B01_arms_factory_pending = 1
+      add_extra_state_shared_building_slots = 1
+      add_building_construction = {
+        type = arms_factory
+        level = 1
+        instant_build = yes
       }
     }
+    subtract_from_variable = {
+      wet_ath_build_D08_B01_arms_factory_pending = 1
+    }
   }
+  clear_variable = wet_ath_build_D08_B01_arms_factory_pending
 }
 wet_ath_build_D15_B01_arms_factory_redeem = {
-  752 = {
-    wet_ath_build_D15_B01_arms_factory_place = yes
-  }
-  every_owned_state = {
+  while_loop_effect = {
     limit = {
-      is_owned_by = B01
-      is_fully_controlled_by = B01
-      impassable = no
-      NOT = {
-        OR = {
-          arms_factory
-          >
-          9
-        }
-      }
-      free_building_slots = {
-        building = arms_factory
-        size
+      check_variable = {
+        wet_ath_build_D15_B01_arms_factory_pending
         >
         0
-        include_locked = no
       }
     }
-    wet_ath_build_D15_B01_arms_factory_place = yes
+    random_owned_controlled_state = {
+      prioritize = {
+        752
+      }
+      limit = {
+        is_owned_by = B01
+        is_fully_controlled_by = B01
+        impassable = no
+        NOT = {
+          OR = {
+            arms_factory
+            >
+            9
+          }
+        }
+        free_building_slots = {
+          building = arms_factory
+          size
+          >
+          0
+          include_locked = yes
+        }
+      }
+      add_extra_state_shared_building_slots = 1
+      add_building_construction = {
+        type = arms_factory
+        level = 1
+        instant_build = yes
+      }
+    }
+    subtract_from_variable = {
+      wet_ath_build_D15_B01_arms_factory_pending = 1
+    }
   }
+  clear_variable = wet_ath_build_D15_B01_arms_factory_pending
 }
 wet_ath_build_B05_B01_infrastructure_place = {
   if = {
@@ -337,164 +328,155 @@ wet_ath_build_B05_B01_infrastructure_place = {
   }
 }
 wet_ath_build_B05_B01_infrastructure_redeem = {
-  every_owned_state = {
-    limit = {
-      has_state_flag = wet_ath_athel_beasts_site
-    }
-    wet_ath_build_B05_B01_infrastructure_place = yes
+  set_variable = {
+    wet_once_progress_wet_ath_build_B05_B01_infrastructure_pending = 1
   }
-  7 = {
-    wet_ath_build_B05_B01_infrastructure_place = yes
-  }
-  every_owned_state = {
+  while_loop_effect = {
     limit = {
-      is_owned_by = B01
-      is_fully_controlled_by = B01
-      impassable = no
-      NOT = {
-        OR = {
-          infrastructure
-          >
-          4
-        }
-      }
-    }
-    wet_ath_build_B05_B01_infrastructure_place = yes
-  }
-}
-wet_ath_build_E02_B01_industrial_complex_place = {
-  if = {
-    limit = {
-      is_owned_by = B01
-      is_fully_controlled_by = B01
-      impassable = no
-      NOT = {
-        OR = {
-          industrial_complex
-          >
-          9
-        }
-      }
-      free_building_slots = {
-        building = industrial_complex
-        size
+      check_variable = {
+        wet_ath_build_B05_B01_infrastructure_pending
         >
         0
-        include_locked = no
       }
-      B01 = {
-        check_variable = {
-          wet_ath_build_E02_B01_industrial_complex_pending
-          >
-          0
+      check_variable = {
+        wet_once_progress_wet_ath_build_B05_B01_infrastructure_pending
+        >
+        0
+      }
+    }
+    set_variable = {
+      wet_once_before_wet_ath_build_B05_B01_infrastructure_pending = wet_ath_build_B05_B01_infrastructure_pending
+    }
+    every_owned_state = {
+      limit = {
+        has_state_flag = wet_ath_athel_beasts_site
+      }
+      wet_ath_build_B05_B01_infrastructure_place = yes
+    }
+    7 = {
+      wet_ath_build_B05_B01_infrastructure_place = yes
+    }
+    every_owned_state = {
+      limit = {
+        is_owned_by = B01
+        is_fully_controlled_by = B01
+        impassable = no
+        NOT = {
+          OR = {
+            infrastructure
+            >
+            4
+          }
         }
       }
+      wet_ath_build_B05_B01_infrastructure_place = yes
     }
-    add_building_construction = {
-      type = industrial_complex
-      level = 1
-      instant_build = yes
-    }
-    B01 = {
-      subtract_from_variable = {
-        wet_ath_build_E02_B01_industrial_complex_pending = 1
+    if = {
+      limit = {
+        check_variable = {
+          var = wet_ath_build_B05_B01_infrastructure_pending
+          value = wet_once_before_wet_ath_build_B05_B01_infrastructure_pending
+          compare = greater_than_or_equals
+        }
+      }
+      set_variable = {
+        wet_once_progress_wet_ath_build_B05_B01_infrastructure_pending = 0
       }
     }
   }
+  clear_variable = wet_ath_build_B05_B01_infrastructure_pending
+  clear_variable = wet_once_before_wet_ath_build_B05_B01_infrastructure_pending
+  clear_variable = wet_once_progress_wet_ath_build_B05_B01_infrastructure_pending
 }
 wet_ath_build_E02_B01_industrial_complex_redeem = {
-  752 = {
-    wet_ath_build_E02_B01_industrial_complex_place = yes
-  }
-  every_owned_state = {
+  while_loop_effect = {
     limit = {
-      is_owned_by = B01
-      is_fully_controlled_by = B01
-      impassable = no
-      NOT = {
-        OR = {
-          industrial_complex
-          >
-          9
-        }
-      }
-      free_building_slots = {
-        building = industrial_complex
-        size
+      check_variable = {
+        wet_ath_build_E02_B01_industrial_complex_pending
         >
         0
-        include_locked = no
       }
     }
-    wet_ath_build_E02_B01_industrial_complex_place = yes
-  }
-}
-wet_ath_build_E04_B01_arms_factory_place = {
-  if = {
-    limit = {
-      is_owned_by = B01
-      is_fully_controlled_by = B01
-      impassable = no
-      NOT = {
-        OR = {
-          arms_factory
-          >
-          9
+    random_owned_controlled_state = {
+      prioritize = {
+        752
+      }
+      limit = {
+        is_owned_by = B01
+        is_fully_controlled_by = B01
+        impassable = no
+        NOT = {
+          OR = {
+            industrial_complex
+            >
+            9
+          }
         }
-      }
-      free_building_slots = {
-        building = arms_factory
-        size
-        >
-        0
-        include_locked = no
-      }
-      B01 = {
-        check_variable = {
-          wet_ath_build_E04_B01_arms_factory_pending
+        free_building_slots = {
+          building = industrial_complex
+          size
           >
           0
+          include_locked = yes
         }
       }
-    }
-    add_building_construction = {
-      type = arms_factory
-      level = 1
-      instant_build = yes
-    }
-    B01 = {
-      subtract_from_variable = {
-        wet_ath_build_E04_B01_arms_factory_pending = 1
+      add_extra_state_shared_building_slots = 1
+      add_building_construction = {
+        type = industrial_complex
+        level = 1
+        instant_build = yes
       }
     }
+    subtract_from_variable = {
+      wet_ath_build_E02_B01_industrial_complex_pending = 1
+    }
   }
+  clear_variable = wet_ath_build_E02_B01_industrial_complex_pending
 }
 wet_ath_build_E04_B01_arms_factory_redeem = {
-  58 = {
-    wet_ath_build_E04_B01_arms_factory_place = yes
-  }
-  every_owned_state = {
+  while_loop_effect = {
     limit = {
-      is_owned_by = B01
-      is_fully_controlled_by = B01
-      impassable = no
-      NOT = {
-        OR = {
-          arms_factory
-          >
-          9
-        }
-      }
-      free_building_slots = {
-        building = arms_factory
-        size
+      check_variable = {
+        wet_ath_build_E04_B01_arms_factory_pending
         >
         0
-        include_locked = no
       }
     }
-    wet_ath_build_E04_B01_arms_factory_place = yes
+    random_owned_controlled_state = {
+      prioritize = {
+        58
+      }
+      limit = {
+        is_owned_by = B01
+        is_fully_controlled_by = B01
+        impassable = no
+        NOT = {
+          OR = {
+            arms_factory
+            >
+            9
+          }
+        }
+        free_building_slots = {
+          building = arms_factory
+          size
+          >
+          0
+          include_locked = yes
+        }
+      }
+      add_extra_state_shared_building_slots = 1
+      add_building_construction = {
+        type = arms_factory
+        level = 1
+        instant_build = yes
+      }
+    }
+    subtract_from_variable = {
+      wet_ath_build_E04_B01_arms_factory_pending = 1
+    }
   }
+  clear_variable = wet_ath_build_E04_B01_arms_factory_pending
 }
 wet_ath_build_E05_B01_infrastructure_place = {
   if = {
@@ -530,182 +512,173 @@ wet_ath_build_E05_B01_infrastructure_place = {
   }
 }
 wet_ath_build_E05_B01_infrastructure_redeem = {
-  752 = {
-    wet_ath_build_E05_B01_infrastructure_place = yes
+  set_variable = {
+    wet_once_progress_wet_ath_build_E05_B01_infrastructure_pending = 1
   }
-  7 = {
-    wet_ath_build_E05_B01_infrastructure_place = yes
-  }
-  every_owned_state = {
+  while_loop_effect = {
     limit = {
-      is_owned_by = B01
-      is_fully_controlled_by = B01
-      impassable = no
-      NOT = {
-        OR = {
-          infrastructure
-          >
-          4
-        }
-      }
-    }
-    wet_ath_build_E05_B01_infrastructure_place = yes
-  }
-  752 = {
-    wet_ath_build_E05_B01_infrastructure_place = yes
-  }
-  7 = {
-    wet_ath_build_E05_B01_infrastructure_place = yes
-  }
-  every_owned_state = {
-    limit = {
-      is_owned_by = B01
-      is_fully_controlled_by = B01
-      impassable = no
-      NOT = {
-        OR = {
-          infrastructure
-          >
-          4
-        }
-      }
-    }
-    wet_ath_build_E05_B01_infrastructure_place = yes
-  }
-}
-wet_ath_build_E08_B01_arms_factory_place = {
-  if = {
-    limit = {
-      is_owned_by = B01
-      is_fully_controlled_by = B01
-      impassable = no
-      NOT = {
-        OR = {
-          arms_factory
-          >
-          9
-        }
-      }
-      free_building_slots = {
-        building = arms_factory
-        size
+      check_variable = {
+        wet_ath_build_E05_B01_infrastructure_pending
         >
         0
-        include_locked = no
       }
-      B01 = {
-        check_variable = {
-          wet_ath_build_E08_B01_arms_factory_pending
-          >
-          0
+      check_variable = {
+        wet_once_progress_wet_ath_build_E05_B01_infrastructure_pending
+        >
+        0
+      }
+    }
+    set_variable = {
+      wet_once_before_wet_ath_build_E05_B01_infrastructure_pending = wet_ath_build_E05_B01_infrastructure_pending
+    }
+    752 = {
+      wet_ath_build_E05_B01_infrastructure_place = yes
+    }
+    7 = {
+      wet_ath_build_E05_B01_infrastructure_place = yes
+    }
+    every_owned_state = {
+      limit = {
+        is_owned_by = B01
+        is_fully_controlled_by = B01
+        impassable = no
+        NOT = {
+          OR = {
+            infrastructure
+            >
+            4
+          }
         }
       }
+      wet_ath_build_E05_B01_infrastructure_place = yes
     }
-    add_building_construction = {
-      type = arms_factory
-      level = 1
-      instant_build = yes
+    752 = {
+      wet_ath_build_E05_B01_infrastructure_place = yes
     }
-    B01 = {
-      subtract_from_variable = {
-        wet_ath_build_E08_B01_arms_factory_pending = 1
+    7 = {
+      wet_ath_build_E05_B01_infrastructure_place = yes
+    }
+    every_owned_state = {
+      limit = {
+        is_owned_by = B01
+        is_fully_controlled_by = B01
+        impassable = no
+        NOT = {
+          OR = {
+            infrastructure
+            >
+            4
+          }
+        }
+      }
+      wet_ath_build_E05_B01_infrastructure_place = yes
+    }
+    if = {
+      limit = {
+        check_variable = {
+          var = wet_ath_build_E05_B01_infrastructure_pending
+          value = wet_once_before_wet_ath_build_E05_B01_infrastructure_pending
+          compare = greater_than_or_equals
+        }
+      }
+      set_variable = {
+        wet_once_progress_wet_ath_build_E05_B01_infrastructure_pending = 0
       }
     }
   }
+  clear_variable = wet_ath_build_E05_B01_infrastructure_pending
+  clear_variable = wet_once_before_wet_ath_build_E05_B01_infrastructure_pending
+  clear_variable = wet_once_progress_wet_ath_build_E05_B01_infrastructure_pending
 }
 wet_ath_build_E08_B01_arms_factory_redeem = {
-  58 = {
-    wet_ath_build_E08_B01_arms_factory_place = yes
-  }
-  every_owned_state = {
+  while_loop_effect = {
     limit = {
-      is_owned_by = B01
-      is_fully_controlled_by = B01
-      impassable = no
-      NOT = {
-        OR = {
-          arms_factory
-          >
-          9
-        }
-      }
-      free_building_slots = {
-        building = arms_factory
-        size
+      check_variable = {
+        wet_ath_build_E08_B01_arms_factory_pending
         >
         0
-        include_locked = no
       }
     }
-    wet_ath_build_E08_B01_arms_factory_place = yes
-  }
-}
-wet_ath_build_E10_B01_industrial_complex_place = {
-  if = {
-    limit = {
-      is_owned_by = B01
-      is_fully_controlled_by = B01
-      impassable = no
-      NOT = {
-        OR = {
-          industrial_complex
-          >
-          9
+    random_owned_controlled_state = {
+      prioritize = {
+        58
+      }
+      limit = {
+        is_owned_by = B01
+        is_fully_controlled_by = B01
+        impassable = no
+        NOT = {
+          OR = {
+            arms_factory
+            >
+            9
+          }
         }
-      }
-      free_building_slots = {
-        building = industrial_complex
-        size
-        >
-        0
-        include_locked = no
-      }
-      B01 = {
-        check_variable = {
-          wet_ath_build_E10_B01_industrial_complex_pending
+        free_building_slots = {
+          building = arms_factory
+          size
           >
           0
+          include_locked = yes
         }
       }
-    }
-    add_building_construction = {
-      type = industrial_complex
-      level = 1
-      instant_build = yes
-    }
-    B01 = {
-      subtract_from_variable = {
-        wet_ath_build_E10_B01_industrial_complex_pending = 1
+      add_extra_state_shared_building_slots = 1
+      add_building_construction = {
+        type = arms_factory
+        level = 1
+        instant_build = yes
       }
     }
+    subtract_from_variable = {
+      wet_ath_build_E08_B01_arms_factory_pending = 1
+    }
   }
+  clear_variable = wet_ath_build_E08_B01_arms_factory_pending
 }
 wet_ath_build_E10_B01_industrial_complex_redeem = {
-  7 = {
-    wet_ath_build_E10_B01_industrial_complex_place = yes
-  }
-  every_owned_state = {
+  while_loop_effect = {
     limit = {
-      is_owned_by = B01
-      is_fully_controlled_by = B01
-      impassable = no
-      NOT = {
-        OR = {
-          industrial_complex
-          >
-          9
-        }
-      }
-      free_building_slots = {
-        building = industrial_complex
-        size
+      check_variable = {
+        wet_ath_build_E10_B01_industrial_complex_pending
         >
         0
-        include_locked = no
       }
     }
-    wet_ath_build_E10_B01_industrial_complex_place = yes
+    random_owned_controlled_state = {
+      prioritize = {
+        7
+      }
+      limit = {
+        is_owned_by = B01
+        is_fully_controlled_by = B01
+        impassable = no
+        NOT = {
+          OR = {
+            industrial_complex
+            >
+            9
+          }
+        }
+        free_building_slots = {
+          building = industrial_complex
+          size
+          >
+          0
+          include_locked = yes
+        }
+      }
+      add_extra_state_shared_building_slots = 1
+      add_building_construction = {
+        type = industrial_complex
+        level = 1
+        instant_build = yes
+      }
+    }
+    subtract_from_variable = {
+      wet_ath_build_E10_B01_industrial_complex_pending = 1
+    }
   }
+  clear_variable = wet_ath_build_E10_B01_industrial_complex_pending
 }
 wet_ath_recruit_sisters = {
   if = {
@@ -716,6 +689,10 @@ wet_ath_recruit_sisters = {
     }
     set_global_flag = wet_ath_sisters_recruited
     recruit_character = WET_ATH_Sisters
+    WET_ATH_Sisters = {
+      wet_vortex_restore_character = yes
+    }
+    wet_nd_queue_relationships = yes
   }
 }
 wet_ath_offer_merger_fail = {
@@ -724,9 +701,6 @@ wet_ath_offer_merger_fail = {
       has_country_flag = wet_ath_offer_merger
     }
     clr_country_flag = wet_ath_offer_merger
-    set_variable = {
-      wet_ath_offer_merger_days = 0
-    }
     for_each_scope_loop = {
       array = wet_ath_offer_merger_target
       save_event_target_as = wet_offer_ath_merger
@@ -752,10 +726,8 @@ wet_ath_send_merger = {
       NOT = {
         has_country_flag = wet_ath_offer_merger
       }
-      check_variable = {
-        wet_ath_offer_merger_cooldown
-        <
-        1
+      NOT = {
+        has_country_flag = wet_ath_offer_merger_cooldown
       }
       any_country = {
         has_character = WET_H08_leader
@@ -817,16 +789,16 @@ wet_ath_send_merger = {
       B01 = {
         set_country_flag = wet_ath_offer_merger
         set_country_flag = wet_ath_offer_merger_attempted
-        set_variable = {
-          wet_ath_offer_merger_days = 30
-        }
-        set_variable = {
-          wet_ath_offer_merger_cooldown = 180
+        set_country_flag = {
+          flag = wet_ath_offer_merger_cooldown
+          days = 180
         }
         add_to_array = {
           wet_ath_offer_merger_target = PREV
         }
       }
+      wet_nd_register_recipient = yes
+      set_country_flag = wet_nd_pending_athel_loren_4
       country_event = {
         id = wet_athel_loren.4
       }
@@ -839,9 +811,6 @@ wet_ath_offer_grand_fail = {
       has_country_flag = wet_ath_offer_grand
     }
     clr_country_flag = wet_ath_offer_grand
-    set_variable = {
-      wet_ath_offer_grand_days = 0
-    }
     for_each_scope_loop = {
       array = wet_ath_offer_grand_target
       save_event_target_as = wet_offer_ath_grand
@@ -850,6 +819,7 @@ wet_ath_offer_grand_fail = {
     country_event = {
       id = wet_athel_loren.6
     }
+    wet_nd_queue_relationships = yes
   }
 }
 wet_ath_send_grand = {
@@ -860,10 +830,8 @@ wet_ath_send_grand = {
       NOT = {
         has_country_flag = wet_ath_offer_grand
       }
-      check_variable = {
-        wet_ath_offer_grand_cooldown
-        <
-        1
+      NOT = {
+        has_country_flag = wet_ath_offer_grand_cooldown
       }
       any_country = {
         wet_ath_grand_leader = yes
@@ -917,16 +885,17 @@ wet_ath_send_grand = {
       B01 = {
         set_country_flag = wet_ath_offer_grand
         set_country_flag = wet_ath_offer_grand_attempted
-        set_variable = {
-          wet_ath_offer_grand_days = 30
-        }
-        set_variable = {
-          wet_ath_offer_grand_cooldown = 180
+        set_country_flag = {
+          flag = wet_ath_offer_grand_cooldown
+          days = 180
         }
         add_to_array = {
           wet_ath_offer_grand_target = PREV
         }
+        wet_nd_queue_relationships = yes
       }
+      wet_nd_register_recipient = yes
+      set_country_flag = wet_nd_pending_athel_loren_7
       country_event = {
         id = wet_athel_loren.7
       }
@@ -939,9 +908,6 @@ wet_ath_offer_phoenix_fail = {
       has_country_flag = wet_ath_offer_phoenix
     }
     clr_country_flag = wet_ath_offer_phoenix
-    set_variable = {
-      wet_ath_offer_phoenix_days = 0
-    }
     for_each_scope_loop = {
       array = wet_ath_offer_phoenix_target
       save_event_target_as = wet_offer_ath_phoenix
@@ -950,6 +916,7 @@ wet_ath_offer_phoenix_fail = {
     country_event = {
       id = wet_athel_loren.9
     }
+    wet_nd_queue_relationships = yes
   }
 }
 wet_ath_send_phoenix = {
@@ -960,10 +927,8 @@ wet_ath_send_phoenix = {
       NOT = {
         has_country_flag = wet_ath_offer_phoenix
       }
-      check_variable = {
-        wet_ath_offer_phoenix_cooldown
-        <
-        1
+      NOT = {
+        has_country_flag = wet_ath_offer_phoenix_cooldown
       }
       any_country = {
         wet_ath_phoenix_leader = yes
@@ -1017,16 +982,17 @@ wet_ath_send_phoenix = {
       B01 = {
         set_country_flag = wet_ath_offer_phoenix
         set_country_flag = wet_ath_offer_phoenix_attempted
-        set_variable = {
-          wet_ath_offer_phoenix_days = 30
-        }
-        set_variable = {
-          wet_ath_offer_phoenix_cooldown = 180
+        set_country_flag = {
+          flag = wet_ath_offer_phoenix_cooldown
+          days = 180
         }
         add_to_array = {
           wet_ath_offer_phoenix_target = PREV
         }
+        wet_nd_queue_relationships = yes
       }
+      wet_nd_register_recipient = yes
+      set_country_flag = wet_nd_pending_athel_loren_10
       country_event = {
         id = wet_athel_loren.10
       }
@@ -1083,6 +1049,7 @@ wet_ath_recognise_order = {
             wet_ruler_enable_field_marshal = yes
           }
         }
+        wet_nd_queue_relationships = yes
       }
       if = {
         limit = {
@@ -1105,6 +1072,7 @@ wet_ath_recognise_order = {
             wet_ruler_enable_field_marshal = yes
           }
         }
+        wet_nd_queue_relationships = yes
       }
       if = {
         limit = {
@@ -1127,6 +1095,7 @@ wet_ath_recognise_order = {
             wet_ruler_enable_field_marshal = yes
           }
         }
+        wet_nd_queue_relationships = yes
       }
       if = {
         limit = {
@@ -1149,6 +1118,7 @@ wet_ath_recognise_order = {
             wet_ruler_enable_field_marshal = yes
           }
         }
+        wet_nd_queue_relationships = yes
       }
       if = {
         limit = {
@@ -1171,6 +1141,7 @@ wet_ath_recognise_order = {
             wet_ruler_enable_field_marshal = yes
           }
         }
+        wet_nd_queue_relationships = yes
       }
       if = {
         limit = {
@@ -1193,7 +1164,9 @@ wet_ath_recognise_order = {
             wet_ruler_enable_field_marshal = yes
           }
         }
+        wet_nd_queue_relationships = yes
       }
+      wet_nd_queue_relationships = yes
     }
     else = {
       set_politics = {
@@ -1221,6 +1194,7 @@ wet_ath_recognise_order = {
             wet_ruler_enable_field_marshal = yes
           }
         }
+        wet_nd_queue_relationships = yes
       }
       if = {
         limit = {
@@ -1243,6 +1217,7 @@ wet_ath_recognise_order = {
             wet_ruler_enable_field_marshal = yes
           }
         }
+        wet_nd_queue_relationships = yes
       }
       if = {
         limit = {
@@ -1265,6 +1240,7 @@ wet_ath_recognise_order = {
             wet_ruler_enable_field_marshal = yes
           }
         }
+        wet_nd_queue_relationships = yes
       }
       if = {
         limit = {
@@ -1287,6 +1263,7 @@ wet_ath_recognise_order = {
             wet_ruler_enable_field_marshal = yes
           }
         }
+        wet_nd_queue_relationships = yes
       }
       if = {
         limit = {
@@ -1309,6 +1286,7 @@ wet_ath_recognise_order = {
             wet_ruler_enable_field_marshal = yes
           }
         }
+        wet_nd_queue_relationships = yes
       }
       if = {
         limit = {
@@ -1331,7 +1309,9 @@ wet_ath_recognise_order = {
             wet_ruler_enable_field_marshal = yes
           }
         }
+        wet_nd_queue_relationships = yes
       }
+      wet_nd_queue_relationships = yes
     }
     wet_apply_political_permissions = yes
   }
@@ -1475,7 +1455,13 @@ wet_ath_start_civil = {
         set_country_flag = wet_ath_wildwood_rebels
         set_cosmetic_tag = wet_ath_rebel_name
         recruit_character = WET_ATH_Coeddil
+        WET_ATH_Coeddil = {
+          wet_vortex_restore_character = yes
+        }
         recruit_character = WET_ATH_Drycha
+        WET_ATH_Drycha = {
+          wet_vortex_restore_character = yes
+        }
         load_focus_tree = {
           tree = generic_focus
         }
@@ -1487,6 +1473,7 @@ wet_ath_start_civil = {
         hidden_effect = {
           wet_ruler_current_command = yes
         }
+        wet_nd_queue_relationships = yes
       }
     }
     else = {
@@ -1555,7 +1542,13 @@ wet_ath_start_civil = {
         set_country_flag = wet_ath_wildwood_rebels
         set_cosmetic_tag = wet_ath_rebel_name
         recruit_character = WET_ATH_Coeddil
+        WET_ATH_Coeddil = {
+          wet_vortex_restore_character = yes
+        }
         recruit_character = WET_ATH_Drycha
+        WET_ATH_Drycha = {
+          wet_vortex_restore_character = yes
+        }
         load_focus_tree = {
           tree = generic_focus
         }
@@ -1567,6 +1560,7 @@ wet_ath_start_civil = {
         hidden_effect = {
           wet_ruler_current_command = yes
         }
+        wet_nd_queue_relationships = yes
       }
     }
     country_event = {
@@ -1626,24 +1620,59 @@ wet_ath_build_R14_B01_infrastructure_place = {
   }
 }
 wet_ath_build_R14_B01_infrastructure_redeem = {
-  216 = {
-    wet_ath_build_R14_B01_infrastructure_place = yes
+  set_variable = {
+    wet_once_progress_wet_ath_build_R14_B01_infrastructure_pending = 1
   }
-  every_owned_state = {
+  while_loop_effect = {
     limit = {
-      is_owned_by = B01
-      is_fully_controlled_by = B01
-      impassable = no
-      NOT = {
-        OR = {
-          infrastructure
-          >
-          4
-        }
+      check_variable = {
+        wet_ath_build_R14_B01_infrastructure_pending
+        >
+        0
+      }
+      check_variable = {
+        wet_once_progress_wet_ath_build_R14_B01_infrastructure_pending
+        >
+        0
       }
     }
-    wet_ath_build_R14_B01_infrastructure_place = yes
+    set_variable = {
+      wet_once_before_wet_ath_build_R14_B01_infrastructure_pending = wet_ath_build_R14_B01_infrastructure_pending
+    }
+    216 = {
+      wet_ath_build_R14_B01_infrastructure_place = yes
+    }
+    every_owned_state = {
+      limit = {
+        is_owned_by = B01
+        is_fully_controlled_by = B01
+        impassable = no
+        NOT = {
+          OR = {
+            infrastructure
+            >
+            4
+          }
+        }
+      }
+      wet_ath_build_R14_B01_infrastructure_place = yes
+    }
+    if = {
+      limit = {
+        check_variable = {
+          var = wet_ath_build_R14_B01_infrastructure_pending
+          value = wet_once_before_wet_ath_build_R14_B01_infrastructure_pending
+          compare = greater_than_or_equals
+        }
+      }
+      set_variable = {
+        wet_once_progress_wet_ath_build_R14_B01_infrastructure_pending = 0
+      }
+    }
   }
+  clear_variable = wet_ath_build_R14_B01_infrastructure_pending
+  clear_variable = wet_once_before_wet_ath_build_R14_B01_infrastructure_pending
+  clear_variable = wet_once_progress_wet_ath_build_R14_B01_infrastructure_pending
 }
 wet_ath_recall_volunteers = {
   every_country = {
@@ -1706,9 +1735,7 @@ wet_ath_refund_aqshy = {
       has_country_flag = wet_ath_wind_pending_aqshy
     }
     clr_country_flag = wet_ath_wind_pending_aqshy
-    set_variable = {
-      wet_ath_wind_pending_aqshy_days = 0
-    }
+    remove_mission = wet_lc_wind_aqshy
     clear_array = wet_ath_wind_pending_aqshy_donor
     add_political_power = 1000
   }
@@ -1733,12 +1760,8 @@ wet_ath_bind_free_aqshy = {
     save_global_event_target_as = wet_incarnate_aqshy_country
     clear_global_event_target = wet_incarnate_aqshy_character
     clr_country_flag = wet_ath_wind_pending_aqshy
-    set_variable = {
-      wet_ath_wind_pending_aqshy_days = 0
-    }
+    remove_mission = wet_lc_wind_aqshy
     clear_array = wet_ath_wind_pending_aqshy_donor
-    wet_ath_count_winds = yes
-    wet_ath_apply_programmes = yes
     every_country = {
       country_event = {
         id = wet_athel_loren.16
@@ -1755,9 +1778,7 @@ wet_ath_refund_azyr = {
       has_country_flag = wet_ath_wind_pending_azyr
     }
     clr_country_flag = wet_ath_wind_pending_azyr
-    set_variable = {
-      wet_ath_wind_pending_azyr_days = 0
-    }
+    remove_mission = wet_lc_wind_azyr
     clear_array = wet_ath_wind_pending_azyr_donor
     add_political_power = 1000
   }
@@ -1782,12 +1803,8 @@ wet_ath_bind_free_azyr = {
     save_global_event_target_as = wet_incarnate_azyr_country
     clear_global_event_target = wet_incarnate_azyr_character
     clr_country_flag = wet_ath_wind_pending_azyr
-    set_variable = {
-      wet_ath_wind_pending_azyr_days = 0
-    }
+    remove_mission = wet_lc_wind_azyr
     clear_array = wet_ath_wind_pending_azyr_donor
-    wet_ath_count_winds = yes
-    wet_ath_apply_programmes = yes
     every_country = {
       country_event = {
         id = wet_athel_loren.18
@@ -1804,9 +1821,7 @@ wet_ath_refund_chamon = {
       has_country_flag = wet_ath_wind_pending_chamon
     }
     clr_country_flag = wet_ath_wind_pending_chamon
-    set_variable = {
-      wet_ath_wind_pending_chamon_days = 0
-    }
+    remove_mission = wet_lc_wind_chamon
     clear_array = wet_ath_wind_pending_chamon_donor
     add_political_power = 1000
   }
@@ -1831,12 +1846,8 @@ wet_ath_bind_free_chamon = {
     save_global_event_target_as = wet_incarnate_chamon_country
     clear_global_event_target = wet_incarnate_chamon_character
     clr_country_flag = wet_ath_wind_pending_chamon
-    set_variable = {
-      wet_ath_wind_pending_chamon_days = 0
-    }
+    remove_mission = wet_lc_wind_chamon
     clear_array = wet_ath_wind_pending_chamon_donor
-    wet_ath_count_winds = yes
-    wet_ath_apply_programmes = yes
     every_country = {
       country_event = {
         id = wet_athel_loren.20
@@ -1853,9 +1864,7 @@ wet_ath_refund_ghur = {
       has_country_flag = wet_ath_wind_pending_ghur
     }
     clr_country_flag = wet_ath_wind_pending_ghur
-    set_variable = {
-      wet_ath_wind_pending_ghur_days = 0
-    }
+    remove_mission = wet_lc_wind_ghur
     clear_array = wet_ath_wind_pending_ghur_donor
     add_political_power = 1000
   }
@@ -1880,12 +1889,8 @@ wet_ath_bind_free_ghur = {
     save_global_event_target_as = wet_incarnate_ghur_country
     clear_global_event_target = wet_incarnate_ghur_character
     clr_country_flag = wet_ath_wind_pending_ghur
-    set_variable = {
-      wet_ath_wind_pending_ghur_days = 0
-    }
+    remove_mission = wet_lc_wind_ghur
     clear_array = wet_ath_wind_pending_ghur_donor
-    wet_ath_count_winds = yes
-    wet_ath_apply_programmes = yes
     every_country = {
       country_event = {
         id = wet_athel_loren.22
@@ -1902,9 +1907,7 @@ wet_ath_refund_ghyran = {
       has_country_flag = wet_ath_wind_pending_ghyran
     }
     clr_country_flag = wet_ath_wind_pending_ghyran
-    set_variable = {
-      wet_ath_wind_pending_ghyran_days = 0
-    }
+    remove_mission = wet_lc_wind_ghyran
     clear_array = wet_ath_wind_pending_ghyran_donor
     add_political_power = 1000
   }
@@ -1929,12 +1932,8 @@ wet_ath_bind_free_ghyran = {
     save_global_event_target_as = wet_incarnate_ghyran_country
     clear_global_event_target = wet_incarnate_ghyran_character
     clr_country_flag = wet_ath_wind_pending_ghyran
-    set_variable = {
-      wet_ath_wind_pending_ghyran_days = 0
-    }
+    remove_mission = wet_lc_wind_ghyran
     clear_array = wet_ath_wind_pending_ghyran_donor
-    wet_ath_count_winds = yes
-    wet_ath_apply_programmes = yes
     every_country = {
       country_event = {
         id = wet_athel_loren.24
@@ -1951,9 +1950,7 @@ wet_ath_refund_hysh = {
       has_country_flag = wet_ath_wind_pending_hysh
     }
     clr_country_flag = wet_ath_wind_pending_hysh
-    set_variable = {
-      wet_ath_wind_pending_hysh_days = 0
-    }
+    remove_mission = wet_lc_wind_hysh
     clear_array = wet_ath_wind_pending_hysh_donor
     add_political_power = 1000
   }
@@ -1978,12 +1975,8 @@ wet_ath_bind_free_hysh = {
     save_global_event_target_as = wet_incarnate_hysh_country
     clear_global_event_target = wet_incarnate_hysh_character
     clr_country_flag = wet_ath_wind_pending_hysh
-    set_variable = {
-      wet_ath_wind_pending_hysh_days = 0
-    }
+    remove_mission = wet_lc_wind_hysh
     clear_array = wet_ath_wind_pending_hysh_donor
-    wet_ath_count_winds = yes
-    wet_ath_apply_programmes = yes
     every_country = {
       country_event = {
         id = wet_athel_loren.26
@@ -2000,9 +1993,7 @@ wet_ath_refund_shyish = {
       has_country_flag = wet_ath_wind_pending_shyish
     }
     clr_country_flag = wet_ath_wind_pending_shyish
-    set_variable = {
-      wet_ath_wind_pending_shyish_days = 0
-    }
+    remove_mission = wet_lc_wind_shyish
     clear_array = wet_ath_wind_pending_shyish_donor
     add_political_power = 1000
   }
@@ -2027,12 +2018,8 @@ wet_ath_bind_free_shyish = {
     save_global_event_target_as = wet_incarnate_shyish_country
     clear_global_event_target = wet_incarnate_shyish_character
     clr_country_flag = wet_ath_wind_pending_shyish
-    set_variable = {
-      wet_ath_wind_pending_shyish_days = 0
-    }
+    remove_mission = wet_lc_wind_shyish
     clear_array = wet_ath_wind_pending_shyish_donor
-    wet_ath_count_winds = yes
-    wet_ath_apply_programmes = yes
     every_country = {
       country_event = {
         id = wet_athel_loren.28
@@ -2049,9 +2036,7 @@ wet_ath_refund_ulgu = {
       has_country_flag = wet_ath_wind_pending_ulgu
     }
     clr_country_flag = wet_ath_wind_pending_ulgu
-    set_variable = {
-      wet_ath_wind_pending_ulgu_days = 0
-    }
+    remove_mission = wet_lc_wind_ulgu
     clear_array = wet_ath_wind_pending_ulgu_donor
     add_political_power = 1000
   }
@@ -2076,12 +2061,8 @@ wet_ath_bind_free_ulgu = {
     save_global_event_target_as = wet_incarnate_ulgu_country
     clear_global_event_target = wet_incarnate_ulgu_character
     clr_country_flag = wet_ath_wind_pending_ulgu
-    set_variable = {
-      wet_ath_wind_pending_ulgu_days = 0
-    }
+    remove_mission = wet_lc_wind_ulgu
     clear_array = wet_ath_wind_pending_ulgu_donor
-    wet_ath_count_winds = yes
-    wet_ath_apply_programmes = yes
     every_country = {
       country_event = {
         id = wet_athel_loren.30
@@ -2093,73 +2074,7 @@ wet_ath_bind_free_ulgu = {
   }
 }
 wet_ath_count_winds = {
-  set_variable = {
-    wet_ath_wind_count = 0
-  }
-  if = {
-    limit = {
-      has_global_flag = wet_ath_forest_aqshy
-    }
-    add_to_variable = {
-      wet_ath_wind_count = 1
-    }
-  }
-  if = {
-    limit = {
-      has_global_flag = wet_ath_forest_azyr
-    }
-    add_to_variable = {
-      wet_ath_wind_count = 1
-    }
-  }
-  if = {
-    limit = {
-      has_global_flag = wet_ath_forest_chamon
-    }
-    add_to_variable = {
-      wet_ath_wind_count = 1
-    }
-  }
-  if = {
-    limit = {
-      has_global_flag = wet_ath_forest_ghur
-    }
-    add_to_variable = {
-      wet_ath_wind_count = 1
-    }
-  }
-  if = {
-    limit = {
-      has_global_flag = wet_ath_forest_ghyran
-    }
-    add_to_variable = {
-      wet_ath_wind_count = 1
-    }
-  }
-  if = {
-    limit = {
-      has_global_flag = wet_ath_forest_hysh
-    }
-    add_to_variable = {
-      wet_ath_wind_count = 1
-    }
-  }
-  if = {
-    limit = {
-      has_global_flag = wet_ath_forest_shyish
-    }
-    add_to_variable = {
-      wet_ath_wind_count = 1
-    }
-  }
-  if = {
-    limit = {
-      has_global_flag = wet_ath_forest_ulgu
-    }
-    add_to_variable = {
-      wet_ath_wind_count = 1
-    }
-  }
+
 }
 wet_ath_release_forest_winds = {
   if = {
@@ -2242,7 +2157,6 @@ wet_ath_release_forest_winds = {
     clear_global_event_target = wet_incarnate_ulgu_character
     remove_ideas = wet_ath_wind_ulgu
   }
-  wet_ath_count_winds = yes
 }
 wet_ath_release_ariel_wind = {
   if = {
@@ -2263,413 +2177,7 @@ wet_ath_release_ariel_wind = {
   }
 }
 wet_ath_apply_programmes = {
-  if = {
-    limit = {
-      wet_ath_programme_court_active = yes
-    }
-    if = {
-      limit = {
-        NOT = {
-          has_dynamic_modifier = wet_ath_programme_court
-        }
-      }
-      add_dynamic_modifier = {
-        modifier = wet_ath_programme_court
-      }
-    }
-  }
-  else = {
-    if = {
-      limit = {
-        has_dynamic_modifier = wet_ath_programme_court
-      }
-      remove_dynamic_modifier = {
-        modifier = wet_ath_programme_court
-      }
-    }
-  }
-  if = {
-    limit = {
-      wet_ath_programme_military_active = yes
-    }
-    if = {
-      limit = {
-        NOT = {
-          has_dynamic_modifier = wet_ath_programme_military
-        }
-      }
-      add_dynamic_modifier = {
-        modifier = wet_ath_programme_military
-      }
-    }
-  }
-  else = {
-    if = {
-      limit = {
-        has_dynamic_modifier = wet_ath_programme_military
-      }
-      remove_dynamic_modifier = {
-        modifier = wet_ath_programme_military
-      }
-    }
-  }
-  if = {
-    limit = {
-      wet_ath_programme_economy_active = yes
-    }
-    if = {
-      limit = {
-        NOT = {
-          has_dynamic_modifier = wet_ath_programme_economy
-        }
-      }
-      add_dynamic_modifier = {
-        modifier = wet_ath_programme_economy
-      }
-    }
-  }
-  else = {
-    if = {
-      limit = {
-        has_dynamic_modifier = wet_ath_programme_economy
-      }
-      remove_dynamic_modifier = {
-        modifier = wet_ath_programme_economy
-      }
-    }
-  }
-  if = {
-    limit = {
-      wet_ath_programme_science_active = yes
-    }
-    if = {
-      limit = {
-        NOT = {
-          has_dynamic_modifier = wet_ath_programme_science
-        }
-      }
-      add_dynamic_modifier = {
-        modifier = wet_ath_programme_science
-      }
-    }
-  }
-  else = {
-    if = {
-      limit = {
-        has_dynamic_modifier = wet_ath_programme_science
-      }
-      remove_dynamic_modifier = {
-        modifier = wet_ath_programme_science
-      }
-    }
-  }
-  if = {
-    limit = {
-      has_country_flag = wet_ath_reward_D09
-      wet_ath_grand_member = yes
-    }
-    if = {
-      limit = {
-        NOT = {
-          has_idea = wet_ath_d09
-        }
-      }
-      add_ideas = wet_ath_d09
-    }
-  }
-  else = {
-    if = {
-      limit = {
-        has_idea = wet_ath_d09
-      }
-      remove_ideas = wet_ath_d09
-    }
-  }
-  if = {
-    limit = {
-      has_country_flag = wet_ath_reward_D10
-      wet_ath_grand_member = yes
-    }
-    if = {
-      limit = {
-        NOT = {
-          has_idea = wet_ath_d10
-        }
-      }
-      add_ideas = wet_ath_d10
-    }
-  }
-  else = {
-    if = {
-      limit = {
-        has_idea = wet_ath_d10
-      }
-      remove_ideas = wet_ath_d10
-    }
-  }
-  if = {
-    limit = {
-      has_country_flag = wet_ath_reward_D12
-      wet_ath_phoenix_member = yes
-    }
-    if = {
-      limit = {
-        NOT = {
-          has_idea = wet_ath_d12
-        }
-      }
-      add_ideas = wet_ath_d12
-    }
-  }
-  else = {
-    if = {
-      limit = {
-        has_idea = wet_ath_d12
-      }
-      remove_ideas = wet_ath_d12
-    }
-  }
-  if = {
-    limit = {
-      has_country_flag = wet_ath_reward_D16
-      wet_ath_phoenix_member = yes
-    }
-    if = {
-      limit = {
-        NOT = {
-          has_idea = wet_ath_d16
-        }
-      }
-      add_ideas = wet_ath_d16
-    }
-  }
-  else = {
-    if = {
-      limit = {
-        has_idea = wet_ath_d16
-      }
-      remove_ideas = wet_ath_d16
-    }
-  }
-  if = {
-    limit = {
-      has_country_flag = wet_ath_reward_D17
-      wet_ath_phoenix_member = yes
-    }
-    if = {
-      limit = {
-        NOT = {
-          has_idea = wet_ath_d17
-        }
-      }
-      add_ideas = wet_ath_d17
-    }
-  }
-  else = {
-    if = {
-      limit = {
-        has_idea = wet_ath_d17
-      }
-      remove_ideas = wet_ath_d17
-    }
-  }
-  if = {
-    limit = {
-      has_country_flag = wet_ath_reward_E04
-    }
-    if = {
-      limit = {
-        NOT = {
-          has_idea = wet_ath_e04
-        }
-      }
-      add_ideas = wet_ath_e04
-    }
-  }
-  else = {
-    if = {
-      limit = {
-        has_idea = wet_ath_e04
-      }
-      remove_ideas = wet_ath_e04
-    }
-  }
-  if = {
-    limit = {
-      has_global_flag = wet_ath_forest_aqshy
-      wet_ath_forest_awake = yes
-    }
-    if = {
-      limit = {
-        NOT = {
-          has_idea = wet_ath_wind_aqshy
-        }
-      }
-      add_ideas = wet_ath_wind_aqshy
-    }
-  }
-  else = {
-    if = {
-      limit = {
-        has_idea = wet_ath_wind_aqshy
-      }
-      remove_ideas = wet_ath_wind_aqshy
-    }
-  }
-  if = {
-    limit = {
-      has_global_flag = wet_ath_forest_azyr
-      wet_ath_forest_awake = yes
-    }
-    if = {
-      limit = {
-        NOT = {
-          has_idea = wet_ath_wind_azyr
-        }
-      }
-      add_ideas = wet_ath_wind_azyr
-    }
-  }
-  else = {
-    if = {
-      limit = {
-        has_idea = wet_ath_wind_azyr
-      }
-      remove_ideas = wet_ath_wind_azyr
-    }
-  }
-  if = {
-    limit = {
-      has_global_flag = wet_ath_forest_chamon
-      wet_ath_forest_awake = yes
-    }
-    if = {
-      limit = {
-        NOT = {
-          has_idea = wet_ath_wind_chamon
-        }
-      }
-      add_ideas = wet_ath_wind_chamon
-    }
-  }
-  else = {
-    if = {
-      limit = {
-        has_idea = wet_ath_wind_chamon
-      }
-      remove_ideas = wet_ath_wind_chamon
-    }
-  }
-  if = {
-    limit = {
-      has_global_flag = wet_ath_forest_ghur
-      wet_ath_forest_awake = yes
-    }
-    if = {
-      limit = {
-        NOT = {
-          has_idea = wet_ath_wind_ghur
-        }
-      }
-      add_ideas = wet_ath_wind_ghur
-    }
-  }
-  else = {
-    if = {
-      limit = {
-        has_idea = wet_ath_wind_ghur
-      }
-      remove_ideas = wet_ath_wind_ghur
-    }
-  }
-  if = {
-    limit = {
-      has_global_flag = wet_ath_forest_ghyran
-      wet_ath_forest_awake = yes
-    }
-    if = {
-      limit = {
-        NOT = {
-          has_idea = wet_ath_wind_ghyran
-        }
-      }
-      add_ideas = wet_ath_wind_ghyran
-    }
-  }
-  else = {
-    if = {
-      limit = {
-        has_idea = wet_ath_wind_ghyran
-      }
-      remove_ideas = wet_ath_wind_ghyran
-    }
-  }
-  if = {
-    limit = {
-      has_global_flag = wet_ath_forest_hysh
-      wet_ath_forest_awake = yes
-    }
-    if = {
-      limit = {
-        NOT = {
-          has_idea = wet_ath_wind_hysh
-        }
-      }
-      add_ideas = wet_ath_wind_hysh
-    }
-  }
-  else = {
-    if = {
-      limit = {
-        has_idea = wet_ath_wind_hysh
-      }
-      remove_ideas = wet_ath_wind_hysh
-    }
-  }
-  if = {
-    limit = {
-      has_global_flag = wet_ath_forest_shyish
-      wet_ath_forest_awake = yes
-    }
-    if = {
-      limit = {
-        NOT = {
-          has_idea = wet_ath_wind_shyish
-        }
-      }
-      add_ideas = wet_ath_wind_shyish
-    }
-  }
-  else = {
-    if = {
-      limit = {
-        has_idea = wet_ath_wind_shyish
-      }
-      remove_ideas = wet_ath_wind_shyish
-    }
-  }
-  if = {
-    limit = {
-      has_global_flag = wet_ath_forest_ulgu
-      wet_ath_forest_awake = yes
-    }
-    if = {
-      limit = {
-        NOT = {
-          has_idea = wet_ath_wind_ulgu
-        }
-      }
-      add_ideas = wet_ath_wind_ulgu
-    }
-  }
-  else = {
-    if = {
-      limit = {
-        has_idea = wet_ath_wind_ulgu
-      }
-      remove_ideas = wet_ath_wind_ulgu
-    }
-  }
+
 }
 wet_ath_award_A00 = {
   if = {
@@ -2682,6 +2190,15 @@ wet_ath_award_A00 = {
     }
     set_country_flag = wet_ath_reward_A00
     add_political_power = 50
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_A00
+      NOT = {
+        has_country_flag = wet_ath_reward_A00
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_A04 = {
@@ -2697,6 +2214,15 @@ wet_ath_award_A04 = {
     remove_ideas = wet_ath_slumber
     add_ideas = wet_ath_slumber_healed
   }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_A04
+      NOT = {
+        has_country_flag = wet_ath_reward_A04
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_ath_award_A05 = {
   if = {
@@ -2710,6 +2236,15 @@ wet_ath_award_A05 = {
     set_country_flag = wet_ath_reward_A05
     remove_ideas = wet_ath_mourning
     add_stability = 0.03
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_A05
+      NOT = {
+        has_country_flag = wet_ath_reward_A05
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_A06 = {
@@ -2732,7 +2267,15 @@ wet_ath_award_A06 = {
     add_to_variable = {
       wet_ath_court_army_morale_factor = 0.05
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_A06
+      NOT = {
+        has_country_flag = wet_ath_reward_A06
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_A07 = {
@@ -2749,7 +2292,15 @@ wet_ath_award_A07 = {
     add_to_variable = {
       wet_ath_court_army_intel_factor = 0.1
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_A07
+      NOT = {
+        has_country_flag = wet_ath_reward_A07
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_A09 = {
@@ -2765,6 +2316,15 @@ wet_ath_award_A09 = {
     wet_ath_recruit_sisters = yes
     add_stability = 0.03
   }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_A09
+      NOT = {
+        has_country_flag = wet_ath_reward_A09
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_ath_award_A08 = {
   if = {
@@ -2779,7 +2339,15 @@ wet_ath_award_A08 = {
     add_to_variable = {
       wet_ath_court_army_org_factor = 0.05
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_A08
+      NOT = {
+        has_country_flag = wet_ath_reward_A08
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_A10 = {
@@ -2798,7 +2366,15 @@ wet_ath_award_A10 = {
     add_to_variable = {
       wet_ath_court_consumer_goods_factor = -0.05
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_A10
+      NOT = {
+        has_country_flag = wet_ath_reward_A10
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_A11 = {
@@ -2817,7 +2393,15 @@ wet_ath_award_A11 = {
     add_to_variable = {
       wet_ath_court_army_core_attack_factor = 0.05
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_A11
+      NOT = {
+        has_country_flag = wet_ath_reward_A11
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_A12 = {
@@ -2839,7 +2423,15 @@ wet_ath_award_A12 = {
     add_to_variable = {
       wet_ath_court_political_power_gain = 0.15
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_A12
+      NOT = {
+        has_country_flag = wet_ath_reward_A12
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_A13 = {
@@ -2858,7 +2450,15 @@ wet_ath_award_A13 = {
     add_to_variable = {
       wet_ath_court_army_core_defence_factor = 0.05
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_A13
+      NOT = {
+        has_country_flag = wet_ath_reward_A13
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_A14 = {
@@ -2876,7 +2476,15 @@ wet_ath_award_A14 = {
     add_to_variable = {
       wet_ath_court_army_speed_factor = 0.05
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_A14
+      NOT = {
+        has_country_flag = wet_ath_reward_A14
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_A15 = {
@@ -2895,7 +2503,15 @@ wet_ath_award_A15 = {
     add_to_variable = {
       wet_ath_court_attrition = -0.1
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_A15
+      NOT = {
+        has_country_flag = wet_ath_reward_A15
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_A16 = {
@@ -2914,6 +2530,15 @@ wet_ath_award_A16 = {
     }
     wet_ath_clamp_unrest = yes
   }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_A16
+      NOT = {
+        has_country_flag = wet_ath_reward_A16
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_ath_award_A17 = {
   if = {
@@ -2931,7 +2556,15 @@ wet_ath_award_A17 = {
     add_to_variable = {
       wet_ath_court_supply_consumption_factor = -0.05
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_A17
+      NOT = {
+        has_country_flag = wet_ath_reward_A17
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_A18 = {
@@ -2948,7 +2581,15 @@ wet_ath_award_A18 = {
     add_to_variable = {
       wet_ath_court_production_speed_buildings_factor = 0.05
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_A18
+      NOT = {
+        has_country_flag = wet_ath_reward_A18
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_I00 = {
@@ -2968,6 +2609,15 @@ wet_ath_award_I00 = {
       category = wet_ath_groves
     }
   }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_I00
+      NOT = {
+        has_country_flag = wet_ath_reward_I00
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_ath_award_I01 = {
   if = {
@@ -2980,6 +2630,15 @@ wet_ath_award_I01 = {
     }
     set_country_flag = wet_ath_reward_I01
     add_political_power = 40
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_I01
+      NOT = {
+        has_country_flag = wet_ath_reward_I01
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_I02 = {
@@ -2999,6 +2658,15 @@ wet_ath_award_I02 = {
       category = support_tech
     }
   }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_I02
+      NOT = {
+        has_country_flag = wet_ath_reward_I02
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_ath_award_I03 = {
   if = {
@@ -3013,7 +2681,15 @@ wet_ath_award_I03 = {
     add_to_variable = {
       wet_ath_court_research_speed_factor = 0.03
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_I03
+      NOT = {
+        has_country_flag = wet_ath_reward_I03
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_I04 = {
@@ -3029,7 +2705,15 @@ wet_ath_award_I04 = {
     add_to_variable = {
       wet_ath_court_army_intel_factor = 0.1
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_I04
+      NOT = {
+        has_country_flag = wet_ath_reward_I04
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_I05 = {
@@ -3047,6 +2731,15 @@ wet_ath_award_I05 = {
       id = wet_athel_loren.1
     }
   }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_I05
+      NOT = {
+        has_country_flag = wet_ath_reward_I05
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_ath_award_I06 = {
   if = {
@@ -3060,6 +2753,15 @@ wet_ath_award_I06 = {
     set_country_flag = wet_ath_reward_I06
     add_political_power = 50
     set_country_flag = wet_ath_lileath_secret
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_I06
+      NOT = {
+        has_country_flag = wet_ath_reward_I06
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_I10 = {
@@ -3082,6 +2784,15 @@ wet_ath_award_I10 = {
     add_stability = 0.05
     set_global_flag = wet_ath_lileath_dead
   }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_I10
+      NOT = {
+        has_country_flag = wet_ath_reward_I10
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_ath_award_I07 = {
   if = {
@@ -3100,7 +2811,15 @@ wet_ath_award_I07 = {
     add_to_variable = {
       wet_ath_court_army_core_defence_factor = 0.05
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_I07
+      NOT = {
+        has_country_flag = wet_ath_reward_I07
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_I08 = {
@@ -3117,7 +2836,15 @@ wet_ath_award_I08 = {
     add_to_variable = {
       wet_ath_court_political_power_gain = 0.1
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_I08
+      NOT = {
+        has_country_flag = wet_ath_reward_I08
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_I09 = {
@@ -3134,7 +2861,15 @@ wet_ath_award_I09 = {
     add_to_variable = {
       wet_ath_court_research_speed_factor = 0.02
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_I09
+      NOT = {
+        has_country_flag = wet_ath_reward_I09
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_D00 = {
@@ -3149,6 +2884,15 @@ wet_ath_award_D00 = {
     }
     set_country_flag = wet_ath_reward_D00
     add_political_power = 50
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_D00
+      NOT = {
+        has_country_flag = wet_ath_reward_D00
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_D04 = {
@@ -3172,6 +2916,15 @@ wet_ath_award_D04 = {
       }
     }
   }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_D04
+      NOT = {
+        has_country_flag = wet_ath_reward_D04
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_ath_award_D11 = {
   if = {
@@ -3194,6 +2947,15 @@ wet_ath_award_D11 = {
       }
     }
   }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_D11
+      NOT = {
+        has_country_flag = wet_ath_reward_D11
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_ath_award_D05 = {
   if = {
@@ -3205,14 +2967,22 @@ wet_ath_award_D05 = {
       }
     }
     set_country_flag = wet_ath_reward_D05
-    add_to_variable = {
+    set_variable = {
       wet_ath_build_D05_B01_infrastructure_pending = 2
     }
     wet_ath_build_D05_B01_infrastructure_redeem = yes
     add_to_variable = {
       wet_ath_court_supply_consumption_factor = -0.05
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_D05
+      NOT = {
+        has_country_flag = wet_ath_reward_D05
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_D06 = {
@@ -3233,6 +3003,15 @@ wet_ath_award_D06 = {
       category = land_doctrine
     }
   }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_D06
+      NOT = {
+        has_country_flag = wet_ath_reward_D06
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_ath_award_D07 = {
   if = {
@@ -3248,7 +3027,15 @@ wet_ath_award_D07 = {
     add_to_variable = {
       wet_ath_court_monthly_population = 0.05
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_D07
+      NOT = {
+        has_country_flag = wet_ath_reward_D07
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_D08 = {
@@ -3261,14 +3048,22 @@ wet_ath_award_D08 = {
       }
     }
     set_country_flag = wet_ath_reward_D08
-    add_to_variable = {
+    set_variable = {
       wet_ath_build_D08_B01_arms_factory_pending = 1
     }
     wet_ath_build_D08_B01_arms_factory_redeem = yes
     add_to_variable = {
       wet_ath_court_production_factory_efficiency_gain_factor = 0.05
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_D08
+      NOT = {
+        has_country_flag = wet_ath_reward_D08
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_D13 = {
@@ -3289,6 +3084,15 @@ wet_ath_award_D13 = {
       category = infantry_tech
     }
   }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_D13
+      NOT = {
+        has_country_flag = wet_ath_reward_D13
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_ath_award_D14 = {
   if = {
@@ -3304,7 +3108,15 @@ wet_ath_award_D14 = {
     add_to_variable = {
       wet_ath_court_monthly_population = 0.05
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_D14
+      NOT = {
+        has_country_flag = wet_ath_reward_D14
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_D15 = {
@@ -3317,14 +3129,22 @@ wet_ath_award_D15 = {
       }
     }
     set_country_flag = wet_ath_reward_D15
-    add_to_variable = {
+    set_variable = {
       wet_ath_build_D15_B01_arms_factory_pending = 1
     }
     wet_ath_build_D15_B01_arms_factory_redeem = yes
     add_to_variable = {
       wet_ath_court_line_change_production_efficiency_factor = 0.1
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_D15
+      NOT = {
+        has_country_flag = wet_ath_reward_D15
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_D09 = {
@@ -3337,7 +3157,15 @@ wet_ath_award_D09 = {
       }
     }
     set_country_flag = wet_ath_reward_D09
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_D09
+      NOT = {
+        has_country_flag = wet_ath_reward_D09
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_D10 = {
@@ -3350,7 +3178,15 @@ wet_ath_award_D10 = {
       }
     }
     set_country_flag = wet_ath_reward_D10
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_D10
+      NOT = {
+        has_country_flag = wet_ath_reward_D10
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_D12 = {
@@ -3363,7 +3199,15 @@ wet_ath_award_D12 = {
       }
     }
     set_country_flag = wet_ath_reward_D12
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_D12
+      NOT = {
+        has_country_flag = wet_ath_reward_D12
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_D16 = {
@@ -3376,7 +3220,15 @@ wet_ath_award_D16 = {
       }
     }
     set_country_flag = wet_ath_reward_D16
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_D16
+      NOT = {
+        has_country_flag = wet_ath_reward_D16
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_D17 = {
@@ -3389,7 +3241,15 @@ wet_ath_award_D17 = {
       }
     }
     set_country_flag = wet_ath_reward_D17
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_D17
+      NOT = {
+        has_country_flag = wet_ath_reward_D17
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_H00 = {
@@ -3403,6 +3263,15 @@ wet_ath_award_H00 = {
     }
     set_country_flag = wet_ath_reward_H00
     add_political_power = 50
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_H00
+      NOT = {
+        has_country_flag = wet_ath_reward_H00
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_H01 = {
@@ -3421,7 +3290,15 @@ wet_ath_award_H01 = {
     add_to_variable = {
       wet_ath_court_max_dig_in = 5
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_H01
+      NOT = {
+        has_country_flag = wet_ath_reward_H01
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_H02 = {
@@ -3442,7 +3319,15 @@ wet_ath_award_H02 = {
     add_to_variable = {
       wet_ath_court_send_volunteers_tension = -1
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_H02
+      NOT = {
+        has_country_flag = wet_ath_reward_H02
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_H03 = {
@@ -3464,7 +3349,15 @@ wet_ath_award_H03 = {
     add_to_variable = {
       wet_ath_court_conscription = 0.005
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_H03
+      NOT = {
+        has_country_flag = wet_ath_reward_H03
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_H04 = {
@@ -3483,6 +3376,15 @@ wet_ath_award_H04 = {
       uses = 2
       category = wet_rr_wood_elves
     }
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_H04
+      NOT = {
+        has_country_flag = wet_ath_reward_H04
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_H06 = {
@@ -3504,7 +3406,15 @@ wet_ath_award_H06 = {
     add_to_variable = {
       wet_ath_court_supply_consumption_factor = -0.05
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_H06
+      NOT = {
+        has_country_flag = wet_ath_reward_H06
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_H07 = {
@@ -3521,7 +3431,15 @@ wet_ath_award_H07 = {
     add_to_variable = {
       wet_ath_court_army_core_defence_factor = 0.1
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_H07
+      NOT = {
+        has_country_flag = wet_ath_reward_H07
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_H08 = {
@@ -3543,7 +3461,15 @@ wet_ath_award_H08 = {
     add_to_variable = {
       wet_ath_court_army_morale_factor = 0.05
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_H08
+      NOT = {
+        has_country_flag = wet_ath_reward_H08
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_H09 = {
@@ -3560,7 +3486,15 @@ wet_ath_award_H09 = {
     add_to_variable = {
       wet_ath_court_consumer_goods_factor = -0.05
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_H09
+      NOT = {
+        has_country_flag = wet_ath_reward_H09
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_H10 = {
@@ -3579,7 +3513,15 @@ wet_ath_award_H10 = {
     add_to_variable = {
       wet_ath_court_civilian_intel_factor = 0.1
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_H10
+      NOT = {
+        has_country_flag = wet_ath_reward_H10
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_H11 = {
@@ -3596,7 +3538,15 @@ wet_ath_award_H11 = {
     add_to_variable = {
       wet_ath_court_army_core_attack_factor = 0.1
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_H11
+      NOT = {
+        has_country_flag = wet_ath_reward_H11
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_B00 = {
@@ -3611,6 +3561,15 @@ wet_ath_award_B00 = {
     set_country_flag = wet_ath_reward_B00
     army_experience = 25
   }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_B00
+      NOT = {
+        has_country_flag = wet_ath_reward_B00
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_ath_award_B01 = {
   if = {
@@ -3624,6 +3583,15 @@ wet_ath_award_B01 = {
     set_country_flag = wet_ath_reward_B01
     army_experience = 15
     wet_ath_fortify_frontier = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_B01
+      NOT = {
+        has_country_flag = wet_ath_reward_B01
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_B02 = {
@@ -3641,6 +3609,15 @@ wet_ath_award_B02 = {
     set_country_flag = wet_ath_reward_B02
     set_country_flag = wet_ath_athel_beasts_weakened
   }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_B02
+      NOT = {
+        has_country_flag = wet_ath_reward_B02
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_ath_award_B07 = {
   if = {
@@ -3656,6 +3633,15 @@ wet_ath_award_B07 = {
     }
     set_country_flag = wet_ath_reward_B07
     set_country_flag = wet_ath_athel_daemons_weakened
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_B07
+      NOT = {
+        has_country_flag = wet_ath_reward_B07
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_B03 = {
@@ -3674,7 +3660,15 @@ wet_ath_award_B03 = {
     add_to_variable = {
       wet_ath_military_supply_consumption_factor = -0.05
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_B03
+      NOT = {
+        has_country_flag = wet_ath_reward_B03
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_B06 = {
@@ -3696,7 +3690,15 @@ wet_ath_award_B06 = {
     add_to_variable = {
       wet_ath_military_army_core_defence_factor = 0.05
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_B06
+      NOT = {
+        has_country_flag = wet_ath_reward_B06
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_B08 = {
@@ -3715,7 +3717,15 @@ wet_ath_award_B08 = {
     add_to_variable = {
       wet_ath_military_max_dig_in = 5
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_B08
+      NOT = {
+        has_country_flag = wet_ath_reward_B08
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_B04 = {
@@ -3739,6 +3749,15 @@ wet_ath_award_B04 = {
     army_experience = 40
     add_war_support = 0.05
   }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_B04
+      NOT = {
+        has_country_flag = wet_ath_reward_B04
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_ath_award_B09 = {
   if = {
@@ -3761,6 +3780,15 @@ wet_ath_award_B09 = {
     army_experience = 40
     add_stability = 0.05
   }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_B09
+      NOT = {
+        has_country_flag = wet_ath_reward_B09
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_ath_award_B05 = {
   if = {
@@ -3776,10 +3804,19 @@ wet_ath_award_B05 = {
       wet_ath_unrest = -10
     }
     wet_ath_clamp_unrest = yes
-    add_to_variable = {
+    set_variable = {
       wet_ath_build_B05_B01_infrastructure_pending = 1
     }
     wet_ath_build_B05_B01_infrastructure_redeem = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_B05
+      NOT = {
+        has_country_flag = wet_ath_reward_B05
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_B10 = {
@@ -3801,6 +3838,15 @@ wet_ath_award_B10 = {
       days = 180
     }
   }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_B10
+      NOT = {
+        has_country_flag = wet_ath_reward_B10
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_ath_award_B11 = {
   if = {
@@ -3816,7 +3862,15 @@ wet_ath_award_B11 = {
     add_to_variable = {
       wet_ath_military_army_core_defence_factor = 0.05
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_B11
+      NOT = {
+        has_country_flag = wet_ath_reward_B11
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_W00 = {
@@ -3836,6 +3890,15 @@ wet_ath_award_W00 = {
       category = wet_rr_wood_elves
     }
   }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_W00
+      NOT = {
+        has_country_flag = wet_ath_reward_W00
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_ath_award_E00 = {
   if = {
@@ -3851,7 +3914,15 @@ wet_ath_award_E00 = {
     add_to_variable = {
       wet_ath_economy_production_speed_buildings_factor = 0.03
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_E00
+      NOT = {
+        has_country_flag = wet_ath_reward_E00
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_E01 = {
@@ -3870,7 +3941,15 @@ wet_ath_award_E01 = {
     add_to_variable = {
       wet_ath_economy_supply_consumption_factor = -0.03
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_E01
+      NOT = {
+        has_country_flag = wet_ath_reward_E01
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_E02 = {
@@ -3883,10 +3962,19 @@ wet_ath_award_E02 = {
       }
     }
     set_country_flag = wet_ath_reward_E02
-    add_to_variable = {
+    set_variable = {
       wet_ath_build_E02_B01_industrial_complex_pending = 1
     }
     wet_ath_build_E02_B01_industrial_complex_redeem = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_E02
+      NOT = {
+        has_country_flag = wet_ath_reward_E02
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_E03 = {
@@ -3905,7 +3993,15 @@ wet_ath_award_E03 = {
     add_to_variable = {
       wet_ath_economy_attrition = -0.05
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_E03
+      NOT = {
+        has_country_flag = wet_ath_reward_E03
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_E04 = {
@@ -3919,10 +4015,19 @@ wet_ath_award_E04 = {
     }
     set_country_flag = wet_ath_reward_E04
     add_ideas = wet_ath_e04
-    add_to_variable = {
+    set_variable = {
       wet_ath_build_E04_B01_arms_factory_pending = 1
     }
     wet_ath_build_E04_B01_arms_factory_redeem = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_E04
+      NOT = {
+        has_country_flag = wet_ath_reward_E04
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_E05 = {
@@ -3935,10 +4040,19 @@ wet_ath_award_E05 = {
       }
     }
     set_country_flag = wet_ath_reward_E05
-    add_to_variable = {
+    set_variable = {
       wet_ath_build_E05_B01_infrastructure_pending = 2
     }
     wet_ath_build_E05_B01_infrastructure_redeem = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_E05
+      NOT = {
+        has_country_flag = wet_ath_reward_E05
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_E06 = {
@@ -3960,7 +4074,15 @@ wet_ath_award_E06 = {
     add_to_variable = {
       wet_ath_economy_line_change_production_efficiency_factor = 0.1
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_E06
+      NOT = {
+        has_country_flag = wet_ath_reward_E06
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_E07 = {
@@ -3982,7 +4104,15 @@ wet_ath_award_E07 = {
     add_to_variable = {
       wet_ath_economy_research_speed_factor = 0.03
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_E07
+      NOT = {
+        has_country_flag = wet_ath_reward_E07
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_E08 = {
@@ -3995,14 +4125,22 @@ wet_ath_award_E08 = {
       }
     }
     set_country_flag = wet_ath_reward_E08
-    add_to_variable = {
+    set_variable = {
       wet_ath_build_E08_B01_arms_factory_pending = 1
     }
     wet_ath_build_E08_B01_arms_factory_redeem = yes
     add_to_variable = {
       wet_ath_economy_industrial_capacity_factory = 0.05
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_E08
+      NOT = {
+        has_country_flag = wet_ath_reward_E08
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_E09 = {
@@ -4024,7 +4162,15 @@ wet_ath_award_E09 = {
     add_to_variable = {
       wet_ath_economy_research_speed_factor = 0.02
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_E09
+      NOT = {
+        has_country_flag = wet_ath_reward_E09
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_E10 = {
@@ -4037,14 +4183,22 @@ wet_ath_award_E10 = {
       }
     }
     set_country_flag = wet_ath_reward_E10
-    add_to_variable = {
+    set_variable = {
       wet_ath_build_E10_B01_industrial_complex_pending = 1
     }
     wet_ath_build_E10_B01_industrial_complex_redeem = yes
     add_to_variable = {
       wet_ath_economy_consumer_goods_factor = -0.05
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_E10
+      NOT = {
+        has_country_flag = wet_ath_reward_E10
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_E11 = {
@@ -4063,7 +4217,15 @@ wet_ath_award_E11 = {
     add_to_variable = {
       wet_ath_economy_political_power_gain = 0.15
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_E11
+      NOT = {
+        has_country_flag = wet_ath_reward_E11
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_M00 = {
@@ -4077,6 +4239,15 @@ wet_ath_award_M00 = {
     }
     set_country_flag = wet_ath_reward_M00
     army_experience = 25
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_M00
+      NOT = {
+        has_country_flag = wet_ath_reward_M00
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_M01 = {
@@ -4098,7 +4269,15 @@ wet_ath_award_M01 = {
     add_to_variable = {
       wet_ath_military_modifier_army_sub_unit_infantry_attack_factor = 0.05
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_M01
+      NOT = {
+        has_country_flag = wet_ath_reward_M01
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_M02 = {
@@ -4119,6 +4298,15 @@ wet_ath_award_M02 = {
       category = wet_ath_treemen
     }
   }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_M02
+      NOT = {
+        has_country_flag = wet_ath_reward_M02
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_ath_award_M03 = {
   if = {
@@ -4136,7 +4324,15 @@ wet_ath_award_M03 = {
     add_to_variable = {
       wet_ath_military_army_core_defence_factor = 0.05
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_M03
+      NOT = {
+        has_country_flag = wet_ath_reward_M03
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_M04 = {
@@ -4155,7 +4351,15 @@ wet_ath_award_M04 = {
     add_to_variable = {
       wet_ath_military_army_speed_factor = 0.05
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_M04
+      NOT = {
+        has_country_flag = wet_ath_reward_M04
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_M05 = {
@@ -4175,6 +4379,15 @@ wet_ath_award_M05 = {
       uses = 2
       category = tactical_bomber
     }
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_M05
+      NOT = {
+        has_country_flag = wet_ath_reward_M05
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_M06 = {
@@ -4196,7 +4409,15 @@ wet_ath_award_M06 = {
     add_to_variable = {
       wet_ath_military_land_reinforce_rate = 0.02
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_M06
+      NOT = {
+        has_country_flag = wet_ath_reward_M06
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_M07 = {
@@ -4215,7 +4436,15 @@ wet_ath_award_M07 = {
     add_to_variable = {
       wet_ath_military_army_morale_factor = 0.05
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_M07
+      NOT = {
+        has_country_flag = wet_ath_reward_M07
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_A01 = {
@@ -4258,6 +4487,7 @@ wet_ath_award_A01 = {
           wet_ruler_enable_field_marshal = yes
         }
       }
+      wet_nd_queue_relationships = yes
     }
     if = {
       limit = {
@@ -4280,6 +4510,7 @@ wet_ath_award_A01 = {
           wet_ruler_enable_field_marshal = yes
         }
       }
+      wet_nd_queue_relationships = yes
     }
     if = {
       limit = {
@@ -4302,6 +4533,7 @@ wet_ath_award_A01 = {
           wet_ruler_enable_field_marshal = yes
         }
       }
+      wet_nd_queue_relationships = yes
     }
     if = {
       limit = {
@@ -4324,6 +4556,7 @@ wet_ath_award_A01 = {
           wet_ruler_enable_field_marshal = yes
         }
       }
+      wet_nd_queue_relationships = yes
     }
     if = {
       limit = {
@@ -4346,6 +4579,7 @@ wet_ath_award_A01 = {
           wet_ruler_enable_field_marshal = yes
         }
       }
+      wet_nd_queue_relationships = yes
     }
     if = {
       limit = {
@@ -4368,8 +4602,18 @@ wet_ath_award_A01 = {
           wet_ruler_enable_field_marshal = yes
         }
       }
+      wet_nd_queue_relationships = yes
     }
     add_ideas = wet_ath_slumber
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_A01
+      NOT = {
+        has_country_flag = wet_ath_reward_A01
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_A02 = {
@@ -4413,6 +4657,7 @@ wet_ath_award_A02 = {
           wet_ruler_enable_field_marshal = yes
         }
       }
+      wet_nd_queue_relationships = yes
     }
     if = {
       limit = {
@@ -4435,6 +4680,7 @@ wet_ath_award_A02 = {
           wet_ruler_enable_field_marshal = yes
         }
       }
+      wet_nd_queue_relationships = yes
     }
     if = {
       limit = {
@@ -4457,6 +4703,7 @@ wet_ath_award_A02 = {
           wet_ruler_enable_field_marshal = yes
         }
       }
+      wet_nd_queue_relationships = yes
     }
     if = {
       limit = {
@@ -4479,6 +4726,7 @@ wet_ath_award_A02 = {
           wet_ruler_enable_field_marshal = yes
         }
       }
+      wet_nd_queue_relationships = yes
     }
     if = {
       limit = {
@@ -4501,6 +4749,7 @@ wet_ath_award_A02 = {
           wet_ruler_enable_field_marshal = yes
         }
       }
+      wet_nd_queue_relationships = yes
     }
     if = {
       limit = {
@@ -4523,12 +4772,23 @@ wet_ath_award_A02 = {
           wet_ruler_enable_field_marshal = yes
         }
       }
+      wet_nd_queue_relationships = yes
     }
     add_timed_idea = {
       idea = wet_ath_mourning
       days = 180
     }
     add_war_support = 0.1
+    wet_nd_queue_relationships = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_A02
+      NOT = {
+        has_country_flag = wet_ath_reward_A02
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_A03 = {
@@ -4546,10 +4806,8 @@ wet_ath_award_A03 = {
         NOT = {
           has_country_flag = wet_ath_offer_merger
         }
-        check_variable = {
-          wet_ath_offer_merger_cooldown
-          <
-          1
+        NOT = {
+          has_country_flag = wet_ath_offer_merger_cooldown
         }
         any_country = {
           has_character = WET_H08_leader
@@ -4581,6 +4839,15 @@ wet_ath_award_A03 = {
     set_country_flag = wet_ath_reward_A03
     wet_ath_send_merger = yes
   }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_A03
+      NOT = {
+        has_country_flag = wet_ath_reward_A03
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_ath_award_D01 = {
   if = {
@@ -4602,7 +4869,16 @@ wet_ath_award_D01 = {
     add_to_variable = {
       wet_ath_court_army_core_defence_factor = 0.1
     }
-    wet_ath_apply_programmes = yes
+    wet_nd_queue_relationships = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_D01
+      NOT = {
+        has_country_flag = wet_ath_reward_D01
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_D02 = {
@@ -4621,6 +4897,15 @@ wet_ath_award_D02 = {
     }
     wet_ath_send_grand = yes
   }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_D02
+      NOT = {
+        has_country_flag = wet_ath_reward_D02
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_ath_award_D03 = {
   if = {
@@ -4638,6 +4923,15 @@ wet_ath_award_D03 = {
     }
     wet_ath_send_phoenix = yes
   }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_D03
+      NOT = {
+        has_country_flag = wet_ath_reward_D03
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_ath_award_R00 = {
   if = {
@@ -4650,6 +4944,15 @@ wet_ath_award_R00 = {
     }
     set_country_flag = wet_ath_reward_R00
     add_political_power = 25
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_R00
+      NOT = {
+        has_country_flag = wet_ath_reward_R00
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_R01 = {
@@ -4670,6 +4973,15 @@ wet_ath_award_R01 = {
       wet_ath_unrest_growth = -1
     }
   }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_R01
+      NOT = {
+        has_country_flag = wet_ath_reward_R01
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_ath_award_R02 = {
   if = {
@@ -4687,6 +4999,15 @@ wet_ath_award_R02 = {
     }
     wet_ath_clamp_unrest = yes
   }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_R02
+      NOT = {
+        has_country_flag = wet_ath_reward_R02
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_ath_award_R03 = {
   if = {
@@ -4701,7 +5022,15 @@ wet_ath_award_R03 = {
     add_to_variable = {
       wet_ath_court_army_core_defence_factor = 0.05
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_R03
+      NOT = {
+        has_country_flag = wet_ath_reward_R03
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_R04 = {
@@ -4721,7 +5050,15 @@ wet_ath_award_R04 = {
     add_to_variable = {
       wet_ath_court_monthly_population = 0.05
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_R04
+      NOT = {
+        has_country_flag = wet_ath_reward_R04
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_R05 = {
@@ -4738,7 +5075,15 @@ wet_ath_award_R05 = {
     add_to_variable = {
       wet_ath_court_modifier_army_sub_unit_infantry_suppression_factor = 0.1
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_R05
+      NOT = {
+        has_country_flag = wet_ath_reward_R05
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_R06 = {
@@ -4755,6 +5100,15 @@ wet_ath_award_R06 = {
     add_to_variable = {
       wet_ath_unrest_growth = -1
     }
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_R06
+      NOT = {
+        has_country_flag = wet_ath_reward_R06
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_R07 = {
@@ -4777,7 +5131,15 @@ wet_ath_award_R07 = {
     add_to_variable = {
       wet_ath_court_army_morale_factor = 0.05
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_R07
+      NOT = {
+        has_country_flag = wet_ath_reward_R07
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_R08 = {
@@ -4795,6 +5157,15 @@ wet_ath_award_R08 = {
     }
     wet_ath_clamp_unrest = yes
   }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_R08
+      NOT = {
+        has_country_flag = wet_ath_reward_R08
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_ath_award_R09 = {
   if = {
@@ -4811,6 +5182,15 @@ wet_ath_award_R09 = {
       wet_ath_unrest = -10
     }
     wet_ath_clamp_unrest = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_R09
+      NOT = {
+        has_country_flag = wet_ath_reward_R09
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_R10 = {
@@ -4830,7 +5210,15 @@ wet_ath_award_R10 = {
     add_to_variable = {
       wet_ath_court_army_core_defence_factor = 0.05
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_R10
+      NOT = {
+        has_country_flag = wet_ath_reward_R10
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_R11 = {
@@ -4844,6 +5232,15 @@ wet_ath_award_R11 = {
     }
     set_country_flag = wet_ath_reward_R11
     add_political_power = 25
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_R11
+      NOT = {
+        has_country_flag = wet_ath_reward_R11
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_R12 = {
@@ -4862,7 +5259,15 @@ wet_ath_award_R12 = {
     add_to_variable = {
       wet_ath_court_research_speed_factor = 0.03
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_R12
+      NOT = {
+        has_country_flag = wet_ath_reward_R12
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_R13 = {
@@ -4900,6 +5305,15 @@ wet_ath_award_R13 = {
       wet_ath_unrest = 0
     }
   }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_R13
+      NOT = {
+        has_country_flag = wet_ath_reward_R13
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_ath_award_R14 = {
   if = {
@@ -4911,7 +5325,7 @@ wet_ath_award_R14 = {
       }
     }
     set_country_flag = wet_ath_reward_R14
-    add_to_variable = {
+    set_variable = {
       wet_ath_build_R14_B01_infrastructure_pending = 1
     }
     wet_ath_build_R14_B01_infrastructure_redeem = yes
@@ -4919,6 +5333,15 @@ wet_ath_award_R14 = {
       idea = wet_ath_repair
       days = 180
     }
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_R14
+      NOT = {
+        has_country_flag = wet_ath_reward_R14
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_R15 = {
@@ -4935,7 +5358,15 @@ wet_ath_award_R15 = {
     add_to_variable = {
       wet_ath_court_army_org_factor = 0.05
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_R15
+      NOT = {
+        has_country_flag = wet_ath_reward_R15
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_H05 = {
@@ -4966,6 +5397,15 @@ wet_ath_award_H05 = {
     set_country_flag = wet_ath_reward_H05
     set_country_flag = wet_ath_haven_started
   }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_H05
+      NOT = {
+        has_country_flag = wet_ath_reward_H05
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_ath_award_H12 = {
   if = {
@@ -4988,6 +5428,15 @@ wet_ath_award_H12 = {
     set_country_flag = wet_ath_reward_H12
     set_country_flag = wet_ath_haven_ready
     add_political_power = 100
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_H12
+      NOT = {
+        has_country_flag = wet_ath_reward_H12
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_H13 = {
@@ -5058,6 +5507,15 @@ wet_ath_award_H13 = {
       id = wet_athel_loren.15
     }
   }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_H13
+      NOT = {
+        has_country_flag = wet_ath_reward_H13
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_ath_award_W01 = {
   if = {
@@ -5076,6 +5534,15 @@ wet_ath_award_W01 = {
     set_country_flag = wet_ath_reward_W01
     add_political_power = 50
   }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_W01
+      NOT = {
+        has_country_flag = wet_ath_reward_W01
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_ath_award_W02 = {
   if = {
@@ -5088,6 +5555,15 @@ wet_ath_award_W02 = {
     }
     set_country_flag = wet_ath_reward_W02
     set_country_flag = wet_ath_rite_aqshy
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_W02
+      NOT = {
+        has_country_flag = wet_ath_reward_W02
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_W03 = {
@@ -5102,6 +5578,15 @@ wet_ath_award_W03 = {
     set_country_flag = wet_ath_reward_W03
     set_country_flag = wet_ath_rite_azyr
   }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_W03
+      NOT = {
+        has_country_flag = wet_ath_reward_W03
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_ath_award_W04 = {
   if = {
@@ -5114,6 +5599,15 @@ wet_ath_award_W04 = {
     }
     set_country_flag = wet_ath_reward_W04
     set_country_flag = wet_ath_rite_chamon
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_W04
+      NOT = {
+        has_country_flag = wet_ath_reward_W04
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_W05 = {
@@ -5128,6 +5622,15 @@ wet_ath_award_W05 = {
     set_country_flag = wet_ath_reward_W05
     set_country_flag = wet_ath_rite_ghur
   }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_W05
+      NOT = {
+        has_country_flag = wet_ath_reward_W05
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_ath_award_W06 = {
   if = {
@@ -5140,6 +5643,15 @@ wet_ath_award_W06 = {
     }
     set_country_flag = wet_ath_reward_W06
     set_country_flag = wet_ath_rite_ghyran
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_W06
+      NOT = {
+        has_country_flag = wet_ath_reward_W06
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_W07 = {
@@ -5154,6 +5666,15 @@ wet_ath_award_W07 = {
     set_country_flag = wet_ath_reward_W07
     set_country_flag = wet_ath_rite_hysh
   }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_W07
+      NOT = {
+        has_country_flag = wet_ath_reward_W07
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_ath_award_W08 = {
   if = {
@@ -5166,6 +5687,15 @@ wet_ath_award_W08 = {
     }
     set_country_flag = wet_ath_reward_W08
     set_country_flag = wet_ath_rite_shyish
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_W08
+      NOT = {
+        has_country_flag = wet_ath_reward_W08
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_W09 = {
@@ -5180,6 +5710,15 @@ wet_ath_award_W09 = {
     set_country_flag = wet_ath_reward_W09
     set_country_flag = wet_ath_rite_ulgu
   }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_W09
+      NOT = {
+        has_country_flag = wet_ath_reward_W09
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
 }
 wet_ath_award_W10 = {
   if = {
@@ -5189,21 +5728,21 @@ wet_ath_award_W10 = {
       NOT = {
         has_country_flag = wet_ath_reward_W10
       }
-      custom_trigger_tooltip = {
-        tooltip = wet_ath_W10_winds_tt
-        check_variable = {
-          wet_ath_wind_count
-          >
-          0
-        }
-      }
     }
     set_country_flag = wet_ath_reward_W10
     add_political_power = 100
     add_to_variable = {
       wet_ath_science_army_core_defence_factor = 0.05
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_W10
+      NOT = {
+        has_country_flag = wet_ath_reward_W10
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_W11 = {
@@ -5214,14 +5753,6 @@ wet_ath_award_W11 = {
       NOT = {
         has_country_flag = wet_ath_reward_W11
       }
-      custom_trigger_tooltip = {
-        tooltip = wet_ath_W11_winds_tt
-        check_variable = {
-          wet_ath_wind_count
-          >
-          1
-        }
-      }
     }
     set_country_flag = wet_ath_reward_W11
     add_to_variable = {
@@ -5230,7 +5761,15 @@ wet_ath_award_W11 = {
     add_to_variable = {
       wet_ath_science_political_power_gain = 0.2
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_W11
+      NOT = {
+        has_country_flag = wet_ath_reward_W11
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_W12 = {
@@ -5241,14 +5780,6 @@ wet_ath_award_W12 = {
       NOT = {
         has_country_flag = wet_ath_reward_W12
       }
-      custom_trigger_tooltip = {
-        tooltip = wet_ath_W12_winds_tt
-        check_variable = {
-          wet_ath_wind_count
-          >
-          2
-        }
-      }
     }
     set_country_flag = wet_ath_reward_W12
     add_to_variable = {
@@ -5257,7 +5788,15 @@ wet_ath_award_W12 = {
     add_to_variable = {
       wet_ath_science_army_morale_factor = 0.1
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_W12
+      NOT = {
+        has_country_flag = wet_ath_reward_W12
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_W13 = {
@@ -5268,14 +5807,6 @@ wet_ath_award_W13 = {
       NOT = {
         has_country_flag = wet_ath_reward_W13
       }
-      custom_trigger_tooltip = {
-        tooltip = wet_ath_W13_winds_tt
-        check_variable = {
-          wet_ath_wind_count
-          >
-          3
-        }
-      }
     }
     set_country_flag = wet_ath_reward_W13
     add_to_variable = {
@@ -5284,7 +5815,15 @@ wet_ath_award_W13 = {
     add_to_variable = {
       wet_ath_science_army_core_defence_factor = 0.1
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_W13
+      NOT = {
+        has_country_flag = wet_ath_reward_W13
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_W14 = {
@@ -5295,14 +5834,6 @@ wet_ath_award_W14 = {
       NOT = {
         has_country_flag = wet_ath_reward_W14
       }
-      custom_trigger_tooltip = {
-        tooltip = wet_ath_W14_winds_tt
-        check_variable = {
-          wet_ath_wind_count
-          >
-          5
-        }
-      }
     }
     set_country_flag = wet_ath_reward_W14
     add_to_variable = {
@@ -5311,7 +5842,15 @@ wet_ath_award_W14 = {
     add_to_variable = {
       wet_ath_science_army_attack_factor = 0.05
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_W14
+      NOT = {
+        has_country_flag = wet_ath_reward_W14
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_award_W15 = {
@@ -5321,14 +5860,6 @@ wet_ath_award_W15 = {
       has_country_flag = wet_ath_earned_W15
       NOT = {
         has_country_flag = wet_ath_reward_W15
-      }
-      custom_trigger_tooltip = {
-        tooltip = wet_ath_W15_winds_tt
-        check_variable = {
-          wet_ath_wind_count
-          >
-          7
-        }
       }
     }
     set_country_flag = wet_ath_reward_W15
@@ -5341,7 +5872,15 @@ wet_ath_award_W15 = {
     add_to_variable = {
       wet_ath_science_research_speed_factor = 0.1
     }
-    wet_ath_apply_programmes = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_ath_earned_W15
+      NOT = {
+        has_country_flag = wet_ath_reward_W15
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
   }
 }
 wet_ath_resolve_earned = {
@@ -6486,303 +7025,6 @@ wet_ath_daily = {
       tag = B01
       exists = yes
     }
-    wet_ath_count_winds = yes
-    wet_ath_resolve_earned = yes
-    if = {
-      limit = {
-        check_variable = {
-          wet_ath_build_D05_B01_infrastructure_pending
-          >
-          0
-        }
-      }
-      wet_ath_build_D05_B01_infrastructure_redeem = yes
-    }
-    if = {
-      limit = {
-        check_variable = {
-          wet_ath_build_D08_B01_arms_factory_pending
-          >
-          0
-        }
-      }
-      wet_ath_build_D08_B01_arms_factory_redeem = yes
-    }
-    if = {
-      limit = {
-        check_variable = {
-          wet_ath_build_D15_B01_arms_factory_pending
-          >
-          0
-        }
-      }
-      wet_ath_build_D15_B01_arms_factory_redeem = yes
-    }
-    if = {
-      limit = {
-        check_variable = {
-          wet_ath_build_B05_B01_infrastructure_pending
-          >
-          0
-        }
-      }
-      wet_ath_build_B05_B01_infrastructure_redeem = yes
-    }
-    if = {
-      limit = {
-        check_variable = {
-          wet_ath_build_E02_B01_industrial_complex_pending
-          >
-          0
-        }
-      }
-      wet_ath_build_E02_B01_industrial_complex_redeem = yes
-    }
-    if = {
-      limit = {
-        check_variable = {
-          wet_ath_build_E04_B01_arms_factory_pending
-          >
-          0
-        }
-      }
-      wet_ath_build_E04_B01_arms_factory_redeem = yes
-    }
-    if = {
-      limit = {
-        check_variable = {
-          wet_ath_build_E05_B01_infrastructure_pending
-          >
-          0
-        }
-      }
-      wet_ath_build_E05_B01_infrastructure_redeem = yes
-    }
-    if = {
-      limit = {
-        check_variable = {
-          wet_ath_build_E08_B01_arms_factory_pending
-          >
-          0
-        }
-      }
-      wet_ath_build_E08_B01_arms_factory_redeem = yes
-    }
-    if = {
-      limit = {
-        check_variable = {
-          wet_ath_build_E10_B01_industrial_complex_pending
-          >
-          0
-        }
-      }
-      wet_ath_build_E10_B01_industrial_complex_redeem = yes
-    }
-    if = {
-      limit = {
-        check_variable = {
-          wet_ath_offer_merger_cooldown
-          >
-          0
-        }
-      }
-      subtract_from_variable = {
-        wet_ath_offer_merger_cooldown = 1
-      }
-    }
-    if = {
-      limit = {
-        has_country_flag = wet_ath_offer_merger
-      }
-      subtract_from_variable = {
-        wet_ath_offer_merger_days = 1
-      }
-      if = {
-        limit = {
-          OR = {
-            check_variable = {
-              wet_ath_offer_merger_days
-              <
-              1
-            }
-            NOT = {
-              any_country = {
-                B01 = {
-                  is_in_array = {
-                    wet_ath_offer_merger_target = PREV
-                  }
-                }
-                exists = yes
-                has_character = WET_H08_leader
-                NOT = {
-                  has_country_leader = {
-                    character = WET_H08_leader
-                    ruling_only = yes
-                  }
-                }
-                NOT = {
-                  has_war_with = B01
-                }
-                WET_H08_leader = {
-                  NOT = {
-                    has_character_flag = wet_ruler_command_suspended
-                  }
-                }
-                B01 = {
-                  exists = yes
-                  NOT = {
-                    has_country_flag = wet_ath_succession_settled
-                  }
-                }
-              }
-            }
-          }
-        }
-        wet_ath_offer_merger_fail = yes
-      }
-    }
-    if = {
-      limit = {
-        check_variable = {
-          wet_ath_offer_grand_cooldown
-          >
-          0
-        }
-      }
-      subtract_from_variable = {
-        wet_ath_offer_grand_cooldown = 1
-      }
-    }
-    if = {
-      limit = {
-        has_country_flag = wet_ath_offer_grand
-      }
-      subtract_from_variable = {
-        wet_ath_offer_grand_days = 1
-      }
-      if = {
-        limit = {
-          OR = {
-            check_variable = {
-              wet_ath_offer_grand_days
-              <
-              1
-            }
-            NOT = {
-              any_country = {
-                B01 = {
-                  is_in_array = {
-                    wet_ath_offer_grand_target = PREV
-                  }
-                }
-                wet_ath_grand_leader = yes
-                is_subject = no
-                has_government = democratic
-                NOT = {
-                  has_war_with = B01
-                }
-                B01 = {
-                  exists = yes
-                  is_subject = no
-                  is_in_faction = no
-                  has_government = democratic
-                  wet_can_join_faction = yes
-                  NOT = {
-                    any_enemy_country = {
-                      is_in_faction_with = PREV.PREV
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-        wet_ath_offer_grand_fail = yes
-      }
-    }
-    if = {
-      limit = {
-        has_completed_focus = WET_ATH_D02
-        NOT = {
-          wet_ath_grand_member = yes
-        }
-        NOT = {
-          has_country_flag = wet_ath_offer_grand_attempted
-        }
-      }
-      wet_ath_send_grand = yes
-    }
-    if = {
-      limit = {
-        check_variable = {
-          wet_ath_offer_phoenix_cooldown
-          >
-          0
-        }
-      }
-      subtract_from_variable = {
-        wet_ath_offer_phoenix_cooldown = 1
-      }
-    }
-    if = {
-      limit = {
-        has_country_flag = wet_ath_offer_phoenix
-      }
-      subtract_from_variable = {
-        wet_ath_offer_phoenix_days = 1
-      }
-      if = {
-        limit = {
-          OR = {
-            check_variable = {
-              wet_ath_offer_phoenix_days
-              <
-              1
-            }
-            NOT = {
-              any_country = {
-                B01 = {
-                  is_in_array = {
-                    wet_ath_offer_phoenix_target = PREV
-                  }
-                }
-                wet_ath_phoenix_leader = yes
-                is_subject = no
-                has_government = democratic
-                NOT = {
-                  has_war_with = B01
-                }
-                B01 = {
-                  exists = yes
-                  is_subject = no
-                  is_in_faction = no
-                  has_government = democratic
-                  wet_can_join_faction = yes
-                  NOT = {
-                    any_enemy_country = {
-                      is_in_faction_with = PREV.PREV
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-        wet_ath_offer_phoenix_fail = yes
-      }
-    }
-    if = {
-      limit = {
-        has_completed_focus = WET_ATH_D03
-        NOT = {
-          wet_ath_phoenix_member = yes
-        }
-        NOT = {
-          has_country_flag = wet_ath_offer_phoenix_attempted
-        }
-      }
-      wet_ath_send_phoenix = yes
-    }
     if = {
       limit = {
         NOT = {
@@ -6910,16 +7152,6 @@ wet_ath_daily = {
     }
     if = {
       limit = {
-        check_variable = {
-          wet_ath_build_R14_B01_infrastructure_pending
-          >
-          0
-        }
-      }
-      wet_ath_build_R14_B01_infrastructure_redeem = yes
-    }
-    if = {
-      limit = {
         has_country_flag = wet_ath_haven_started
         wet_ath_haven_eligible = yes
         check_variable = {
@@ -6932,511 +7164,6 @@ wet_ath_daily = {
         wet_ath_haven_days = 1
       }
     }
-    if = {
-      limit = {
-        check_variable = {
-          wet_ath_wind_pending_aqshy_cooldown
-          >
-          0
-        }
-      }
-      subtract_from_variable = {
-        wet_ath_wind_pending_aqshy_cooldown = 1
-      }
-    }
-    if = {
-      limit = {
-        has_country_flag = wet_ath_wind_pending_aqshy
-      }
-      subtract_from_variable = {
-        wet_ath_wind_pending_aqshy_days = 1
-      }
-      if = {
-        limit = {
-          OR = {
-            check_variable = {
-              wet_ath_wind_pending_aqshy_days
-              <
-              1
-            }
-            NOT = {
-              OR = {
-                tag = B01
-                has_completed_focus = WET_ATH_W02
-                has_global_flag = wet_story_vortex_unbound
-                wet_ath_forest_awake = yes
-                NOT = {
-                  has_global_flag = wet_ath_forest_aqshy
-                }
-              }
-            }
-            NOT = {
-              any_country = {
-                exists = yes
-                has_capitulated = no
-                NOT = {
-                  has_war_with = B01
-                }
-                any_army_leader = {
-                  has_character_flag = wet_incarnate_aqshy
-                  NOT = {
-                    has_character_flag = wet_ruler_command_suspended
-                  }
-                }
-                B01 = {
-                  is_in_array = {
-                    wet_ath_wind_pending_aqshy_donor = PREV
-                  }
-                }
-              }
-            }
-          }
-        }
-        wet_ath_refund_aqshy = yes
-      }
-    }
-    if = {
-      limit = {
-        check_variable = {
-          wet_ath_wind_pending_azyr_cooldown
-          >
-          0
-        }
-      }
-      subtract_from_variable = {
-        wet_ath_wind_pending_azyr_cooldown = 1
-      }
-    }
-    if = {
-      limit = {
-        has_country_flag = wet_ath_wind_pending_azyr
-      }
-      subtract_from_variable = {
-        wet_ath_wind_pending_azyr_days = 1
-      }
-      if = {
-        limit = {
-          OR = {
-            check_variable = {
-              wet_ath_wind_pending_azyr_days
-              <
-              1
-            }
-            NOT = {
-              OR = {
-                tag = B01
-                has_completed_focus = WET_ATH_W03
-                has_global_flag = wet_story_vortex_unbound
-                wet_ath_forest_awake = yes
-                NOT = {
-                  has_global_flag = wet_ath_forest_azyr
-                }
-              }
-            }
-            NOT = {
-              any_country = {
-                exists = yes
-                has_capitulated = no
-                NOT = {
-                  has_war_with = B01
-                }
-                any_army_leader = {
-                  has_character_flag = wet_incarnate_azyr
-                  NOT = {
-                    has_character_flag = wet_ruler_command_suspended
-                  }
-                }
-                B01 = {
-                  is_in_array = {
-                    wet_ath_wind_pending_azyr_donor = PREV
-                  }
-                }
-              }
-            }
-          }
-        }
-        wet_ath_refund_azyr = yes
-      }
-    }
-    if = {
-      limit = {
-        check_variable = {
-          wet_ath_wind_pending_chamon_cooldown
-          >
-          0
-        }
-      }
-      subtract_from_variable = {
-        wet_ath_wind_pending_chamon_cooldown = 1
-      }
-    }
-    if = {
-      limit = {
-        has_country_flag = wet_ath_wind_pending_chamon
-      }
-      subtract_from_variable = {
-        wet_ath_wind_pending_chamon_days = 1
-      }
-      if = {
-        limit = {
-          OR = {
-            check_variable = {
-              wet_ath_wind_pending_chamon_days
-              <
-              1
-            }
-            NOT = {
-              OR = {
-                tag = B01
-                has_completed_focus = WET_ATH_W04
-                has_global_flag = wet_story_vortex_unbound
-                wet_ath_forest_awake = yes
-                NOT = {
-                  has_global_flag = wet_ath_forest_chamon
-                }
-              }
-            }
-            NOT = {
-              any_country = {
-                exists = yes
-                has_capitulated = no
-                NOT = {
-                  has_war_with = B01
-                }
-                any_army_leader = {
-                  has_character_flag = wet_incarnate_chamon
-                  NOT = {
-                    has_character_flag = wet_ruler_command_suspended
-                  }
-                }
-                B01 = {
-                  is_in_array = {
-                    wet_ath_wind_pending_chamon_donor = PREV
-                  }
-                }
-              }
-            }
-          }
-        }
-        wet_ath_refund_chamon = yes
-      }
-    }
-    if = {
-      limit = {
-        check_variable = {
-          wet_ath_wind_pending_ghur_cooldown
-          >
-          0
-        }
-      }
-      subtract_from_variable = {
-        wet_ath_wind_pending_ghur_cooldown = 1
-      }
-    }
-    if = {
-      limit = {
-        has_country_flag = wet_ath_wind_pending_ghur
-      }
-      subtract_from_variable = {
-        wet_ath_wind_pending_ghur_days = 1
-      }
-      if = {
-        limit = {
-          OR = {
-            check_variable = {
-              wet_ath_wind_pending_ghur_days
-              <
-              1
-            }
-            NOT = {
-              OR = {
-                tag = B01
-                has_completed_focus = WET_ATH_W05
-                has_global_flag = wet_story_vortex_unbound
-                wet_ath_forest_awake = yes
-                NOT = {
-                  has_global_flag = wet_ath_forest_ghur
-                }
-              }
-            }
-            NOT = {
-              any_country = {
-                exists = yes
-                has_capitulated = no
-                NOT = {
-                  has_war_with = B01
-                }
-                any_army_leader = {
-                  has_character_flag = wet_incarnate_ghur
-                  NOT = {
-                    has_character_flag = wet_ruler_command_suspended
-                  }
-                }
-                B01 = {
-                  is_in_array = {
-                    wet_ath_wind_pending_ghur_donor = PREV
-                  }
-                }
-              }
-            }
-          }
-        }
-        wet_ath_refund_ghur = yes
-      }
-    }
-    if = {
-      limit = {
-        check_variable = {
-          wet_ath_wind_pending_ghyran_cooldown
-          >
-          0
-        }
-      }
-      subtract_from_variable = {
-        wet_ath_wind_pending_ghyran_cooldown = 1
-      }
-    }
-    if = {
-      limit = {
-        has_country_flag = wet_ath_wind_pending_ghyran
-      }
-      subtract_from_variable = {
-        wet_ath_wind_pending_ghyran_days = 1
-      }
-      if = {
-        limit = {
-          OR = {
-            check_variable = {
-              wet_ath_wind_pending_ghyran_days
-              <
-              1
-            }
-            NOT = {
-              OR = {
-                tag = B01
-                has_completed_focus = WET_ATH_W06
-                has_global_flag = wet_story_vortex_unbound
-                wet_ath_forest_awake = yes
-                NOT = {
-                  has_global_flag = wet_ath_forest_ghyran
-                }
-              }
-            }
-            NOT = {
-              any_country = {
-                exists = yes
-                has_capitulated = no
-                NOT = {
-                  has_war_with = B01
-                }
-                any_army_leader = {
-                  has_character_flag = wet_incarnate_ghyran
-                  NOT = {
-                    has_character_flag = wet_ruler_command_suspended
-                  }
-                }
-                B01 = {
-                  is_in_array = {
-                    wet_ath_wind_pending_ghyran_donor = PREV
-                  }
-                }
-              }
-            }
-          }
-        }
-        wet_ath_refund_ghyran = yes
-      }
-    }
-    if = {
-      limit = {
-        check_variable = {
-          wet_ath_wind_pending_hysh_cooldown
-          >
-          0
-        }
-      }
-      subtract_from_variable = {
-        wet_ath_wind_pending_hysh_cooldown = 1
-      }
-    }
-    if = {
-      limit = {
-        has_country_flag = wet_ath_wind_pending_hysh
-      }
-      subtract_from_variable = {
-        wet_ath_wind_pending_hysh_days = 1
-      }
-      if = {
-        limit = {
-          OR = {
-            check_variable = {
-              wet_ath_wind_pending_hysh_days
-              <
-              1
-            }
-            NOT = {
-              OR = {
-                tag = B01
-                has_completed_focus = WET_ATH_W07
-                has_global_flag = wet_story_vortex_unbound
-                wet_ath_forest_awake = yes
-                NOT = {
-                  has_global_flag = wet_ath_forest_hysh
-                }
-              }
-            }
-            NOT = {
-              any_country = {
-                exists = yes
-                has_capitulated = no
-                NOT = {
-                  has_war_with = B01
-                }
-                any_army_leader = {
-                  has_character_flag = wet_incarnate_hysh
-                  NOT = {
-                    has_character_flag = wet_ruler_command_suspended
-                  }
-                }
-                B01 = {
-                  is_in_array = {
-                    wet_ath_wind_pending_hysh_donor = PREV
-                  }
-                }
-              }
-            }
-          }
-        }
-        wet_ath_refund_hysh = yes
-      }
-    }
-    if = {
-      limit = {
-        check_variable = {
-          wet_ath_wind_pending_shyish_cooldown
-          >
-          0
-        }
-      }
-      subtract_from_variable = {
-        wet_ath_wind_pending_shyish_cooldown = 1
-      }
-    }
-    if = {
-      limit = {
-        has_country_flag = wet_ath_wind_pending_shyish
-      }
-      subtract_from_variable = {
-        wet_ath_wind_pending_shyish_days = 1
-      }
-      if = {
-        limit = {
-          OR = {
-            check_variable = {
-              wet_ath_wind_pending_shyish_days
-              <
-              1
-            }
-            NOT = {
-              OR = {
-                tag = B01
-                has_completed_focus = WET_ATH_W08
-                has_global_flag = wet_story_vortex_unbound
-                wet_ath_forest_awake = yes
-                NOT = {
-                  has_global_flag = wet_ath_forest_shyish
-                }
-              }
-            }
-            NOT = {
-              any_country = {
-                exists = yes
-                has_capitulated = no
-                NOT = {
-                  has_war_with = B01
-                }
-                any_army_leader = {
-                  has_character_flag = wet_incarnate_shyish
-                  NOT = {
-                    has_character_flag = wet_ruler_command_suspended
-                  }
-                }
-                B01 = {
-                  is_in_array = {
-                    wet_ath_wind_pending_shyish_donor = PREV
-                  }
-                }
-              }
-            }
-          }
-        }
-        wet_ath_refund_shyish = yes
-      }
-    }
-    if = {
-      limit = {
-        check_variable = {
-          wet_ath_wind_pending_ulgu_cooldown
-          >
-          0
-        }
-      }
-      subtract_from_variable = {
-        wet_ath_wind_pending_ulgu_cooldown = 1
-      }
-    }
-    if = {
-      limit = {
-        has_country_flag = wet_ath_wind_pending_ulgu
-      }
-      subtract_from_variable = {
-        wet_ath_wind_pending_ulgu_days = 1
-      }
-      if = {
-        limit = {
-          OR = {
-            check_variable = {
-              wet_ath_wind_pending_ulgu_days
-              <
-              1
-            }
-            NOT = {
-              OR = {
-                tag = B01
-                has_completed_focus = WET_ATH_W09
-                has_global_flag = wet_story_vortex_unbound
-                wet_ath_forest_awake = yes
-                NOT = {
-                  has_global_flag = wet_ath_forest_ulgu
-                }
-              }
-            }
-            NOT = {
-              any_country = {
-                exists = yes
-                has_capitulated = no
-                NOT = {
-                  has_war_with = B01
-                }
-                any_army_leader = {
-                  has_character_flag = wet_incarnate_ulgu
-                  NOT = {
-                    has_character_flag = wet_ruler_command_suspended
-                  }
-                }
-                B01 = {
-                  is_in_array = {
-                    wet_ath_wind_pending_ulgu_donor = PREV
-                  }
-                }
-              }
-            }
-          }
-        }
-        wet_ath_refund_ulgu = yes
-      }
-    }
-    wet_ath_apply_programmes = yes
   }
 }
 wet_ath_initialize = {
@@ -7455,4 +7182,7 @@ wet_ath_initialize = {
     }
     add_ideas = wet_ath_withering
   }
+}
+wet_hk_construction_athel_loren = {
+
 }

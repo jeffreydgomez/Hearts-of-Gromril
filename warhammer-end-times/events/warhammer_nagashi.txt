@@ -13,39 +13,8 @@ country_event = {
       factor = 15
     }
     hidden_effect = {
-      if = {
-        limit = {
-          has_country_flag = wet_ngs_offer_covenant
-        }
-        if = {
-          limit = {
-            wet_ngs_court_eligible = yes
-            wet_ngs_named_agent_present = yes
-            NOT = {
-              has_country_flag = wet_ngs_pledged
-            }
-            check_variable = {
-              wet_ngs_offer_covenant_days
-              >
-              0
-            }
-            U24 = {
-              exists = yes
-            }
-          }
-          wet_ngs_covenant_notice_refuse = yes
-        }
-        else = {
-          wet_ngs_covenant_notice_lapse = yes
-        }
-        clr_country_flag = wet_ngs_offer_covenant
-        set_variable = {
-          wet_ngs_offer_covenant_days = 0
-        }
-        set_variable = {
-          wet_ngs_offer_covenant_cooldown = 180
-        }
-      }
+      wet_nd_decline_nagashi_100 = yes
+      wet_nd_queue_relationships = yes
     }
   }
   option = {
@@ -86,75 +55,100 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          has_country_flag = wet_ngs_offer_covenant
-          wet_ngs_court_eligible = yes
-          wet_ngs_named_agent_present = yes
-          NOT = {
-            has_country_flag = wet_ngs_pledged
-          }
-          U24 = {
-            exists = yes
-          }
+          has_country_flag = wet_nd_pending_nagashi_100
         }
-        clr_country_flag = wet_ngs_offer_covenant
-        set_variable = {
-          wet_ngs_offer_covenant_days = 0
-        }
-        set_country_flag = wet_ngs_pledged
-        if = {
-          limit = {
-            NOT = {
-              has_non_aggression_pact_with = U24
-            }
-          }
-          diplomatic_relation = {
-            country = U24
-            relation = non_aggression_pact
-            active = yes
-          }
-          U24 = { save_event_target_as = wet_review_pact_partner }
-wet_review_announce_pact = yes
-        }
-        add_ideas = wet_ngs_covenant
-        U24 = {
-          wet_ngs_count_agents = yes
-        }
-        if = {
-          limit = {
-            has_non_aggression_pact_with = U24
-            has_country_flag = wet_ngs_pledged
-          }
-          set_country_flag = wet_ngs_offer_covenant_accepted
-          wet_ngs_covenant_notice_accept = yes
-        }
-        else = {
-          wet_ngs_covenant_notice_lapse = yes
-        }
-        set_variable = {
-          wet_ngs_offer_covenant_cooldown = 180
-        }
-        if = {
-          limit = {
-            tag = A13
-          }
-          wet_syl_sign_covenant = yes
-        }
-      }
-      else = {
         if = {
           limit = {
             has_country_flag = wet_ngs_offer_covenant
+            wet_ngs_court_eligible = yes
+            wet_ngs_named_agent_present = yes
+            NOT = {
+              has_country_flag = wet_ngs_pledged
+            }
+            U24 = {
+              exists = yes
+            }
           }
-          wet_ngs_covenant_notice_lapse = yes
-          clr_country_flag = wet_ngs_offer_covenant
-          set_variable = {
-            wet_ngs_offer_covenant_days = 0
+          clr_country_flag = wet_nd_pending_nagashi_100
+          if = {
+            limit = {
+              has_country_flag = wet_ngs_offer_covenant
+              wet_ngs_court_eligible = yes
+              wet_ngs_named_agent_present = yes
+              NOT = {
+                has_country_flag = wet_ngs_pledged
+              }
+              U24 = {
+                exists = yes
+              }
+            }
+            clr_country_flag = wet_ngs_offer_covenant
+            set_country_flag = wet_ngs_pledged
+            if = {
+              limit = {
+                NOT = {
+                  has_non_aggression_pact_with = U24
+                }
+              }
+              if = {
+                limit = {
+                  NOT = {
+                    has_non_aggression_pact_with = U24
+                  }
+                }
+                diplomatic_relation = {
+                  country = U24
+                  relation = non_aggression_pact
+                  active = yes
+                }
+              }
+              U24 = {
+                save_event_target_as = wet_review_pact_partner
+              }
+              wet_review_announce_pact = yes
+            }
+            add_ideas = wet_ngs_covenant
+            if = {
+              limit = {
+                has_non_aggression_pact_with = U24
+                has_country_flag = wet_ngs_pledged
+              }
+              set_country_flag = wet_ngs_offer_covenant_accepted
+              wet_ngs_covenant_notice_accept = yes
+            }
+            else = {
+              wet_ngs_covenant_notice_lapse = yes
+            }
+            set_country_flag = {
+              flag = wet_ngs_offer_covenant_cooldown
+              days = 180
+            }
+            if = {
+              limit = {
+                tag = A13
+              }
+              wet_syl_sign_covenant = yes
+            }
           }
-          set_variable = {
-            wet_ngs_offer_covenant_cooldown = 180
+          else = {
+            if = {
+              limit = {
+                has_country_flag = wet_ngs_offer_covenant
+              }
+              wet_ngs_covenant_notice_lapse = yes
+              clr_country_flag = wet_ngs_offer_covenant
+              set_country_flag = {
+                flag = wet_ngs_offer_covenant_cooldown
+                days = 180
+              }
+            }
           }
         }
+        else = {
+          wet_nd_decline_nagashi_100 = yes
+        }
       }
+      wet_nd_queue_relationships = yes
     }
   }
 }
@@ -196,18 +190,8 @@ country_event = {
       factor = 15
     }
     hidden_effect = {
-      if = {
-        limit = {
-          has_country_flag = wet_ngs_offer_research_exchange
-        }
-        clr_country_flag = wet_ngs_offer_research_exchange
-        set_variable = {
-          wet_ngs_offer_research_exchange_days = 0
-        }
-        set_variable = {
-          wet_ngs_offer_research_exchange_cooldown = 180
-        }
-      }
+      wet_nd_decline_nagashi_102 = yes
+      wet_nd_queue_relationships = yes
     }
   }
   option = {
@@ -258,62 +242,82 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          has_country_flag = wet_ngs_offer_research_exchange
-          wet_ngs_court_eligible = yes
-          has_country_flag = wet_ngs_pledged
-          U24 = {
-            has_completed_focus = WET_NGS_M20
-            wet_ngs_six_agents = yes
-          }
-          U24 = {
-            always = yes
-          }
+          has_country_flag = wet_nd_pending_nagashi_102
         }
-        clr_country_flag = wet_ngs_offer_research_exchange
-        set_variable = {
-          wet_ngs_offer_research_exchange_days = 0
-        }
-        add_tech_bonus = {
-          name = wet_ngs_research_bonus
-          bonus = 0.5
-          uses = 1
-          category = electronics
-        }
-        U24 = {
-          add_tech_bonus = {
-            name = wet_ngs_research_bonus
-            bonus = 0.5
-            uses = 1
-            category = electronics
-          }
-        }
-        if = {
-          limit = {
-            always = yes
-          }
-          U24 = {
-
-          }
-          set_country_flag = wet_ngs_offer_research_exchange_accepted
-        }
-        set_variable = {
-          wet_ngs_offer_research_exchange_cooldown = 180
-        }
-      }
-      else = {
         if = {
           limit = {
             has_country_flag = wet_ngs_offer_research_exchange
+            wet_ngs_court_eligible = yes
+            has_country_flag = wet_ngs_pledged
+            U24 = {
+              has_completed_focus = WET_NGS_M20
+              wet_ngs_six_agents = yes
+            }
+            U24 = {
+              always = yes
+            }
           }
-          clr_country_flag = wet_ngs_offer_research_exchange
-          set_variable = {
-            wet_ngs_offer_research_exchange_days = 0
+          clr_country_flag = wet_nd_pending_nagashi_102
+          if = {
+            limit = {
+              has_country_flag = wet_ngs_offer_research_exchange
+              wet_ngs_court_eligible = yes
+              has_country_flag = wet_ngs_pledged
+              U24 = {
+                has_completed_focus = WET_NGS_M20
+                wet_ngs_six_agents = yes
+              }
+              U24 = {
+                always = yes
+              }
+            }
+            clr_country_flag = wet_ngs_offer_research_exchange
+            add_tech_bonus = {
+              name = wet_ngs_research_bonus
+              bonus = 0.5
+              uses = 1
+              category = electronics
+            }
+            U24 = {
+              add_tech_bonus = {
+                name = wet_ngs_research_bonus
+                bonus = 0.5
+                uses = 1
+                category = electronics
+              }
+            }
+            if = {
+              limit = {
+                always = yes
+              }
+              U24 = {
+
+              }
+              set_country_flag = wet_ngs_offer_research_exchange_accepted
+            }
+            set_country_flag = {
+              flag = wet_ngs_offer_research_exchange_cooldown
+              days = 180
+            }
           }
-          set_variable = {
-            wet_ngs_offer_research_exchange_cooldown = 180
+          else = {
+            if = {
+              limit = {
+                has_country_flag = wet_ngs_offer_research_exchange
+              }
+              clr_country_flag = wet_ngs_offer_research_exchange
+              set_country_flag = {
+                flag = wet_ngs_offer_research_exchange_cooldown
+                days = 180
+              }
+            }
           }
         }
+        else = {
+          wet_nd_decline_nagashi_102 = yes
+        }
       }
+      wet_nd_queue_relationships = yes
     }
   }
 }
@@ -703,6 +707,13 @@ country_event = {
   desc = wet_nagashi.108.d
   picture = GFX_wet_event_captive_chamber
   is_triggered_only = yes
+  trigger = {
+    U24 = {
+      NOT = {
+        has_country_flag = wet_ngs_restored
+      }
+    }
+  }
   timeout_days = 30
   option = {
     name = wet_nagashi.108.0
@@ -711,65 +722,8 @@ country_event = {
       factor = 15
     }
     hidden_effect = {
-      if = {
-        limit = {
-          U24 = {
-            NOT = {
-              has_country_flag = wet_ngs_restored
-            }
-          }
-        }
-        if = {
-          limit = {
-            has_country_flag = wet_ngs_offer_volkmar_handover
-          }
-          if = {
-            limit = {
-              has_country_flag = wet_ngs_offer_volkmar_handover
-              tag = A13
-              exists = yes
-              has_country_flag = wet_ngs_pledged
-              has_country_flag = wet_rei_volkmar_custodian
-              237 = {
-                is_fully_controlled_by = A13
-              }
-              A80 = {
-                has_country_flag = wet_rei_volkmar_captive
-                has_character = WET_A80_leader
-              }
-              NOT = {
-                has_global_flag = wet_ngs_volkmar_captive
-              }
-              NOT = {
-                has_global_flag = wet_story_volkmar_dead
-              }
-              U24 = {
-                capital_scope = {
-                  is_fully_controlled_by = U24
-                }
-              }
-              U24 = {
-                always = yes
-              }
-            }
-            U24 = {
-              wet_ngs_refuse_handover_volkmar = yes
-            }
-          }
-          else = {
-            U24 = {
-              wet_ngs_finish_handover_volkmar = yes
-            }
-          }
-          clr_country_flag = wet_ngs_offer_volkmar_handover
-          set_variable = {
-            wet_ngs_offer_volkmar_handover_days = 0
-          }
-          set_variable = {
-            wet_ngs_offer_volkmar_handover_cooldown = 180
-          }
-        }
-      }
+      wet_nd_decline_nagashi_108 = yes
+      wet_nd_queue_relationships = yes
     }
   }
   option = {
@@ -843,12 +797,20 @@ country_event = {
               }
             }
           }
-          remove_country_leader_role = {
-            character = WET_A80_leader
-            ideology = wet_order_cult_of_sigmar
+          if = {
+            limit = {
+              WET_A80_leader = {
+                has_ideology = wet_order_cult_of_sigmar
+              }
+            }
+            remove_country_leader_role = {
+              character = WET_A80_leader
+              ideology = wet_order_cult_of_sigmar
+            }
           }
           WET_A80_leader = {
             set_nationality = U24
+            wet_vortex_restore_character = yes
           }
           country_event = {
             id = wet_nagashi.106
@@ -867,11 +829,7 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          U24 = {
-            NOT = {
-              has_country_flag = wet_ngs_restored
-            }
-          }
+          has_country_flag = wet_nd_pending_nagashi_108
         }
         if = {
           limit = {
@@ -901,128 +859,175 @@ country_event = {
             U24 = {
               always = yes
             }
+            U24 = {
+              NOT = {
+                has_country_flag = wet_ngs_restored
+              }
+            }
           }
-          clr_country_flag = wet_ngs_offer_volkmar_handover
-          set_variable = {
-            wet_ngs_offer_volkmar_handover_days = 0
-          }
-          U24 = {
-            A80 = {
-              if = {
-                limit = {
-                  has_government = democratic
-                  has_country_leader = {
-                    character = WET_A80_leader
-                    ruling_only = yes
-                  }
-                  has_character = WET_A80_commander_marshal
+          clr_country_flag = wet_nd_pending_nagashi_108
+          if = {
+            limit = {
+              U24 = {
+                NOT = {
+                  has_country_flag = wet_ngs_restored
                 }
-                add_country_leader_role = {
-                  character = WET_A80_commander_marshal
-                  promote_leader = yes
-                  country_leader = {
-                    ideology = wet_order_cult_of_sigmar
-                    expire = "2902.1.31.1"
-                    traits = {
-                      wet_ruler_a80_commander_marshal
+              }
+            }
+            if = {
+              limit = {
+                has_country_flag = wet_ngs_offer_volkmar_handover
+                tag = A13
+                exists = yes
+                has_country_flag = wet_ngs_pledged
+                has_country_flag = wet_rei_volkmar_custodian
+                237 = {
+                  is_fully_controlled_by = A13
+                }
+                A80 = {
+                  has_country_flag = wet_rei_volkmar_captive
+                  has_character = WET_A80_leader
+                }
+                NOT = {
+                  has_global_flag = wet_ngs_volkmar_captive
+                }
+                NOT = {
+                  has_global_flag = wet_story_volkmar_dead
+                }
+                U24 = {
+                  capital_scope = {
+                    is_fully_controlled_by = U24
+                  }
+                }
+                U24 = {
+                  always = yes
+                }
+              }
+              clr_country_flag = wet_ngs_offer_volkmar_handover
+              U24 = {
+                A80 = {
+                  if = {
+                    limit = {
+                      has_government = democratic
+                      has_country_leader = {
+                        character = WET_A80_leader
+                        ruling_only = yes
+                      }
+                      has_character = WET_A80_commander_marshal
+                    }
+                    add_country_leader_role = {
+                      character = WET_A80_commander_marshal
+                      promote_leader = yes
+                      country_leader = {
+                        ideology = wet_order_cult_of_sigmar
+                        expire = "2902.1.31.1"
+                        traits = {
+                          wet_ruler_a80_commander_marshal
+                        }
+                      }
+                    }
+                    hidden_effect = {
+                      WET_A80_commander_marshal = {
+                        wet_ruler_enable_field_marshal = yes
+                      }
+                    }
+                    wet_nd_queue_relationships = yes
+                  }
+                  if = {
+                    limit = {
+                      WET_A80_leader = {
+                        has_ideology = wet_order_cult_of_sigmar
+                      }
+                    }
+                    remove_country_leader_role = {
+                      character = WET_A80_leader
+                      ideology = wet_order_cult_of_sigmar
+                    }
+                  }
+                  WET_A80_leader = {
+                    set_nationality = U24
+                    wet_vortex_restore_character = yes
+                  }
+                  country_event = {
+                    id = wet_nagashi.106
+                  }
+                  wet_nd_queue_relationships = yes
+                }
+                set_global_flag = wet_ngs_volkmar_captive
+                hidden_effect = {
+                  every_country = {
+                    limit = {
+                      has_character = WET_A80_leader
+                    }
+                    WET_A80_leader = {
+                      wet_ruler_suspend_command = yes
                     }
                   }
                 }
-                hidden_effect = {
-                  WET_A80_commander_marshal = {
-                    wet_ruler_enable_field_marshal = yes
+                set_country_flag = wet_ngs_volkmar_custodian
+                capital_scope = {
+                  set_state_flag = wet_ngs_volkmar_prison
+                }
+                add_to_variable = {
+                  global.wet_ngs_volkmar_generation = 1
+                }
+                A80 = {
+                  set_country_flag = wet_rei_volkmar_captive
+                  hidden_effect = {
+                    every_country = {
+                      limit = {
+                        has_character = WET_A80_leader
+                      }
+                      WET_A80_leader = {
+                        wet_ruler_suspend_command = yes
+                      }
+                    }
                   }
                 }
+                A13 = {
+                  clr_country_flag = wet_rei_volkmar_custodian
+                }
+                set_global_flag = wet_story_volkmar_captured
+                wet_ngs_bonus_volkmar = yes
               }
-              remove_country_leader_role = {
-                character = WET_A80_leader
-                ideology = wet_order_cult_of_sigmar
-              }
-              WET_A80_leader = {
-                set_nationality = U24
-              }
-              country_event = {
-                id = wet_nagashi.106
-              }
-            }
-            set_global_flag = wet_ngs_volkmar_captive
-            hidden_effect = {
-              every_country = {
+              if = {
                 limit = {
-                  has_character = WET_A80_leader
+                  always = yes
                 }
-                WET_A80_leader = {
-                  wet_ruler_suspend_command = yes
-                }
-              }
-            }
-            set_country_flag = wet_ngs_volkmar_custodian
-            capital_scope = {
-              set_state_flag = wet_ngs_volkmar_prison
-            }
-            add_to_variable = {
-              global.wet_ngs_volkmar_generation = 1
-            }
-            A80 = {
-              set_country_flag = wet_rei_volkmar_captive
-              hidden_effect = {
-                every_country = {
-                  limit = {
-                    has_character = WET_A80_leader
-                  }
-                  WET_A80_leader = {
-                    wet_ruler_suspend_command = yes
-                  }
-                }
-              }
-            }
-            A13 = {
-              clr_country_flag = wet_rei_volkmar_custodian
-            }
-            set_global_flag = wet_story_volkmar_captured
-            wet_ngs_bonus_volkmar = yes
-            wet_ngs_count_victims = yes
-          }
-          if = {
-            limit = {
-              always = yes
-            }
-            U24 = {
+                U24 = {
 
+                }
+              }
+              set_country_flag = {
+                flag = wet_ngs_offer_volkmar_handover_cooldown
+                days = 180
+              }
+              U24 = {
+                wet_ngs_finish_handover_volkmar = yes
+              }
             }
-          }
-          set_variable = {
-            wet_ngs_offer_volkmar_handover_cooldown = 180
-          }
-          U24 = {
-            wet_ngs_finish_handover_volkmar = yes
+            else = {
+              if = {
+                limit = {
+                  has_country_flag = wet_ngs_offer_volkmar_handover
+                }
+                clr_country_flag = wet_ngs_offer_volkmar_handover
+                set_country_flag = {
+                  flag = wet_ngs_offer_volkmar_handover_cooldown
+                  days = 180
+                }
+                U24 = {
+                  wet_ngs_finish_handover_volkmar = yes
+                }
+              }
+            }
           }
         }
         else = {
-          if = {
-            limit = {
-              has_country_flag = wet_ngs_offer_volkmar_handover
-            }
-            clr_country_flag = wet_ngs_offer_volkmar_handover
-            set_variable = {
-              wet_ngs_offer_volkmar_handover_days = 0
-            }
-            set_variable = {
-              wet_ngs_offer_volkmar_handover_cooldown = 180
-            }
-            U24 = {
-              wet_ngs_finish_handover_volkmar = yes
-            }
-          }
+          wet_nd_decline_nagashi_108 = yes
         }
       }
-    }
-  }
-  trigger = {
-    U24 = {
-      NOT = {
-        has_country_flag = wet_ngs_restored
-      }
+      wet_nd_queue_relationships = yes
     }
   }
 }
@@ -1037,9 +1042,6 @@ country_event = {
     name = wet_nagashi.109.0
     ai_chance = {
       factor = 80
-    }
-    hidden_effect = {
-      
     }
   }
   option = {
@@ -1067,12 +1069,6 @@ country_event = {
         >
         149
       }
-    }
-    effect_tooltip = {
-      
-    }
-    hidden_effect = {
-      
     }
   }
   trigger = {
@@ -1430,9 +1426,6 @@ country_event = {
     ai_chance = {
       factor = 80
     }
-    hidden_effect = {
-      
-    }
   }
   option = {
     name = wet_nagashi.113.1
@@ -1459,12 +1452,6 @@ country_event = {
         >
         149
       }
-    }
-    effect_tooltip = {
-      
-    }
-    hidden_effect = {
-      
     }
   }
   trigger = {
@@ -1816,6 +1803,13 @@ country_event = {
   desc = wet_nagashi.117.d
   picture = GFX_wet_event_forbidden_ritual
   is_triggered_only = yes
+  trigger = {
+    U24 = {
+      NOT = {
+        has_country_flag = wet_ngs_restored
+      }
+    }
+  }
   timeout_days = 30
   option = {
     name = wet_nagashi.117.0
@@ -1824,63 +1818,8 @@ country_event = {
       factor = 15
     }
     hidden_effect = {
-      if = {
-        limit = {
-          U24 = {
-            NOT = {
-              has_country_flag = wet_ngs_restored
-            }
-          }
-        }
-        if = {
-          limit = {
-            has_country_flag = wet_ngs_offer_aliathra_handover
-          }
-          if = {
-            limit = {
-              has_country_flag = wet_ngs_offer_aliathra_handover
-              tag = A13
-              exists = yes
-              has_country_flag = wet_ngs_pledged
-              has_country_flag = wet_ult_custodian
-              H06 = {
-                wet_ult_captive = yes
-                has_character = WET_ULT_Aliathra
-              }
-              any_controlled_state = {
-                has_state_flag = wet_ult_prison
-                is_fully_controlled_by = A13
-              }
-              U24 = {
-                capital_scope = {
-                  is_fully_controlled_by = U24
-                }
-              }
-              check_variable = {
-                wet_ngs_aliathra_handover_token = H06.wet_ult_custody_generation
-              }
-              U24 = {
-                always = yes
-              }
-            }
-            U24 = {
-              wet_ngs_refuse_handover_aliathra = yes
-            }
-          }
-          else = {
-            U24 = {
-              wet_ngs_finish_handover_aliathra = yes
-            }
-          }
-          clr_country_flag = wet_ngs_offer_aliathra_handover
-          set_variable = {
-            wet_ngs_offer_aliathra_handover_days = 0
-          }
-          set_variable = {
-            wet_ngs_offer_aliathra_handover_cooldown = 180
-          }
-        }
-      }
+      wet_nd_decline_nagashi_117 = yes
+      wet_nd_queue_relationships = yes
     }
   }
   option = {
@@ -1939,11 +1878,7 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          U24 = {
-            NOT = {
-              has_country_flag = wet_ngs_restored
-            }
-          }
+          has_country_flag = wet_nd_pending_nagashi_117
         }
         if = {
           limit = {
@@ -1971,62 +1906,97 @@ country_event = {
             U24 = {
               always = yes
             }
-          }
-          clr_country_flag = wet_ngs_offer_aliathra_handover
-          set_variable = {
-            wet_ngs_offer_aliathra_handover_days = 0
-          }
-          U24 = {
-            set_variable = {
-              wet_ult_custody_token = H06.wet_ult_custody_generation
+            U24 = {
+              NOT = {
+                has_country_flag = wet_ngs_restored
+              }
             }
-            set_country_flag = wet_ult_custody_transfer_accepted
-            wet_ult_accept_custody = yes
-            wet_ngs_bonus_aliathra = yes
-            wet_ngs_count_victims = yes
           }
+          clr_country_flag = wet_nd_pending_nagashi_117
           if = {
             limit = {
               U24 = {
-                wet_ngs_holds_aliathra = yes
+                NOT = {
+                  has_country_flag = wet_ngs_restored
+                }
               }
             }
-            U24 = {
+            if = {
+              limit = {
+                has_country_flag = wet_ngs_offer_aliathra_handover
+                tag = A13
+                exists = yes
+                has_country_flag = wet_ngs_pledged
+                has_country_flag = wet_ult_custodian
+                H06 = {
+                  wet_ult_captive = yes
+                  has_character = WET_ULT_Aliathra
+                }
+                any_controlled_state = {
+                  has_state_flag = wet_ult_prison
+                  is_fully_controlled_by = A13
+                }
+                U24 = {
+                  capital_scope = {
+                    is_fully_controlled_by = U24
+                  }
+                }
+                check_variable = {
+                  wet_ngs_aliathra_handover_token = H06.wet_ult_custody_generation
+                }
+                U24 = {
+                  always = yes
+                }
+              }
+              clr_country_flag = wet_ngs_offer_aliathra_handover
+              U24 = {
+                set_variable = {
+                  wet_ult_custody_token = H06.wet_ult_custody_generation
+                }
+                set_country_flag = wet_ult_custody_transfer_accepted
+                wet_ult_accept_custody = yes
+                wet_ngs_bonus_aliathra = yes
+              }
+              if = {
+                limit = {
+                  U24 = {
+                    wet_ngs_holds_aliathra = yes
+                  }
+                }
+                U24 = {
 
+                }
+              }
+              set_country_flag = {
+                flag = wet_ngs_offer_aliathra_handover_cooldown
+                days = 180
+              }
+              U24 = {
+                wet_ngs_finish_handover_aliathra = yes
+              }
             }
-          }
-          set_variable = {
-            wet_ngs_offer_aliathra_handover_cooldown = 180
-          }
-          U24 = {
-            wet_ngs_finish_handover_aliathra = yes
+            else = {
+              if = {
+                limit = {
+                  has_country_flag = wet_ngs_offer_aliathra_handover
+                }
+                clr_country_flag = wet_ngs_offer_aliathra_handover
+                set_country_flag = {
+                  flag = wet_ngs_offer_aliathra_handover_cooldown
+                  days = 180
+                }
+                U24 = {
+                  wet_ngs_finish_handover_aliathra = yes
+                }
+              }
+            }
           }
         }
         else = {
-          if = {
-            limit = {
-              has_country_flag = wet_ngs_offer_aliathra_handover
-            }
-            clr_country_flag = wet_ngs_offer_aliathra_handover
-            set_variable = {
-              wet_ngs_offer_aliathra_handover_days = 0
-            }
-            set_variable = {
-              wet_ngs_offer_aliathra_handover_cooldown = 180
-            }
-            U24 = {
-              wet_ngs_finish_handover_aliathra = yes
-            }
-          }
+          wet_nd_decline_nagashi_117 = yes
         }
       }
-    }
-  }
-  trigger = {
-    U24 = {
-      NOT = {
-        has_country_flag = wet_ngs_restored
-      }
+      wet_nd_queue_relationships = yes
     }
   }
 }
@@ -2381,9 +2351,6 @@ country_event = {
     ai_chance = {
       factor = 80
     }
-    hidden_effect = {
-      
-    }
   }
   option = {
     name = wet_nagashi.121.1
@@ -2410,12 +2377,6 @@ country_event = {
         >
         149
       }
-    }
-    effect_tooltip = {
-      
-    }
-    hidden_effect = {
-      
     }
   }
   trigger = {
@@ -2773,9 +2734,6 @@ country_event = {
     ai_chance = {
       factor = 80
     }
-    hidden_effect = {
-      
-    }
   }
   option = {
     name = wet_nagashi.125.1
@@ -2802,12 +2760,6 @@ country_event = {
         >
         149
       }
-    }
-    effect_tooltip = {
-      
-    }
-    hidden_effect = {
-      
     }
   }
   trigger = {
@@ -3165,9 +3117,6 @@ country_event = {
     ai_chance = {
       factor = 80
     }
-    hidden_effect = {
-      
-    }
   }
   option = {
     name = wet_nagashi.129.1
@@ -3195,12 +3144,6 @@ country_event = {
         149
       }
     }
-    effect_tooltip = {
-      
-    }
-    hidden_effect = {
-      
-    }
   }
   trigger = {
     always = no
@@ -3220,18 +3163,8 @@ country_event = {
       factor = 15
     }
     hidden_effect = {
-      if = {
-        limit = {
-          has_country_flag = wet_ngs_offer_dolmen
-        }
-        clr_country_flag = wet_ngs_offer_dolmen
-        set_variable = {
-          wet_ngs_offer_dolmen_days = 0
-        }
-        set_variable = {
-          wet_ngs_offer_dolmen_cooldown = 180
-        }
-      }
+      wet_nd_decline_nagashi_130 = yes
+      wet_nd_queue_relationships = yes
     }
   }
   option = {
@@ -3257,49 +3190,68 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          has_country_flag = wet_ngs_offer_dolmen
-          exists = yes
-          NOT = {
-            has_war_with = U24
-          }
-          718 = {
-            is_owned_by = PREV
-            is_fully_controlled_by = PREV
-          }
+          has_country_flag = wet_nd_pending_nagashi_130
         }
-        clr_country_flag = wet_ngs_offer_dolmen
-        set_variable = {
-          wet_ngs_offer_dolmen_days = 0
-        }
-        set_country_flag = wet_ngs_dolmen_permission
-        give_military_access = U24
-        add_political_power = 25
-        if = {
-          limit = {
-            always = yes
-          }
-        }
-        set_variable = {
-          wet_ngs_offer_dolmen_cooldown = 180
-        }
-        U24 = {
-          wet_ngs_resolve_dolmen_expedition = yes
-        }
-      }
-      else = {
         if = {
           limit = {
             has_country_flag = wet_ngs_offer_dolmen
+            exists = yes
+            NOT = {
+              has_war_with = U24
+            }
+            718 = {
+              is_owned_by = PREV
+              is_fully_controlled_by = PREV
+            }
           }
-          clr_country_flag = wet_ngs_offer_dolmen
-          set_variable = {
-            wet_ngs_offer_dolmen_days = 0
+          clr_country_flag = wet_nd_pending_nagashi_130
+          if = {
+            limit = {
+              has_country_flag = wet_ngs_offer_dolmen
+              exists = yes
+              NOT = {
+                has_war_with = U24
+              }
+              718 = {
+                is_owned_by = PREV
+                is_fully_controlled_by = PREV
+              }
+            }
+            clr_country_flag = wet_ngs_offer_dolmen
+            set_country_flag = wet_ngs_dolmen_permission
+            give_military_access = U24
+            add_political_power = 25
+            if = {
+              limit = {
+                always = yes
+              }
+            }
+            set_country_flag = {
+              flag = wet_ngs_offer_dolmen_cooldown
+              days = 180
+            }
+            U24 = {
+              wet_ngs_resolve_dolmen_expedition = yes
+            }
           }
-          set_variable = {
-            wet_ngs_offer_dolmen_cooldown = 180
+          else = {
+            if = {
+              limit = {
+                has_country_flag = wet_ngs_offer_dolmen
+              }
+              clr_country_flag = wet_ngs_offer_dolmen
+              set_country_flag = {
+                flag = wet_ngs_offer_dolmen_cooldown
+                days = 180
+              }
+            }
           }
         }
+        else = {
+          wet_nd_decline_nagashi_130 = yes
+        }
       }
+      wet_nd_queue_relationships = yes
     }
   }
 }
@@ -3412,20 +3364,12 @@ country_event = {
     ai_chance = {
       factor = 100
     }
-    effect_tooltip = {
-      U24 = {
-        country_event = {
-          id = wet_nagashi.133
-        }
-      }
+    trigger = {
+      wet_ngs_settra_reply_valid = yes
     }
+    custom_effect_tooltip = wet_nagashi.135.0_effect
     hidden_effect = {
-      set_global_flag = wet_story_settra_refused
-      U24 = {
-        country_event = {
-          id = wet_nagashi.133
-        }
-      }
+      wet_ngs_settra_refuse_mortarch = yes
     }
   }
   option = {
@@ -3434,35 +3378,27 @@ country_event = {
       factor = 0
     }
     trigger = {
+      wet_ngs_settra_reply_valid = yes
       is_ai = no
-      has_character = WET_Z01_leader
     }
-    effect_tooltip = {
-      diplomatic_relation = {
-        country = U24
-        relation = non_aggression_pact
-        active = yes
-      }
-      U24 = {
-        country_event = {
-          id = wet_nagashi.134
-        }
-      }
-    }
+    custom_effect_tooltip = wet_nagashi.135.1_effect
     hidden_effect = {
-      set_global_flag = wet_story_settra_mortarch
-      diplomatic_relation = {
-        country = U24
-        relation = non_aggression_pact
-        active = yes
+      wet_ngs_settra_accept_mortarch = yes
+    }
+  }
+  option = {
+    name = wet_nagashi.135.2
+    ai_chance = {
+      factor = 100
+    }
+    trigger = {
+      NOT = {
+        wet_ngs_settra_reply_valid = yes
       }
-      U24 = { save_event_target_as = wet_review_pact_partner }
-wet_review_announce_pact = yes
-      U24 = {
-        country_event = {
-          id = wet_nagashi.134
-        }
-      }
+    }
+    custom_effect_tooltip = wet_nagashi.135.2_effect
+    hidden_effect = {
+      wet_ngs_settra_cancel_offer = yes
     }
   }
 }
@@ -3480,18 +3416,8 @@ country_event = {
       factor = 15
     }
     hidden_effect = {
-      if = {
-        limit = {
-          has_country_flag = wet_ngs_offer_compact_living
-        }
-        clr_country_flag = wet_ngs_offer_compact_living
-        set_variable = {
-          wet_ngs_offer_compact_living_days = 0
-        }
-        set_variable = {
-          wet_ngs_offer_compact_living_cooldown = 180
-        }
-      }
+      wet_nd_decline_nagashi_136 = yes
+      wet_nd_queue_relationships = yes
     }
   }
   option = {
@@ -3520,10 +3446,17 @@ country_event = {
       }
     }
     effect_tooltip = {
-      diplomatic_relation = {
-        country = U24
-        relation = non_aggression_pact
-        active = yes
+      if = {
+        limit = {
+          NOT = {
+            has_non_aggression_pact_with = U24
+          }
+        }
+        diplomatic_relation = {
+          country = U24
+          relation = non_aggression_pact
+          active = yes
+        }
       }
       if = {
         limit = {
@@ -3537,66 +3470,99 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          has_country_flag = wet_ngs_offer_compact_living
-          wet_ngs_living_leader = yes
-          NOT = {
-            has_war_with = U24
-          }
-          U24 = {
-            has_country_flag = wet_ngs_policy_living
-            NOT = {
-              has_country_flag = wet_ngs_renunciation_notice
-            }
-          }
-          U24 = {
-            always = yes
-          }
+          has_country_flag = wet_nd_pending_nagashi_136
         }
-        clr_country_flag = wet_ngs_offer_compact_living
-        set_variable = {
-          wet_ngs_offer_compact_living_days = 0
-        }
-        diplomatic_relation = {
-          country = U24
-          relation = non_aggression_pact
-          active = yes
-        }
-        U24 = { save_event_target_as = wet_review_pact_partner }
-wet_review_announce_pact = yes
-        set_country_flag = wet_ngs_pact_signatory
-        set_country_flag = wet_ngs_pact_living
-        U24 = {
-          clear_array = wet_ngs_pact_partner
-          add_to_array = {
-            wet_ngs_pact_partner = PREV
-          }
-        }
-        if = {
-          limit = {
-            always = yes
-          }
-          U24 = {
-
-          }
-        }
-        set_variable = {
-          wet_ngs_offer_compact_living_cooldown = 180
-        }
-      }
-      else = {
         if = {
           limit = {
             has_country_flag = wet_ngs_offer_compact_living
+            wet_ngs_living_leader = yes
+            NOT = {
+              has_war_with = U24
+            }
+            U24 = {
+              has_country_flag = wet_ngs_policy_living
+              NOT = {
+                has_country_flag = wet_ngs_renunciation_notice
+              }
+            }
+            U24 = {
+              always = yes
+            }
           }
-          clr_country_flag = wet_ngs_offer_compact_living
-          set_variable = {
-            wet_ngs_offer_compact_living_days = 0
+          clr_country_flag = wet_nd_pending_nagashi_136
+          if = {
+            limit = {
+              has_country_flag = wet_ngs_offer_compact_living
+              wet_ngs_living_leader = yes
+              NOT = {
+                has_war_with = U24
+              }
+              U24 = {
+                has_country_flag = wet_ngs_policy_living
+                NOT = {
+                  has_country_flag = wet_ngs_renunciation_notice
+                }
+              }
+              U24 = {
+                always = yes
+              }
+            }
+            clr_country_flag = wet_ngs_offer_compact_living
+            if = {
+              limit = {
+                NOT = {
+                  has_non_aggression_pact_with = U24
+                }
+              }
+              diplomatic_relation = {
+                country = U24
+                relation = non_aggression_pact
+                active = yes
+              }
+            }
+            U24 = {
+              save_event_target_as = wet_review_pact_partner
+            }
+            wet_review_announce_pact = yes
+            set_country_flag = wet_ngs_pact_signatory
+            set_country_flag = wet_ngs_pact_living
+            U24 = {
+              clear_array = wet_ngs_pact_partner
+              add_to_array = {
+                wet_ngs_pact_partner = PREV
+              }
+            }
+            if = {
+              limit = {
+                always = yes
+              }
+              U24 = {
+
+              }
+            }
+            set_country_flag = {
+              flag = wet_ngs_offer_compact_living_cooldown
+              days = 180
+            }
           }
-          set_variable = {
-            wet_ngs_offer_compact_living_cooldown = 180
+          else = {
+            if = {
+              limit = {
+                has_country_flag = wet_ngs_offer_compact_living
+              }
+              clr_country_flag = wet_ngs_offer_compact_living
+              set_country_flag = {
+                flag = wet_ngs_offer_compact_living_cooldown
+                days = 180
+              }
+            }
           }
         }
+        else = {
+          wet_nd_decline_nagashi_136 = yes
+        }
       }
+      wet_nd_queue_relationships = yes
     }
   }
 }
@@ -3614,18 +3580,8 @@ country_event = {
       factor = 15
     }
     hidden_effect = {
-      if = {
-        limit = {
-          has_country_flag = wet_ngs_offer_compact_rats
-        }
-        clr_country_flag = wet_ngs_offer_compact_rats
-        set_variable = {
-          wet_ngs_offer_compact_rats_days = 0
-        }
-        set_variable = {
-          wet_ngs_offer_compact_rats_cooldown = 180
-        }
-      }
+      wet_nd_decline_nagashi_137 = yes
+      wet_nd_queue_relationships = yes
     }
   }
   option = {
@@ -3654,10 +3610,17 @@ country_event = {
       }
     }
     effect_tooltip = {
-      diplomatic_relation = {
-        country = U24
-        relation = non_aggression_pact
-        active = yes
+      if = {
+        limit = {
+          NOT = {
+            has_non_aggression_pact_with = U24
+          }
+        }
+        diplomatic_relation = {
+          country = U24
+          relation = non_aggression_pact
+          active = yes
+        }
       }
       if = {
         limit = {
@@ -3671,80 +3634,114 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          has_country_flag = wet_ngs_offer_compact_rats
-          wet_ngs_rats_leader = yes
-          NOT = {
-            has_war_with = U24
-          }
-          U24 = {
-            has_country_flag = wet_ngs_policy_rats
-            NOT = {
-              has_country_flag = wet_ngs_renunciation_notice
-            }
-          }
-          U24 = {
-            always = yes
-          }
+          has_country_flag = wet_nd_pending_nagashi_137
         }
-        clr_country_flag = wet_ngs_offer_compact_rats
-        set_variable = {
-          wet_ngs_offer_compact_rats_days = 0
-        }
-        diplomatic_relation = {
-          country = U24
-          relation = non_aggression_pact
-          active = yes
-        }
-        U24 = { save_event_target_as = wet_review_pact_partner }
-wet_review_announce_pact = yes
-        set_country_flag = wet_ngs_pact_signatory
-        set_country_flag = wet_ngs_pact_rats
-        U24 = {
-          clear_array = wet_ngs_pact_partner
-          add_to_array = {
-            wet_ngs_pact_partner = PREV
-          }
-        }
-        if = {
-          limit = {
-            tag = U25
-          }
-          U24 = {
-            set_country_flag = wet_skv_pact_signatory
-            set_country_flag = wet_skv_pact_nagash
-          }
-          set_country_flag = wet_skv_pact_nagash
-          clear_array = wet_skv_pact_partner
-          add_to_array = {
-            wet_skv_pact_partner = U24
-          }
-        }
-        if = {
-          limit = {
-            always = yes
-          }
-          U24 = {
-
-          }
-        }
-        set_variable = {
-          wet_ngs_offer_compact_rats_cooldown = 180
-        }
-      }
-      else = {
         if = {
           limit = {
             has_country_flag = wet_ngs_offer_compact_rats
+            wet_ngs_rats_leader = yes
+            NOT = {
+              has_war_with = U24
+            }
+            U24 = {
+              has_country_flag = wet_ngs_policy_rats
+              NOT = {
+                has_country_flag = wet_ngs_renunciation_notice
+              }
+            }
+            U24 = {
+              always = yes
+            }
           }
-          clr_country_flag = wet_ngs_offer_compact_rats
-          set_variable = {
-            wet_ngs_offer_compact_rats_days = 0
+          clr_country_flag = wet_nd_pending_nagashi_137
+          if = {
+            limit = {
+              has_country_flag = wet_ngs_offer_compact_rats
+              wet_ngs_rats_leader = yes
+              NOT = {
+                has_war_with = U24
+              }
+              U24 = {
+                has_country_flag = wet_ngs_policy_rats
+                NOT = {
+                  has_country_flag = wet_ngs_renunciation_notice
+                }
+              }
+              U24 = {
+                always = yes
+              }
+            }
+            clr_country_flag = wet_ngs_offer_compact_rats
+            if = {
+              limit = {
+                NOT = {
+                  has_non_aggression_pact_with = U24
+                }
+              }
+              diplomatic_relation = {
+                country = U24
+                relation = non_aggression_pact
+                active = yes
+              }
+            }
+            U24 = {
+              save_event_target_as = wet_review_pact_partner
+            }
+            wet_review_announce_pact = yes
+            set_country_flag = wet_ngs_pact_signatory
+            set_country_flag = wet_ngs_pact_rats
+            U24 = {
+              clear_array = wet_ngs_pact_partner
+              add_to_array = {
+                wet_ngs_pact_partner = PREV
+              }
+            }
+            if = {
+              limit = {
+                tag = U25
+              }
+              U24 = {
+                set_country_flag = wet_skv_pact_signatory
+                set_country_flag = wet_skv_pact_nagash
+                wet_nd_queue_relationships = yes
+              }
+              set_country_flag = wet_skv_pact_nagash
+              clear_array = wet_skv_pact_partner
+              add_to_array = {
+                wet_skv_pact_partner = U24
+              }
+            }
+            if = {
+              limit = {
+                always = yes
+              }
+              U24 = {
+
+              }
+            }
+            set_country_flag = {
+              flag = wet_ngs_offer_compact_rats_cooldown
+              days = 180
+            }
           }
-          set_variable = {
-            wet_ngs_offer_compact_rats_cooldown = 180
+          else = {
+            if = {
+              limit = {
+                has_country_flag = wet_ngs_offer_compact_rats
+              }
+              clr_country_flag = wet_ngs_offer_compact_rats
+              set_country_flag = {
+                flag = wet_ngs_offer_compact_rats_cooldown
+                days = 180
+              }
+            }
           }
         }
+        else = {
+          wet_nd_decline_nagashi_137 = yes
+        }
       }
+      wet_nd_queue_relationships = yes
     }
   }
 }
@@ -3762,18 +3759,8 @@ country_event = {
       factor = 15
     }
     hidden_effect = {
-      if = {
-        limit = {
-          has_country_flag = wet_ngs_offer_compact_chaos
-        }
-        clr_country_flag = wet_ngs_offer_compact_chaos
-        set_variable = {
-          wet_ngs_offer_compact_chaos_days = 0
-        }
-        set_variable = {
-          wet_ngs_offer_compact_chaos_cooldown = 180
-        }
-      }
+      wet_nd_decline_nagashi_138 = yes
+      wet_nd_queue_relationships = yes
     }
   }
   option = {
@@ -3802,10 +3789,17 @@ country_event = {
       }
     }
     effect_tooltip = {
-      diplomatic_relation = {
-        country = U24
-        relation = non_aggression_pact
-        active = yes
+      if = {
+        limit = {
+          NOT = {
+            has_non_aggression_pact_with = U24
+          }
+        }
+        diplomatic_relation = {
+          country = U24
+          relation = non_aggression_pact
+          active = yes
+        }
       }
       if = {
         limit = {
@@ -3819,67 +3813,108 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          has_country_flag = wet_ngs_offer_compact_chaos
-          wet_ngs_chaos_leader = yes
-          NOT = {
-            has_war_with = U24
-          }
-          U24 = {
-            has_country_flag = wet_ngs_policy_chaos
-            NOT = {
-              has_country_flag = wet_ngs_renunciation_notice
-            }
-          }
-          U24 = {
-            always = yes
-          }
+          has_country_flag = wet_nd_pending_nagashi_138
         }
-        clr_country_flag = wet_ngs_offer_compact_chaos
-        set_variable = {
-          wet_ngs_offer_compact_chaos_days = 0
-        }
-        diplomatic_relation = {
-          country = U24
-          relation = non_aggression_pact
-          active = yes
-        }
-        U24 = { save_event_target_as = wet_review_pact_partner }
-wet_review_announce_pact = yes
-        set_country_flag = wet_ngs_pact_signatory
-        set_country_flag = wet_ngs_pact_chaos
-        U24 = {
-          clear_array = wet_ngs_pact_partner
-          add_to_array = {
-            wet_ngs_pact_partner = PREV
-          }
-        }
-        if = {
-          limit = {
-            always = yes
-          }
-          U24 = {
-
-          }
-        }
-        set_variable = {
-          wet_ngs_offer_compact_chaos_cooldown = 180
-        }
-      }
-      else = {
         if = {
           limit = {
             has_country_flag = wet_ngs_offer_compact_chaos
+            wet_ngs_chaos_leader = yes
+            NOT = {
+              has_war_with = U24
+            }
+            U24 = {
+              has_country_flag = wet_ngs_policy_chaos
+              NOT = {
+                has_country_flag = wet_ngs_renunciation_notice
+              }
+            }
+            U24 = {
+              always = yes
+            }
           }
-          clr_country_flag = wet_ngs_offer_compact_chaos
-          set_variable = {
-            wet_ngs_offer_compact_chaos_days = 0
+          clr_country_flag = wet_nd_pending_nagashi_138
+          if = {
+            limit = {
+              has_country_flag = wet_ngs_offer_compact_chaos
+              wet_ngs_chaos_leader = yes
+              NOT = {
+                has_war_with = U24
+              }
+              U24 = {
+                has_country_flag = wet_ngs_policy_chaos
+                NOT = {
+                  has_country_flag = wet_ngs_renunciation_notice
+                }
+              }
+              U24 = {
+                always = yes
+              }
+            }
+            clr_country_flag = wet_ngs_offer_compact_chaos
+            if = {
+              limit = {
+                NOT = {
+                  has_non_aggression_pact_with = U24
+                }
+              }
+              diplomatic_relation = {
+                country = U24
+                relation = non_aggression_pact
+                active = yes
+              }
+            }
+            U24 = {
+              save_event_target_as = wet_review_pact_partner
+            }
+            wet_review_announce_pact = yes
+            set_country_flag = wet_ngs_pact_signatory
+            set_country_flag = wet_ngs_pact_chaos
+            U24 = {
+              clear_array = wet_ngs_pact_partner
+              add_to_array = {
+                wet_ngs_pact_partner = PREV
+              }
+            }
+            if = {
+              limit = {
+                always = yes
+              }
+              U24 = {
+
+              }
+            }
+            set_country_flag = {
+              flag = wet_ngs_offer_compact_chaos_cooldown
+              days = 180
+            }
           }
-          set_variable = {
-            wet_ngs_offer_compact_chaos_cooldown = 180
+          else = {
+            if = {
+              limit = {
+                has_country_flag = wet_ngs_offer_compact_chaos
+              }
+              clr_country_flag = wet_ngs_offer_compact_chaos
+              set_country_flag = {
+                flag = wet_ngs_offer_compact_chaos_cooldown
+                days = 180
+              }
+            }
           }
         }
+        else = {
+          wet_nd_decline_nagashi_138 = yes
+        }
       }
+      wet_nd_queue_relationships = yes
     }
+  }
+  trigger = {
+    NOT = {
+      has_country_flag = wet_ngs_compact_chaos_seen
+    }
+  }
+  immediate = {
+    set_country_flag = wet_ngs_compact_chaos_seen
   }
 }
 country_event = {
@@ -3896,18 +3931,8 @@ country_event = {
       factor = 15
     }
     hidden_effect = {
-      if = {
-        limit = {
-          has_country_flag = wet_ngs_offer_passage_living
-        }
-        clr_country_flag = wet_ngs_offer_passage_living
-        set_variable = {
-          wet_ngs_offer_passage_living_days = 0
-        }
-        set_variable = {
-          wet_ngs_offer_passage_living_cooldown = 180
-        }
-      }
+      wet_nd_decline_nagashi_139 = yes
+      wet_nd_queue_relationships = yes
     }
   }
   option = {
@@ -3945,53 +3970,76 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          has_country_flag = wet_ngs_offer_passage_living
-          exists = yes
-          NOT = {
-            tag = U24
-          }
-          NOT = {
-            tag = WST
-          }
-          NOT = {
-            has_war_with = U24
-          }
-          wet_ngs_pact_live = yes
-          has_country_flag = wet_ngs_pact_living
+          has_country_flag = wet_nd_pending_nagashi_139
         }
-        clr_country_flag = wet_ngs_offer_passage_living
-        set_variable = {
-          wet_ngs_offer_passage_living_days = 0
-        }
-        give_military_access = U24
-        add_political_power = 25
-        add_opinion_modifier = {
-          target = U24
-          modifier = wet_ngs_friendship
-        }
-        if = {
-          limit = {
-            always = yes
-          }
-        }
-        set_variable = {
-          wet_ngs_offer_passage_living_cooldown = 180
-        }
-      }
-      else = {
         if = {
           limit = {
             has_country_flag = wet_ngs_offer_passage_living
+            exists = yes
+            NOT = {
+              tag = U24
+            }
+            NOT = {
+              tag = WST
+            }
+            NOT = {
+              has_war_with = U24
+            }
+            wet_ngs_pact_live = yes
+            has_country_flag = wet_ngs_pact_living
           }
-          clr_country_flag = wet_ngs_offer_passage_living
-          set_variable = {
-            wet_ngs_offer_passage_living_days = 0
+          clr_country_flag = wet_nd_pending_nagashi_139
+          if = {
+            limit = {
+              has_country_flag = wet_ngs_offer_passage_living
+              exists = yes
+              NOT = {
+                tag = U24
+              }
+              NOT = {
+                tag = WST
+              }
+              NOT = {
+                has_war_with = U24
+              }
+              wet_ngs_pact_live = yes
+              has_country_flag = wet_ngs_pact_living
+            }
+            clr_country_flag = wet_ngs_offer_passage_living
+            give_military_access = U24
+            add_political_power = 25
+            add_opinion_modifier = {
+              target = U24
+              modifier = wet_ngs_friendship
+            }
+            if = {
+              limit = {
+                always = yes
+              }
+            }
+            set_country_flag = {
+              flag = wet_ngs_offer_passage_living_cooldown
+              days = 180
+            }
           }
-          set_variable = {
-            wet_ngs_offer_passage_living_cooldown = 180
+          else = {
+            if = {
+              limit = {
+                has_country_flag = wet_ngs_offer_passage_living
+              }
+              clr_country_flag = wet_ngs_offer_passage_living
+              set_country_flag = {
+                flag = wet_ngs_offer_passage_living_cooldown
+                days = 180
+              }
+            }
           }
         }
+        else = {
+          wet_nd_decline_nagashi_139 = yes
+        }
       }
+      wet_nd_queue_relationships = yes
     }
   }
 }
@@ -4009,18 +4057,8 @@ country_event = {
       factor = 15
     }
     hidden_effect = {
-      if = {
-        limit = {
-          has_country_flag = wet_ngs_offer_passage_northern
-        }
-        clr_country_flag = wet_ngs_offer_passage_northern
-        set_variable = {
-          wet_ngs_offer_passage_northern_days = 0
-        }
-        set_variable = {
-          wet_ngs_offer_passage_northern_cooldown = 180
-        }
-      }
+      wet_nd_decline_nagashi_140 = yes
+      wet_nd_queue_relationships = yes
     }
   }
   option = {
@@ -4067,57 +4105,81 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          has_country_flag = wet_ngs_offer_passage_northern
-          exists = yes
-          NOT = {
-            tag = U24
-          }
-          NOT = {
-            tag = WST
-          }
-          NOT = {
-            has_war_with = U24
-          }
-          U24 = {
-            always = yes
-          }
+          has_country_flag = wet_nd_pending_nagashi_140
         }
-        clr_country_flag = wet_ngs_offer_passage_northern
-        set_variable = {
-          wet_ngs_offer_passage_northern_days = 0
-        }
-        give_military_access = U24
-        add_political_power = 25
-        add_opinion_modifier = {
-          target = U24
-          modifier = wet_ngs_friendship
-        }
-        if = {
-          limit = {
-            always = yes
-          }
-          U24 = {
-
-          }
-        }
-        set_variable = {
-          wet_ngs_offer_passage_northern_cooldown = 180
-        }
-      }
-      else = {
         if = {
           limit = {
             has_country_flag = wet_ngs_offer_passage_northern
+            exists = yes
+            NOT = {
+              tag = U24
+            }
+            NOT = {
+              tag = WST
+            }
+            NOT = {
+              has_war_with = U24
+            }
+            U24 = {
+              always = yes
+            }
           }
-          clr_country_flag = wet_ngs_offer_passage_northern
-          set_variable = {
-            wet_ngs_offer_passage_northern_days = 0
+          clr_country_flag = wet_nd_pending_nagashi_140
+          if = {
+            limit = {
+              has_country_flag = wet_ngs_offer_passage_northern
+              exists = yes
+              NOT = {
+                tag = U24
+              }
+              NOT = {
+                tag = WST
+              }
+              NOT = {
+                has_war_with = U24
+              }
+              U24 = {
+                always = yes
+              }
+            }
+            clr_country_flag = wet_ngs_offer_passage_northern
+            give_military_access = U24
+            add_political_power = 25
+            add_opinion_modifier = {
+              target = U24
+              modifier = wet_ngs_friendship
+            }
+            if = {
+              limit = {
+                always = yes
+              }
+              U24 = {
+
+              }
+            }
+            set_country_flag = {
+              flag = wet_ngs_offer_passage_northern_cooldown
+              days = 180
+            }
           }
-          set_variable = {
-            wet_ngs_offer_passage_northern_cooldown = 180
+          else = {
+            if = {
+              limit = {
+                has_country_flag = wet_ngs_offer_passage_northern
+              }
+              clr_country_flag = wet_ngs_offer_passage_northern
+              set_country_flag = {
+                flag = wet_ngs_offer_passage_northern_cooldown
+                days = 180
+              }
+            }
           }
         }
+        else = {
+          wet_nd_decline_nagashi_140 = yes
+        }
       }
+      wet_nd_queue_relationships = yes
     }
   }
 }
@@ -4135,18 +4197,8 @@ country_event = {
       factor = 15
     }
     hidden_effect = {
-      if = {
-        limit = {
-          has_country_flag = wet_ngs_offer_passage_independent
-        }
-        clr_country_flag = wet_ngs_offer_passage_independent
-        set_variable = {
-          wet_ngs_offer_passage_independent_days = 0
-        }
-        set_variable = {
-          wet_ngs_offer_passage_independent_cooldown = 180
-        }
-      }
+      wet_nd_decline_nagashi_141 = yes
+      wet_nd_queue_relationships = yes
     }
   }
   option = {
@@ -4195,59 +4247,85 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          has_country_flag = wet_ngs_offer_passage_independent
-          exists = yes
-          NOT = {
-            tag = U24
-          }
-          NOT = {
-            tag = WST
-          }
-          NOT = {
-            has_war_with = U24
-          }
-          U24 = {
-            has_political_power
-            >
-            49
-          }
+          has_country_flag = wet_nd_pending_nagashi_141
         }
-        clr_country_flag = wet_ngs_offer_passage_independent
-        set_variable = {
-          wet_ngs_offer_passage_independent_days = 0
-        }
-        give_military_access = U24
-        add_political_power = 25
-        add_opinion_modifier = {
-          target = U24
-          modifier = wet_ngs_friendship
-        }
-        if = {
-          limit = {
-            always = yes
-          }
-          U24 = {
-            add_political_power = -50
-          }
-        }
-        set_variable = {
-          wet_ngs_offer_passage_independent_cooldown = 180
-        }
-      }
-      else = {
         if = {
           limit = {
             has_country_flag = wet_ngs_offer_passage_independent
+            exists = yes
+            NOT = {
+              tag = U24
+            }
+            NOT = {
+              tag = WST
+            }
+            NOT = {
+              has_war_with = U24
+            }
+            U24 = {
+              has_political_power
+              >
+              49
+            }
           }
-          clr_country_flag = wet_ngs_offer_passage_independent
-          set_variable = {
-            wet_ngs_offer_passage_independent_days = 0
+          clr_country_flag = wet_nd_pending_nagashi_141
+          if = {
+            limit = {
+              has_country_flag = wet_ngs_offer_passage_independent
+              exists = yes
+              NOT = {
+                tag = U24
+              }
+              NOT = {
+                tag = WST
+              }
+              NOT = {
+                has_war_with = U24
+              }
+              U24 = {
+                has_political_power
+                >
+                49
+              }
+            }
+            clr_country_flag = wet_ngs_offer_passage_independent
+            give_military_access = U24
+            add_political_power = 25
+            add_opinion_modifier = {
+              target = U24
+              modifier = wet_ngs_friendship
+            }
+            if = {
+              limit = {
+                always = yes
+              }
+              U24 = {
+                add_political_power = -50
+              }
+            }
+            set_country_flag = {
+              flag = wet_ngs_offer_passage_independent_cooldown
+              days = 180
+            }
           }
-          set_variable = {
-            wet_ngs_offer_passage_independent_cooldown = 180
+          else = {
+            if = {
+              limit = {
+                has_country_flag = wet_ngs_offer_passage_independent
+              }
+              clr_country_flag = wet_ngs_offer_passage_independent
+              set_country_flag = {
+                flag = wet_ngs_offer_passage_independent_cooldown
+                days = 180
+              }
+            }
           }
         }
+        else = {
+          wet_nd_decline_nagashi_141 = yes
+        }
       }
+      wet_nd_queue_relationships = yes
     }
   }
 }
@@ -4265,18 +4343,8 @@ country_event = {
       factor = 15
     }
     hidden_effect = {
-      if = {
-        limit = {
-          has_country_flag = wet_ngs_offer_harkon_passage
-        }
-        clr_country_flag = wet_ngs_offer_harkon_passage
-        set_variable = {
-          wet_ngs_offer_harkon_passage_days = 0
-        }
-        set_variable = {
-          wet_ngs_offer_harkon_passage_cooldown = 180
-        }
-      }
+      wet_nd_decline_nagashi_142 = yes
+      wet_nd_queue_relationships = yes
     }
   }
   option = {
@@ -4304,43 +4372,60 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          has_country_flag = wet_ngs_offer_harkon_passage
-          tag = V01
-          exists = yes
-          has_country_flag = wet_ngs_pledged
-          NOT = {
-            has_war_with = U24
-          }
+          has_country_flag = wet_nd_pending_nagashi_142
         }
-        clr_country_flag = wet_ngs_offer_harkon_passage
-        set_variable = {
-          wet_ngs_offer_harkon_passage_days = 0
-        }
-        give_military_access = U24
-        add_political_power = 25
-        if = {
-          limit = {
-            always = yes
-          }
-        }
-        set_variable = {
-          wet_ngs_offer_harkon_passage_cooldown = 180
-        }
-      }
-      else = {
         if = {
           limit = {
             has_country_flag = wet_ngs_offer_harkon_passage
+            tag = V01
+            exists = yes
+            has_country_flag = wet_ngs_pledged
+            NOT = {
+              has_war_with = U24
+            }
           }
-          clr_country_flag = wet_ngs_offer_harkon_passage
-          set_variable = {
-            wet_ngs_offer_harkon_passage_days = 0
+          clr_country_flag = wet_nd_pending_nagashi_142
+          if = {
+            limit = {
+              has_country_flag = wet_ngs_offer_harkon_passage
+              tag = V01
+              exists = yes
+              has_country_flag = wet_ngs_pledged
+              NOT = {
+                has_war_with = U24
+              }
+            }
+            clr_country_flag = wet_ngs_offer_harkon_passage
+            give_military_access = U24
+            add_political_power = 25
+            if = {
+              limit = {
+                always = yes
+              }
+            }
+            set_country_flag = {
+              flag = wet_ngs_offer_harkon_passage_cooldown
+              days = 180
+            }
           }
-          set_variable = {
-            wet_ngs_offer_harkon_passage_cooldown = 180
+          else = {
+            if = {
+              limit = {
+                has_country_flag = wet_ngs_offer_harkon_passage
+              }
+              clr_country_flag = wet_ngs_offer_harkon_passage
+              set_country_flag = {
+                flag = wet_ngs_offer_harkon_passage_cooldown
+                days = 180
+              }
+            }
           }
         }
+        else = {
+          wet_nd_decline_nagashi_142 = yes
+        }
       }
+      wet_nd_queue_relationships = yes
     }
   }
 }
@@ -4358,18 +4443,8 @@ country_event = {
       factor = 15
     }
     hidden_effect = {
-      if = {
-        limit = {
-          has_country_flag = wet_ngs_offer_exchange_living
-        }
-        clr_country_flag = wet_ngs_offer_exchange_living
-        set_variable = {
-          wet_ngs_offer_exchange_living_days = 0
-        }
-        set_variable = {
-          wet_ngs_offer_exchange_living_cooldown = 180
-        }
-      }
+      wet_nd_decline_nagashi_143 = yes
+      wet_nd_queue_relationships = yes
     }
   }
   option = {
@@ -4415,61 +4490,86 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          has_country_flag = wet_ngs_offer_exchange_living
-          wet_ngs_pact_live = yes
-          has_country_flag = wet_ngs_pact_living
-          has_equipment = {
-            support_equipment
-            >
-            99
-          }
-          U24 = {
-            has_equipment = {
-              infantry_equipment
-              >
-              249
-            }
-          }
+          has_country_flag = wet_nd_pending_nagashi_143
         }
-        clr_country_flag = wet_ngs_offer_exchange_living
-        set_variable = {
-          wet_ngs_offer_exchange_living_days = 0
-        }
-        send_equipment = {
-          equipment = support_equipment
-          amount = 100
-          target = U24
-        }
-        U24 = {
-          send_equipment = {
-            equipment = infantry_equipment
-            amount = 250
-            target = PREV
-          }
-        }
-        if = {
-          limit = {
-            always = yes
-          }
-        }
-        set_variable = {
-          wet_ngs_offer_exchange_living_cooldown = 180
-        }
-      }
-      else = {
         if = {
           limit = {
             has_country_flag = wet_ngs_offer_exchange_living
+            wet_ngs_pact_live = yes
+            has_country_flag = wet_ngs_pact_living
+            has_equipment = {
+              support_equipment
+              >
+              99
+            }
+            U24 = {
+              has_equipment = {
+                infantry_equipment
+                >
+                249
+              }
+            }
           }
-          clr_country_flag = wet_ngs_offer_exchange_living
-          set_variable = {
-            wet_ngs_offer_exchange_living_days = 0
+          clr_country_flag = wet_nd_pending_nagashi_143
+          if = {
+            limit = {
+              has_country_flag = wet_ngs_offer_exchange_living
+              wet_ngs_pact_live = yes
+              has_country_flag = wet_ngs_pact_living
+              has_equipment = {
+                support_equipment
+                >
+                99
+              }
+              U24 = {
+                has_equipment = {
+                  infantry_equipment
+                  >
+                  249
+                }
+              }
+            }
+            clr_country_flag = wet_ngs_offer_exchange_living
+            send_equipment = {
+              equipment = support_equipment
+              amount = 100
+              target = U24
+            }
+            U24 = {
+              send_equipment = {
+                equipment = infantry_equipment
+                amount = 250
+                target = PREV
+              }
+            }
+            if = {
+              limit = {
+                always = yes
+              }
+            }
+            set_country_flag = {
+              flag = wet_ngs_offer_exchange_living_cooldown
+              days = 180
+            }
           }
-          set_variable = {
-            wet_ngs_offer_exchange_living_cooldown = 180
+          else = {
+            if = {
+              limit = {
+                has_country_flag = wet_ngs_offer_exchange_living
+              }
+              clr_country_flag = wet_ngs_offer_exchange_living
+              set_country_flag = {
+                flag = wet_ngs_offer_exchange_living_cooldown
+                days = 180
+              }
+            }
           }
         }
+        else = {
+          wet_nd_decline_nagashi_143 = yes
+        }
       }
+      wet_nd_queue_relationships = yes
     }
   }
 }
@@ -4487,18 +4587,8 @@ country_event = {
       factor = 15
     }
     hidden_effect = {
-      if = {
-        limit = {
-          has_country_flag = wet_ngs_offer_exchange_chaos
-        }
-        clr_country_flag = wet_ngs_offer_exchange_chaos
-        set_variable = {
-          wet_ngs_offer_exchange_chaos_days = 0
-        }
-        set_variable = {
-          wet_ngs_offer_exchange_chaos_cooldown = 180
-        }
-      }
+      wet_nd_decline_nagashi_144 = yes
+      wet_nd_queue_relationships = yes
     }
   }
   option = {
@@ -4544,61 +4634,86 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          has_country_flag = wet_ngs_offer_exchange_chaos
-          wet_ngs_pact_live = yes
-          has_country_flag = wet_ngs_pact_chaos
-          has_equipment = {
-            support_equipment
-            >
-            149
-          }
-          U24 = {
-            has_equipment = {
-              infantry_equipment
-              >
-              299
-            }
-          }
+          has_country_flag = wet_nd_pending_nagashi_144
         }
-        clr_country_flag = wet_ngs_offer_exchange_chaos
-        set_variable = {
-          wet_ngs_offer_exchange_chaos_days = 0
-        }
-        send_equipment = {
-          equipment = support_equipment
-          amount = 150
-          target = U24
-        }
-        U24 = {
-          send_equipment = {
-            equipment = infantry_equipment
-            amount = 300
-            target = PREV
-          }
-        }
-        if = {
-          limit = {
-            always = yes
-          }
-        }
-        set_variable = {
-          wet_ngs_offer_exchange_chaos_cooldown = 180
-        }
-      }
-      else = {
         if = {
           limit = {
             has_country_flag = wet_ngs_offer_exchange_chaos
+            wet_ngs_pact_live = yes
+            has_country_flag = wet_ngs_pact_chaos
+            has_equipment = {
+              support_equipment
+              >
+              149
+            }
+            U24 = {
+              has_equipment = {
+                infantry_equipment
+                >
+                299
+              }
+            }
           }
-          clr_country_flag = wet_ngs_offer_exchange_chaos
-          set_variable = {
-            wet_ngs_offer_exchange_chaos_days = 0
+          clr_country_flag = wet_nd_pending_nagashi_144
+          if = {
+            limit = {
+              has_country_flag = wet_ngs_offer_exchange_chaos
+              wet_ngs_pact_live = yes
+              has_country_flag = wet_ngs_pact_chaos
+              has_equipment = {
+                support_equipment
+                >
+                149
+              }
+              U24 = {
+                has_equipment = {
+                  infantry_equipment
+                  >
+                  299
+                }
+              }
+            }
+            clr_country_flag = wet_ngs_offer_exchange_chaos
+            send_equipment = {
+              equipment = support_equipment
+              amount = 150
+              target = U24
+            }
+            U24 = {
+              send_equipment = {
+                equipment = infantry_equipment
+                amount = 300
+                target = PREV
+              }
+            }
+            if = {
+              limit = {
+                always = yes
+              }
+            }
+            set_country_flag = {
+              flag = wet_ngs_offer_exchange_chaos_cooldown
+              days = 180
+            }
           }
-          set_variable = {
-            wet_ngs_offer_exchange_chaos_cooldown = 180
+          else = {
+            if = {
+              limit = {
+                has_country_flag = wet_ngs_offer_exchange_chaos
+              }
+              clr_country_flag = wet_ngs_offer_exchange_chaos
+              set_country_flag = {
+                flag = wet_ngs_offer_exchange_chaos_cooldown
+                days = 180
+              }
+            }
           }
         }
+        else = {
+          wet_nd_decline_nagashi_144 = yes
+        }
       }
+      wet_nd_queue_relationships = yes
     }
   }
 }
@@ -4616,18 +4731,8 @@ country_event = {
       factor = 15
     }
     hidden_effect = {
-      if = {
-        limit = {
-          has_country_flag = wet_ngs_offer_workshop_lore
-        }
-        clr_country_flag = wet_ngs_offer_workshop_lore
-        set_variable = {
-          wet_ngs_offer_workshop_lore_days = 0
-        }
-        set_variable = {
-          wet_ngs_offer_workshop_lore_cooldown = 180
-        }
-      }
+      wet_nd_decline_nagashi_145 = yes
+      wet_nd_queue_relationships = yes
     }
   }
   option = {
@@ -4672,62 +4777,85 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          has_country_flag = wet_ngs_offer_workshop_lore
-          wet_ngs_pact_live = yes
-          has_country_flag = wet_ngs_pact_rats
-          U24 = {
-            has_equipment = {
-              support_equipment
-              >
-              99
-            }
-            NOT = {
-              has_country_flag = wet_ngs_lore_purchased
-            }
-          }
+          has_country_flag = wet_nd_pending_nagashi_145
         }
-        clr_country_flag = wet_ngs_offer_workshop_lore
-        set_variable = {
-          wet_ngs_offer_workshop_lore_days = 0
-        }
-        U24 = {
-          send_equipment = {
-            equipment = support_equipment
-            amount = 100
-            target = PREV
-          }
-          add_tech_bonus = {
-            name = wet_ngs_research_bonus
-            bonus = 0.5
-            uses = 1
-            category = industry
-          }
-          set_country_flag = wet_ngs_lore_purchased
-        }
-        if = {
-          limit = {
-            always = yes
-          }
-          set_country_flag = wet_ngs_offer_workshop_lore_accepted
-        }
-        set_variable = {
-          wet_ngs_offer_workshop_lore_cooldown = 180
-        }
-      }
-      else = {
         if = {
           limit = {
             has_country_flag = wet_ngs_offer_workshop_lore
+            wet_ngs_pact_live = yes
+            has_country_flag = wet_ngs_pact_rats
+            U24 = {
+              has_equipment = {
+                support_equipment
+                >
+                99
+              }
+              NOT = {
+                has_country_flag = wet_ngs_lore_purchased
+              }
+            }
           }
-          clr_country_flag = wet_ngs_offer_workshop_lore
-          set_variable = {
-            wet_ngs_offer_workshop_lore_days = 0
+          clr_country_flag = wet_nd_pending_nagashi_145
+          if = {
+            limit = {
+              has_country_flag = wet_ngs_offer_workshop_lore
+              wet_ngs_pact_live = yes
+              has_country_flag = wet_ngs_pact_rats
+              U24 = {
+                has_equipment = {
+                  support_equipment
+                  >
+                  99
+                }
+                NOT = {
+                  has_country_flag = wet_ngs_lore_purchased
+                }
+              }
+            }
+            clr_country_flag = wet_ngs_offer_workshop_lore
+            U24 = {
+              send_equipment = {
+                equipment = support_equipment
+                amount = 100
+                target = PREV
+              }
+              add_tech_bonus = {
+                name = wet_ngs_research_bonus
+                bonus = 0.5
+                uses = 1
+                category = industry
+              }
+              set_country_flag = wet_ngs_lore_purchased
+            }
+            if = {
+              limit = {
+                always = yes
+              }
+              set_country_flag = wet_ngs_offer_workshop_lore_accepted
+            }
+            set_country_flag = {
+              flag = wet_ngs_offer_workshop_lore_cooldown
+              days = 180
+            }
           }
-          set_variable = {
-            wet_ngs_offer_workshop_lore_cooldown = 180
+          else = {
+            if = {
+              limit = {
+                has_country_flag = wet_ngs_offer_workshop_lore
+              }
+              clr_country_flag = wet_ngs_offer_workshop_lore
+              set_country_flag = {
+                flag = wet_ngs_offer_workshop_lore_cooldown
+                days = 180
+              }
+            }
           }
         }
+        else = {
+          wet_nd_decline_nagashi_145 = yes
+        }
       }
+      wet_nd_queue_relationships = yes
     }
   }
 }
@@ -4745,18 +4873,8 @@ country_event = {
       factor = 15
     }
     hidden_effect = {
-      if = {
-        limit = {
-          has_country_flag = wet_ngs_offer_independent_aid
-        }
-        clr_country_flag = wet_ngs_offer_independent_aid
-        set_variable = {
-          wet_ngs_offer_independent_aid_days = 0
-        }
-        set_variable = {
-          wet_ngs_offer_independent_aid_cooldown = 180
-        }
-      }
+      wet_nd_decline_nagashi_147 = yes
+      wet_nd_queue_relationships = yes
     }
   }
   option = {
@@ -4813,68 +4931,101 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          has_country_flag = wet_ngs_offer_independent_aid
-          exists = yes
-          NOT = {
-            tag = U24
-          }
-          NOT = {
-            tag = WST
-          }
-          NOT = {
-            has_war_with = U24
-          }
-          U24 = {
-            has_equipment = {
-              infantry_equipment
-              >
-              249
-            }
-          }
-          U24 = {
-            has_political_power
-            >
-            49
-          }
+          has_country_flag = wet_nd_pending_nagashi_147
         }
-        clr_country_flag = wet_ngs_offer_independent_aid
-        set_variable = {
-          wet_ngs_offer_independent_aid_days = 0
-        }
-        U24 = {
-          send_equipment = {
-            equipment = infantry_equipment
-            amount = 250
-            target = PREV
-          }
-        }
-        if = {
-          limit = {
-            always = yes
-          }
-          U24 = {
-            add_political_power = -50
-          }
-          set_country_flag = wet_ngs_offer_independent_aid_accepted
-        }
-        set_variable = {
-          wet_ngs_offer_independent_aid_cooldown = 180
-        }
-      }
-      else = {
         if = {
           limit = {
             has_country_flag = wet_ngs_offer_independent_aid
+            exists = yes
+            NOT = {
+              tag = U24
+            }
+            NOT = {
+              tag = WST
+            }
+            NOT = {
+              has_war_with = U24
+            }
+            U24 = {
+              has_equipment = {
+                infantry_equipment
+                >
+                249
+              }
+            }
+            U24 = {
+              has_political_power
+              >
+              49
+            }
           }
-          clr_country_flag = wet_ngs_offer_independent_aid
-          set_variable = {
-            wet_ngs_offer_independent_aid_days = 0
+          clr_country_flag = wet_nd_pending_nagashi_147
+          if = {
+            limit = {
+              has_country_flag = wet_ngs_offer_independent_aid
+              exists = yes
+              NOT = {
+                tag = U24
+              }
+              NOT = {
+                tag = WST
+              }
+              NOT = {
+                has_war_with = U24
+              }
+              U24 = {
+                has_equipment = {
+                  infantry_equipment
+                  >
+                  249
+                }
+              }
+              U24 = {
+                has_political_power
+                >
+                49
+              }
+            }
+            clr_country_flag = wet_ngs_offer_independent_aid
+            U24 = {
+              send_equipment = {
+                equipment = infantry_equipment
+                amount = 250
+                target = PREV
+              }
+            }
+            if = {
+              limit = {
+                always = yes
+              }
+              U24 = {
+                add_political_power = -50
+              }
+              set_country_flag = wet_ngs_offer_independent_aid_accepted
+            }
+            set_country_flag = {
+              flag = wet_ngs_offer_independent_aid_cooldown
+              days = 180
+            }
           }
-          set_variable = {
-            wet_ngs_offer_independent_aid_cooldown = 180
+          else = {
+            if = {
+              limit = {
+                has_country_flag = wet_ngs_offer_independent_aid
+              }
+              clr_country_flag = wet_ngs_offer_independent_aid
+              set_country_flag = {
+                flag = wet_ngs_offer_independent_aid_cooldown
+                days = 180
+              }
+            }
           }
         }
+        else = {
+          wet_nd_decline_nagashi_147 = yes
+        }
       }
+      wet_nd_queue_relationships = yes
     }
   }
 }
@@ -4907,18 +5058,8 @@ country_event = {
       factor = 15
     }
     hidden_effect = {
-      if = {
-        limit = {
-          has_country_flag = wet_ngs_offer_invite_court
-        }
-        clr_country_flag = wet_ngs_offer_invite_court
-        set_variable = {
-          wet_ngs_offer_invite_court_days = 0
-        }
-        set_variable = {
-          wet_ngs_offer_invite_court_cooldown = 180
-        }
-      }
+      wet_nd_decline_nagashi_149 = yes
+      wet_nd_queue_relationships = yes
     }
   }
   option = {
@@ -4965,52 +5106,77 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          has_country_flag = wet_ngs_offer_invite_court
-          wet_ngs_court_eligible = yes
-          has_country_flag = wet_ngs_pledged
-          is_in_faction = no
-          wet_can_join_faction = yes
-          NOT = {
-            any_enemy_country = {
-              is_in_faction_with = U24
-            }
-          }
-          U24 = {
-            is_faction_leader = yes
-            wet_can_join_faction = yes
-            wet_ngs_restored = yes
-          }
+          has_country_flag = wet_nd_pending_nagashi_149
         }
-        clr_country_flag = wet_ngs_offer_invite_court
-        set_variable = {
-          wet_ngs_offer_invite_court_days = 0
-        }
-        U24 = {
-          add_to_faction = PREV
-        }
-        if = {
-          limit = {
-            always = yes
-          }
-        }
-        set_variable = {
-          wet_ngs_offer_invite_court_cooldown = 180
-        }
-      }
-      else = {
         if = {
           limit = {
             has_country_flag = wet_ngs_offer_invite_court
+            wet_ngs_court_eligible = yes
+            has_country_flag = wet_ngs_pledged
+            is_in_faction = no
+            wet_can_join_faction = yes
+            NOT = {
+              any_enemy_country = {
+                is_in_faction_with = U24
+              }
+            }
+            U24 = {
+              is_faction_leader = yes
+              wet_can_join_faction = yes
+              wet_ngs_restored = yes
+            }
           }
-          clr_country_flag = wet_ngs_offer_invite_court
-          set_variable = {
-            wet_ngs_offer_invite_court_days = 0
+          clr_country_flag = wet_nd_pending_nagashi_149
+          if = {
+            limit = {
+              has_country_flag = wet_ngs_offer_invite_court
+              wet_ngs_court_eligible = yes
+              has_country_flag = wet_ngs_pledged
+              is_in_faction = no
+              wet_can_join_faction = yes
+              NOT = {
+                any_enemy_country = {
+                  is_in_faction_with = U24
+                }
+              }
+              U24 = {
+                is_faction_leader = yes
+                wet_can_join_faction = yes
+                wet_ngs_restored = yes
+              }
+            }
+            clr_country_flag = wet_ngs_offer_invite_court
+            U24 = {
+              add_to_faction = PREV
+            }
+            if = {
+              limit = {
+                always = yes
+              }
+            }
+            set_country_flag = {
+              flag = wet_ngs_offer_invite_court_cooldown
+              days = 180
+            }
           }
-          set_variable = {
-            wet_ngs_offer_invite_court_cooldown = 180
+          else = {
+            if = {
+              limit = {
+                has_country_flag = wet_ngs_offer_invite_court
+              }
+              clr_country_flag = wet_ngs_offer_invite_court
+              set_country_flag = {
+                flag = wet_ngs_offer_invite_court_cooldown
+                days = 180
+              }
+            }
           }
         }
+        else = {
+          wet_nd_decline_nagashi_149 = yes
+        }
       }
+      wet_nd_queue_relationships = yes
     }
   }
 }
@@ -5028,18 +5194,8 @@ country_event = {
       factor = 15
     }
     hidden_effect = {
-      if = {
-        limit = {
-          has_country_flag = wet_ngs_offer_nagash_government
-        }
-        clr_country_flag = wet_ngs_offer_nagash_government
-        set_variable = {
-          wet_ngs_offer_nagash_government_days = 0
-        }
-        set_variable = {
-          wet_ngs_offer_nagash_government_cooldown = 180
-        }
-      }
+      wet_nd_decline_nagashi_150 = yes
+      wet_nd_queue_relationships = yes
     }
   }
   option = {
@@ -5150,129 +5306,159 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          has_country_flag = wet_ngs_offer_nagash_government
-          wet_ngs_court_eligible = yes
-          has_country_flag = wet_ngs_pledged
-          communism
-          >
-          0.349
-          NOT = {
-            has_government = communism
-          }
-          U24 = {
-            always = yes
-          }
+          has_country_flag = wet_nd_pending_nagashi_150
         }
-        clr_country_flag = wet_ngs_offer_nagash_government
-        set_variable = {
-          wet_ngs_offer_nagash_government_days = 0
-        }
-        if = {
-          limit = {
-            tag = A13
-          }
-          wet_align_ruler_undead_vampiric = yes
-          set_politics = {
-            ruling_party = communism
-            elections_allowed = no
-          }
-        }
-        if = {
-          limit = {
-            tag = B16
-          }
-          wet_align_ruler_undead_vampiric = yes
-          set_politics = {
-            ruling_party = communism
-            elections_allowed = no
-          }
-        }
-        if = {
-          limit = {
-            tag = A20
-          }
-          wet_align_ruler_undead_vampiric = yes
-          set_politics = {
-            ruling_party = communism
-            elections_allowed = no
-          }
-        }
-        if = {
-          limit = {
-            tag = A68
-          }
-          wet_align_ruler_undead_nagash_worship = yes
-          set_politics = {
-            ruling_party = communism
-            elections_allowed = no
-          }
-        }
-        if = {
-          limit = {
-            tag = B27
-          }
-          wet_align_ruler_undead_vampiric = yes
-          set_politics = {
-            ruling_party = communism
-            elections_allowed = no
-          }
-        }
-        if = {
-          limit = {
-            tag = V01
-          }
-          wet_align_ruler_undead_vampiric = yes
-          set_politics = {
-            ruling_party = communism
-            elections_allowed = no
-          }
-        }
-        if = {
-          limit = {
-            tag = U18
-          }
-          wet_align_ruler_undead_vampiric = yes
-          set_politics = {
-            ruling_party = communism
-            elections_allowed = no
-          }
-        }
-        if = {
-          limit = {
-            tag = A74
-          }
-          wet_align_ruler_undead_vampiric = yes
-          set_politics = {
-            ruling_party = communism
-            elections_allowed = no
-          }
-        }
-        if = {
-          limit = {
-            has_government = communism
-          }
-          U24 = {
-
-          }
-        }
-        set_variable = {
-          wet_ngs_offer_nagash_government_cooldown = 180
-        }
-      }
-      else = {
         if = {
           limit = {
             has_country_flag = wet_ngs_offer_nagash_government
+            wet_ngs_court_eligible = yes
+            has_country_flag = wet_ngs_pledged
+            communism
+            >
+            0.349
+            NOT = {
+              has_government = communism
+            }
+            U24 = {
+              always = yes
+            }
           }
-          clr_country_flag = wet_ngs_offer_nagash_government
-          set_variable = {
-            wet_ngs_offer_nagash_government_days = 0
+          clr_country_flag = wet_nd_pending_nagashi_150
+          if = {
+            limit = {
+              has_country_flag = wet_ngs_offer_nagash_government
+              wet_ngs_court_eligible = yes
+              has_country_flag = wet_ngs_pledged
+              communism
+              >
+              0.349
+              NOT = {
+                has_government = communism
+              }
+              U24 = {
+                always = yes
+              }
+            }
+            clr_country_flag = wet_ngs_offer_nagash_government
+            if = {
+              limit = {
+                tag = A13
+              }
+              wet_align_ruler_undead_vampiric = yes
+              set_politics = {
+                ruling_party = communism
+                elections_allowed = no
+              }
+              wet_nd_queue_relationships = yes
+            }
+            if = {
+              limit = {
+                tag = B16
+              }
+              wet_align_ruler_undead_vampiric = yes
+              set_politics = {
+                ruling_party = communism
+                elections_allowed = no
+              }
+              wet_nd_queue_relationships = yes
+            }
+            if = {
+              limit = {
+                tag = A20
+              }
+              wet_align_ruler_undead_vampiric = yes
+              set_politics = {
+                ruling_party = communism
+                elections_allowed = no
+              }
+              wet_nd_queue_relationships = yes
+            }
+            if = {
+              limit = {
+                tag = A68
+              }
+              wet_align_ruler_undead_nagash_worship = yes
+              set_politics = {
+                ruling_party = communism
+                elections_allowed = no
+              }
+              wet_nd_queue_relationships = yes
+            }
+            if = {
+              limit = {
+                tag = B27
+              }
+              wet_align_ruler_undead_vampiric = yes
+              set_politics = {
+                ruling_party = communism
+                elections_allowed = no
+              }
+              wet_nd_queue_relationships = yes
+            }
+            if = {
+              limit = {
+                tag = V01
+              }
+              wet_align_ruler_undead_vampiric = yes
+              set_politics = {
+                ruling_party = communism
+                elections_allowed = no
+              }
+              wet_nd_queue_relationships = yes
+            }
+            if = {
+              limit = {
+                tag = U18
+              }
+              wet_align_ruler_undead_vampiric = yes
+              set_politics = {
+                ruling_party = communism
+                elections_allowed = no
+              }
+              wet_nd_queue_relationships = yes
+            }
+            if = {
+              limit = {
+                tag = A74
+              }
+              wet_align_ruler_undead_vampiric = yes
+              set_politics = {
+                ruling_party = communism
+                elections_allowed = no
+              }
+              wet_nd_queue_relationships = yes
+            }
+            if = {
+              limit = {
+                has_government = communism
+              }
+              U24 = {
+
+              }
+            }
+            set_country_flag = {
+              flag = wet_ngs_offer_nagash_government_cooldown
+              days = 180
+            }
           }
-          set_variable = {
-            wet_ngs_offer_nagash_government_cooldown = 180
+          else = {
+            if = {
+              limit = {
+                has_country_flag = wet_ngs_offer_nagash_government
+              }
+              clr_country_flag = wet_ngs_offer_nagash_government
+              set_country_flag = {
+                flag = wet_ngs_offer_nagash_government_cooldown
+                days = 180
+              }
+            }
           }
         }
+        else = {
+          wet_nd_decline_nagashi_150 = yes
+        }
       }
+      wet_nd_queue_relationships = yes
     }
   }
 }
@@ -5290,18 +5476,8 @@ country_event = {
       factor = 15
     }
     hidden_effect = {
-      if = {
-        limit = {
-          has_country_flag = wet_ngs_offer_call_mortarch
-        }
-        clr_country_flag = wet_ngs_offer_call_mortarch
-        set_variable = {
-          wet_ngs_offer_call_mortarch_days = 0
-        }
-        set_variable = {
-          wet_ngs_offer_call_mortarch_cooldown = 90
-        }
-      }
+      wet_nd_decline_nagashi_151 = yes
+      wet_nd_queue_relationships = yes
     }
   }
   option = {
@@ -5353,67 +5529,91 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          has_country_flag = wet_ngs_offer_call_mortarch
-          wet_ngs_court_eligible = yes
-          has_country_flag = wet_ngs_pledged
-          is_in_faction_with = U24
-          any_of_scopes = {
-            array = wet_ngs_called_enemy
-            wet_ngs_everchosen_enemy = yes
-            NOT = {
-              wet_ngs_protected = yes
-            }
-            PREV = {
-              can_declare_war_on = PREV
-            }
-          }
+          has_country_flag = wet_nd_pending_nagashi_151
         }
-        clr_country_flag = wet_ngs_offer_call_mortarch
-        set_variable = {
-          wet_ngs_offer_call_mortarch_days = 0
-        }
-        for_each_scope_loop = {
-          array = wet_ngs_called_enemy
-          if = {
-            limit = {
+        if = {
+          limit = {
+            has_country_flag = wet_ngs_offer_call_mortarch
+            wet_ngs_court_eligible = yes
+            has_country_flag = wet_ngs_pledged
+            is_in_faction_with = U24
+            any_of_scopes = {
+              array = wet_ngs_called_enemy
               wet_ngs_everchosen_enemy = yes
+              NOT = {
+                wet_ngs_protected = yes
+              }
               PREV = {
                 can_declare_war_on = PREV
               }
             }
-            PREV = {
-              add_to_war = {
-                targeted_alliance = U24
-                enemy = PREV
-                hostility_reason = asked_to_join
-                single_target_only = yes
+          }
+          clr_country_flag = wet_nd_pending_nagashi_151
+          if = {
+            limit = {
+              has_country_flag = wet_ngs_offer_call_mortarch
+              wet_ngs_court_eligible = yes
+              has_country_flag = wet_ngs_pledged
+              is_in_faction_with = U24
+              any_of_scopes = {
+                array = wet_ngs_called_enemy
+                wet_ngs_everchosen_enemy = yes
+                NOT = {
+                  wet_ngs_protected = yes
+                }
+                PREV = {
+                  can_declare_war_on = PREV
+                }
+              }
+            }
+            clr_country_flag = wet_ngs_offer_call_mortarch
+            for_each_scope_loop = {
+              array = wet_ngs_called_enemy
+              if = {
+                limit = {
+                  wet_ngs_everchosen_enemy = yes
+                  PREV = {
+                    can_declare_war_on = PREV
+                  }
+                }
+                PREV = {
+                  add_to_war = {
+                    targeted_alliance = U24
+                    enemy = PREV
+                    hostility_reason = asked_to_join
+                    single_target_only = yes
+                  }
+                }
+              }
+            }
+            if = {
+              limit = {
+                always = yes
+              }
+            }
+            set_country_flag = {
+              flag = wet_ngs_offer_call_mortarch_cooldown
+              days = 90
+            }
+          }
+          else = {
+            if = {
+              limit = {
+                has_country_flag = wet_ngs_offer_call_mortarch
+              }
+              clr_country_flag = wet_ngs_offer_call_mortarch
+              set_country_flag = {
+                flag = wet_ngs_offer_call_mortarch_cooldown
+                days = 90
               }
             }
           }
         }
-        if = {
-          limit = {
-            always = yes
-          }
-        }
-        set_variable = {
-          wet_ngs_offer_call_mortarch_cooldown = 90
+        else = {
+          wet_nd_decline_nagashi_151 = yes
         }
       }
-      else = {
-        if = {
-          limit = {
-            has_country_flag = wet_ngs_offer_call_mortarch
-          }
-          clr_country_flag = wet_ngs_offer_call_mortarch
-          set_variable = {
-            wet_ngs_offer_call_mortarch_days = 0
-          }
-          set_variable = {
-            wet_ngs_offer_call_mortarch_cooldown = 90
-          }
-        }
-      }
+      wet_nd_queue_relationships = yes
     }
   }
 }
@@ -5431,18 +5631,8 @@ country_event = {
       factor = 15
     }
     hidden_effect = {
-      if = {
-        limit = {
-          has_country_flag = wet_ngs_offer_joint_living
-        }
-        clr_country_flag = wet_ngs_offer_joint_living
-        set_variable = {
-          wet_ngs_offer_joint_living_days = 0
-        }
-        set_variable = {
-          wet_ngs_offer_joint_living_cooldown = 90
-        }
-      }
+      wet_nd_decline_nagashi_152 = yes
+      wet_nd_queue_relationships = yes
     }
   }
   option = {
@@ -5507,87 +5697,116 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          has_country_flag = wet_ngs_offer_joint_living
-          wet_ngs_pact_live = yes
-          has_country_flag = wet_ngs_pact_living
-          U24 = {
-            OR = {
-              is_ai = no
-              wet_ngs_ai_goal_slot_free = yes
-            }
-            has_country_flag = wet_ngs_common_war_pending
-            wet_ngs_restored = yes
-            any_of_scopes = {
-              array = wet_ngs_common_enemy
-              wet_ngs_goal_legal = yes
-              has_war_with = PREV.PREV
-            }
-          }
+          has_country_flag = wet_nd_pending_nagashi_152
         }
-        clr_country_flag = wet_ngs_offer_joint_living
-        set_variable = {
-          wet_ngs_offer_joint_living_days = 0
-        }
-        U24 = {
-          for_each_scope_loop = {
-            array = wet_ngs_common_enemy
-            if = {
-              limit = {
-                wet_ngs_goal_legal = yes
-                has_war_with = PREV.PREV
-                U24 = {
-                  OR = {
-                    is_ai = no
-                    wet_ngs_ai_goal_slot_free = yes
-                  }
-                }
-              }
-              U24 = {
-                create_wargoal = {
-                  type = take_state_focus
-                  target = PREV
-                  generator = PREV.owned_states
-                  expire = 30
-                }
-                if = {
-                  limit = {
-                    is_ai = yes
-                  }
-                  set_country_flag = wet_ngs_goal_issued_today
-                }
-                declare_war_on = {
-                  target = PREV
-                  type = take_state_focus
-                  generator = PREV.owned_states
-                }
-              }
-            }
-          }
-          clr_country_flag = wet_ngs_common_war_pending
-        }
-        if = {
-          limit = {
-            always = yes
-          }
-        }
-        set_variable = {
-          wet_ngs_offer_joint_living_cooldown = 90
-        }
-      }
-      else = {
         if = {
           limit = {
             has_country_flag = wet_ngs_offer_joint_living
+            wet_ngs_pact_live = yes
+            has_country_flag = wet_ngs_pact_living
+            U24 = {
+              OR = {
+                is_ai = no
+                wet_ngs_ai_goal_slot_free = yes
+              }
+              has_country_flag = wet_ngs_common_war_pending
+              wet_ngs_restored = yes
+              any_of_scopes = {
+                array = wet_ngs_common_enemy
+                wet_ngs_goal_legal = yes
+                has_war_with = PREV.PREV
+              }
+            }
           }
-          clr_country_flag = wet_ngs_offer_joint_living
-          set_variable = {
-            wet_ngs_offer_joint_living_days = 0
+          clr_country_flag = wet_nd_pending_nagashi_152
+          if = {
+            limit = {
+              has_country_flag = wet_ngs_offer_joint_living
+              wet_ngs_pact_live = yes
+              has_country_flag = wet_ngs_pact_living
+              U24 = {
+                OR = {
+                  is_ai = no
+                  wet_ngs_ai_goal_slot_free = yes
+                }
+                has_country_flag = wet_ngs_common_war_pending
+                wet_ngs_restored = yes
+                any_of_scopes = {
+                  array = wet_ngs_common_enemy
+                  wet_ngs_goal_legal = yes
+                  has_war_with = PREV.PREV
+                }
+              }
+            }
+            clr_country_flag = wet_ngs_offer_joint_living
+            U24 = {
+              for_each_scope_loop = {
+                array = wet_ngs_common_enemy
+                if = {
+                  limit = {
+                    wet_ngs_goal_legal = yes
+                    has_war_with = PREV.PREV
+                    U24 = {
+                      OR = {
+                        is_ai = no
+                        wet_ngs_ai_goal_slot_free = yes
+                      }
+                    }
+                  }
+                  U24 = {
+                    create_wargoal = {
+                      type = take_state_focus
+                      target = PREV
+                      generator = PREV.owned_states
+                      expire = 30
+                    }
+                    if = {
+                      limit = {
+                        is_ai = yes
+                      }
+                      set_country_flag = {
+                        flag = wet_ngs_goal_issued_today
+                        days = 1
+                      }
+                    }
+                    declare_war_on = {
+                      target = PREV
+                      type = take_state_focus
+                      generator = PREV.owned_states
+                    }
+                  }
+                }
+              }
+              clr_country_flag = wet_ngs_common_war_pending
+            }
+            if = {
+              limit = {
+                always = yes
+              }
+            }
+            set_country_flag = {
+              flag = wet_ngs_offer_joint_living_cooldown
+              days = 90
+            }
           }
-          set_variable = {
-            wet_ngs_offer_joint_living_cooldown = 90
+          else = {
+            if = {
+              limit = {
+                has_country_flag = wet_ngs_offer_joint_living
+              }
+              clr_country_flag = wet_ngs_offer_joint_living
+              set_country_flag = {
+                flag = wet_ngs_offer_joint_living_cooldown
+                days = 90
+              }
+            }
           }
         }
+        else = {
+          wet_nd_decline_nagashi_152 = yes
+        }
       }
+      wet_nd_queue_relationships = yes
     }
   }
 }
@@ -5605,18 +5824,8 @@ country_event = {
       factor = 15
     }
     hidden_effect = {
-      if = {
-        limit = {
-          has_country_flag = wet_ngs_offer_joint_rats
-        }
-        clr_country_flag = wet_ngs_offer_joint_rats
-        set_variable = {
-          wet_ngs_offer_joint_rats_days = 0
-        }
-        set_variable = {
-          wet_ngs_offer_joint_rats_cooldown = 90
-        }
-      }
+      wet_nd_decline_nagashi_153 = yes
+      wet_nd_queue_relationships = yes
     }
   }
   option = {
@@ -5681,87 +5890,116 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          has_country_flag = wet_ngs_offer_joint_rats
-          wet_ngs_pact_live = yes
-          has_country_flag = wet_ngs_pact_rats
-          U24 = {
-            OR = {
-              is_ai = no
-              wet_ngs_ai_goal_slot_free = yes
-            }
-            has_country_flag = wet_ngs_common_war_pending
-            wet_ngs_restored = yes
-            any_of_scopes = {
-              array = wet_ngs_common_enemy
-              wet_ngs_goal_legal = yes
-              has_war_with = PREV.PREV
-            }
-          }
+          has_country_flag = wet_nd_pending_nagashi_153
         }
-        clr_country_flag = wet_ngs_offer_joint_rats
-        set_variable = {
-          wet_ngs_offer_joint_rats_days = 0
-        }
-        U24 = {
-          for_each_scope_loop = {
-            array = wet_ngs_common_enemy
-            if = {
-              limit = {
-                wet_ngs_goal_legal = yes
-                has_war_with = PREV.PREV
-                U24 = {
-                  OR = {
-                    is_ai = no
-                    wet_ngs_ai_goal_slot_free = yes
-                  }
-                }
-              }
-              U24 = {
-                create_wargoal = {
-                  type = take_state_focus
-                  target = PREV
-                  generator = PREV.owned_states
-                  expire = 30
-                }
-                if = {
-                  limit = {
-                    is_ai = yes
-                  }
-                  set_country_flag = wet_ngs_goal_issued_today
-                }
-                declare_war_on = {
-                  target = PREV
-                  type = take_state_focus
-                  generator = PREV.owned_states
-                }
-              }
-            }
-          }
-          clr_country_flag = wet_ngs_common_war_pending
-        }
-        if = {
-          limit = {
-            always = yes
-          }
-        }
-        set_variable = {
-          wet_ngs_offer_joint_rats_cooldown = 90
-        }
-      }
-      else = {
         if = {
           limit = {
             has_country_flag = wet_ngs_offer_joint_rats
+            wet_ngs_pact_live = yes
+            has_country_flag = wet_ngs_pact_rats
+            U24 = {
+              OR = {
+                is_ai = no
+                wet_ngs_ai_goal_slot_free = yes
+              }
+              has_country_flag = wet_ngs_common_war_pending
+              wet_ngs_restored = yes
+              any_of_scopes = {
+                array = wet_ngs_common_enemy
+                wet_ngs_goal_legal = yes
+                has_war_with = PREV.PREV
+              }
+            }
           }
-          clr_country_flag = wet_ngs_offer_joint_rats
-          set_variable = {
-            wet_ngs_offer_joint_rats_days = 0
+          clr_country_flag = wet_nd_pending_nagashi_153
+          if = {
+            limit = {
+              has_country_flag = wet_ngs_offer_joint_rats
+              wet_ngs_pact_live = yes
+              has_country_flag = wet_ngs_pact_rats
+              U24 = {
+                OR = {
+                  is_ai = no
+                  wet_ngs_ai_goal_slot_free = yes
+                }
+                has_country_flag = wet_ngs_common_war_pending
+                wet_ngs_restored = yes
+                any_of_scopes = {
+                  array = wet_ngs_common_enemy
+                  wet_ngs_goal_legal = yes
+                  has_war_with = PREV.PREV
+                }
+              }
+            }
+            clr_country_flag = wet_ngs_offer_joint_rats
+            U24 = {
+              for_each_scope_loop = {
+                array = wet_ngs_common_enemy
+                if = {
+                  limit = {
+                    wet_ngs_goal_legal = yes
+                    has_war_with = PREV.PREV
+                    U24 = {
+                      OR = {
+                        is_ai = no
+                        wet_ngs_ai_goal_slot_free = yes
+                      }
+                    }
+                  }
+                  U24 = {
+                    create_wargoal = {
+                      type = take_state_focus
+                      target = PREV
+                      generator = PREV.owned_states
+                      expire = 30
+                    }
+                    if = {
+                      limit = {
+                        is_ai = yes
+                      }
+                      set_country_flag = {
+                        flag = wet_ngs_goal_issued_today
+                        days = 1
+                      }
+                    }
+                    declare_war_on = {
+                      target = PREV
+                      type = take_state_focus
+                      generator = PREV.owned_states
+                    }
+                  }
+                }
+              }
+              clr_country_flag = wet_ngs_common_war_pending
+            }
+            if = {
+              limit = {
+                always = yes
+              }
+            }
+            set_country_flag = {
+              flag = wet_ngs_offer_joint_rats_cooldown
+              days = 90
+            }
           }
-          set_variable = {
-            wet_ngs_offer_joint_rats_cooldown = 90
+          else = {
+            if = {
+              limit = {
+                has_country_flag = wet_ngs_offer_joint_rats
+              }
+              clr_country_flag = wet_ngs_offer_joint_rats
+              set_country_flag = {
+                flag = wet_ngs_offer_joint_rats_cooldown
+                days = 90
+              }
+            }
           }
         }
+        else = {
+          wet_nd_decline_nagashi_153 = yes
+        }
       }
+      wet_nd_queue_relationships = yes
     }
   }
 }
@@ -5779,18 +6017,8 @@ country_event = {
       factor = 15
     }
     hidden_effect = {
-      if = {
-        limit = {
-          has_country_flag = wet_ngs_offer_submission
-        }
-        clr_country_flag = wet_ngs_offer_submission
-        set_variable = {
-          wet_ngs_offer_submission_days = 0
-        }
-        set_variable = {
-          wet_ngs_offer_submission_cooldown = 180
-        }
-      }
+      wet_nd_decline_nagashi_154 = yes
+      wet_nd_queue_relationships = yes
     }
   }
   option = {
@@ -5832,54 +6060,78 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          has_country_flag = wet_ngs_offer_submission
-          exists = yes
-          is_subject = no
-          is_faction_leader = no
-          wet_ngs_target_N00 = yes
-          OR = {
-            has_capitulated = yes
-            surrender_progress
-            >
-            0.5
-          }
-          U24 = {
-            always = yes
-          }
+          has_country_flag = wet_nd_pending_nagashi_154
         }
-        clr_country_flag = wet_ngs_offer_submission
-        set_variable = {
-          wet_ngs_offer_submission_days = 0
-        }
-        U24 = {
-          puppet = PREV
-        }
-        if = {
-          limit = {
-            is_subject_of = U24
-          }
-          U24 = {
-
-          }
-        }
-        set_variable = {
-          wet_ngs_offer_submission_cooldown = 180
-        }
-      }
-      else = {
         if = {
           limit = {
             has_country_flag = wet_ngs_offer_submission
+            exists = yes
+            is_subject = no
+            is_faction_leader = no
+            wet_ngs_target_N00 = yes
+            OR = {
+              has_capitulated = yes
+              surrender_progress
+              >
+              0.5
+            }
+            U24 = {
+              always = yes
+            }
           }
-          clr_country_flag = wet_ngs_offer_submission
-          set_variable = {
-            wet_ngs_offer_submission_days = 0
+          clr_country_flag = wet_nd_pending_nagashi_154
+          if = {
+            limit = {
+              has_country_flag = wet_ngs_offer_submission
+              exists = yes
+              is_subject = no
+              is_faction_leader = no
+              wet_ngs_target_N00 = yes
+              OR = {
+                has_capitulated = yes
+                surrender_progress
+                >
+                0.5
+              }
+              U24 = {
+                always = yes
+              }
+            }
+            clr_country_flag = wet_ngs_offer_submission
+            U24 = {
+              puppet = PREV
+            }
+            if = {
+              limit = {
+                is_subject_of = U24
+              }
+              U24 = {
+
+              }
+            }
+            set_country_flag = {
+              flag = wet_ngs_offer_submission_cooldown
+              days = 180
+            }
           }
-          set_variable = {
-            wet_ngs_offer_submission_cooldown = 180
+          else = {
+            if = {
+              limit = {
+                has_country_flag = wet_ngs_offer_submission
+              }
+              clr_country_flag = wet_ngs_offer_submission
+              set_country_flag = {
+                flag = wet_ngs_offer_submission_cooldown
+                days = 180
+              }
+            }
           }
         }
+        else = {
+          wet_nd_decline_nagashi_154 = yes
+        }
       }
+      wet_nd_queue_relationships = yes
     }
   }
 }
@@ -5897,18 +6149,8 @@ country_event = {
       factor = 15
     }
     hidden_effect = {
-      if = {
-        limit = {
-          has_country_flag = wet_ngs_offer_bastion_aid
-        }
-        clr_country_flag = wet_ngs_offer_bastion_aid
-        set_variable = {
-          wet_ngs_offer_bastion_aid_days = 0
-        }
-        set_variable = {
-          wet_ngs_offer_bastion_aid_cooldown = 180
-        }
-      }
+      wet_nd_decline_nagashi_155 = yes
+      wet_nd_queue_relationships = yes
     }
   }
   option = {
@@ -5962,64 +6204,93 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          has_country_flag = wet_ngs_offer_bastion_aid
-          tag = A01
-          exists = yes
-          NOT = {
-            has_war_with = U24
-          }
-          has_global_flag = wet_story_auric_bastion_raised
-          has_global_flag = wet_story_auric_bastion_broken
-          wet_rei_bastion_sites = yes
-          U24 = {
-            has_equipment = {
-              support_equipment
-              >
-              249
-            }
-          }
-          U24 = {
-            always = yes
-          }
+          has_country_flag = wet_nd_pending_nagashi_155
         }
-        clr_country_flag = wet_ngs_offer_bastion_aid
-        set_variable = {
-          wet_ngs_offer_bastion_aid_days = 0
-        }
-        U24 = {
-          send_equipment = {
-            equipment = support_equipment
-            amount = 250
-            target = A01
-          }
-        }
-        add_political_power = 75
-        if = {
-          limit = {
-            always = yes
-          }
-          U24 = {
-
-          }
-        }
-        set_variable = {
-          wet_ngs_offer_bastion_aid_cooldown = 180
-        }
-      }
-      else = {
         if = {
           limit = {
             has_country_flag = wet_ngs_offer_bastion_aid
+            tag = A01
+            exists = yes
+            NOT = {
+              has_war_with = U24
+            }
+            has_global_flag = wet_story_auric_bastion_raised
+            has_global_flag = wet_story_auric_bastion_broken
+            wet_rei_bastion_sites = yes
+            U24 = {
+              has_equipment = {
+                support_equipment
+                >
+                249
+              }
+            }
+            U24 = {
+              always = yes
+            }
           }
-          clr_country_flag = wet_ngs_offer_bastion_aid
-          set_variable = {
-            wet_ngs_offer_bastion_aid_days = 0
+          clr_country_flag = wet_nd_pending_nagashi_155
+          if = {
+            limit = {
+              has_country_flag = wet_ngs_offer_bastion_aid
+              tag = A01
+              exists = yes
+              NOT = {
+                has_war_with = U24
+              }
+              has_global_flag = wet_story_auric_bastion_raised
+              has_global_flag = wet_story_auric_bastion_broken
+              wet_rei_bastion_sites = yes
+              U24 = {
+                has_equipment = {
+                  support_equipment
+                  >
+                  249
+                }
+              }
+              U24 = {
+                always = yes
+              }
+            }
+            clr_country_flag = wet_ngs_offer_bastion_aid
+            U24 = {
+              send_equipment = {
+                equipment = support_equipment
+                amount = 250
+                target = A01
+              }
+            }
+            add_political_power = 75
+            if = {
+              limit = {
+                always = yes
+              }
+              U24 = {
+
+              }
+            }
+            set_country_flag = {
+              flag = wet_ngs_offer_bastion_aid_cooldown
+              days = 180
+            }
           }
-          set_variable = {
-            wet_ngs_offer_bastion_aid_cooldown = 180
+          else = {
+            if = {
+              limit = {
+                has_country_flag = wet_ngs_offer_bastion_aid
+              }
+              clr_country_flag = wet_ngs_offer_bastion_aid
+              set_country_flag = {
+                flag = wet_ngs_offer_bastion_aid_cooldown
+                days = 180
+              }
+            }
           }
         }
+        else = {
+          wet_nd_decline_nagashi_155 = yes
+        }
       }
+      wet_nd_queue_relationships = yes
     }
   }
 }
@@ -7287,7 +7558,6 @@ news_event = {
     custom_effect_tooltip = wet_ngs_return_faction_exempt_tt
   }
 }
-
 country_event = {
   id = wet_nagashi.961
   hidden = yes
@@ -7304,7 +7574,6 @@ country_event = {
     wet_ngs_resolve_abduction_volkmar = yes
   }
 }
-
 country_event = {
   id = wet_nagashi.962
   hidden = yes
@@ -7321,7 +7590,6 @@ country_event = {
     wet_ngs_resolve_abduction_morgiana = yes
   }
 }
-
 country_event = {
   id = wet_nagashi.963
   hidden = yes
@@ -7338,7 +7606,6 @@ country_event = {
     wet_ngs_resolve_abduction_aliathra = yes
   }
 }
-
 country_event = {
   id = wet_nagashi.964
   hidden = yes
@@ -7355,7 +7622,6 @@ country_event = {
     wet_ngs_resolve_abduction_emil = yes
   }
 }
-
 country_event = {
   id = wet_nagashi.965
   hidden = yes
@@ -7372,7 +7638,6 @@ country_event = {
     wet_ngs_resolve_abduction_alarielle = yes
   }
 }
-
 country_event = {
   id = wet_nagashi.966
   hidden = yes
@@ -7387,5 +7652,63 @@ country_event = {
   }
   immediate = {
     wet_ngs_resolve_abduction_kroak = yes
+  }
+}
+country_event = {
+  id = wet_nagashi.967
+  title = wet_nagashi.967.t
+  desc = wet_nagashi.967.d
+  picture = GFX_wet_event_nehekharan_court
+  timeout_days = 30
+  option = {
+    name = wet_nagashi.967.0
+    ai_chance = {
+      factor = 0
+    }
+    trigger = {
+      wet_ngs_settra_choice_valid = yes
+    }
+    custom_effect_tooltip = wet_nagashi.967.0_effect
+    hidden_effect = {
+      wet_ngs_destroy_settra = yes
+    }
+  }
+  option = {
+    name = wet_nagashi.967.1
+    ai_chance = {
+      factor = 100
+    }
+    trigger = {
+      wet_ngs_settra_choice_valid = yes
+    }
+    custom_effect_tooltip = wet_nagashi.967.1_effect
+    hidden_effect = {
+      wet_ngs_offer_settra_mortarch = yes
+    }
+  }
+  option = {
+    name = wet_nagashi.967.2
+    ai_chance = {
+      factor = 100
+    }
+    trigger = {
+      NOT = {
+        wet_ngs_settra_choice_valid = yes
+      }
+    }
+    custom_effect_tooltip = wet_nagashi.967.2_effect
+    hidden_effect = {
+      clr_country_flag = wet_ngs_settra_choice_pending
+    }
+  }
+  trigger = {
+    wet_ngs_operational = yes
+    wet_ngs_settra_choice_ready = yes
+    NOT = {
+      has_country_flag = wet_ngs_settra_choice_pending
+    }
+  }
+  immediate = {
+    set_country_flag = wet_ngs_settra_choice_pending
   }
 }
