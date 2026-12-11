@@ -657,6 +657,10 @@ The shared Cannons equipment and its Dwarven, Chaos Dwarf and Skaven research br
 - **Daemonic incursions:** Kairos and N’Kari retain their cached named portraits; the Xahutec and Cathay commanders use documented daemon stand-ins. Sythrissa Mirage-Weaver, Ghorlak Root-Gnawer and Selythra of the Hollow Dream have dedicated original daemon portraits generated with **OpenAI built-in image_gen**, exported as 156 × 210 leader/commander images and 65 × 67 thumbnails. Patron flags and Chaos-warrior unit-model stand-ins are reused. Incursion asset/source register retains original creator/source links; exact generated prompts, PNGs and hashes remain in the incursion portrait generation record. Daemonic Incursions records the Games Workshop publications, Lexicanum/Warhammer Wiki references, conflicting chronologies and original scenario prose.
 - **Player-provided annotated map references:** used to guide editorial map changes; source paths and hashes remain in Lustria reference record.
 
+## Workshop logo
+
+The Hearts of Gromril title artwork was generated with **OpenAI built-in image_gen** over a user-provided in-game map image. The Workshop thumbnail is a resized copy preserving the complete composition. The original image, exact generation prompt and thumbnail provenance are retained in the local development archive.
+
 ## Maintaining these credits
 
 Update the appropriate source manifest whenever artwork or other credited material is added, replaced or removed. Record the creator when known, original page and image URL, cached file/hash, adaptations and any stand-in use. Preserve uncertainty rather than assigning an uploader or guessed artist. Keep replaced asset attribution in retained provenance.

@@ -1,7 +1,12 @@
 version="0.1"
-tags={ "Alternative History" "Map" "National Focuses" "Events" }
+tags={
+	"Alternative History"
+	"Map"
+	"National Focuses"
+	"Events"
+}
 name="Warhammer: The End Times"
-supported_version="1.20.*"
+picture="thumbnail.png"
 replace_path="common/abilities"
 replace_path="common/ai_areas"
 replace_path="common/ai_equipment"
@@ -77,3 +82,5 @@ replace_path="history/states"
 replace_path="history/units"
 replace_path="map/strategicregions"
 replace_path="map/supplyareas"
+supported_version="1.20.*"
+remote_file_id="3854467849"
