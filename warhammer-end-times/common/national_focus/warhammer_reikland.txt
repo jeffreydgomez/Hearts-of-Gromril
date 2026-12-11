@@ -94,11 +94,13 @@ focus_tree = {
     complete_tooltip = {
       add_political_power = 100
       custom_effect_tooltip = WET_REI_I00_special_tt
+      show_ideas_tooltip = wet_rei_resistance
     }
     completion_reward = {
       effect_tooltip = {
         add_political_power = 100
         custom_effect_tooltip = WET_REI_I00_special_tt
+        show_ideas_tooltip = wet_rei_resistance
       }
       hidden_effect = {
         add_political_power = 100
@@ -611,14 +613,23 @@ focus_tree = {
     continue_if_invalid = yes
     available_if_capitulated = no
     complete_tooltip = {
-      add_ideas = wet_rei_federation
+      every_subject_country = {
+        add_stability = 0.10
+        add_war_support = 0.10
+      }
     }
     completion_reward = {
       effect_tooltip = {
-        add_ideas = wet_rei_federation
+        every_subject_country = {
+          add_stability = 0.10
+          add_war_support = 0.10
+        }
       }
       hidden_effect = {
-        add_ideas = wet_rei_federation
+        every_subject_country = {
+          add_stability = 0.10
+          add_war_support = 0.10
+        }
       }
       wet_nd_queue_relationships = yes
     }
@@ -626,7 +637,8 @@ focus_tree = {
       factor = 1000
     }
     search_filters = {
-      FOCUS_FILTER_POLITICAL
+      FOCUS_FILTER_STABILITY
+      FOCUS_FILTER_WAR_SUPPORT
     }
     prerequisite = {
       focus = WET_REI_I06
@@ -645,14 +657,17 @@ focus_tree = {
     continue_if_invalid = yes
     available_if_capitulated = no
     complete_tooltip = {
-      add_ideas = wet_rei_central_chancery
+      add_stability = 0.05
+      add_war_support = 0.05
     }
     completion_reward = {
       effect_tooltip = {
-        add_ideas = wet_rei_central_chancery
+        add_stability = 0.05
+        add_war_support = 0.05
       }
       hidden_effect = {
-        add_ideas = wet_rei_central_chancery
+        add_stability = 0.05
+        add_war_support = 0.05
       }
       wet_nd_queue_relationships = yes
     }
@@ -660,8 +675,8 @@ focus_tree = {
       factor = 1000
     }
     search_filters = {
-      FOCUS_FILTER_POLITICAL
-      FOCUS_FILTER_INDUSTRY
+      FOCUS_FILTER_STABILITY
+      FOCUS_FILTER_WAR_SUPPORT
     }
     prerequisite = {
       focus = WET_REI_I06
@@ -1004,70 +1019,7 @@ focus_tree = {
     prerequisite = {
       focus = WET_REI_S00
     }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
     available_if_capitulated = no
-    complete_tooltip = {
-      army_experience = 25
-      custom_effect_tooltip = WET_REI_I16_special_tt
-    }
-    completion_reward = {
-      effect_tooltip = {
-        army_experience = 25
-        custom_effect_tooltip = WET_REI_I16_special_tt
-      }
-      hidden_effect = {
-        army_experience = 25
-        every_other_country = {
-          limit = {
-            exists = yes
-            NOT = {
-              tag = A01
-            }
-            any_owned_state = {
-              OR = {
-                state = 565
-                state = 565
-                state = 332
-                state = 547
-                state = 547
-                state = 691
-                state = 691
-              }
-            }
-          }
-          save_event_target_as = wet_focus_recipient
-          A01 = {
-            if = {
-              limit = {
-                has_completed_focus = WET_REI_I16
-                event_target:wet_focus_recipient = {
-                  wet_rei_peaceful_partner = yes
-                  NOT = {
-                    has_country_flag = wet_rei_offer_sites_cooldown
-                  }
-                  any_owned_state = {
-                    OR = {
-                      state = 565
-                      state = 565
-                      state = 332
-                      state = 547
-                      state = 547
-                      state = 691
-                      state = 691
-                    }
-                  }
-                }
-              }
-              event_target:wet_focus_recipient = {
-                wet_rei_send_sites = yes
-              }
-            }
-          }
-        }
-      }
-      wet_nd_queue_relationships = yes
-    }
     ai_will_do = {
       factor = 10
     }
@@ -1075,6 +1027,19 @@ focus_tree = {
       FOCUS_FILTER_POLITICAL
       FOCUS_FILTER_ARMY
     }
+    complete_tooltip = {
+      army_experience = 25
+    }
+    completion_reward = {
+      effect_tooltip = {
+        army_experience = 25
+      }
+      hidden_effect = {
+        army_experience = 25
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
   }
   focus = {
     id = WET_REI_I17
@@ -1088,110 +1053,7 @@ focus_tree = {
     mutually_exclusive = {
       focus = WET_REI_I18
     }
-    available = {
-      has_equipment = {
-        support_equipment
-        >
-        999
-      }
-      always = yes
-      custom_trigger_tooltip = {
-        tooltip = WET_REI_I17_requirement
-        always = yes
-        wet_rei_bastion_sites = yes
-        has_country_flag = wet_rei_project_staff
-        NOT = {
-          has_country_flag = wet_rei_bastion_building
-        }
-        NOT = {
-          has_global_flag = wet_story_auric_bastion_raised
-        }
-      }
-    }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
     available_if_capitulated = no
-    complete_tooltip = {
-      custom_effect_tooltip = WET_REI_I17_special_tt
-      unlock_decision_tooltip = wet_rei_upkeep
-      unlock_decision_tooltip = wet_rei_repair_bastion
-    }
-    completion_reward = {
-      effect_tooltip = {
-        custom_effect_tooltip = WET_REI_I17_special_tt
-        unlock_decision_tooltip = wet_rei_upkeep
-        unlock_decision_tooltip = wet_rei_repair_bastion
-      }
-      hidden_effect = {
-        if = {
-          limit = {
-            always = yes
-            has_equipment = {
-              support_equipment
-              >
-              999
-            }
-            wet_rei_bastion_sites = yes
-            has_country_flag = wet_rei_project_staff
-            NOT = {
-              has_country_flag = wet_rei_bastion_building
-            }
-            NOT = {
-              has_global_flag = wet_story_auric_bastion_raised
-            }
-            always = yes
-          }
-          set_country_flag = wet_rei_arcane_commitment
-          set_global_flag = wet_story_empire_arcane_defence
-          if = {
-            limit = {
-              has_completed_focus = WET_REI_I17
-              has_equipment = {
-                support_equipment
-                >
-                999
-              }
-              wet_rei_bastion_sites = yes
-              has_country_flag = wet_rei_project_staff
-              NOT = {
-                has_country_flag = wet_rei_bastion_building
-              }
-              NOT = {
-                has_global_flag = wet_story_auric_bastion_raised
-              }
-              always = yes
-            }
-            add_equipment_to_stockpile = {
-              type = support_equipment
-              amount = -1000
-            }
-            set_country_flag = wet_rei_bastion_building
-            set_variable = {
-              wet_rei_bastion_days = 180
-            }
-            set_variable = {
-              wet_rei_bastion_lost_days = 0
-            }
-            if = {
-              limit = {
-                U04 = {
-                  wet_rei_order_member = yes
-                  has_country_flag = wet_rei_ally_compact
-                }
-              }
-              add_political_power = 50
-              set_variable = {
-                wet_rei_bastion_days = 150
-              }
-            }
-          }
-        }
-        else = {
-          set_country_flag = wet_rei_claim_I17
-        }
-      }
-      wet_nd_queue_relationships = yes
-    }
     ai_will_do = {
       factor = 10
     }
@@ -1199,6 +1061,183 @@ focus_tree = {
       FOCUS_FILTER_INDUSTRY
       FOCUS_FILTER_ARMY
     }
+    complete_tooltip = {
+      custom_effect_tooltip = WET_REI_I17_forts_tt
+    }
+    completion_reward = {
+      effect_tooltip = {
+        custom_effect_tooltip = WET_REI_I17_forts_tt
+      }
+      hidden_effect = {
+        454 = {
+          add_building_construction = {
+            type = bunker
+            level = 2
+            instant_build = yes
+            province = 6561
+          }
+        }
+        35 = {
+          add_building_construction = {
+            type = bunker
+            level = 2
+            instant_build = yes
+            province = 57
+          }
+        }
+        332 = {
+          add_building_construction = {
+            type = bunker
+            level = 2
+            instant_build = yes
+            province = 185
+          }
+        }
+        332 = {
+          add_building_construction = {
+            type = bunker
+            level = 2
+            instant_build = yes
+            province = 187
+          }
+        }
+        332 = {
+          add_building_construction = {
+            type = bunker
+            level = 2
+            instant_build = yes
+            province = 188
+          }
+        }
+        332 = {
+          add_building_construction = {
+            type = bunker
+            level = 2
+            instant_build = yes
+            province = 189
+          }
+        }
+        332 = {
+          add_building_construction = {
+            type = bunker
+            level = 2
+            instant_build = yes
+            province = 190
+          }
+        }
+        565 = {
+          add_building_construction = {
+            type = bunker
+            level = 2
+            instant_build = yes
+            province = 153
+          }
+        }
+        565 = {
+          add_building_construction = {
+            type = bunker
+            level = 2
+            instant_build = yes
+            province = 152
+          }
+        }
+        565 = {
+          add_building_construction = {
+            type = bunker
+            level = 2
+            instant_build = yes
+            province = 147
+          }
+        }
+        766 = {
+          add_building_construction = {
+            type = bunker
+            level = 2
+            instant_build = yes
+            province = 60
+          }
+        }
+        766 = {
+          add_building_construction = {
+            type = bunker
+            level = 2
+            instant_build = yes
+            province = 62
+          }
+        }
+        5 = {
+          add_building_construction = {
+            type = bunker
+            level = 2
+            instant_build = yes
+            province = 74
+          }
+        }
+        5 = {
+          add_building_construction = {
+            type = bunker
+            level = 2
+            instant_build = yes
+            province = 75
+          }
+        }
+        5 = {
+          add_building_construction = {
+            type = bunker
+            level = 2
+            instant_build = yes
+            province = 76
+          }
+        }
+        547 = {
+          add_building_construction = {
+            type = bunker
+            level = 2
+            instant_build = yes
+            province = 192
+          }
+        }
+        547 = {
+          add_building_construction = {
+            type = bunker
+            level = 2
+            instant_build = yes
+            province = 195
+          }
+        }
+        547 = {
+          add_building_construction = {
+            type = bunker
+            level = 2
+            instant_build = yes
+            province = 196
+          }
+        }
+        547 = {
+          add_building_construction = {
+            type = bunker
+            level = 2
+            instant_build = yes
+            province = 197
+          }
+        }
+        35 = {
+          add_building_construction = {
+            type = bunker
+            level = 2
+            instant_build = yes
+            province = 211
+          }
+        }
+        hidden_effect = {
+          set_country_flag = wet_rei_arcane_commitment
+          set_global_flag = wet_story_empire_arcane_defence
+          set_global_flag = wet_story_auric_bastion_raised
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
   }
   focus = {
     id = WET_REI_I18
@@ -1212,17 +1251,8 @@ focus_tree = {
     mutually_exclusive = {
       focus = WET_REI_I17
     }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
     available_if_capitulated = no
-    available = {
-      any_owned_state = {
-        is_fully_controlled_by = ROOT
-        impassable = no
-      }
-    }
     complete_tooltip = {
-      custom_effect_tooltip = WET_REI_I18_special_tt
       random_owned_controlled_state = {
         prioritize = {
           698
@@ -1474,7 +1504,7 @@ focus_tree = {
           782
           784
           882
-          884
+          418
           58
           761
           50
@@ -1886,7 +1916,7 @@ focus_tree = {
           278
           294
           336
-          418
+          1
           442
           469
           485
@@ -2355,7 +2385,7 @@ focus_tree = {
           782
           784
           882
-          884
+          418
           58
           761
           50
@@ -2767,7 +2797,7 @@ focus_tree = {
           278
           294
           336
-          418
+          1
           442
           469
           485
@@ -2985,10 +3015,10 @@ focus_tree = {
           instant_build = yes
         }
       }
+      custom_effect_tooltip = WET_REI_I18_forts_tt
     }
     completion_reward = {
       effect_tooltip = {
-        custom_effect_tooltip = WET_REI_I18_special_tt
         random_owned_controlled_state = {
           prioritize = {
             698
@@ -3240,7 +3270,7 @@ focus_tree = {
             782
             784
             882
-            884
+            418
             58
             761
             50
@@ -3652,7 +3682,7 @@ focus_tree = {
             278
             294
             336
-            418
+            1
             442
             469
             485
@@ -4121,7 +4151,7 @@ focus_tree = {
             782
             784
             882
-            884
+            418
             58
             761
             50
@@ -4533,7 +4563,7 @@ focus_tree = {
             278
             294
             336
-            418
+            1
             442
             469
             485
@@ -4751,6 +4781,7 @@ focus_tree = {
             instant_build = yes
           }
         }
+        custom_effect_tooltip = WET_REI_I18_forts_tt
       }
       hidden_effect = {
         set_variable = {
@@ -4767,37 +4798,7 @@ focus_tree = {
               }
             }
           }
-          set_country_flag = wet_rei_conventional_focus_pending
           wet_fo_pending_register_reikland = yes
-          if = {
-            limit = {
-              has_country_flag = wet_rei_conventional_focus_pending
-            }
-            if = {
-              limit = {
-                always = no
-              }
-              clr_country_flag = wet_rei_conventional_focus_pending
-            }
-            else_if = {
-              limit = {
-                has_equipment = {
-                  support_equipment
-                  >
-                  499
-                }
-                wet_rei_bastion_sites = yes
-                NOT = {
-                  has_country_flag = wet_rei_conventional_complete
-                }
-                always = yes
-              }
-              clr_country_flag = wet_rei_conventional_focus_pending
-              set_country_flag = wet_rei_conventional_focus_running
-              wet_rei_conventional_fo_start = yes
-              set_country_flag = wet_rei_conventional_active
-            }
-          }
         }
         if = {
           limit = {
@@ -4806,35 +4807,313 @@ focus_tree = {
               has_country_flag = wet_rei_ally_compact
             }
           }
-          set_country_flag = wet_rei_conventional_dwarf_focus_pending
           wet_fo_pending_register_reikland = yes
+        }
+        565 = {
           if = {
             limit = {
-              has_country_flag = wet_rei_conventional_dwarf_focus_pending
-            }
-            if = {
-              limit = {
-                always = no
-              }
-              clr_country_flag = wet_rei_conventional_dwarf_focus_pending
-            }
-            else_if = {
-              limit = {
-                has_equipment = {
-                  support_equipment
-                  >
-                  499
-                }
-                wet_rei_bastion_sites = yes
+              is_fully_controlled_by = OWNER
+              owner = {
+                exists = yes
                 NOT = {
-                  has_country_flag = wet_rei_conventional_complete
+                  has_war_with = A01
                 }
-                always = yes
+                OR = {
+                  tag = A01
+                  is_subject_of = A01
+                  AND = {
+                    has_government = democratic
+                    OR = {
+                      tag = A02
+                      tag = A03
+                      tag = A04
+                      tag = A05
+                      tag = A06
+                      tag = A07
+                      tag = A08
+                      tag = A09
+                      tag = A10
+                      tag = A14
+                      tag = A63
+                      tag = A80
+                      tag = A81
+                      tag = A82
+                      tag = A83
+                      tag = A86
+                    }
+                  }
+                }
               }
-              clr_country_flag = wet_rei_conventional_dwarf_focus_pending
-              set_country_flag = wet_rei_conventional_dwarf_focus_running
-              wet_rei_conventional_dwarf_fo_start = yes
-              set_country_flag = wet_rei_conventional_dwarf_active
+            }
+            add_building_construction = {
+              type = bunker
+              level = 1
+              instant_build = yes
+              province = 141
+            }
+          }
+        }
+        565 = {
+          if = {
+            limit = {
+              is_fully_controlled_by = OWNER
+              owner = {
+                exists = yes
+                NOT = {
+                  has_war_with = A01
+                }
+                OR = {
+                  tag = A01
+                  is_subject_of = A01
+                  AND = {
+                    has_government = democratic
+                    OR = {
+                      tag = A02
+                      tag = A03
+                      tag = A04
+                      tag = A05
+                      tag = A06
+                      tag = A07
+                      tag = A08
+                      tag = A09
+                      tag = A10
+                      tag = A14
+                      tag = A63
+                      tag = A80
+                      tag = A81
+                      tag = A82
+                      tag = A83
+                      tag = A86
+                    }
+                  }
+                }
+              }
+            }
+            add_building_construction = {
+              type = bunker
+              level = 1
+              instant_build = yes
+              province = 150
+            }
+          }
+        }
+        332 = {
+          if = {
+            limit = {
+              is_fully_controlled_by = OWNER
+              owner = {
+                exists = yes
+                NOT = {
+                  has_war_with = A01
+                }
+                OR = {
+                  tag = A01
+                  is_subject_of = A01
+                  AND = {
+                    has_government = democratic
+                    OR = {
+                      tag = A02
+                      tag = A03
+                      tag = A04
+                      tag = A05
+                      tag = A06
+                      tag = A07
+                      tag = A08
+                      tag = A09
+                      tag = A10
+                      tag = A14
+                      tag = A63
+                      tag = A80
+                      tag = A81
+                      tag = A82
+                      tag = A83
+                      tag = A86
+                    }
+                  }
+                }
+              }
+            }
+            add_building_construction = {
+              type = bunker
+              level = 1
+              instant_build = yes
+              province = 185
+            }
+          }
+        }
+        547 = {
+          if = {
+            limit = {
+              is_fully_controlled_by = OWNER
+              owner = {
+                exists = yes
+                NOT = {
+                  has_war_with = A01
+                }
+                OR = {
+                  tag = A01
+                  is_subject_of = A01
+                  AND = {
+                    has_government = democratic
+                    OR = {
+                      tag = A02
+                      tag = A03
+                      tag = A04
+                      tag = A05
+                      tag = A06
+                      tag = A07
+                      tag = A08
+                      tag = A09
+                      tag = A10
+                      tag = A14
+                      tag = A63
+                      tag = A80
+                      tag = A81
+                      tag = A82
+                      tag = A83
+                      tag = A86
+                    }
+                  }
+                }
+              }
+            }
+            add_building_construction = {
+              type = bunker
+              level = 1
+              instant_build = yes
+              province = 191
+            }
+          }
+        }
+        547 = {
+          if = {
+            limit = {
+              is_fully_controlled_by = OWNER
+              owner = {
+                exists = yes
+                NOT = {
+                  has_war_with = A01
+                }
+                OR = {
+                  tag = A01
+                  is_subject_of = A01
+                  AND = {
+                    has_government = democratic
+                    OR = {
+                      tag = A02
+                      tag = A03
+                      tag = A04
+                      tag = A05
+                      tag = A06
+                      tag = A07
+                      tag = A08
+                      tag = A09
+                      tag = A10
+                      tag = A14
+                      tag = A63
+                      tag = A80
+                      tag = A81
+                      tag = A82
+                      tag = A83
+                      tag = A86
+                    }
+                  }
+                }
+              }
+            }
+            add_building_construction = {
+              type = bunker
+              level = 1
+              instant_build = yes
+              province = 195
+            }
+          }
+        }
+        691 = {
+          if = {
+            limit = {
+              is_fully_controlled_by = OWNER
+              owner = {
+                exists = yes
+                NOT = {
+                  has_war_with = A01
+                }
+                OR = {
+                  tag = A01
+                  is_subject_of = A01
+                  AND = {
+                    has_government = democratic
+                    OR = {
+                      tag = A02
+                      tag = A03
+                      tag = A04
+                      tag = A05
+                      tag = A06
+                      tag = A07
+                      tag = A08
+                      tag = A09
+                      tag = A10
+                      tag = A14
+                      tag = A63
+                      tag = A80
+                      tag = A81
+                      tag = A82
+                      tag = A83
+                      tag = A86
+                    }
+                  }
+                }
+              }
+            }
+            add_building_construction = {
+              type = bunker
+              level = 1
+              instant_build = yes
+              province = 199
+            }
+          }
+        }
+        691 = {
+          if = {
+            limit = {
+              is_fully_controlled_by = OWNER
+              owner = {
+                exists = yes
+                NOT = {
+                  has_war_with = A01
+                }
+                OR = {
+                  tag = A01
+                  is_subject_of = A01
+                  AND = {
+                    has_government = democratic
+                    OR = {
+                      tag = A02
+                      tag = A03
+                      tag = A04
+                      tag = A05
+                      tag = A06
+                      tag = A07
+                      tag = A08
+                      tag = A09
+                      tag = A10
+                      tag = A14
+                      tag = A63
+                      tag = A80
+                      tag = A81
+                      tag = A82
+                      tag = A83
+                      tag = A86
+                    }
+                  }
+                }
+              }
+            }
+            add_building_construction = {
+              type = bunker
+              level = 1
+              instant_build = yes
+              province = 210
             }
           }
         }
@@ -4848,6 +5127,8 @@ focus_tree = {
       FOCUS_FILTER_INDUSTRY
       FOCUS_FILTER_ARMY
     }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
   }
   focus = {
     id = WET_REI_I21
@@ -4858,9 +5139,13 @@ focus_tree = {
     prerequisite = {
       focus = WET_REI_I17
     }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
     available_if_capitulated = no
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_RESEARCH
+    }
     complete_tooltip = {
       add_tech_bonus = {
         name = wet_rei_research_bonus
@@ -4885,16 +5170,10 @@ focus_tree = {
           uses = 1
           category = electronics
         }
-        set_country_flag = wet_rei_project_staff
       }
-      wet_nd_queue_relationships = yes
     }
-    ai_will_do = {
-      factor = 10
-    }
-    search_filters = {
-      FOCUS_FILTER_RESEARCH
-    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
   }
   focus = {
     id = WET_REI_I22
@@ -4905,77 +5184,44 @@ focus_tree = {
     prerequisite = {
       focus = WET_REI_I21
     }
-    available = {
-      always = yes
-      custom_trigger_tooltip = {
-        tooltip = wet_focus_gate_wet_rei_i22_b78082c1
-        always = yes
-        NOT = {
-          has_country_flag = wet_rei_lawful_maintenance_done
-        }
-      }
-    }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
     available_if_capitulated = no
-    complete_tooltip = {
-      custom_effect_tooltip = WET_REI_I22_special_tt
-    }
-    completion_reward = {
-      effect_tooltip = {
-        custom_effect_tooltip = WET_REI_I22_special_tt
-      }
-      hidden_effect = {
-        if = {
-          limit = {
-            always = yes
-            NOT = {
-              has_country_flag = wet_rei_lawful_maintenance_done
-            }
-            wet_rei_bastion_sites = yes
-            always = yes
-          }
-          add_political_power = 0
-          if = {
-            limit = {
-              has_completed_focus = WET_REI_I22
-              NOT = {
-                has_country_flag = wet_rei_lawful_maintenance_done
-              }
-              wet_rei_bastion_sites = yes
-              always = yes
-            }
-            set_country_flag = wet_rei_lawful_maintenance_active
-            clr_country_flag = wet_rei_lawful_maintenance_active
-            if = {
-              limit = {
-                wet_rei_bastion_sites = yes
-              }
-              add_tech_bonus = {
-                name = wet_rei_research_bonus
-                bonus = 0.5
-                uses = 1
-                category = electronics
-              }
-              set_country_flag = wet_rei_lawful_maintenance_done
-            }
-            else = {
-              add_political_power = 25
-            }
-          }
-        }
-        else = {
-          set_country_flag = wet_rei_claim_I22
-        }
-      }
-      wet_nd_queue_relationships = yes
-    }
     ai_will_do = {
       factor = 10
     }
     search_filters = {
       FOCUS_FILTER_STABILITY
     }
+    complete_tooltip = {
+      add_political_power = 25
+      add_tech_bonus = {
+        name = wet_rei_research_bonus
+        bonus = 0.5
+        uses = 1
+        category = electronics
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_political_power = 25
+        add_tech_bonus = {
+          name = wet_rei_research_bonus
+          bonus = 0.5
+          uses = 1
+          category = electronics
+        }
+      }
+      hidden_effect = {
+        add_political_power = 25
+        add_tech_bonus = {
+          name = wet_rei_research_bonus
+          bonus = 0.5
+          uses = 1
+          category = electronics
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
   }
   focus = {
     id = WET_REI_I23
@@ -4986,49 +5232,26 @@ focus_tree = {
     prerequisite = {
       focus = WET_REI_I22
     }
-    available = {
-      custom_trigger_tooltip = {
-        tooltip = wet_focus_gate_wet_rei_i23_907b6f09
-        has_global_flag = wet_story_auric_bastion_raised
-        NOT = {
-          has_global_flag = wet_story_auric_bastion_broken
-        }
-        has_country_flag = wet_lc_rei_upkeep_days
-      }
-    }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
     available_if_capitulated = no
-    complete_tooltip = {
-      custom_effect_tooltip = WET_REI_I23_special_tt
-    }
-    completion_reward = {
-      effect_tooltip = {
-        custom_effect_tooltip = WET_REI_I23_special_tt
-      }
-      hidden_effect = {
-        if = {
-          limit = {
-            has_global_flag = wet_story_auric_bastion_raised
-            NOT = {
-              has_global_flag = wet_story_auric_bastion_broken
-            }
-            wet_rei_bastion_sites = yes
-            has_country_flag = wet_lc_rei_upkeep_days
-          }
-        }
-        else = {
-          set_country_flag = wet_rei_claim_I23
-        }
-      }
-      wet_nd_queue_relationships = yes
-    }
     ai_will_do = {
       factor = 10
     }
     search_filters = {
       FOCUS_FILTER_ARMY
     }
+    complete_tooltip = {
+      add_ideas = wet_rei_golden_wall
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_ideas = wet_rei_golden_wall
+      }
+      hidden_effect = {
+        add_ideas = wet_rei_golden_wall
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
   }
   focus = {
     id = WET_REI_I24
@@ -5039,9 +5262,15 @@ focus_tree = {
     prerequisite = {
       focus = WET_REI_I18
     }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
     available_if_capitulated = no
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_RESEARCH
+      FOCUS_FILTER_INDUSTRY
+      FOCUS_FILTER_ARMY
+    }
     complete_tooltip = {
       army_experience = 25
       add_doctrine_cost_reduction = {
@@ -5050,7 +5279,7 @@ focus_tree = {
         uses = 1
         category = land_doctrine
       }
-      custom_effect_tooltip = WET_REI_I24_special_tt
+      add_ideas = wet_rei_provincial_garrisons
     }
     completion_reward = {
       effect_tooltip = {
@@ -5061,7 +5290,7 @@ focus_tree = {
           uses = 1
           category = land_doctrine
         }
-        custom_effect_tooltip = WET_REI_I24_special_tt
+        add_ideas = wet_rei_provincial_garrisons
       }
       hidden_effect = {
         army_experience = 25
@@ -5071,21 +5300,11 @@ focus_tree = {
           uses = 1
           category = land_doctrine
         }
-        set_variable = {
-          wet_rei_border_credits = 2
-        }
-        wet_rei_place_border_fort = yes
+        add_ideas = wet_rei_provincial_garrisons
       }
-      wet_nd_queue_relationships = yes
     }
-    ai_will_do = {
-      factor = 10
-    }
-    search_filters = {
-      FOCUS_FILTER_RESEARCH
-      FOCUS_FILTER_INDUSTRY
-      FOCUS_FILTER_ARMY
-    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
   }
   focus = {
     id = WET_REI_I25
@@ -5096,11 +5315,8 @@ focus_tree = {
     prerequisite = {
       focus = WET_REI_I24
     }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
     available_if_capitulated = no
     complete_tooltip = {
-      custom_effect_tooltip = WET_REI_I25_special_tt
       random_owned_controlled_state = {
         prioritize = {
           698
@@ -5352,7 +5568,7 @@ focus_tree = {
           782
           784
           882
-          884
+          418
           58
           761
           50
@@ -5764,7 +5980,7 @@ focus_tree = {
           278
           294
           336
-          418
+          1
           442
           469
           485
@@ -6225,7 +6441,7 @@ focus_tree = {
           782
           784
           882
-          884
+          418
           58
           761
           50
@@ -6637,7 +6853,7 @@ focus_tree = {
           278
           294
           336
-          418
+          1
           442
           469
           485
@@ -6850,7 +7066,6 @@ focus_tree = {
     }
     completion_reward = {
       effect_tooltip = {
-        custom_effect_tooltip = WET_REI_I25_special_tt
         random_owned_controlled_state = {
           prioritize = {
             698
@@ -7102,7 +7317,7 @@ focus_tree = {
             782
             784
             882
-            884
+            418
             58
             761
             50
@@ -7514,7 +7729,7 @@ focus_tree = {
             278
             294
             336
-            418
+            1
             442
             469
             485
@@ -7975,7 +8190,7 @@ focus_tree = {
             782
             784
             882
-            884
+            418
             58
             761
             50
@@ -8387,7 +8602,7 @@ focus_tree = {
             278
             294
             336
-            418
+            1
             442
             469
             485
@@ -8607,37 +8822,7 @@ focus_tree = {
           limit = {
             always = yes
           }
-          set_country_flag = wet_rei_corridor_focus_pending
           wet_fo_pending_register_reikland = yes
-          if = {
-            limit = {
-              has_country_flag = wet_rei_corridor_focus_pending
-            }
-            if = {
-              limit = {
-                always = no
-              }
-              clr_country_flag = wet_rei_corridor_focus_pending
-            }
-            else_if = {
-              limit = {
-                has_completed_focus = WET_REI_I25
-                NOT = {
-                  has_country_flag = wet_rei_corridor_done
-                }
-                wet_rei_bastion_sites = yes
-                can_build_railway = {
-                  start_state = A01.capital
-                  target_state = 547
-                }
-                always = yes
-              }
-              clr_country_flag = wet_rei_corridor_focus_pending
-              set_country_flag = wet_rei_corridor_focus_running
-              wet_rei_corridor_fo_start = yes
-              set_country_flag = wet_rei_corridor_active
-            }
-          }
         }
       }
       wet_nd_queue_relationships = yes
@@ -8649,6 +8834,8 @@ focus_tree = {
       FOCUS_FILTER_INDUSTRY
       FOCUS_FILTER_ARMY
     }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
   }
   focus = {
     id = WET_REI_I19
@@ -8752,7 +8939,7 @@ focus_tree = {
         is_owned_by = A01
         is_fully_controlled_by = A01
       }
-      418 = {
+      1 = {
         is_owned_by = A01
         is_fully_controlled_by = A01
       }
@@ -9035,7 +9222,7 @@ focus_tree = {
           782
           784
           882
-          884
+          418
           58
           761
           50
@@ -9447,7 +9634,7 @@ focus_tree = {
           278
           294
           336
-          418
+          1
           442
           469
           485
@@ -9916,7 +10103,7 @@ focus_tree = {
           782
           784
           882
-          884
+          418
           58
           761
           50
@@ -10328,7 +10515,7 @@ focus_tree = {
           278
           294
           336
-          418
+          1
           442
           469
           485
@@ -10800,7 +10987,7 @@ focus_tree = {
             782
             784
             882
-            884
+            418
             58
             761
             50
@@ -11212,7 +11399,7 @@ focus_tree = {
             278
             294
             336
-            418
+            1
             442
             469
             485
@@ -11681,7 +11868,7 @@ focus_tree = {
             782
             784
             882
-            884
+            418
             58
             761
             50
@@ -12093,7 +12280,7 @@ focus_tree = {
             278
             294
             336
-            418
+            1
             442
             469
             485
@@ -12327,7 +12514,7 @@ focus_tree = {
               is_owned_by = A01
               is_fully_controlled_by = A01
             }
-            418 = {
+            1 = {
               is_owned_by = A01
               is_fully_controlled_by = A01
             }
@@ -12554,7 +12741,7 @@ focus_tree = {
             target = A01
             value
             <
-            50
+            80
           }
         }
       }
@@ -12786,7 +12973,7 @@ focus_tree = {
             target = A01
             value
             <
-            50
+            80
           }
         }
       }
@@ -12980,7 +13167,7 @@ focus_tree = {
         OR = {
           threat
           <
-          0.25
+          0.50
         }
       }
     }
@@ -13001,7 +13188,7 @@ focus_tree = {
               OR = {
                 threat
                 <
-                0.25
+                0.50
               }
             }
           }
@@ -13262,7 +13449,7 @@ focus_tree = {
           656
           782
           784
-          884
+          418
           761
           142
           268
@@ -13468,7 +13655,7 @@ focus_tree = {
           762
           102
           294
-          418
+          1
           485
           487
           521
@@ -13723,7 +13910,7 @@ focus_tree = {
           656
           782
           784
-          884
+          418
           761
           142
           268
@@ -13929,7 +14116,7 @@ focus_tree = {
           762
           102
           294
-          418
+          1
           485
           487
           521
@@ -14192,7 +14379,7 @@ focus_tree = {
             656
             782
             784
-            884
+            418
             761
             142
             268
@@ -14398,7 +14585,7 @@ focus_tree = {
             762
             102
             294
-            418
+            1
             485
             487
             521
@@ -14653,7 +14840,7 @@ focus_tree = {
             656
             782
             784
-            884
+            418
             761
             142
             268
@@ -14859,7 +15046,7 @@ focus_tree = {
             762
             102
             294
-            418
+            1
             485
             487
             521
@@ -15170,7 +15357,7 @@ focus_tree = {
             target = A01
             value
             <
-            50
+            80
           }
         }
       }
@@ -15198,43 +15385,15 @@ focus_tree = {
     continue_if_invalid = yes
     available_if_capitulated = no
     complete_tooltip = {
-      custom_effect_tooltip = WET_REI_E12_special_tt
+      add_ideas = wet_rei_bretonnian_cavalry_instructors
     }
     completion_reward = {
       effect_tooltip = {
-        custom_effect_tooltip = WET_REI_E12_special_tt
+        add_ideas = wet_rei_bretonnian_cavalry_instructors
       }
       hidden_effect = {
-        if = {
-          limit = {
-            A15 = {
-              wet_rei_order_member = yes
-              has_country_flag = wet_rei_ally_compact
-            }
-          }
-          add_political_power = 0
-          if = {
-            limit = {
-              has_completed_focus = WET_REI_E12
-              has_war = yes
-              controls_state = 1
-              A15 = {
-                wet_rei_order_member = yes
-                NOT = {
-                  has_country_flag = wet_rei_offer_bretonnian_aid_cooldown
-                }
-              }
-            }
-            A15 = {
-              wet_rei_send_bretonnian_aid = yes
-            }
-          }
-        }
-        else = {
-          set_country_flag = wet_rei_claim_E12
-        }
+        add_ideas = wet_rei_bretonnian_cavalry_instructors
       }
-      wet_nd_queue_relationships = yes
     }
     ai_will_do = {
       factor = 10
@@ -15337,25 +15496,16 @@ focus_tree = {
       wet_nd_queue_relationships = yes
     }
     ai_will_do = {
-      factor = 10
-      modifier = {
-        factor = 0
-        threat
-        <
-        1.0
-      }
+      factor = 0
     }
     search_filters = {
       FOCUS_FILTER_POLITICAL
     }
     available = {
-      OR = {
-        is_ai = no
-        NOT = {
-          threat
-          <
-          1.0
-        }
+      NOT = {
+        threat
+        <
+        1.0
       }
     }
   }
@@ -15390,25 +15540,16 @@ focus_tree = {
       wet_nd_queue_relationships = yes
     }
     ai_will_do = {
-      factor = 10
-      modifier = {
-        factor = 0
-        threat
-        <
-        1.0
-      }
+      factor = 0
     }
     search_filters = {
       FOCUS_FILTER_POLITICAL
     }
     available = {
-      OR = {
-        is_ai = no
-        NOT = {
-          threat
-          <
-          1.0
-        }
+      NOT = {
+        threat
+        <
+        1.0
       }
     }
   }
@@ -15893,7 +16034,7 @@ focus_tree = {
           782
           784
           882
-          884
+          418
           58
           761
           50
@@ -16305,7 +16446,7 @@ focus_tree = {
           278
           294
           336
-          418
+          1
           442
           469
           485
@@ -16778,7 +16919,7 @@ focus_tree = {
             782
             784
             882
-            884
+            418
             58
             761
             50
@@ -17190,7 +17331,7 @@ focus_tree = {
             278
             294
             336
-            418
+            1
             442
             469
             485
@@ -17874,7 +18015,7 @@ focus_tree = {
           782
           784
           882
-          884
+          418
           58
           761
           50
@@ -18286,7 +18427,7 @@ focus_tree = {
           278
           294
           336
-          418
+          1
           442
           469
           485
@@ -18758,7 +18899,7 @@ focus_tree = {
             782
             784
             882
-            884
+            418
             58
             761
             50
@@ -19170,7 +19311,7 @@ focus_tree = {
             278
             294
             336
-            418
+            1
             442
             469
             485
@@ -19668,7 +19809,7 @@ focus_tree = {
           782
           784
           882
-          884
+          418
           58
           761
           50
@@ -20080,7 +20221,7 @@ focus_tree = {
           278
           294
           336
-          418
+          1
           442
           469
           485
@@ -20549,7 +20690,7 @@ focus_tree = {
           782
           784
           882
-          884
+          418
           58
           761
           50
@@ -20961,7 +21102,7 @@ focus_tree = {
           278
           294
           336
-          418
+          1
           442
           469
           485
@@ -21433,7 +21574,7 @@ focus_tree = {
             782
             784
             882
-            884
+            418
             58
             761
             50
@@ -21845,7 +21986,7 @@ focus_tree = {
             278
             294
             336
-            418
+            1
             442
             469
             485
@@ -22314,7 +22455,7 @@ focus_tree = {
             782
             784
             882
-            884
+            418
             58
             761
             50
@@ -22726,7 +22867,7 @@ focus_tree = {
             278
             294
             336
-            418
+            1
             442
             469
             485
@@ -23256,7 +23397,7 @@ focus_tree = {
           782
           784
           882
-          884
+          418
           58
           761
           50
@@ -23668,7 +23809,7 @@ focus_tree = {
           278
           294
           336
-          418
+          1
           442
           469
           485
@@ -24129,7 +24270,7 @@ focus_tree = {
           782
           784
           882
-          884
+          418
           58
           761
           50
@@ -24541,7 +24682,7 @@ focus_tree = {
           278
           294
           336
-          418
+          1
           442
           469
           485
@@ -25006,7 +25147,7 @@ focus_tree = {
             782
             784
             882
-            884
+            418
             58
             761
             50
@@ -25418,7 +25559,7 @@ focus_tree = {
             278
             294
             336
-            418
+            1
             442
             469
             485
@@ -25879,7 +26020,7 @@ focus_tree = {
             782
             784
             882
-            884
+            418
             58
             761
             50
@@ -26291,7 +26432,7 @@ focus_tree = {
             278
             294
             336
-            418
+            1
             442
             469
             485
@@ -26783,7 +26924,7 @@ focus_tree = {
           782
           784
           882
-          884
+          418
           58
           761
           50
@@ -27195,7 +27336,7 @@ focus_tree = {
           278
           294
           336
-          418
+          1
           442
           469
           485
@@ -27664,7 +27805,7 @@ focus_tree = {
           782
           784
           882
-          884
+          418
           58
           761
           50
@@ -28076,7 +28217,7 @@ focus_tree = {
           278
           294
           336
-          418
+          1
           442
           469
           485
@@ -28548,7 +28689,7 @@ focus_tree = {
             782
             784
             882
-            884
+            418
             58
             761
             50
@@ -28960,7 +29101,7 @@ focus_tree = {
             278
             294
             336
-            418
+            1
             442
             469
             485
@@ -29429,7 +29570,7 @@ focus_tree = {
             782
             784
             882
-            884
+            418
             58
             761
             50
@@ -29841,7 +29982,7 @@ focus_tree = {
             278
             294
             336
-            418
+            1
             442
             469
             485
@@ -30802,7 +30943,7 @@ focus_tree = {
           782
           784
           882
-          884
+          418
           58
           761
           50
@@ -31214,7 +31355,7 @@ focus_tree = {
           278
           294
           336
-          418
+          1
           442
           469
           485
@@ -31692,7 +31833,7 @@ focus_tree = {
             782
             784
             882
-            884
+            418
             58
             761
             50
@@ -32104,7 +32245,7 @@ focus_tree = {
             278
             294
             336
-            418
+            1
             442
             469
             485
@@ -32621,7 +32762,7 @@ focus_tree = {
           656
           782
           784
-          884
+          418
           761
           142
           268
@@ -32827,7 +32968,7 @@ focus_tree = {
           762
           102
           294
-          418
+          1
           485
           487
           521
@@ -33082,7 +33223,7 @@ focus_tree = {
           656
           782
           784
-          884
+          418
           761
           142
           268
@@ -33288,7 +33429,7 @@ focus_tree = {
           762
           102
           294
-          418
+          1
           485
           487
           521
@@ -33546,7 +33687,7 @@ focus_tree = {
             656
             782
             784
-            884
+            418
             761
             142
             268
@@ -33752,7 +33893,7 @@ focus_tree = {
             762
             102
             294
-            418
+            1
             485
             487
             521
@@ -34007,7 +34148,7 @@ focus_tree = {
             656
             782
             784
-            884
+            418
             761
             142
             268
@@ -34213,7 +34354,7 @@ focus_tree = {
             762
             102
             294
-            418
+            1
             485
             487
             521
@@ -34601,52 +34742,36 @@ focus_tree = {
     prerequisite = {
       focus = WET_REI_S01
     }
+    available = {
+      A13 = {
+        has_added_tension_amount > 0
+      }
+    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
     complete_tooltip = {
-      custom_effect_tooltip = WET_REI_S02_special_tt
+      create_wargoal = {
+        type = annex_everything
+        target = A13
+        expire = 180
+      }
     }
     completion_reward = {
       effect_tooltip = {
-        custom_effect_tooltip = WET_REI_S02_special_tt
-      }
-      hidden_effect = {
-        add_political_power = 0
-        every_other_country = {
-          limit = {
-            wet_rei_elector = yes
-            has_war_with = A13
-          }
-          save_event_target_as = wet_focus_recipient
-          A01 = {
-            if = {
-              limit = {
-                has_completed_focus = WET_REI_S02
-                event_target:wet_focus_recipient = {
-                  wet_rei_elector = yes
-                  wet_rei_peaceful_partner = yes
-                  A13 = {
-                    has_offensive_war_with = PREV
-                  }
-                  A01 = {
-                    NOT = {
-                      has_idea = wet_rei_disunity
-                    }
-                  }
-                  NOT = {
-                    has_country_flag = wet_rei_offer_relief_cooldown
-                  }
-                }
-              }
-              event_target:wet_focus_recipient = {
-                wet_rei_send_relief = yes
-              }
-            }
-          }
+        create_wargoal = {
+          type = annex_everything
+          target = A13
+          expire = 180
         }
       }
-      wet_nd_queue_relationships = yes
+      hidden_effect = {
+        create_wargoal = {
+          type = annex_everything
+          target = A13
+          expire = 180
+        }
+      }
     }
     ai_will_do = {
       factor = 10
@@ -34837,7 +34962,7 @@ focus_tree = {
             target = A01
             value
             <
-            50
+            80
           }
         }
       }
@@ -35046,7 +35171,7 @@ focus_tree = {
             target = A01
             value
             <
-            50
+            80
           }
         }
       }
@@ -35334,7 +35459,7 @@ focus_tree = {
           782
           784
           882
-          884
+          418
           58
           761
           50
@@ -35746,7 +35871,7 @@ focus_tree = {
           278
           294
           336
-          418
+          1
           442
           469
           485
@@ -36207,7 +36332,7 @@ focus_tree = {
           782
           784
           882
-          884
+          418
           58
           761
           50
@@ -36619,7 +36744,7 @@ focus_tree = {
           278
           294
           336
-          418
+          1
           442
           469
           485
@@ -37089,7 +37214,7 @@ focus_tree = {
             782
             784
             882
-            884
+            418
             58
             761
             50
@@ -37501,7 +37626,7 @@ focus_tree = {
             278
             294
             336
-            418
+            1
             442
             469
             485
@@ -37962,7 +38087,7 @@ focus_tree = {
             782
             784
             882
-            884
+            418
             58
             761
             50
@@ -38374,7 +38499,7 @@ focus_tree = {
             278
             294
             336
-            418
+            1
             442
             469
             485
@@ -39763,7 +39888,7 @@ focus_tree = {
           656
           782
           784
-          884
+          418
           761
           142
           268
@@ -39969,7 +40094,7 @@ focus_tree = {
           762
           102
           294
-          418
+          1
           485
           487
           521
@@ -40233,7 +40358,7 @@ focus_tree = {
             656
             782
             784
-            884
+            418
             761
             142
             268
@@ -40439,7 +40564,7 @@ focus_tree = {
             762
             102
             294
-            418
+            1
             485
             487
             521

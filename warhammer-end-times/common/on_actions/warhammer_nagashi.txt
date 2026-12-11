@@ -101,4 +101,37 @@ on_actions = {
       }
     }
   }
+  on_annex = {
+    effect = {
+      if = {
+        limit = {
+          FROM = {
+            has_character = WET_A82_leader
+          }
+          NOT = {
+            has_global_flag = wet_ngs_emil_dead
+          }
+          NOT = {
+            has_global_flag = wet_ngs_emil_captive
+          }
+        }
+        FROM = {
+          if = {
+            limit = {
+              WET_A82_leader = {
+                has_ideology = wet_order_cult_of_ulric_religion
+              }
+            }
+            remove_country_leader_role = {
+              character = WET_A82_leader
+              ideology = wet_order_cult_of_ulric_religion
+            }
+          }
+          WET_A82_leader = {
+            set_nationality = ROOT
+          }
+        }
+      }
+    }
+  }
 }

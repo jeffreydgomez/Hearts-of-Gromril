@@ -17,7 +17,7 @@ wet_ngs_protected = {
     has_truce_with = U24
     is_guaranteed_by = U24
     has_guaranteed = U24
-    has_country_flag = wet_ngs_pledged
+    wet_ngs_court_supports_restoration = yes
   }
 }
 wet_ngs_hostile = {
@@ -102,101 +102,64 @@ wet_ngs_court_eligible = {
 wet_ngs_agent_A13 = {
   A13 = {
     exists = yes
-    has_idea = wet_deathless_hosts
-    NOT = {
-      has_war_with = U24
-    }
-    wet_syl_vampire_court = yes
     wet_ngs_court_supports_restoration = yes
   }
 }
 wet_ngs_agent_B16 = {
   B16 = {
     exists = yes
-    has_idea = wet_deathless_hosts
-    NOT = {
-      has_war_with = U24
-    }
-    has_character = WET_B16_leader
     wet_ngs_court_supports_restoration = yes
   }
 }
 wet_ngs_agent_A20 = {
   A20 = {
     exists = yes
-    has_idea = wet_deathless_hosts
-    NOT = {
-      has_war_with = U24
-    }
-    has_character = WET_A20_leader
     wet_ngs_court_supports_restoration = yes
   }
 }
 wet_ngs_agent_A68 = {
   A68 = {
     exists = yes
-    has_idea = wet_deathless_hosts
-    NOT = {
-      has_war_with = U24
-    }
-    has_character = WET_A68_leader
     wet_ngs_court_supports_restoration = yes
   }
 }
 wet_ngs_agent_B27 = {
   B27 = {
     exists = yes
-    has_idea = wet_deathless_hosts
-    NOT = {
-      has_war_with = U24
-    }
-    has_character = WET_B27_leader
     wet_ngs_court_supports_restoration = yes
   }
 }
 wet_ngs_agent_V01 = {
   V01 = {
     exists = yes
-    has_idea = wet_deathless_hosts
-    NOT = {
-      has_war_with = U24
-    }
-    has_character = WET_V01_leader
     wet_ngs_court_supports_restoration = yes
   }
 }
 wet_ngs_agent_U18 = {
   U18 = {
     exists = yes
-    has_idea = wet_deathless_hosts
-    NOT = {
-      has_war_with = U24
-    }
-    has_character = WET_U18_leader
     wet_ngs_court_supports_restoration = yes
   }
 }
 wet_ngs_agent_A74 = {
   A74 = {
     exists = yes
-    has_idea = wet_deathless_hosts
-    NOT = {
-      has_war_with = U24
-    }
-    has_character = WET_A74_leader
     wet_ngs_court_supports_restoration = yes
-  }
-  NOT = {
-    A15 = {
-      has_country_flag = wet_brt_kemmler_custody
-    }
   }
 }
 wet_ngs_three_agents = {
-  always = yes
+  any_collection_element = {
+    collection = game:all_countries
+    count = 3
+    wet_ngs_active_court = yes
+  }
 }
 wet_ngs_six_agents = {
-  always = yes
+  any_collection_element = {
+    collection = game:all_countries
+    count = 6
+    wet_ngs_active_court = yes
+  }
 }
 wet_ngs_holds_A01 = {
   has_country_flag = wet_ngs_relic_bonus_A01
@@ -241,7 +204,23 @@ wet_ngs_holds_A14 = {
   has_country_flag = wet_ngs_relic_bonus_A14
 }
 wet_ngs_seven_relics = {
-  always = yes
+  count_triggers = {
+    amount = 7
+    wet_ngs_holds_A01 = yes
+    wet_ngs_holds_A02 = yes
+    wet_ngs_holds_A03 = yes
+    wet_ngs_holds_A04 = yes
+    wet_ngs_holds_A05 = yes
+    wet_ngs_holds_A06 = yes
+    wet_ngs_holds_A07 = yes
+    wet_ngs_holds_A08 = yes
+    wet_ngs_holds_A09 = yes
+    wet_ngs_holds_A10 = yes
+    wet_ngs_holds_A11 = yes
+    wet_ngs_holds_A12 = yes
+    wet_ngs_holds_A13 = yes
+    wet_ngs_holds_A14 = yes
+  }
 }
 wet_ngs_holds_volkmar = {
   has_character = WET_A80_leader
@@ -312,9 +291,8 @@ wet_ngs_holds_emil = {
   has_character = WET_A82_leader
 }
 wet_ngs_can_seize_emil = {
-  A82 = {
-    exists = yes
-    has_character = WET_A82_leader
+  any_country = {
+    wet_ngs_emil_host = yes
   }
   NOT = {
     has_global_flag = wet_ngs_emil_captive
@@ -363,26 +341,18 @@ wet_ngs_can_seize_kroak = {
   }
 }
 wet_ngs_three_victims = {
-  always = yes
+  count_triggers = {
+    amount = 3
+    wet_ngs_holds_volkmar = yes
+    wet_ngs_holds_morgiana = yes
+    wet_ngs_holds_aliathra = yes
+    wet_ngs_holds_emil = yes
+    wet_ngs_holds_alarielle = yes
+    wet_ngs_holds_kroak = yes
+  }
 }
 wet_ngs_dolmen_access = {
-  718 = {
-    OR = {
-      is_fully_controlled_by = U24
-      AND = {
-        is_fully_controlled_by = OWNER
-        owner = {
-          has_country_flag = wet_ngs_dolmen_permission
-          NOT = {
-            has_war_with = U24
-          }
-          U24 = {
-            has_military_access_to = PREV
-          }
-        }
-      }
-    }
-  }
+  controls_province = 6415
 }
 wet_ngs_charge_ready = {
   OR = {
@@ -999,10 +969,7 @@ wet_ngs_ai_goal_slot_free = {
 }
 wet_ngs_court_supports_restoration = {
   OR = {
-    AND = {
-      is_subject = no
-      has_country_flag = wet_ngs_pledged
-    }
+    has_idea = wet_ngs_covenant
     AND = {
       has_government = communism
       is_in_faction_with = U24
@@ -1011,25 +978,21 @@ wet_ngs_court_supports_restoration = {
 }
 wet_ngs_power_valaya_ready = {
   has_country_flag = wet_ngs_charge_valaya
-  wet_ngs_dolmen_access = yes
-  NOT = {
-    has_global_flag = wet_story_valaya_consumed
-  }
+  controls_province = 6415
 }
 wet_ngs_power_warpstone_ready = {
   has_country_flag = wet_ngs_charge_warpstone
   208 = {
-    has_resources_amount = {
-      resource = chromium
-      amount
-      >
-      11
-    }
+    is_owned_by = U24
+    is_fully_controlled_by = U24
   }
 }
 wet_ngs_power_souls_ready = {
   has_country_flag = wet_ngs_charge_souls
-  wet_ngs_body_materials_ready = yes
+  208 = {
+    is_owned_by = U24
+    is_fully_controlled_by = U24
+  }
 }
 wet_ngs_restoration_supplies = {
   208 = {
@@ -1046,63 +1009,7 @@ wet_ngs_active_court = {
   NOT = {
     tag = WST
   }
-  NOT = {
-    has_war_with = U24
-  }
-  OR = {
-    AND = {
-      has_government = communism
-      is_in_faction_with = U24
-    }
-    AND = {
-      tag = A13
-      U24 = {
-        wet_ngs_agent_A13 = yes
-      }
-    }
-    AND = {
-      tag = B16
-      U24 = {
-        wet_ngs_agent_B16 = yes
-      }
-    }
-    AND = {
-      tag = A20
-      U24 = {
-        wet_ngs_agent_A20 = yes
-      }
-    }
-    AND = {
-      tag = A68
-      U24 = {
-        wet_ngs_agent_A68 = yes
-      }
-    }
-    AND = {
-      tag = B27
-      U24 = {
-        wet_ngs_agent_B27 = yes
-      }
-    }
-    AND = {
-      tag = V01
-      U24 = {
-        wet_ngs_agent_V01 = yes
-      }
-    }
-    AND = {
-      tag = U18
-      U24 = {
-        wet_ngs_agent_U18 = yes
-      }
-    }
-    AND = {
-      tag = A74
-      U24 = {
-        wet_ngs_agent_A74 = yes
-      }
-    }
-  }
+  wet_ngs_court_supports_restoration = yes
 }
 wet_ngs_body_materials_ready = {
   208 = {
@@ -1160,5 +1067,13 @@ wet_ngs_settra_reply_valid = {
     exists = yes
     wet_ngs_restored = yes
     wet_ngs_nehekhara_secured = yes
+  }
+}
+
+wet_ngs_emil_host = {
+  exists = yes
+  has_character = WET_A82_leader
+  NOT = {
+    tag = U24
   }
 }
