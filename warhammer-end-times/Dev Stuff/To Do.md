@@ -1,25 +1,29 @@
 # To Do
 
-#### Playtests Done ###
-
-Bretonnia, Archaon, Nagash
-
-
 #### URGENT / QUICK #####
+
+	Also, Karaz a Karak doesnt start with mountain infantry 🥲
+
+
+#### To DO #####
 
 	Make sure Ulthuan and Kislev is joining Order faction at 100% world tension
 
-	Order nations shouldn't be able to guarantee independence until 25% war support
-
-	Kislev should basically always join the grand alliance at 100% world tension.
+	See why some captives are not able to be captured for Nagash's ritual. And make sure these tank relations with the targeted country. Be less stingy with requirements here.
 
 	Is the everchosen attack/world tension thing working?
 
-	Able to project naval power farther?
+	Most Focuses should give another reesarch slot by the end.
 
 	Fewer Unique equipment?
 
+	Add a Kislev tree to join chaos
+
+	Adjust default game rules?
+
 	Custom mechanic for convincing Red Fang to declare on a faction leader. Red fangs should attack the strongest person?
+
+	Two minor ones that jumped at me right away (I tried Nagashizzar): you have the pre-La Resistance boost ideology diplomacy UI buttons available even when the focus tree includes Agency stuff, and you have the Ushabti heavy tanks as pre-NSB tanks instead of using the tank designer, despite also having a Necropolis Constructs model that uses the designer.
 
 	Reduce base food base per food by 20%?
 
@@ -399,3 +403,53 @@ Use **focuses** for strategic commitments, **decisions** for choices and spendin
 - [ ] Draft the remaining next wave for Sylvania, Athel Loren and Hexoatl/Lizardmen. Nagashi's 126-focus U24 campaign is implemented; its remaining engine checks are listed above.
 - [ ] Design mission cancellation, refunds, AI preferences and visible prerequisite tooltips alongside each branch.
 - [ ] Keep the canonical apocalypse optional and provide coherent endings for successful prevention, sealing and escape.
+
+
+
+
+** Description ***
+The End Times are coming. Raise your banners. Hearts of Gromril is here.
+
+The year is 2519. A twin-tailed comet burns above a divided world. Beyond the northern borders, the warbands of Chaos gather beneath the Everchosen. Beneath the cities, the Skaven prepare their uprising. In forgotten tombs, the dead stir—and in Nagashizzar, a faithful servant works to resurrect the greatest monster of them all.
+
+Yet the world still has defenders. The forges of the Dwarfs still burn. The knights of Bretonnia still ride. From the walls of Kislev to the Great Bastion of Cathay, armies muster for the battles that will decide the fate of everything they hold dear.
+
+Hearts of Gromril is a total conversion that brings Warhammer Fantasy to Hearts of Iron IV. From the lead developer of Warhammer Fantasy Universalis, it combines the scale and strategy of HOI4 with the legendary characters, ancient rivalries, and desperate wars of the Warhammer world.
+
+Build the armies that will face the apocalypse. Forge alliances strong enough to survive it. Or march beneath the banners of those determined to bring it about.
+
+The mod includes:
+- An entire world to fight for. Hundreds of nations inhabit a custom map stretching from the Old World and Ulthuan to Lustria, Cathay, and the Chaos Wastes. Defend mountain passes, storm ancient capitals, and carry your wars across distant seas.
+- Sixteen dedicated national focus trees, filled with political struggles, military campaigns, diplomatic choices, and ambitions that can reshape the world.
+- Custom equipment and fantasy armies. Field knights, monsters, flying creatures, and devastating war machines. Bring Steam Tanks, Doomwheels, Ushabti, Terracotta Sentinels, and more into your battle plans.
+- Custom technologies and racial research. Develop your people’s military traditions, improve their signature weapons, and prepare your armies for enemies unlike anything they have faced before.
+- Distinctive 3D unit models and sprites, bringing Warhammer’s peoples and armies onto the campaign map.
+- Extensive artwork throughout the game, including character portraits, event images, focus icons, equipment illustrations, and loading screens.
+- Racial strengths, weaknesses, and national spirits that give the world’s peoples their own character. An army of the dead has very different needs from the living soldiers sent to stop it.
+- Fantasy industry and logistics. Forge weapons, secure strategic materials, harness Warpstone, and keep your armies fed through food reserves and supply caravans. Even the greatest host can fail when its supplies run out.
+- The resurrection of Nagash. Recover ancient relics, gather the necessary captives, and bring the Great Necromancer back into a world that remembers all too well what he once did to it.
+- The Great Vortex and the Incarnates. Defend the wards that restrain Chaos—or shatter them, unleash the Winds of Magic, and bind their power to legendary champions.
+- A battle for the heavens. Pit Skaven machinery against the will of the Slann as Morrslieb is dragged toward catastrophe. The fate of nations may depend on what happens to the moon above them.
+- Doomspheres, daemonic incursions, powerful landmarks, and branching events, bringing the wonders and horrors of Warhammer into your campaign.
+Choose your campaign from sixteen nations with dedicated focus trees:
+- Want to lead the apocalypse? Play Archaon’s Swords of Chaos. Unite rival warlords, gather the hosts of the Dark Gods, and lead the greatest invasion the world has ever faced.
+- Want to rally mankind beneath one banner? Play Reikland. Overcome the divisions of the Electors, forge an Empire worthy of Sigmar, and lead its armies against the coming storm.
+- Want to conquer death itself? Play Nagashizzar. Recover your master’s lost relics, unite the deathless courts, and resurrect Nagash to claim dominion over the living and the dead.
+- Want to unleash the Vermintide? Play the Underempire. Master the Council’s treacherous politics, elevate your chosen clans, and unleash forbidden inventions upon an unsuspecting world.
+- Want the greatest fight in history? Play Black Crag. Settle the rivalry between Grimgor and Skarsnik, gather the tribes, and unleash the Last Waaagh! against anyone strong enough to offer a proper fight.
+- Want to ride beneath the Lady’s blessing? Play Bretonnia. Shape the future of its ancient traditions, undertake sacred quests, and gather its knights for a charge that will shake the world.
+- Want to restore the glory of the Dwarfs? Play Karaz-a-Karak. Rekindle the forges, reclaim your ancestors’ halls, and settle the grudges that have haunted your people for generations.
+- Want to defend the legacy of the High Elves? Play Ulthuan. Unite its proud kingdoms, command the seas, and defend the Great Vortex against those who would unleash the tides of Chaos.
+- Want to reclaim a stolen destiny? Play Naggaroth. Confront Morathi and the Cult of Pleasure, expand Malekith’s dominion, and choose between conquering Ulthuan and joining its defenders against Chaos.
+- Want to stand where the invasion strikes first? Play Kislev. Fortify your cities, master winter warfare, and make the northern hordes bleed for every step toward the kingdoms behind you.
+- Want to fulfil the designs of the Old Ones? Play Hexoatl. Restore the temple-cities, awaken ancient knowledge, and send immense beasts thundering into battle beneath Mazdamundi’s command.
+- Want an Empire that will never die? Play Sylvania. Exploit the quarrels of the Electors, raise your deathless armies, and bring the cities of mankind beneath Mannfred’s dominion.
+- Want to command the might of the Dragon Emperor? Play Grand Cathay. Shape the imperial court, reconcile its competing powers, and marshal an ancient civilization behind the walls of the Great Bastion.
+- Want to restore an empire older than your enemies’ gods? Play Nehekhara. Awaken the legions, restore the cities, and reclaim Settra’s dominions from all who dare deny the King of Kings.
+- Want the world to tremble before your foundries? Play Zharr-Naggrund. Feed the furnaces, assemble your siege armies, and decide whether Hashut’s weapons will serve the Everchosen or your own ambitions.
+- Want to preserve the last sanctuaries of an ancient world? Play Athel Loren. Face the crisis of Ariel and the Oak of Ages, defend the sacred groves, and lead the Wood Elves through the gathering darkness.
+The End Times will test every oath, every kingdom, and every army. Give your people a future worth fighting for.
+
+Join the Hearts of Gromril Discord to follow development, share your campaigns, report bugs, and help shape the mod!
+
+https://discord.gg/S7QaBFT5bN

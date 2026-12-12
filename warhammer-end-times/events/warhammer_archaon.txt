@@ -3756,9 +3756,24 @@ country_event = {
       factor = 40
     }
     hidden_effect = {
-      set_country_flag = wet_arc_oath_refused
-      B99 = {
-        set_country_flag = wet_arc_court_grievance
+      if = {
+        limit = {
+          has_country_flag = wet_puppet_pending_archaon_351
+        }
+        clr_country_flag = wet_puppet_pending_archaon_351
+        set_country_flag = wet_arc_oath_refused
+        B99 = {
+          set_country_flag = wet_arc_court_grievance
+        }
+        B99 = {
+          PREV = {
+            save_event_target_as = wet_puppet_reply_archaon_351
+          }
+          country_event = {
+            id = wet_offer_results.1136
+            hours = 1
+          }
+        }
       }
     }
   }
@@ -3805,26 +3820,57 @@ country_event = {
     hidden_effect = {
       if = {
         limit = {
-          wet_arc_offer_target = yes
-          has_government = fascism
-          is_neighbor_of = B99
+          has_country_flag = wet_puppet_pending_archaon_351
+        }
+        clr_country_flag = wet_puppet_pending_archaon_351
+        if = {
+          limit = {
+            wet_arc_offer_target = yes
+            has_government = fascism
+            is_neighbor_of = B99
+            B99 = {
+              exists = yes
+              always = yes
+            }
+          }
           B99 = {
-            exists = yes
-            always = yes
+            set_autonomy = {
+              target = PREV
+              autonomy_state = autonomy_puppet
+              freedom_level = 0
+              end_wars = no
+              end_civil_wars = no
+            }
+            add_to_faction = PREV
+          }
+          add_to_variable = {
+            wet_arc_loyalty = 5
           }
         }
-        B99 = {
-          set_autonomy = {
-            target = PREV
-            autonomy_state = autonomy_puppet
-            freedom_level = 0
-            end_wars = no
-            end_civil_wars = no
+        if = {
+          limit = {
+            is_subject_of = B99
           }
-          add_to_faction = PREV
+          B99 = {
+            PREV = {
+              save_event_target_as = wet_puppet_reply_archaon_351
+            }
+            country_event = {
+              id = wet_offer_results.1135
+              hours = 1
+            }
+          }
         }
-        add_to_variable = {
-          wet_arc_loyalty = 5
+        else = {
+          B99 = {
+            PREV = {
+              save_event_target_as = wet_puppet_reply_archaon_351
+            }
+            country_event = {
+              id = wet_offer_results.1137
+              hours = 1
+            }
+          }
         }
       }
     }
