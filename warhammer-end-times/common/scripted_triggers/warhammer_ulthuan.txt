@@ -585,74 +585,10 @@ wet_ult_expedition_fleet = {
   }
 }
 wet_ult_rescue_route = {
-  any_owned_state = {
-    is_fully_controlled_by = H06
-    naval_base
-    >
-    0
-  }
-  has_equipment = {
-    convoy
-    >
-    19
-  }
-  any_state = {
-    has_state_flag = wet_ult_prison
-    any_neighbor_state = {
-      controller = {
-        OR = {
-          tag = H06
-          is_in_faction_with = H06
-          is_subject_of = H06
-          H06 = {
-            has_military_access_to = PREV
-          }
-        }
-        NOT = {
-          has_war_with = H06
-        }
-      }
-      any_state = {
-        is_coastal = yes
-        naval_base
-        >
-        0
-        controller = {
-          OR = {
-            tag = H06
-            is_in_faction_with = H06
-            is_subject_of = H06
-            H06 = {
-              has_military_access_to = PREV
-            }
-          }
-          NOT = {
-            has_war_with = H06
-          }
-        }
-        can_build_railway = {
-          start_state = THIS
-          target_state = PREV
-          controller_priority = {
-            base = -1
-            modifier = {
-              add = 2
-              OR = {
-                tag = H06
-                is_in_faction_with = H06
-                is_subject_of = H06
-                H06 = {
-                  has_military_access_to = PREV
-                }
-              }
-              NOT = {
-                has_war_with = H06
-              }
-            }
-          }
-        }
-      }
-    }
+  custom_trigger_tooltip = {
+    tooltip = wet_ult_rescue_route_tt
+    has_country_flag = wet_ult_rescue_path_open
+    wet_ult_can_stage_rescue = yes
   }
 }
 wet_ult_unappeased_dwarf = {
@@ -1226,5 +1162,109 @@ wet_ult_revolt_site = {
     state = 110
     state = 110
     state = 236
+  }
+}
+wet_ult_nagashizzar_gone = {
+  NOT = {
+    country_exists = U24
+  }
+  NOT = {
+    AND = {
+      wet_ult_captive = yes
+      any_of_scopes = {
+        array = wet_ult_custodian
+        exists = yes
+        has_country_flag = wet_ult_custodian
+      }
+    }
+  }
+}
+wet_ult_can_stage_rescue = {
+  wet_ult_captive = yes
+  any_of_scopes = {
+    array = wet_ult_custodian
+    exists = yes
+    has_country_flag = wet_ult_custodian
+  }
+  has_equipment = {
+    convoy
+    >
+    19
+  }
+  any_owned_state = {
+    is_fully_controlled_by = H06
+    naval_base
+    >
+    0
+  }
+}
+wet_ult_staging_path = {
+  any_of_scopes = {
+    array = wet_ult_prison
+    has_state_flag = wet_ult_prison
+    any_neighbor_state = {
+      controller = {
+        OR = {
+          tag = H06
+          is_in_faction_with = H06
+          is_subject_of = H06
+          H06 = {
+            has_military_access_to = PREV
+          }
+        }
+        NOT = {
+          has_war_with = H06
+        }
+      }
+      OR = {
+        AND = {
+          is_coastal = yes
+          naval_base
+          >
+          0
+        }
+        any_country = {
+          exists = yes
+          OR = {
+            tag = H06
+            is_in_faction_with = H06
+            is_subject_of = H06
+            H06 = {
+              has_military_access_to = PREV
+            }
+          }
+          NOT = {
+            has_war_with = H06
+          }
+          any_controlled_state = {
+            is_coastal = yes
+            naval_base
+            >
+            0
+            can_build_railway = {
+              start_state = THIS
+              target_state = PREV.PREV
+              controller_priority = {
+                base = -1
+                modifier = {
+                  add = 2
+                  OR = {
+                    tag = H06
+                    is_in_faction_with = H06
+                    is_subject_of = H06
+                    H06 = {
+                      has_military_access_to = PREV
+                    }
+                  }
+                  NOT = {
+                    has_war_with = H06
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
   }
 }

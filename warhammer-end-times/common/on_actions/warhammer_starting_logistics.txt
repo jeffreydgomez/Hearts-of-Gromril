@@ -1,0 +1,24 @@
+on_actions = {
+  on_startup = {
+    effect = {
+      if = {
+        limit = {
+          date < 2519.1.2
+          NOT = { has_global_flag = wet_starting_caravans_granted }
+        }
+        set_global_flag = wet_starting_caravans_granted
+        every_country = {
+          limit = {
+            exists = yes
+            NOT = { tag = WST }
+          }
+          add_equipment_to_stockpile = {
+            type = train_equipment_1
+            amount = 5
+            producer = THIS
+          }
+        }
+      }
+    }
+  }
+}

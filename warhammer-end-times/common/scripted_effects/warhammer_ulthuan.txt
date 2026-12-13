@@ -4001,24 +4001,7 @@ wet_ult_choose_council = {
   clr_country_flag = wet_ult_government_council
   clr_country_flag = wet_ult_government_malekith
   clr_country_flag = wet_ult_interim_council
-  if = {
-    limit = {
-      NOT = {
-        has_character = WET_ULT_Council
-      }
-    }
-    recruit_character = WET_ULT_Council
-    WET_ULT_Council = {
-      wet_vortex_restore_character = yes
-    }
-    wet_nd_queue_relationships = yes
-  }
-  promote_character = WET_ULT_Council
-  hidden_effect = {
-    WET_ULT_Council = {
-      wet_ruler_enable_field_marshal = yes
-    }
-  }
+  wet_ult_seat_council = yes
   set_country_flag = wet_ult_government_council
   wet_nd_queue_relationships = yes
 }
@@ -4423,6 +4406,7 @@ wet_ult_release_aliathra = {
       limit = {
         U24 = {
           has_country_flag = wet_ult_custodian
+          exists = yes
         }
       }
       U24 = {
@@ -4456,6 +4440,7 @@ wet_ult_release_aliathra = {
     add_to_variable = {
       wet_ult_custody_generation = 1
     }
+    clr_country_flag = wet_ult_rescue_path_open
     set_global_flag = wet_story_aliathra_rescued
     country_event = {
       id = wet_ulthuan.21
@@ -4500,6 +4485,7 @@ wet_ult_capture_aliathra = {
       add_to_variable = {
         wet_ult_custody_generation = 1
       }
+      clr_country_flag = wet_ult_rescue_path_open
       clear_array = wet_ult_custodian
       add_to_array = {
         wet_ult_custodian = PREV
@@ -4559,6 +4545,7 @@ wet_ngs_capture_aliathra = {
       add_to_variable = {
         wet_ult_custody_generation = 1
       }
+      clr_country_flag = wet_ult_rescue_path_open
       clear_array = wet_ult_custodian
       add_to_array = {
         wet_ult_custodian = PREV
@@ -4623,6 +4610,7 @@ wet_ult_sacrifice_aliathra = {
       add_to_variable = {
         wet_ult_custody_generation = 1
       }
+      clr_country_flag = wet_ult_rescue_path_open
       set_global_flag = wet_story_aliathra_dead
       retire_character = WET_ULT_Aliathra
       country_event = {
@@ -4674,6 +4662,7 @@ wet_ult_accept_custody = {
       add_to_variable = {
         wet_ult_custody_generation = 1
       }
+      clr_country_flag = wet_ult_rescue_path_open
     }
     capital_scope = {
       set_state_flag = wet_ult_prison
@@ -4811,15 +4800,6 @@ wet_ult_send_passage = {
       NOT = {
         has_country_flag = wet_ult_custodian
       }
-      any_controlled_state = {
-        any_state = {
-          has_state_flag = wet_ult_prison
-          can_build_railway = {
-            start_state = PREV
-            target_state = THIS
-          }
-        }
-      }
       H06 = {
         wet_ult_captive = yes
         NOT = {
@@ -4838,6 +4818,19 @@ wet_ult_send_passage = {
         }
         H06 = {
           always = yes
+        }
+      }
+      NOT = {
+        is_in_faction_with = H06
+      }
+      any_controlled_state = {
+        any_of_scopes = {
+          array = H06.wet_ult_prison
+          has_state_flag = wet_ult_prison
+          can_build_railway = {
+            start_state = PREV
+            target_state = THIS
+          }
         }
       }
     }
@@ -5022,6 +5015,14 @@ wet_ult_daily = {
     limit = {
       exists = yes
     }
+    if = {
+      limit = {
+        wet_ult_captive = yes
+        wet_ult_nagashizzar_gone = yes
+      }
+      wet_ult_release_aliathra = yes
+    }
+    wet_ult_refresh_rescue_path = yes
     if = {
       limit = {
         has_country_flag = wet_ult_expedition_active
@@ -7900,15 +7901,6 @@ wet_ult_award_R04 = {
         NOT = {
           has_country_flag = wet_ult_custodian
         }
-        any_controlled_state = {
-          any_state = {
-            has_state_flag = wet_ult_prison
-            can_build_railway = {
-              start_state = PREV
-              target_state = THIS
-            }
-          }
-        }
         H06 = {
           wet_ult_captive = yes
           NOT = {
@@ -7934,15 +7926,6 @@ wet_ult_award_R04 = {
               }
               NOT = {
                 has_country_flag = wet_ult_custodian
-              }
-              any_controlled_state = {
-                any_state = {
-                  has_state_flag = wet_ult_prison
-                  can_build_railway = {
-                    start_state = PREV
-                    target_state = THIS
-                  }
-                }
               }
               H06 = {
                 wet_ult_captive = yes
@@ -8329,7 +8312,8 @@ wet_ult_award_R11 = {
           wet_ult_captive = yes
           always = yes
           wet_ult_captive = yes
-          any_state = {
+          any_of_scopes = {
+            array = H06.wet_ult_prison
             has_state_flag = wet_ult_prison
             owner = {
               exists = yes
@@ -8367,7 +8351,8 @@ wet_ult_award_R11 = {
             has_country_flag = wet_ult_reward_R11
           }
           wet_ult_captive = yes
-          any_state = {
+          any_of_scopes = {
+            array = H06.wet_ult_prison
             has_state_flag = wet_ult_prison
             controller = {
               OR = {
@@ -8386,7 +8371,8 @@ wet_ult_award_R11 = {
       limit = {
         has_completed_focus = WET_ULT_R11
         wet_ult_captive = yes
-        any_state = {
+        any_of_scopes = {
+          array = H06.wet_ult_prison
           has_state_flag = wet_ult_prison
           owner = {
             exists = yes
@@ -9407,4 +9393,114 @@ wet_ult_place_I15_at_site = {
 }
 wet_hk_construction_ulthuan = {
 
+}
+wet_ult_seat_council = {
+  if = {
+    limit = {
+      tag = H06
+      has_character = WET_ULT_Council
+    }
+    if = {
+      limit = {
+        NOT = {
+          WET_ULT_Council = {
+            has_ideology = wet_order_cadai
+          }
+        }
+      }
+      add_country_leader_role = {
+        character = WET_ULT_Council
+        promote_leader = yes
+        country_leader = {
+          ideology = wet_order_cadai
+          expire = "2902.1.31.1"
+          traits = {
+            wet_ruler_ult_council
+          }
+        }
+      }
+    }
+    else_if = {
+      limit = {
+        NOT = {
+          has_country_leader = {
+            character = WET_ULT_Council
+            ruling_only = yes
+          }
+        }
+      }
+      promote_character = WET_ULT_Council
+    }
+    hidden_effect = {
+      WET_ULT_Council = {
+        wet_ruler_enable_field_marshal = yes
+      }
+    }
+  }
+}
+wet_ult_seat_shared_crown = {
+  if = {
+    limit = {
+      tag = H06
+      has_character = WET_ULT_SharedCrown
+    }
+    if = {
+      limit = {
+        NOT = {
+          WET_ULT_SharedCrown = {
+            has_ideology = wet_order_cadai
+          }
+        }
+      }
+      add_country_leader_role = {
+        character = WET_ULT_SharedCrown
+        promote_leader = yes
+        country_leader = {
+          ideology = wet_order_cadai
+          expire = "2902.1.31.1"
+          traits = {
+            wet_ruler_ult_sharedcrown
+          }
+        }
+      }
+    }
+    else_if = {
+      limit = {
+        NOT = {
+          has_country_leader = {
+            character = WET_ULT_SharedCrown
+            ruling_only = yes
+          }
+        }
+      }
+      promote_character = WET_ULT_SharedCrown
+    }
+    hidden_effect = {
+      WET_ULT_SharedCrown = {
+        wet_ruler_enable_field_marshal = yes
+      }
+    }
+  }
+}
+wet_ult_refresh_rescue_path = {
+  if = {
+    limit = {
+      wet_ult_can_stage_rescue = yes
+      wet_ult_staging_path = yes
+    }
+    if = {
+      limit = {
+        NOT = {
+          has_country_flag = wet_ult_rescue_path_open
+        }
+      }
+      set_country_flag = wet_ult_rescue_path_open
+    }
+  }
+  else_if = {
+    limit = {
+      has_country_flag = wet_ult_rescue_path_open
+    }
+    clr_country_flag = wet_ult_rescue_path_open
+  }
 }

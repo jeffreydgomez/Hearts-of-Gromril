@@ -366,13 +366,11 @@ wet_absorption_target = {
   }
 }
 wet_call_to_chaos_target = {
-  exists = yes
   is_ai = yes
+  has_government = fascism
+  is_major = no
   NOT = {
-    tag = ROOT
-  }
-  NOT = {
-    has_war_with = ROOT
+    wet_curated_major = yes
   }
   NOT = {
     OR = {
@@ -389,27 +387,12 @@ wet_call_to_chaos_target = {
       tag = R13
     }
   }
+  wet_absorption_target = yes
   ROOT = {
     wet_archaon_rules = yes
   }
   ROOT = {
     has_idea = wet_arc_everchosen
-  }
-  OR = {
-    AND = {
-      ROOT = {
-        wet_is_everchosen_leader = yes
-      }
-      is_in_faction_with = ROOT
-    }
-    AND = {
-      wet_absorption_target = yes
-      has_government = fascism
-      is_major = no
-      NOT = {
-        wet_curated_major = yes
-      }
-    }
   }
 }
 wet_waaagh_leader = {
@@ -440,6 +423,10 @@ wet_join_the_waaagh_target = {
   is_ai = yes
   ROOT = {
     has_idea = wet_submission_gathering_waaagh
+  }
+  is_major = no
+  NOT = {
+    wet_curated_major = yes
   }
 }
 wet_ai_can_roll_border_war = {
@@ -485,6 +472,41 @@ wet_ai_can_roll_border_war = {
     }
     NOT = {
       tag = var:wet_ai_campaign_owner
+    }
+  }
+}
+wet_archaon_can_bind_subject = {
+  exists = yes
+  OR = {
+    NOT = {
+      has_autonomy_state = autonomy_integrated_puppet
+    }
+    AND = {
+      is_neighbor_of = ROOT
+      NOT = {
+        has_war_with = ROOT
+      }
+      is_ai = yes
+      has_government = fascism
+      is_major = no
+      NOT = {
+        wet_curated_major = yes
+      }
+      NOT = {
+        OR = {
+          tag = R01
+          tag = R02
+          tag = R03
+          tag = R04
+          tag = R07
+          tag = R08
+          tag = R09
+          tag = R10
+          tag = R11
+          tag = R12
+          tag = R13
+        }
+      }
     }
   }
 }

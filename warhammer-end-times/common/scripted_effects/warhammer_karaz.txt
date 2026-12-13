@@ -803,6 +803,9 @@ wet_karaz_send_access = {
       NOT = {
         has_country_flag = wet_karaz_offer_access_cooldown
       }
+      NOT = {
+        is_in_faction_with = U04
+      }
     }
     set_country_flag = wet_karaz_offer_access
     wet_nd_register_recipient = yes
@@ -510109,52 +510112,6 @@ wet_karaz_award_O03 = {
       wet_karaz_claim_O03_road_1060 = 1
     }
     wet_karaz_spend_claim_O03_road_1060 = yes
-    every_other_country = {
-      limit = {
-        wet_karaz_ally = yes
-      }
-      save_event_target_as = wet_focus_recipient
-      U04 = {
-        if = {
-          limit = {
-            has_completed_focus = WET_KARAZ_O03
-            event_target:wet_focus_recipient = {
-              wet_karaz_ally = yes
-              has_war = no
-              U04 = {
-                has_war = no
-              }
-              NOT = {
-                has_country_flag = wet_karaz_offer_access
-              }
-              NOT = {
-                has_country_flag = wet_karaz_offer_access_cooldown
-              }
-            }
-          }
-          if = {
-            limit = {
-              event_target:wet_focus_recipient = {
-                wet_karaz_ally = yes
-                has_war = no
-                U04 = {
-                  has_war = no
-                }
-                NOT = {
-                  has_country_flag = wet_karaz_offer_access
-                }
-                NOT = {
-                  has_country_flag = wet_karaz_offer_access_cooldown
-                }
-              }
-            }
-            event_target:wet_focus_recipient = {
-              wet_karaz_send_access = yes
-            }
-          }
-        }
-      }
-    }
   }
 }
 wet_karaz_award_O04 = {

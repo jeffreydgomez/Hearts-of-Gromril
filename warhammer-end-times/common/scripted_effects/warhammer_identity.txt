@@ -41482,28 +41482,6 @@ wet_id_025_clear_active = {
   clear_array = wet_id_025_start_states
   wet_id_refresh_activity = yes
 }
-wet_id_026_clear_active = {
-  clr_country_flag = wet_id_026_active
-  if = {
-    limit = {
-      check_variable = {
-        wet_hk_identity_index = 26
-      }
-    }
-    clear_variable = wet_hk_identity_index
-  }
-  clr_country_flag = wet_id_026_cancelled
-  clear_variable = wet_id_026_current
-  clear_variable = wet_id_026_elapsed
-  clear_variable = wet_id_026_remaining
-  clear_variable = wet_id_026_choice
-  clear_variable = wet_id_026_state
-  clear_variable = wet_id_026_country
-  clear_variable = wet_id_026_payer
-  clear_variable = wet_id_026_enemy
-  clear_array = wet_id_026_start_states
-  wet_id_refresh_activity = yes
-}
 wet_id_027_clear_active = {
   clr_country_flag = wet_id_027_active
   if = {
@@ -57244,64 +57222,6 @@ wet_id_025_start = {
     wet_id_025_activate = yes
   }
 }
-wet_id_026_activate = {
-  add_timed_idea = {
-    idea = wet_id_026_benefit
-    days = 90
-  }
-  var:wet_id_026_state = {
-    add_dynamic_modifier = {
-      modifier = wet_id_026_state_benefit
-      days = 90
-      scope = ROOT
-    }
-  }
-  var:wet_id_026_state = {
-    add_dynamic_modifier = {
-      modifier = wet_id_026_state_penalty
-      days = 90
-      scope = ROOT
-    }
-  }
-}
-wet_id_026_start = {
-  if = {
-    limit = {
-      wet_id_026_identity = yes
-      wet_id_026_available = yes
-    }
-    set_country_flag = wet_id_026_active
-    set_variable = {
-      wet_hk_identity_index = 26
-    }
-    set_country_flag = wet_id_busy
-    wet_hk_identity_register = yes
-    set_country_flag = {
-      flag = wet_id_026_cooldown
-      days = 365
-    }
-    set_variable = {
-      wet_id_026_payer = ROOT
-    }
-    set_variable = {
-      wet_id_026_current = 26
-    }
-    set_variable = {
-      wet_id_026_elapsed = 0
-    }
-    set_variable = {
-      wet_id_026_remaining = 90
-    }
-    set_variable = {
-      wet_id_026_choice = 0
-    }
-    clr_country_flag = wet_id_026_cancelled
-    set_variable = {
-      wet_id_026_state = FROM
-    }
-    wet_id_026_activate = yes
-  }
-}
 wet_id_027_activate = {
   add_timed_idea = {
     idea = wet_id_027_benefit
@@ -62701,20 +62621,6 @@ wet_id_024_cleanup = {
 wet_id_025_cleanup = {
   remove_ideas = wet_id_025_benefit
 }
-wet_id_026_cleanup = {
-  remove_ideas = wet_id_026_benefit
-  if = {
-    limit = {
-      has_variable = wet_id_026_state
-    }
-    var:wet_id_026_state = {
-      remove_dynamic_modifier = {
-        modifier = wet_id_026_state_benefit
-        scope = ROOT
-      }
-    }
-  }
-}
 wet_id_027_cleanup = {
   remove_ideas = wet_id_027_benefit
 }
@@ -65061,51 +64967,6 @@ wet_id_025_daily = {
       }
       wet_id_025_cleanup = yes
       wet_id_025_clear_active = yes
-    }
-  }
-}
-wet_id_026_daily = {
-  if = {
-    limit = {
-      NOT = {
-        tag = var:wet_id_026_payer
-      }
-    }
-    wet_id_026_cleanup = yes
-    wet_id_026_clear_active = yes
-  }
-  else = {
-    add_to_variable = {
-      wet_id_026_elapsed = 1
-    }
-    subtract_from_variable = {
-      wet_id_026_remaining = 1
-    }
-    if = {
-      limit = {
-        NOT = {
-          wet_id_026_identity = yes
-          has_capitulated = no
-          has_variable = wet_id_026_state
-          var:wet_id_026_state = {
-            is_owned_by = ROOT
-            is_fully_controlled_by = ROOT
-          }
-        }
-      }
-      set_country_flag = wet_id_026_cancelled
-      wet_id_026_cleanup = yes
-    }
-    if = {
-      limit = {
-        check_variable = {
-          wet_id_026_elapsed
-          >
-          89
-        }
-      }
-      wet_id_026_cleanup = yes
-      wet_id_026_clear_active = yes
     }
   }
 }
@@ -71568,12 +71429,6 @@ wet_id_daily = {
                     >
                     25
                   }
-                }
-                if = {
-                  limit = {
-                    has_country_flag = wet_id_026_active
-                  }
-                  wet_id_026_daily = yes
                 }
               }
               else = {

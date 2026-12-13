@@ -2462,10 +2462,6 @@ country_event = {
         }
         H06 = {
           add_stability = -0.30
-          recruit_character = WET_ULT_SharedCrown
-          WET_ULT_SharedCrown = {
-            wet_vortex_restore_character = yes
-          }
         }
       }
     }
@@ -2540,16 +2536,7 @@ country_event = {
                 set_country_flag = wet_ult_malekith_union
                 set_country_flag = wet_ult_was_malekith_union
                 clr_country_flag = wet_ult_interim_council
-                recruit_character = WET_ULT_SharedCrown
-                WET_ULT_SharedCrown = {
-                  wet_vortex_restore_character = yes
-                }
-                promote_character = WET_ULT_SharedCrown
-                hidden_effect = {
-                  WET_ULT_SharedCrown = {
-                    wet_ruler_enable_field_marshal = yes
-                  }
-                }
+                wet_ult_seat_shared_crown = yes
                 wet_nd_queue_relationships = yes
               }
             }
@@ -2655,24 +2642,7 @@ country_event = {
           wet_ruler_suspend_command = yes
         }
       }
-      if = {
-        limit = {
-          NOT = {
-            has_character = WET_ULT_Council
-          }
-        }
-        recruit_character = WET_ULT_Council
-        WET_ULT_Council = {
-          wet_vortex_restore_character = yes
-        }
-        wet_nd_queue_relationships = yes
-      }
-      promote_character = WET_ULT_Council
-      hidden_effect = {
-        WET_ULT_Council = {
-          wet_ruler_enable_field_marshal = yes
-        }
-      }
+      wet_ult_seat_council = yes
       wet_nd_queue_relationships = yes
     }
   }
@@ -2773,24 +2743,7 @@ country_event = {
       clr_country_flag = wet_ult_government_council
       clr_country_flag = wet_ult_government_malekith
       clr_country_flag = wet_ult_interim_council
-      if = {
-        limit = {
-          NOT = {
-            has_character = WET_ULT_Council
-          }
-        }
-        recruit_character = WET_ULT_Council
-        WET_ULT_Council = {
-          wet_vortex_restore_character = yes
-        }
-        wet_nd_queue_relationships = yes
-      }
-      promote_character = WET_ULT_Council
-      hidden_effect = {
-        WET_ULT_Council = {
-          wet_ruler_enable_field_marshal = yes
-        }
-      }
+      wet_ult_seat_council = yes
       set_country_flag = wet_ult_government_malekith
       set_country_flag = wet_ult_interim_council
       H12 = {
@@ -3743,7 +3696,8 @@ country_event = {
         has_country_flag = wet_ult_custodian
       }
       any_controlled_state = {
-        any_state = {
+        any_of_scopes = {
+          array = H06.wet_ult_prison
           has_state_flag = wet_ult_prison
           can_build_railway = {
             start_state = PREV
@@ -3783,7 +3737,8 @@ country_event = {
               has_country_flag = wet_ult_custodian
             }
             any_controlled_state = {
-              any_state = {
+              any_of_scopes = {
+                array = H06.wet_ult_prison
                 has_state_flag = wet_ult_prison
                 can_build_railway = {
                   start_state = PREV
@@ -3816,7 +3771,8 @@ country_event = {
                 has_country_flag = wet_ult_custodian
               }
               any_controlled_state = {
-                any_state = {
+                any_of_scopes = {
+                  array = H06.wet_ult_prison
                   has_state_flag = wet_ult_prison
                   can_build_railway = {
                     start_state = PREV
