@@ -8,41 +8,27 @@
 
 	Make sure Ulthuan and Kislev is joining Order faction at 100% world tension
 
+	You can't make fronts across the underground areas - try getting a little of the province across the area.
+
+	Make Everchosen a bit weaker?
+
+	Why are saves so much bigger?
+
 	Disable some of the designers
-
-	More warpstone in the chaos wastes in general
-
-	What are the frontier provinces in The Mountains Shall Endure
-
-	All the ports are level one - increase some of them
 
 	There's a pop up every time a war ends? Or any time a player war ends? - Maybe make all countries bigger?
 
-	in mp, we get to 100% world tension in like months
+	in mp, we get to 100% world tension in just a few months
 
-	The military access events should be bypassed if already in a faction
-
-	Does Ulthuan focus about ever child focus break when nagashizzar is broken?
-
-	KAK and skaven should be able to absorb their other should be able to aborb their puppeted races
-
-	Make sure the Athel Loren Rebels are telegraphed
-
-	Remove Gathering Guns from the populace - it's too strong
+	KAK and skaven should be able to absorb their other should be able to aborb their puppeted races - just like empire
 
 	How did the swords of chaos annex nehekhara? I have no idea. An annexation event?
 
 	The command abilities are gone? Maybe that's ... good?
 
-	Give Ulthuan more trains to start
-
-	Some of the Air Zones are too big
-
 	Should Kislev have mostly plains
 
 	Make Warpstone less critical
-
-	Athel Loren has way too many Get rid of these Close the Secret Ways decisions for 
 
 	See why some captives are not able to be captured for Nagash's ritual. And make sure these tank relations with the targeted country. Be less stingy with requirements here.
 
@@ -52,13 +38,11 @@
 
 	Nagash focus to give Black crag a war goal on Nehekhara
 
-	Significantly increase dread fleet's fleet
-
 	Naggaroth focus to give dread fleet a war goal on Ulthuan
 
-	Is the everchosen attack/world tension thing working?
+	Most Focuses should give another reearch slot by the end.
 
-	Most Focuses should give another reesarch slot by the end.
+	Can generals be captured?
 
 	Fewer Unique equipment?
 
@@ -69,8 +53,6 @@
 	Custom mechanic for convincing Red Fang to declare on a faction leader. Red fangs should attack the strongest person?
 
 	Two minor ones that jumped at me right away (I tried Nagashizzar): you have the pre-La Resistance boost ideology diplomacy UI buttons available even when the focus tree includes Agency stuff, and you have the Ushabti heavy tanks as pre-NSB tanks instead of using the tank designer, despite also having a Necropolis Constructs model that uses the designer.
-
-	Reduce base food base per food by 20%?
 
 	Naggaroth needs a way of successfully invading Ulthuan.
 
