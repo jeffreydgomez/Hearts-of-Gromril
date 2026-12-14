@@ -2,13 +2,23 @@
 
 #### URGENT / QUICK #####
 
-	Reduce reliance on AI images - manually change out AI portaits
-
 #### To DO #####
 
 	Make sure Ulthuan and Kislev is joining Order faction at 100% world tension
 
+	Make the high elven colonies actual colonies of Ulthuan
+
 	You can't make fronts across the underground areas - try getting a little of the province across the area.
+
+	For Skaven, they really should get a lot of bonuses for espionage, or at least operatives as there are multiple operations you can do as them, at least many of the same type
+
+	Get rid of the rivers in the empire and Cathay
+
+	More operations
+
+	more short term/medium term/long term goals.
+
+	Give Dreadfleet a ton more submarines
 
 	Make Everchosen a bit weaker?
 
@@ -22,13 +32,13 @@
 
 	KAK and skaven should be able to absorb their other should be able to aborb their puppeted races - just like empire
 
-	How did the swords of chaos annex nehekhara? I have no idea. An annexation event?
-
 	The command abilities are gone? Maybe that's ... good?
 
-	Should Kislev have mostly plains
+	Should Kislev have mostly plains?
 
-	Make Warpstone less critical
+	Make Warpstone less critical?
+
+	Make sure Naggaroth has or gets cores on all of Ulthuan.
 
 	See why some captives are not able to be captured for Nagash's ritual. And make sure these tank relations with the targeted country. Be less stingy with requirements here.
 
