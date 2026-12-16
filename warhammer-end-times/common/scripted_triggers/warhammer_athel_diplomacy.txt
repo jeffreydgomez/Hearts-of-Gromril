@@ -1,15 +1,26 @@
 DIPLOMACY_SEND_VOLUNTEERS_ENABLE_TRIGGER = {
-  OR = {
-    NOT = {
-      AND = {
-        tag = B01
-        has_country_flag = wet_ath_haven_committed
+  if = {
+    limit = {
+      has_game_rule = {
+        rule = allow_volunteers
+        option = SAME_IDEOLOGY
       }
     }
-    FROM = {
-      any_enemy_country = {
-        has_government = fascism
+    custom_trigger_tooltip = {
+      tooltip = RULE_VOLUNTEERS_SAME_IDEOLOGY_TT
+      has_government = FROM
+    }
+  }
+  if = {
+    limit = {
+      has_game_rule = {
+        rule = allow_volunteers
+        option = BLOCKED
       }
+    }
+    custom_trigger_tooltip = {
+      tooltip = RULE_VOLUNTEERS_BLOCKED_TT
+      always = no
     }
   }
 }

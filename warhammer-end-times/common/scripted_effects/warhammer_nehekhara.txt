@@ -4769,22 +4769,15 @@ wet_neh_award_N00 = {
       NOT = {
         has_country_flag = wet_neh_reward_N00
       }
-      U24 = {
-        exists = yes
-        NOT = {
-          is_subject_of = Z01
-        }
-      }
-      NOT = {
-        is_in_faction_with = U24
-      }
-      NOT = {
-        is_subject_of = U24
-      }
     }
     set_country_flag = wet_neh_reward_N00
+    if = {
+      limit = {
+        has_idea = wet_neh_subversion_hidden
+      }
+      remove_ideas = wet_neh_subversion_hidden
+    }
     army_experience = 25
-    add_ideas = wet_neh_subversion_hidden
     set_country_flag = wet_neh_resistance
     set_country_flag = {
       flag = wet_lc_neh_subversion_growing
@@ -4849,10 +4842,12 @@ wet_neh_award_N02 = {
       }
     }
     set_country_flag = wet_neh_reward_N02
-    remove_ideas = wet_neh_subversion_hidden
-    remove_ideas = wet_neh_subversion_sealed
-    remove_ideas = wet_neh_subversion_informants
-    add_ideas = wet_neh_subversion_sealed
+    if = {
+      limit = {
+        has_idea = wet_neh_subversion_sealed
+      }
+      remove_ideas = wet_neh_subversion_sealed
+    }
   }
   if = {
     limit = {
@@ -4874,10 +4869,12 @@ wet_neh_award_N03 = {
       }
     }
     set_country_flag = wet_neh_reward_N03
-    remove_ideas = wet_neh_subversion_hidden
-    remove_ideas = wet_neh_subversion_sealed
-    remove_ideas = wet_neh_subversion_informants
-    add_ideas = wet_neh_subversion_informants
+    if = {
+      limit = {
+        has_idea = wet_neh_subversion_informants
+      }
+      remove_ideas = wet_neh_subversion_informants
+    }
     army_experience = 25
   }
   if = {
@@ -4957,6 +4954,20 @@ wet_neh_award_N06 = {
       }
     }
     set_country_flag = wet_neh_reward_N06
+    if = {
+      limit = {
+        has_completed_focus = WET_NEH_N02
+        has_idea = wet_neh_subversion_informants
+      }
+      remove_ideas = wet_neh_subversion_informants
+    }
+    if = {
+      limit = {
+        has_completed_focus = WET_NEH_N03
+        has_idea = wet_neh_subversion_sealed
+      }
+      remove_ideas = wet_neh_subversion_sealed
+    }
     add_tech_bonus = {
       name = wet_neh_studies
       bonus = 0.5
@@ -4991,9 +5002,6 @@ wet_neh_award_N07 = {
       }
     }
     set_country_flag = wet_neh_reward_N07
-    remove_ideas = wet_neh_subversion_hidden
-    remove_ideas = wet_neh_subversion_sealed
-    remove_ideas = wet_neh_subversion_informants
     add_political_power = 50
   }
   if = {
@@ -5069,9 +5077,6 @@ wet_neh_award_N09 = {
       }
     }
     set_country_flag = wet_neh_reward_N09
-    remove_ideas = wet_neh_subversion_hidden
-    remove_ideas = wet_neh_subversion_sealed
-    remove_ideas = wet_neh_subversion_informants
     add_stability = 0.05
   }
   if = {
@@ -5099,6 +5104,12 @@ wet_neh_award_S00 = {
       }
     }
     set_country_flag = wet_neh_reward_S00
+    if = {
+      limit = {
+        has_idea = wet_neh_subversion_hidden
+      }
+      remove_ideas = wet_neh_subversion_hidden
+    }
     set_country_flag = wet_neh_embrace
     add_popularity = {
       ideology = communism
@@ -5130,6 +5141,12 @@ wet_neh_award_S01 = {
       }
     }
     set_country_flag = wet_neh_reward_S01
+    if = {
+      limit = {
+        has_idea = wet_neh_subversion_informants
+      }
+      remove_ideas = wet_neh_subversion_informants
+    }
     add_popularity = {
       ideology = communism
       popularity = 0.10
@@ -5160,6 +5177,12 @@ wet_neh_award_S02 = {
       }
     }
     set_country_flag = wet_neh_reward_S02
+    if = {
+      limit = {
+        has_idea = wet_neh_subversion_sealed
+      }
+      remove_ideas = wet_neh_subversion_sealed
+    }
     add_popularity = {
       ideology = communism
       popularity = 0.15

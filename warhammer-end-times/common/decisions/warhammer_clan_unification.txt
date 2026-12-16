@@ -1,0 +1,134 @@
+wet_skv_diplomacy = {
+  wet_skv_absorb_clan = {
+    desc = wet_skv_absorb_clan_desc
+    icon = generic_political_discourse
+    allowed = {
+      tag = U25
+    }
+    visible = {
+      tag = U25
+      is_in_faction = yes
+    }
+    target_array = ROOT.neighbors
+    target_trigger = {
+      FROM = {
+        exists = yes
+        is_neighbor_of = ROOT
+        is_in_faction_with = ROOT
+        wet_name_is_skaven = yes
+      }
+    }
+    available = {
+      NOT = {
+        threat
+        <
+        1.0
+      }
+      FROM = {
+        exists = yes
+        is_neighbor_of = ROOT
+        is_in_faction_with = ROOT
+        wet_name_is_skaven = yes
+      }
+    }
+    cost = 100
+    complete_effect = {
+      custom_effect_tooltip = wet_clan_unification_tt
+      hidden_effect = {
+        FROM = {
+          every_owned_state = {
+            add_core_of = U25
+          }
+          transfer_units_fraction = {
+            target = U25
+            size = 1
+            stockpile_ratio = 1
+            army_ratio = 1
+            navy_ratio = 1
+            air_ratio = 1
+          }
+        }
+        annex_country = {
+          target = FROM
+          transfer_troops = yes
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 5
+      modifier = {
+        factor = 0
+        FROM = {
+          is_ai = no
+        }
+      }
+    }
+  }
+}
+wet_karaz_high_kingdom = {
+  wet_karaz_unite_hold = {
+    desc = wet_karaz_unite_hold_desc
+    icon = generic_political_discourse
+    allowed = {
+      tag = U04
+    }
+    visible = {
+      tag = U04
+      is_in_faction = yes
+    }
+    target_array = ROOT.neighbors
+    target_trigger = {
+      FROM = {
+        exists = yes
+        is_neighbor_of = ROOT
+        is_in_faction_with = ROOT
+        wet_name_is_dwarf = yes
+      }
+    }
+    available = {
+      NOT = {
+        threat
+        <
+        1.0
+      }
+      FROM = {
+        exists = yes
+        is_neighbor_of = ROOT
+        is_in_faction_with = ROOT
+        wet_name_is_dwarf = yes
+      }
+    }
+    cost = 100
+    complete_effect = {
+      custom_effect_tooltip = wet_clan_unification_tt
+      hidden_effect = {
+        FROM = {
+          every_owned_state = {
+            add_core_of = U04
+          }
+          transfer_units_fraction = {
+            target = U04
+            size = 1
+            stockpile_ratio = 1
+            army_ratio = 1
+            navy_ratio = 1
+            air_ratio = 1
+          }
+        }
+        annex_country = {
+          target = FROM
+          transfer_troops = yes
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 5
+      modifier = {
+        factor = 0
+        FROM = {
+          is_ai = no
+        }
+      }
+    }
+  }
+}

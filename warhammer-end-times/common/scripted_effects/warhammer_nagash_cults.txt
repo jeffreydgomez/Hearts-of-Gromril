@@ -1,0 +1,253 @@
+wet_ngs_call_cults = {
+  if = {
+    limit = {
+      tag = U24
+      NOT = {
+        has_country_flag = wet_ngs_cults_called
+      }
+      Z01 = {
+        wet_neh_cults_can_rise = yes
+        NOT = {
+          has_country_flag = wet_neh_cult_warning
+        }
+      }
+    }
+    set_country_flag = wet_ngs_cults_called
+    Z01 = {
+      set_country_flag = wet_neh_cult_warning
+      activate_mission = wet_neh_cult_countdown
+      country_event = {
+        id = wet_nagash_cults.2
+      }
+    }
+  }
+}
+wet_neh_expand_rising = {
+  if = {
+    limit = {
+      any_owned_state = {
+        wet_neh_cult_land = yes
+        any_neighbor_state = {
+          has_state_flag = wet_neh_cult_stronghold
+        }
+      }
+    }
+    random_owned_state = {
+      limit = {
+        wet_neh_cult_land = yes
+        any_neighbor_state = {
+          has_state_flag = wet_neh_cult_stronghold
+        }
+      }
+      set_state_flag = wet_neh_cult_stronghold
+    }
+  }
+  else_if = {
+    limit = {
+      any_owned_state = {
+        wet_neh_cult_land = yes
+      }
+    }
+    random_owned_state = {
+      limit = {
+        wet_neh_cult_land = yes
+      }
+      set_state_flag = wet_neh_cult_stronghold
+    }
+  }
+}
+wet_neh_organize_rebels = {
+  set_country_flag = wet_neh_cult_revolt
+  clr_country_flag = wet_neh_cult_warning
+  set_cosmetic_tag = wet_neh_cult_rebels
+  set_politics = {
+    ruling_party = communism
+    elections_allowed = no
+  }
+  load_focus_tree = {
+    tree = generic_focus
+    keep_completed = no
+  }
+  if = {
+    limit = {
+      has_war_with = U24
+    }
+    white_peace = U24
+  }
+  if = {
+    limit = {
+      has_idea = wet_neh_subversion_hidden
+    }
+    remove_ideas = wet_neh_subversion_hidden
+  }
+  if = {
+    limit = {
+      has_idea = wet_neh_subversion_sealed
+    }
+    remove_ideas = wet_neh_subversion_sealed
+  }
+  if = {
+    limit = {
+      has_idea = wet_neh_subversion_informants
+    }
+    remove_ideas = wet_neh_subversion_informants
+  }
+  every_owned_state = {
+    limit = {
+      has_state_flag = wet_neh_cult_stronghold
+    }
+    clr_state_flag = wet_neh_cult_stronghold
+  }
+  wet_nd_queue_relationships = yes
+}
+wet_neh_resolve_cults = {
+  if = {
+    limit = {
+      has_country_flag = wet_neh_cult_warning
+      wet_neh_cults_can_rise = yes
+    }
+    clr_country_flag = wet_neh_cult_warning
+    if = {
+      limit = {
+        607 = {
+          wet_neh_cult_land = yes
+        }
+      }
+      607 = {
+        set_state_flag = wet_neh_cult_stronghold
+      }
+    }
+    else = {
+      wet_neh_expand_rising = yes
+    }
+    if = {
+      limit = {
+        has_idea = wet_neh_subversion_hidden
+      }
+      wet_neh_expand_rising = yes
+      wet_neh_expand_rising = yes
+    }
+    if = {
+      limit = {
+        has_idea = wet_neh_subversion_sealed
+      }
+      wet_neh_expand_rising = yes
+      wet_neh_expand_rising = yes
+    }
+    if = {
+      limit = {
+        has_idea = wet_neh_subversion_informants
+      }
+      wet_neh_expand_rising = yes
+      wet_neh_expand_rising = yes
+    }
+    if = {
+      limit = {
+        count_triggers = {
+          amount = 3
+          has_idea = wet_neh_subversion_hidden
+          has_idea = wet_neh_subversion_sealed
+          has_idea = wet_neh_subversion_informants
+        }
+      }
+      start_civil_war = {
+        ideology = communism
+        size = 0.25
+        army_ratio = 0.25
+        navy_ratio = 0
+        air_ratio = 0
+        keep_all_characters = yes
+        states = all
+        states_filter = {
+          has_state_flag = wet_neh_cult_stronghold
+        }
+        wet_neh_organize_rebels = yes
+        hidden_effect = {
+          wet_ruler_current_command = yes
+        }
+      }
+    }
+    else_if = {
+      limit = {
+        count_triggers = {
+          amount = 2
+          has_idea = wet_neh_subversion_hidden
+          has_idea = wet_neh_subversion_sealed
+          has_idea = wet_neh_subversion_informants
+        }
+      }
+      start_civil_war = {
+        ideology = communism
+        size = 0.20
+        army_ratio = 0.20
+        navy_ratio = 0
+        air_ratio = 0
+        keep_all_characters = yes
+        states = all
+        states_filter = {
+          has_state_flag = wet_neh_cult_stronghold
+        }
+        wet_neh_organize_rebels = yes
+        hidden_effect = {
+          wet_ruler_current_command = yes
+        }
+      }
+    }
+    else_if = {
+      limit = {
+        count_triggers = {
+          amount = 1
+          has_idea = wet_neh_subversion_hidden
+          has_idea = wet_neh_subversion_sealed
+          has_idea = wet_neh_subversion_informants
+        }
+      }
+      start_civil_war = {
+        ideology = communism
+        size = 0.15
+        army_ratio = 0.15
+        navy_ratio = 0
+        air_ratio = 0
+        keep_all_characters = yes
+        states = all
+        states_filter = {
+          has_state_flag = wet_neh_cult_stronghold
+        }
+        wet_neh_organize_rebels = yes
+        hidden_effect = {
+          wet_ruler_current_command = yes
+        }
+      }
+    }
+    else = {
+      start_civil_war = {
+        ideology = communism
+        size = 0.10
+        army_ratio = 0.10
+        navy_ratio = 0
+        air_ratio = 0
+        keep_all_characters = yes
+        states = all
+        states_filter = {
+          has_state_flag = wet_neh_cult_stronghold
+        }
+        wet_neh_organize_rebels = yes
+        hidden_effect = {
+          wet_ruler_current_command = yes
+        }
+      }
+    }
+    every_owned_state = {
+      limit = {
+        has_state_flag = wet_neh_cult_stronghold
+      }
+      clr_state_flag = wet_neh_cult_stronghold
+    }
+    country_event = {
+      id = wet_nagash_cults.3
+    }
+  }
+  else = {
+    clr_country_flag = wet_neh_cult_warning
+  }
+}

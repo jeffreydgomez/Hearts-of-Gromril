@@ -1,0 +1,44 @@
+wet_neh_cult_land = {
+  is_owned_by = Z01
+  is_fully_controlled_by = Z01
+  is_core_of = Z01
+  is_capital = no
+  NOT = {
+    has_state_flag = wet_neh_cult_stronghold
+  }
+}
+wet_neh_cult_target = {
+  tag = Z01
+  exists = yes
+  has_capitulated = no
+  NOT = {
+    has_civil_war = yes
+  }
+  NOT = {
+    has_country_flag = wet_neh_uprising
+  }
+  NOT = {
+    has_government = communism
+  }
+  NOT = {
+    U24 = {
+      is_subject_of = Z01
+    }
+  }
+  OR = {
+    has_war_with = U24
+    wet_ngs_hostile = yes
+  }
+  any_owned_state = {
+    wet_neh_cult_land = yes
+  }
+}
+wet_neh_cults_can_rise = {
+  has_country_flag = wet_neh_cults_emerged
+  wet_neh_cult_target = yes
+  U24 = {
+    exists = yes
+    has_capitulated = no
+    wet_ngs_restored = yes
+  }
+}

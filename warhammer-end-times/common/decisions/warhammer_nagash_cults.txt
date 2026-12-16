@@ -1,0 +1,76 @@
+wet_neh_cult_crisis = {
+  wet_neh_cult_countdown = {
+    desc = wet_neh_cult_countdown_desc
+    icon = generic_political_discourse
+    allowed = {
+      tag = Z01
+    }
+    activation = {
+      always = no
+    }
+    available = {
+      always = no
+    }
+    selectable_mission = no
+    is_good = no
+    days_mission_timeout = 14
+    cancel_if_not_visible = no
+    visible = {
+      always = yes
+    }
+    cancel_trigger = {
+      OR = {
+        NOT = {
+          has_country_flag = wet_neh_cult_warning
+        }
+        NOT = {
+          wet_neh_cults_can_rise = yes
+        }
+      }
+    }
+    cancel_effect = {
+      clr_country_flag = wet_neh_cult_warning
+    }
+    timeout_effect = {
+      if = {
+        limit = {
+          count_triggers = {
+            amount = 3
+            has_idea = wet_neh_subversion_hidden
+            has_idea = wet_neh_subversion_sealed
+            has_idea = wet_neh_subversion_informants
+          }
+        }
+        custom_effect_tooltip = wet_cults_strength_3_tt
+      }
+      else_if = {
+        limit = {
+          count_triggers = {
+            amount = 2
+            has_idea = wet_neh_subversion_hidden
+            has_idea = wet_neh_subversion_sealed
+            has_idea = wet_neh_subversion_informants
+          }
+        }
+        custom_effect_tooltip = wet_cults_strength_2_tt
+      }
+      else_if = {
+        limit = {
+          count_triggers = {
+            amount = 1
+            has_idea = wet_neh_subversion_hidden
+            has_idea = wet_neh_subversion_sealed
+            has_idea = wet_neh_subversion_informants
+          }
+        }
+        custom_effect_tooltip = wet_cults_strength_1_tt
+      }
+      else = {
+        custom_effect_tooltip = wet_cults_strength_0_tt
+      }
+      hidden_effect = {
+        wet_neh_resolve_cults = yes
+      }
+    }
+  }
+}

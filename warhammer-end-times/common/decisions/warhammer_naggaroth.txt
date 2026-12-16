@@ -105,13 +105,24 @@ wet_nag_court = {
               has_completed_focus = WET_NAG_R02
             }
           }
-          remove_ideas = wet_nag_l05
-          remove_ideas = wet_nag_p05
+          if = {
+            limit = {
+              has_idea = wet_nag_l05
+            }
+            remove_ideas = wet_nag_l05
+          }
+          if = {
+            limit = {
+              has_idea = wet_nag_p05
+            }
+            remove_ideas = wet_nag_p05
+          }
         }
         else = {
           add_political_power = 25
         }
       }
+      custom_effect_tooltip = wet_nag_sever_morathi_outcome_tt
       hidden_effect = {
         if = {
           limit = {
@@ -928,8 +939,13 @@ wet_nag_recovery = {
     }
     complete_effect = {
       effect_tooltip = {
-        remove_ideas = wet_arc_pleasure_cult
         custom_effect_tooltip = WET_NAG_P10_special_tt
+        if = {
+          limit = {
+            has_idea = wet_arc_pleasure_cult
+          }
+          remove_ideas = wet_arc_pleasure_cult
+        }
       }
       hidden_effect = {
         wet_nag_award_P10 = yes
@@ -1362,6 +1378,12 @@ wet_nag_recovery = {
       effect_tooltip = {
         add_stability = -0.10
         custom_effect_tooltip = wet_dr_preview_WET_NAG_R00_special_tt
+        if = {
+          limit = {
+            has_idea = wet_arc_pleasure_cult
+          }
+          remove_ideas = wet_arc_pleasure_cult
+        }
       }
       hidden_effect = {
         wet_nag_award_R00 = yes
@@ -1506,8 +1528,13 @@ wet_nag_recovery = {
     }
     complete_effect = {
       effect_tooltip = {
-        remove_ideas = wet_arc_pleasure_cult
         custom_effect_tooltip = WET_NAG_R05_special_tt
+        if = {
+          limit = {
+            has_idea = wet_arc_pleasure_cult
+          }
+          remove_ideas = wet_arc_pleasure_cult
+        }
       }
       hidden_effect = {
         wet_nag_award_R05 = yes
@@ -1531,7 +1558,8 @@ wet_nag_recovery = {
     }
     cost = 0
     days_re_enable = 0
-    available = {
+    available = { custom_override_tooltip = {
+      tooltip = wet_nag_recover_W02_requirements
       has_country_flag = wet_nag_earned_W02
       NOT = {
         has_country_flag = wet_nag_reward_W02
@@ -1567,10 +1595,41 @@ wet_nag_recovery = {
           }
         }
       }
-    }
+    } }
     complete_effect = {
       effect_tooltip = {
         custom_effect_tooltip = WET_NAG_W02_special_tt
+        if = {
+          limit = {
+            NOT = {
+              any_other_country = {
+                wet_nag_holds_objective_W02 = yes
+              }
+            }
+          }
+          custom_effect_tooltip = wet_nag_target_none_tt
+        }
+        every_other_country = {
+          limit = {
+            wet_nag_holds_objective_W02 = yes
+          }
+          display_individual_scopes = yes
+          if = {
+            limit = {
+              wet_nag_can_claim = no
+            }
+            custom_effect_tooltip = wet_nag_target_blocked_tt
+          }
+          else_if = {
+            limit = {
+              wet_nag_in_reach_W02 = no
+            }
+            custom_effect_tooltip = wet_nag_target_border_tt
+          }
+          else = {
+            custom_effect_tooltip = wet_nag_target_ready_tt
+          }
+        }
       }
       hidden_effect = {
         wet_nag_award_W02 = yes
@@ -1640,7 +1699,8 @@ wet_nag_recovery = {
     }
     cost = 0
     days_re_enable = 0
-    available = {
+    available = { custom_override_tooltip = {
+      tooltip = wet_nag_recover_W06_requirements
       has_country_flag = wet_nag_earned_W06
       NOT = {
         has_country_flag = wet_nag_reward_W06
@@ -1757,10 +1817,41 @@ wet_nag_recovery = {
           }
         }
       }
-    }
+    } }
     complete_effect = {
       effect_tooltip = {
         custom_effect_tooltip = WET_NAG_W06_special_tt
+        if = {
+          limit = {
+            NOT = {
+              any_other_country = {
+                wet_nag_holds_objective_W06 = yes
+              }
+            }
+          }
+          custom_effect_tooltip = wet_nag_target_none_tt
+        }
+        every_other_country = {
+          limit = {
+            wet_nag_holds_objective_W06 = yes
+          }
+          display_individual_scopes = yes
+          if = {
+            limit = {
+              wet_nag_can_claim = no
+            }
+            custom_effect_tooltip = wet_nag_target_blocked_tt
+          }
+          else_if = {
+            limit = {
+              wet_nag_in_reach_W06 = no
+            }
+            custom_effect_tooltip = wet_nag_target_border_tt
+          }
+          else = {
+            custom_effect_tooltip = wet_nag_target_ready_tt
+          }
+        }
       }
       hidden_effect = {
         wet_nag_award_W06 = yes
@@ -1873,7 +1964,8 @@ wet_nag_recovery = {
     }
     cost = 0
     days_re_enable = 0
-    available = {
+    available = { custom_override_tooltip = {
+      tooltip = wet_nag_recover_W09_requirements
       has_country_flag = wet_nag_earned_W09
       NOT = {
         has_country_flag = wet_nag_reward_W09
@@ -2220,10 +2312,41 @@ wet_nag_recovery = {
           }
         }
       }
-    }
+    } }
     complete_effect = {
       effect_tooltip = {
         custom_effect_tooltip = WET_NAG_W09_special_tt
+        if = {
+          limit = {
+            NOT = {
+              any_other_country = {
+                wet_nag_holds_objective_W09 = yes
+              }
+            }
+          }
+          custom_effect_tooltip = wet_nag_target_none_tt
+        }
+        every_other_country = {
+          limit = {
+            wet_nag_holds_objective_W09 = yes
+          }
+          display_individual_scopes = yes
+          if = {
+            limit = {
+              wet_nag_can_claim = no
+            }
+            custom_effect_tooltip = wet_nag_target_blocked_tt
+          }
+          else_if = {
+            limit = {
+              wet_nag_in_reach_W09 = no
+            }
+            custom_effect_tooltip = wet_nag_target_fleet_tt
+          }
+          else = {
+            custom_effect_tooltip = wet_nag_target_ready_tt
+          }
+        }
       }
       hidden_effect = {
         wet_nag_award_W09 = yes
@@ -2247,7 +2370,8 @@ wet_nag_recovery = {
     }
     cost = 0
     days_re_enable = 0
-    available = {
+    available = { custom_override_tooltip = {
+      tooltip = wet_nag_recover_W10_requirements
       has_country_flag = wet_nag_earned_W10
       NOT = {
         has_country_flag = wet_nag_reward_W10
@@ -2640,10 +2764,41 @@ wet_nag_recovery = {
           }
         }
       }
-    }
+    } }
     complete_effect = {
       effect_tooltip = {
         custom_effect_tooltip = WET_NAG_W10_special_tt
+        if = {
+          limit = {
+            NOT = {
+              any_other_country = {
+                wet_nag_holds_objective_W10 = yes
+              }
+            }
+          }
+          custom_effect_tooltip = wet_nag_target_none_tt
+        }
+        every_other_country = {
+          limit = {
+            wet_nag_holds_objective_W10 = yes
+          }
+          display_individual_scopes = yes
+          if = {
+            limit = {
+              wet_nag_can_claim = no
+            }
+            custom_effect_tooltip = wet_nag_target_blocked_tt
+          }
+          else_if = {
+            limit = {
+              wet_nag_in_reach_W10 = no
+            }
+            custom_effect_tooltip = wet_nag_target_route_tt
+          }
+          else = {
+            custom_effect_tooltip = wet_nag_target_ready_tt
+          }
+        }
       }
       hidden_effect = {
         wet_nag_award_W10 = yes
@@ -2857,7 +3012,8 @@ wet_nag_recovery = {
     }
     cost = 0
     days_re_enable = 0
-    available = {
+    available = { custom_override_tooltip = {
+      tooltip = wet_nag_recover_W14_requirements
       has_country_flag = wet_nag_earned_W14
       NOT = {
         has_country_flag = wet_nag_reward_W14
@@ -2947,10 +3103,41 @@ wet_nag_recovery = {
           }
         }
       }
-    }
+    } }
     complete_effect = {
       effect_tooltip = {
         custom_effect_tooltip = WET_NAG_W14_special_tt
+        if = {
+          limit = {
+            NOT = {
+              any_other_country = {
+                wet_nag_holds_objective_W14 = yes
+              }
+            }
+          }
+          custom_effect_tooltip = wet_nag_target_none_tt
+        }
+        every_other_country = {
+          limit = {
+            wet_nag_holds_objective_W14 = yes
+          }
+          display_individual_scopes = yes
+          if = {
+            limit = {
+              wet_nag_can_claim = no
+            }
+            custom_effect_tooltip = wet_nag_target_blocked_tt
+          }
+          else_if = {
+            limit = {
+              wet_nag_in_reach_W14 = no
+            }
+            custom_effect_tooltip = wet_nag_target_border_tt
+          }
+          else = {
+            custom_effect_tooltip = wet_nag_target_ready_tt
+          }
+        }
       }
       hidden_effect = {
         wet_nag_award_W14 = yes
@@ -2974,7 +3161,8 @@ wet_nag_recovery = {
     }
     cost = 0
     days_re_enable = 0
-    available = {
+    available = { custom_override_tooltip = {
+      tooltip = wet_nag_recover_W15_requirements
       has_country_flag = wet_nag_earned_W15
       NOT = {
         has_country_flag = wet_nag_reward_W15
@@ -3064,10 +3252,41 @@ wet_nag_recovery = {
           }
         }
       }
-    }
+    } }
     complete_effect = {
       effect_tooltip = {
         custom_effect_tooltip = WET_NAG_W15_special_tt
+        if = {
+          limit = {
+            NOT = {
+              any_other_country = {
+                wet_nag_holds_objective_W15 = yes
+              }
+            }
+          }
+          custom_effect_tooltip = wet_nag_target_none_tt
+        }
+        every_other_country = {
+          limit = {
+            wet_nag_holds_objective_W15 = yes
+          }
+          display_individual_scopes = yes
+          if = {
+            limit = {
+              wet_nag_can_claim = no
+            }
+            custom_effect_tooltip = wet_nag_target_blocked_tt
+          }
+          else_if = {
+            limit = {
+              wet_nag_in_reach_W15 = no
+            }
+            custom_effect_tooltip = wet_nag_target_border_tt
+          }
+          else = {
+            custom_effect_tooltip = wet_nag_target_ready_tt
+          }
+        }
       }
       hidden_effect = {
         wet_nag_award_W15 = yes
@@ -3091,7 +3310,8 @@ wet_nag_recovery = {
     }
     cost = 0
     days_re_enable = 0
-    available = {
+    available = { custom_override_tooltip = {
+      tooltip = wet_nag_recover_W16_requirements
       has_country_flag = wet_nag_earned_W16
       NOT = {
         has_country_flag = wet_nag_reward_W16
@@ -3289,10 +3509,41 @@ wet_nag_recovery = {
           }
         }
       }
-    }
+    } }
     complete_effect = {
       effect_tooltip = {
         custom_effect_tooltip = WET_NAG_W16_special_tt
+        if = {
+          limit = {
+            NOT = {
+              any_other_country = {
+                wet_nag_holds_objective_W16 = yes
+              }
+            }
+          }
+          custom_effect_tooltip = wet_nag_target_none_tt
+        }
+        every_other_country = {
+          limit = {
+            wet_nag_holds_objective_W16 = yes
+          }
+          display_individual_scopes = yes
+          if = {
+            limit = {
+              wet_nag_can_claim = no
+            }
+            custom_effect_tooltip = wet_nag_target_blocked_tt
+          }
+          else_if = {
+            limit = {
+              wet_nag_in_reach_W16 = no
+            }
+            custom_effect_tooltip = wet_nag_target_border_tt
+          }
+          else = {
+            custom_effect_tooltip = wet_nag_target_ready_tt
+          }
+        }
       }
       hidden_effect = {
         wet_nag_award_W16 = yes
@@ -3776,7 +4027,8 @@ wet_nag_recovery = {
     }
     cost = 0
     days_re_enable = 0
-    available = {
+    available = { custom_override_tooltip = {
+      tooltip = wet_nag_recover_I05_requirements
       has_country_flag = wet_nag_earned_I05
       NOT = {
         has_country_flag = wet_nag_reward_I05
@@ -4594,10 +4846,46 @@ wet_nag_recovery = {
       NOT = {
         has_country_flag = wet_nag_asur_compact
       }
-    }
+    } }
     complete_effect = {
       effect_tooltip = {
         custom_effect_tooltip = WET_NAG_I05_special_tt
+        if = {
+          limit = {
+            NOT = {
+              any_other_country = {
+                wet_nag_holds_objective_I05 = yes
+              }
+            }
+          }
+          custom_effect_tooltip = wet_nag_target_none_tt
+        }
+        every_other_country = {
+          limit = {
+            wet_nag_holds_objective_I05 = yes
+          }
+          display_individual_scopes = yes
+          if = {
+            limit = {
+              OR = {
+                wet_nag_can_claim = no
+                H12 = {
+                  has_country_flag = wet_nag_asur_compact
+                }
+              }
+            }
+            custom_effect_tooltip = wet_nag_target_blocked_tt
+          }
+          else_if = {
+            limit = {
+              wet_nag_in_reach_I05 = no
+            }
+            custom_effect_tooltip = wet_nag_target_fleet_tt
+          }
+          else = {
+            custom_effect_tooltip = wet_nag_target_ready_tt
+          }
+        }
       }
       hidden_effect = {
         wet_nag_award_I05 = yes

@@ -1,2 +1,2 @@
--- Double the previous 0.25 action tension: half the gross activity for the same level.
-NDefines.NDiplomacy.TENSION_SIZE_FACTOR = 0.5
+-- Reaching 100% takes 250 raw action points before date scaling and decay, up from 200.
+NDefines.NDiplomacy.TENSION_SIZE_FACTOR = 0.4

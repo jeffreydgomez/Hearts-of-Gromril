@@ -6,19 +6,26 @@
 
 	Make sure Ulthuan and Kislev is joining Order faction at 100% world tension
 
-	Make the high elven colonies actual colonies of Ulthuan
+	Give Sylvania an early mission for claims on neighboring states
+
+	Make Copy more Warhammery
+
+	Make most focus trees one or two steps taller
+		Nagash focus to give Black crag a war goal on Nehekhara
+		Naggaroth focus to give dread fleet a war goal on Ulthuan
+		Most Focuses should give another reearch slot by the end.
+		Still need to get Cathay and/or the the everchosen to declare on the hobgoblin Khanate
+		Add a Kislev tree to join chaos
+		For Skaven, they really should get a lot of bonuses for espionage, or at least operatives as there are multiple operations you can do as them, at least many of the same type
+		Nagashizzard - After the throne of Nehekhara, there should be a focus to give black crag a war goal on nhekhara. There should also be a focus to start a civil war in nehekhara (hidden nagash cult cells) after 30 days.
+
+	Athel Loren's Trust the hidden path shoudl give big volunteer sending bonuses
 
 	You can't make fronts across the underground areas - try getting a little of the province across the area.
-
-	For Skaven, they really should get a lot of bonuses for espionage, or at least operatives as there are multiple operations you can do as them, at least many of the same type
 
 	Get rid of the rivers in the empire and Cathay
 
 	More operations
-
-	more short term/medium term/long term goals.
-
-	Give Dreadfleet a ton more submarines
 
 	Make Everchosen a bit weaker?
 
@@ -30,69 +37,45 @@
 
 	in mp, we get to 100% world tension in just a few months
 
-	KAK and skaven should be able to absorb their other should be able to aborb their puppeted races - just like empire
-
 	The command abilities are gone? Maybe that's ... good?
+
+	Urzguth needs more land connectors
+
+	Require higher world tension for most of the focus trees that give war goals
 
 	Should Kislev have mostly plains?
 
 	Make Warpstone less critical?
 
-	Make sure Naggaroth has or gets cores on all of Ulthuan.
-
 	See why some captives are not able to be captured for Nagash's ritual. And make sure these tank relations with the targeted country. Be less stingy with requirements here.
-
-	Underground specialist special unit that dwarves and skaven start with. Should it be part of their national spirits as well?
-
-	K8P winner should get a year long 150% bonus to repair and consturction speed
-
-	Nagash focus to give Black crag a war goal on Nehekhara
-
-	Naggaroth focus to give dread fleet a war goal on Ulthuan
-
-	Most Focuses should give another reearch slot by the end.
 
 	Can generals be captured?
 
-	Fewer Unique equipment?
-
-	Add a Kislev tree to join chaos
-
-	Adjust default game rules?
-
 	Custom mechanic for convincing Red Fang to declare on a faction leader. Red fangs should attack the strongest person?
 
-	Two minor ones that jumped at me right away (I tried Nagashizzar): you have the pre-La Resistance boost ideology diplomacy UI buttons available even when the focus tree includes Agency stuff, and you have the Ushabti heavy tanks as pre-NSB tanks instead of using the tank designer, despite also having a Necropolis Constructs model that uses the designer.
-
 	Naggaroth needs a way of successfully invading Ulthuan.
-
-	Still need to get Cathay and/or the the everchosen to declare on the hobgoblin Khanate
 
 	Redo racial bonuses
 
 	Better intro loading images & background image
 
-	Make sure the Aliathra thing is right.
-
-	More stuff with Volunteers?
-
-	Rebalance resources - particularly metal, horses, and food. See resources where almost every country runs a surplus, and globally reduce those.
-
-	Winds of Magic Stuff?
-
 	Can skaven get more out of Warpstone than other people? A decision to ... eat it?
 
 	Continue to improve daily check speed
-
-	Replace the ai generated pictures in the events with found pictures if possible
-
-	Re-implement Chaos calls?
 
 	The border guard thing guards borders with wasteland. Any way to avoid that?
 
 	Terrain should match the eu4 mod
 
 ### Confirm ####
+
+	Nagashizzar): you have the pre-La Resistance boost ideology diplomacy UI buttons available even when the focus tree includes Agency stuff, and you have the Ushabti heavy tanks as pre-NSB tanks instead of using the tank designer, despite also having a Necropolis Constructs model that uses the designer.
+
+	K8P winner should get a year long 150% bonus to repair and consturction speed
+
+	Mountaineers should have bonuses in underground and dwarves and skaven should start with them.
+
+	KAK and skaven should be able to absorb their other should be able to aborb their puppeted races - just like empire
 
 	Everchosen is declaring war appropriately
 
@@ -103,6 +86,16 @@
 	Encourage AI to build different divisions & not retire divisions?
 
 	Give the terrain map more texture
+
+	Adjust default game rules?
+
+	Amaxonia should use the native american models from EU4
+
+	Break the Eastern Lustria coastline naval zone into two
+
+	Lord of Lizards focus should require 75 factoriees, not 50
+
+	Hexotl puppeting thing should be on all lizardfolk who follow the great old ones, no matter where they are
 
 #### LESS URGENT TO DO ####
 
@@ -120,9 +113,18 @@
 
 	Incursions should be triggered from the chaos gods mission tree
 
+	Make sure the Aliathra thing is right.
+
+	More stuff with Volunteers?
+	Rebalance resources - particularly metal, horses, and food. See resources where almost every country runs a surplus, and globally reduce those.
+
+	Winds of Magic Stuff?
+
+	Fewer Unique equipment?
+
 #### Tier 2 Focus trees ####
 
-	Athel Loren, Araby
+	Araby
 
 	Design a **Kemmler mission tree**, sharing the unique Krell, escape/return and relic records with Bretonnia.
 

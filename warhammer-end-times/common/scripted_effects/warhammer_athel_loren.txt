@@ -68,7 +68,7 @@ wet_ath_fortify_frontier = {
       }
     }
   }
-  58 = {
+  772 = {
     if = {
       limit = {
         is_owned_by = B01
@@ -1351,6 +1351,15 @@ wet_ath_start_civil = {
       }
       NOT = {
         has_country_flag = wet_ath_civil_settled
+      }
+      check_variable = {
+        var = wet_ath_unrest
+        value = 100
+        compare = equals
+      }
+      has_country_flag = wet_ath_civil_warning
+      check_variable = {
+        wet_ath_warning_days = 0
       }
       wet_ath_has_secession_site = yes
     }
@@ -7323,33 +7332,6 @@ wet_ath_daily = {
         NOT = {
           has_country_flag = wet_ath_civil_settled
         }
-        check_variable = {
-          wet_ath_unrest
-          >
-          39
-        }
-        check_variable = {
-          wet_ath_unrest
-          <
-          100
-        }
-        NOT = {
-          has_country_flag = wet_ath_unrest_noticed
-        }
-      }
-      set_country_flag = wet_ath_unrest_noticed
-      country_event = {
-        id = wet_athel_loren.11
-      }
-    }
-    if = {
-      limit = {
-        NOT = {
-          has_country_flag = wet_ath_civil_started
-        }
-        NOT = {
-          has_country_flag = wet_ath_civil_settled
-        }
       }
       if = {
         limit = {
@@ -7373,7 +7355,7 @@ wet_ath_daily = {
             check_variable = {
               wet_ath_unrest
               <
-              80
+              100
             }
           }
           clr_country_flag = wet_ath_civil_warning
@@ -7422,9 +7404,9 @@ wet_ath_daily = {
       else_if = {
         limit = {
           check_variable = {
-            wet_ath_unrest
-            >
-            99
+            var = wet_ath_unrest
+            value = 100
+            compare = equals
           }
         }
         set_country_flag = wet_ath_civil_warning

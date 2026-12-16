@@ -1,5 +1,6 @@
 # Generated from EU4 at 2502.11.11; religion determines ruling ideology.
 set_research_slots = 3
+set_technology = { gw_artillery = 1 }
 set_technology = { wet_light_cavalry = 1 }
 capital = 696
 set_stability = 0.79
@@ -72,7 +73,35 @@ load_focus_tree = { tree = generic_focus }
 # BEGIN WET starting roster
 set_technology = { wet_light_cavalry = 1 }
 # END WET starting roster
-set_oob = "WET_U18"
+set_technology = {
+  wet_rr_nehekhara_ushabti_1 = 1
+}
+if = {
+  limit = {
+    has_dlc = "No Step Back"
+  }
+  create_equipment_variant = {
+    name = "Ushabti I"
+    type = wet_rr_ushabti_chassis_1
+    parent_version = 0
+    modules = {
+      main_armament_slot = tank_heavy_machine_gun
+      turret_type_slot = tank_heavy_two_man_tank_turret
+      suspension_type_slot = tank_bogie_suspension
+      armor_type_slot = tank_riveted_armor
+      engine_type_slot = tank_gasoline_engine
+    }
+  }
+  set_oob = "WET_U18_nsb"
+}
+if = {
+  limit = {
+    NOT = {
+      has_dlc = "No Step Back"
+    }
+  }
+  set_oob = "WET_U18"
+}
 
 # Generic cultural cabinet, available to hire for political power.
 recruit_character = WET_U18_advisor_steward
@@ -102,7 +131,6 @@ set_country_flag = wet_commanders_initialized
 
 # BEGIN WET racial starting research
 set_technology = {
-  wet_rr_nehekhara_ushabti_1 = 1
   wet_rr_nehekhara_mortuary_1 = 1
   wet_rr_nehekhara_legions_1 = 1
   wet_rr_nehekhara_chariots_1 = 1

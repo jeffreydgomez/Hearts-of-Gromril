@@ -5921,8 +5921,18 @@ wet_nag_end_rite = {
 }
 wet_nag_revoke_office = {
   clr_country_flag = wet_nag_morathi_serving
-  remove_ideas = wet_nag_l05
-  remove_ideas = wet_nag_p05
+  if = {
+    limit = {
+      has_idea = wet_nag_l05
+    }
+    remove_ideas = wet_nag_l05
+  }
+  if = {
+    limit = {
+      has_idea = wet_nag_p05
+    }
+    remove_ideas = wet_nag_p05
+  }
   clr_country_flag = wet_nag_offer_appointment
   wet_nd_queue_relationships = yes
 }
@@ -5930,7 +5940,12 @@ wet_nag_end_patronage = {
   set_country_flag = wet_nag_repudiated
   clr_country_flag = wet_nag_patronage
   wet_nag_revoke_office = yes
-  remove_ideas = wet_arc_pleasure_cult
+  if = {
+    limit = {
+      has_idea = wet_arc_pleasure_cult
+    }
+    remove_ideas = wet_arc_pleasure_cult
+  }
   remove_ideas = wet_nag_c03
   remove_ideas = wet_nag_l01
   remove_ideas = wet_nag_l03
@@ -5944,6 +5959,108 @@ wet_nag_end_patronage = {
     wet_nag_end_rite = yes
   }
   wet_nd_queue_relationships = yes
+}
+wet_nag_queue_claim_state = {
+  if = {
+    limit = {
+      NOT = {
+        is_in_array = {
+          H12.wet_nag_claim_recipients = THIS
+        }
+      }
+    }
+    clear_array = wet_nag_pending_states
+    H12 = {
+      add_to_array = {
+        wet_nag_claim_recipients = PREV
+      }
+    }
+  }
+  if = {
+    limit = {
+      NOT = {
+        is_in_array = {
+          wet_nag_pending_states = PREV
+        }
+      }
+    }
+    add_to_array = {
+      wet_nag_pending_states = PREV
+    }
+  }
+}
+wet_nag_issue_claims = {
+  for_each_scope_loop = {
+    array = wet_nag_claim_recipients
+    if = {
+      limit = {
+        H12 = {
+          has_wargoal_against = {
+            type = wet_nag_conquest
+            target = PREV
+          }
+        }
+      }
+      every_owned_state = {
+        limit = {
+          is_in_array = {
+            PREV.wet_nag_claim_states = THIS
+          }
+          NOT = {
+            is_in_array = {
+              PREV.wet_nag_pending_states = THIS
+            }
+          }
+        }
+        add_to_array = {
+          PREV.wet_nag_pending_states = THIS
+        }
+      }
+      H12 = {
+        if = {
+          limit = {
+            has_wargoal_against = {
+              type = wet_nag_conquest
+              target = PREV
+            }
+          }
+          remove_wargoal = {
+            type = wet_nag_conquest
+            target = PREV
+          }
+        }
+      }
+    }
+    clear_array = wet_nag_claim_states
+    for_each_scope_loop = {
+      array = wet_nag_pending_states
+      add_to_array = {
+        PREV.wet_nag_claim_states = THIS
+      }
+    }
+    clear_array = wet_nag_pending_states
+    H12 = {
+      create_wargoal = {
+        type = wet_nag_conquest
+        target = PREV
+        generator = PREV.wet_nag_claim_states
+        expire = 180
+      }
+      if = {
+        limit = {
+          NOT = {
+            is_in_array = {
+              wet_nag_goal_owners = PREV
+            }
+          }
+        }
+        add_to_array = {
+          wet_nag_goal_owners = PREV
+        }
+      }
+    }
+  }
+  clear_array = wet_nag_claim_recipients
 }
 wet_nag_measure_defending_bloc = {
   clear_array = wet_nag_defender_leaders
@@ -6054,28 +6171,7 @@ wet_nag_goal_411 = {
     }
     309 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              309
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -6134,28 +6230,7 @@ wet_nag_goal_822 = {
     }
     594 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              594
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -6214,28 +6289,7 @@ wet_nag_goal_823 = {
     }
     595 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              595
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -6294,28 +6348,7 @@ wet_nag_goal_824 = {
     }
     596 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              596
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -6374,28 +6407,7 @@ wet_nag_goal_825 = {
     }
     597 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              597
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -6453,28 +6465,7 @@ wet_nag_goal_138 = {
     }
     87 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              87
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -6532,28 +6523,7 @@ wet_nag_goal_139 = {
     }
     88 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              88
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -6611,28 +6581,7 @@ wet_nag_goal_140 = {
     }
     89 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              89
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -6690,28 +6639,7 @@ wet_nag_goal_141 = {
     }
     90 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              90
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -6769,28 +6697,7 @@ wet_nag_goal_142 = {
     }
     91 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              91
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -6848,28 +6755,7 @@ wet_nag_goal_143 = {
     }
     92 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              92
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -6927,28 +6813,7 @@ wet_nag_goal_144 = {
     }
     93 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              93
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -7006,28 +6871,7 @@ wet_nag_goal_145 = {
     }
     94 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              94
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -7085,28 +6929,7 @@ wet_nag_goal_146 = {
     }
     95 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              95
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -7164,28 +6987,7 @@ wet_nag_goal_147 = {
     }
     97 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              97
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -7243,28 +7045,7 @@ wet_nag_goal_148 = {
     }
     95 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              95
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -7322,28 +7103,7 @@ wet_nag_goal_160 = {
     }
     107 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              107
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -7401,28 +7161,7 @@ wet_nag_goal_161 = {
     }
     108 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              108
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -7486,28 +7225,7 @@ wet_nag_goal_149 = {
     }
     96 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              96
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -7571,28 +7289,7 @@ wet_nag_goal_150 = {
     }
     97 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              97
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -7656,28 +7353,7 @@ wet_nag_goal_151 = {
     }
     98 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              98
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -7741,28 +7417,7 @@ wet_nag_goal_152 = {
     }
     99 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              99
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -7826,28 +7481,7 @@ wet_nag_goal_153 = {
     }
     100 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              100
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -7911,28 +7545,7 @@ wet_nag_goal_154 = {
     }
     101 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              101
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -7996,28 +7609,7 @@ wet_nag_goal_155 = {
     }
     102 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              102
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -8081,28 +7673,7 @@ wet_nag_goal_156 = {
     }
     103 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              103
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -8166,28 +7737,7 @@ wet_nag_goal_157 = {
     }
     104 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              104
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -8251,28 +7801,7 @@ wet_nag_goal_158 = {
     }
     105 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              105
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -8336,28 +7865,7 @@ wet_nag_goal_159 = {
     }
     106 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              106
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -8421,28 +7929,7 @@ wet_nag_goal_815 = {
     }
     588 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              588
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -8501,28 +7988,7 @@ wet_nag_goal_806 = {
     }
     579 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              579
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -8581,28 +8047,7 @@ wet_nag_goal_807 = {
     }
     580 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              580
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -8661,28 +8106,7 @@ wet_nag_goal_809 = {
     }
     582 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              582
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -8741,28 +8165,7 @@ wet_nag_goal_5 = {
     }
     4 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              4
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -8821,28 +8224,7 @@ wet_nag_goal_6 = {
     }
     568 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              568
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -8901,28 +8283,7 @@ wet_nag_goal_7 = {
     }
     566 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              566
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -8981,28 +8342,7 @@ wet_nag_goal_310 = {
     }
     228 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              228
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -9061,28 +8401,7 @@ wet_nag_goal_311 = {
     }
     229 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              229
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -9141,28 +8460,7 @@ wet_nag_goal_312 = {
     }
     230 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              230
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -9221,28 +8519,7 @@ wet_nag_goal_544 = {
     }
     389 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              389
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -9301,28 +8578,7 @@ wet_nag_goal_808 = {
     }
     581 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              581
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -9381,28 +8637,7 @@ wet_nag_goal_810 = {
     }
     583 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              583
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -9461,28 +8696,7 @@ wet_nag_goal_811 = {
     }
     584 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              584
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -9540,28 +8754,7 @@ wet_nag_goal_8 = {
     }
     761 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              761
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -9619,28 +8812,7 @@ wet_nag_goal_9 = {
     }
     6 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              6
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -9698,28 +8870,7 @@ wet_nag_goal_11 = {
     }
     8 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              8
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -9777,28 +8928,7 @@ wet_nag_goal_44 = {
     }
     33 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              33
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -9856,28 +8986,7 @@ wet_nag_goal_49 = {
     }
     36 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              36
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -9935,28 +9044,7 @@ wet_nag_goal_112 = {
     }
     200 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              200
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -10014,28 +9102,7 @@ wet_nag_goal_136 = {
     }
     277 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              277
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -10093,28 +9160,7 @@ wet_nag_goal_164 = {
     }
     110 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              110
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -10172,28 +9218,7 @@ wet_nag_goal_165 = {
     }
     761 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              761
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -10251,28 +9276,7 @@ wet_nag_goal_166 = {
     }
     110 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              110
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -10330,28 +9334,7 @@ wet_nag_goal_208 = {
     }
     150 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              150
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -10409,28 +9392,7 @@ wet_nag_goal_276 = {
     }
     200 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              200
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -10488,28 +9450,7 @@ wet_nag_goal_324 = {
     }
     236 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              236
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -10567,28 +9508,7 @@ wet_nag_goal_369 = {
     }
     275 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              275
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -10646,28 +9566,7 @@ wet_nag_goal_371 = {
     }
     277 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              277
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -10725,28 +9624,7 @@ wet_nag_goal_398 = {
     }
     734 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              734
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -10804,28 +9682,7 @@ wet_nag_goal_413 = {
     }
     310 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              310
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -10883,28 +9740,7 @@ wet_nag_goal_531 = {
     }
     380 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              380
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -10962,28 +9798,7 @@ wet_nag_goal_540 = {
     }
     386 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              386
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -11041,28 +9856,7 @@ wet_nag_goal_670 = {
     }
     483 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              483
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -11120,28 +9914,7 @@ wet_nag_goal_933 = {
     }
     679 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              679
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -11199,28 +9972,7 @@ wet_nag_goal_942 = {
     }
     687 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              687
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -11278,28 +10030,7 @@ wet_nag_goal_949 = {
     }
     694 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              694
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -11357,28 +10088,7 @@ wet_nag_goal_950 = {
     }
     695 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              695
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -11436,28 +10146,7 @@ wet_nag_goal_951 = {
     }
     483 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              483
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -11515,28 +10204,7 @@ wet_nag_goal_1034 = {
     }
     8 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              8
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -11594,28 +10262,7 @@ wet_nag_goal_1039 = {
     }
     748 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              748
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -11673,28 +10320,7 @@ wet_nag_goal_1044 = {
     }
     175 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              175
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -11752,28 +10378,7 @@ wet_nag_goal_1054 = {
     }
     761 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              761
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -11831,28 +10436,7 @@ wet_nag_goal_1064 = {
     }
     771 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              771
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -11910,28 +10494,7 @@ wet_nag_goal_1206 = {
     }
     175 = {
       owner = {
-        H12 = {
-          create_wargoal = {
-            type = wet_nag_conquest
-            target = PREV
-            generator = {
-              175
-            }
-            expire = 180
-          }
-          if = {
-            limit = {
-              NOT = {
-                is_in_array = {
-                  wet_nag_goal_owners = PREV
-                }
-              }
-            }
-            add_to_array = {
-              wet_nag_goal_owners = PREV
-            }
-          }
-        }
+        wet_nag_queue_claim_state = yes
       }
     }
     if = {
@@ -11953,12 +10516,21 @@ wet_nag_clean_goals = {
           NOT = {
             exists = yes
           }
+          H12 = {
+            NOT = {
+              has_wargoal_against = {
+                type = wet_nag_conquest
+                target = PREV
+              }
+            }
+          }
           wet_nag_protected_partner = yes
           is_in_faction_with = H12
           is_subject_of = H12
           has_non_aggression_pact_with = H12
         }
       }
+      clear_array = wet_nag_claim_states
       H12 = {
         if = {
           limit = {
@@ -13359,7 +11931,12 @@ wet_nag_award_C02 = {
     }
     set_country_flag = wet_nag_reward_C02
     set_country_flag = wet_nag_purge
-    remove_ideas = wet_arc_pleasure_cult
+    if = {
+      limit = {
+        has_idea = wet_arc_pleasure_cult
+      }
+      remove_ideas = wet_arc_pleasure_cult
+    }
     add_stability = -0.05
   }
 }
@@ -13486,7 +12063,7 @@ wet_nag_award_P04 = {
         }
         if = {
           limit = {
-            always = no
+            has_country_flag = wet_nag_morathi_custody
           }
           clr_country_flag = wet_nag_secure_morathi_focus_pending
         }
@@ -13623,7 +12200,12 @@ wet_nag_award_P10 = {
       wet_nag_no_chaos_faction = yes
     }
     set_country_flag = wet_nag_reward_P10
-    remove_ideas = wet_arc_pleasure_cult
+    if = {
+      limit = {
+        has_idea = wet_arc_pleasure_cult
+      }
+      remove_ideas = wet_arc_pleasure_cult
+    }
     set_country_flag = wet_nag_cult_rejected
     if = {
       limit = {
@@ -13919,7 +12501,12 @@ wet_nag_award_R05 = {
       wet_nag_clean_court = yes
     }
     set_country_flag = wet_nag_reward_R05
-    remove_ideas = wet_arc_pleasure_cult
+    if = {
+      limit = {
+        has_idea = wet_arc_pleasure_cult
+      }
+      remove_ideas = wet_arc_pleasure_cult
+    }
     set_country_flag = wet_nag_cult_rejected
     if = {
       limit = {
@@ -13997,6 +12584,7 @@ wet_nag_award_W02 = {
     }
     set_country_flag = wet_nag_reward_W02
     wet_nag_goal_411 = yes
+    wet_nag_issue_claims = yes
   }
 }
 wet_nag_award_W03 = {
@@ -14162,6 +12750,7 @@ wet_nag_award_W06 = {
     wet_nag_goal_823 = yes
     wet_nag_goal_824 = yes
     wet_nag_goal_825 = yes
+    wet_nag_issue_claims = yes
   }
 }
 wet_nag_award_W07 = {
@@ -14658,6 +13247,7 @@ wet_nag_award_W09 = {
     wet_nag_goal_148 = yes
     wet_nag_goal_160 = yes
     wet_nag_goal_161 = yes
+    wet_nag_issue_claims = yes
   }
 }
 wet_nag_award_W10 = {
@@ -15069,6 +13659,7 @@ wet_nag_award_W10 = {
     wet_nag_goal_158 = yes
     wet_nag_goal_159 = yes
     wet_nag_goal_815 = yes
+    wet_nag_issue_claims = yes
   }
 }
 wet_nag_award_W11 = {
@@ -15943,6 +14534,7 @@ wet_nag_award_W14 = {
     wet_nag_goal_806 = yes
     wet_nag_goal_807 = yes
     wet_nag_goal_809 = yes
+    wet_nag_issue_claims = yes
   }
 }
 wet_nag_award_W15 = {
@@ -16042,6 +14634,7 @@ wet_nag_award_W15 = {
     wet_nag_goal_5 = yes
     wet_nag_goal_6 = yes
     wet_nag_goal_7 = yes
+    wet_nag_issue_claims = yes
   }
 }
 wet_nag_award_W16 = {
@@ -16255,6 +14848,7 @@ wet_nag_award_W16 = {
     wet_nag_goal_808 = yes
     wet_nag_goal_810 = yes
     wet_nag_goal_811 = yes
+    wet_nag_issue_claims = yes
     H20 = {
       wet_nag_send_submission_H20 = yes
     }
@@ -17594,6 +16188,7 @@ wet_nag_award_I05 = {
     wet_nag_goal_1054 = yes
     wet_nag_goal_1064 = yes
     wet_nag_goal_1206 = yes
+    wet_nag_issue_claims = yes
   }
 }
 wet_nag_award_I06 = {
@@ -19867,7 +18462,7 @@ wet_hk_focus_starts_naggaroth = {
       }
       if = {
         limit = {
-          always = no
+          has_country_flag = wet_nag_morathi_custody
         }
         clr_country_flag = wet_nag_secure_morathi_focus_pending
       }
@@ -20042,6 +18637,9 @@ wet_nag_secure_morathi_fo_award = {
           has_completed_focus = WET_NAG_P04
           has_completed_focus = WET_NAG_R02
         }
+        NOT = {
+          has_country_flag = wet_nag_morathi_custody
+        }
       }
       set_country_flag = wet_nag_morathi_custody
       hidden_effect = {
@@ -20083,6 +18681,9 @@ wet_nag_secure_morathi_fo_validate = {
             OR = {
               has_completed_focus = WET_NAG_P04
               has_completed_focus = WET_NAG_R02
+            }
+            NOT = {
+              has_country_flag = wet_nag_morathi_custody
             }
           }
         }
