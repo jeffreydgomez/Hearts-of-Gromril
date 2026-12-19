@@ -1,23 +1,122 @@
 on_actions = {
   on_startup = {
     effect = {
+      Z01 = {
+        if = {
+          limit = {
+            exists = yes
+            U24 = {
+              exists = yes
+            }
+            NOT = {
+              has_country_flag = wet_neh_feud_started
+            }
+          }
+          set_country_flag = wet_neh_feud_started
+          if = {
+            limit = {
+              check_variable = {
+                opinion@U24 = -10
+              }
+            }
+            add_opinion_modifier = {
+              target = U24
+              modifier = wet_neh_rival_claims_65
+            }
+          }
+          else_if = {
+            limit = {
+              check_variable = {
+                opinion@U24 = 10
+              }
+            }
+            add_opinion_modifier = {
+              target = U24
+              modifier = wet_neh_rival_claims_85
+            }
+          }
+          else = {
+            add_opinion_modifier = {
+              target = U24
+              modifier = wet_neh_rival_claims_75
+            }
+          }
+          U24 = {
+            if = {
+              limit = {
+                check_variable = {
+                  opinion@Z01 = -10
+                }
+              }
+              add_opinion_modifier = {
+                target = Z01
+                modifier = wet_neh_rival_claims_65
+              }
+            }
+            else_if = {
+              limit = {
+                check_variable = {
+                  opinion@Z01 = 10
+                }
+              }
+              add_opinion_modifier = {
+                target = Z01
+                modifier = wet_neh_rival_claims_85
+              }
+            }
+            else = {
+              add_opinion_modifier = {
+                target = Z01
+                modifier = wet_neh_rival_claims_75
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  on_war_relation_added = {
+    effect = {
       if = {
         limit = {
-          date < 2519.1.2
+          original_tag = Z01
+          FROM = {
+            original_tag = Z01
+          }
           NOT = {
-            has_global_flag = wet_neh_cults_scheduled
+            has_global_flag = wet_neh_civil_war_news
           }
-          Z01 = {
+        }
+        set_global_flag = wet_neh_civil_war_news
+        every_country = {
+          limit = {
             exists = yes
+            NOT = {
+              tag = WST
+            }
+          }
+          news_event = {
+            id = wet_nagash_cults.9
           }
         }
-        set_global_flag = wet_neh_cults_scheduled
-        Z01 = {
-          country_event = {
-            id = wet_nagash_cults.1
-            days = 181
-          }
+      }
+    }
+  }
+  on_civil_war_end = {
+    effect = {
+      if = {
+        limit = {
+          original_tag = Z01
         }
+        clr_global_flag = wet_neh_civil_war_news
+      }
+      if = {
+        limit = {
+          original_tag = Z01
+          has_country_flag = wet_neh_cult_revolt
+        }
+        drop_cosmetic_tag = yes
+        clr_country_flag = wet_neh_cult_revolt
       }
     }
   }

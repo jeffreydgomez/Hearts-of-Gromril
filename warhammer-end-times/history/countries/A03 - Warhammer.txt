@@ -76,13 +76,40 @@ if = { limit = { has_dlc = "No Step Back" } set_technology = { gwtank_chassis = 
  }
 if = { limit = { NOT = { has_dlc = "No Step Back" } } set_technology = { gwtank = 1 basic_light_tank = 1 } }
 # END WET starting roster
-set_oob = "WET_A03"
+set_technology = {
+  wet_rr_empire_steam_tanks_1 = 1
+}
+if = {
+  limit = {
+    has_dlc = "No Step Back"
+  }
+  create_equipment_variant = {
+    name = "Steam Tanks I"
+    type = wet_rr_steam_tanks_chassis_1
+    parent_version = 0
+    modules = {
+      main_armament_slot = tank_heavy_machine_gun
+      turret_type_slot = tank_heavy_two_man_tank_turret
+      suspension_type_slot = tank_bogie_suspension
+      armor_type_slot = tank_riveted_armor
+      engine_type_slot = tank_gasoline_engine
+    }
+  }
+  set_oob = "WET_A03_nsb"
+}
+if = {
+  limit = {
+    NOT = {
+      has_dlc = "No Step Back"
+    }
+  }
+  set_oob = "WET_A03"
+}
 if = { limit = { has_dlc = "Man the Guns" }
 set_technology = { early_ship_hull_light = 1 early_ship_hull_cruiser = 1 basic_battery = 1 basic_light_battery = 1 basic_torpedo = 1 }
 create_equipment_variant = { name = "War Galley Class" type = ship_hull_light_1 parent_version = 0 modules = { fixed_ship_battery_slot = ship_light_battery_1 fixed_ship_fire_control_system_slot = ship_fire_control_system_0 fixed_ship_engine_slot = light_ship_engine_1 fixed_ship_torpedo_slot = ship_torpedo_1 } }
 create_equipment_variant = { name = "Great Warship Class" type = ship_hull_cruiser_1 parent_version = 0 modules = { fixed_ship_battery_slot = ship_light_battery_1 fixed_ship_fire_control_system_slot = ship_fire_control_system_0 fixed_ship_engine_slot = cruiser_ship_engine_1 } }
-set_naval_oob = "WET_A03_naval_mtg"
-else = { set_technology = { early_destroyer = 1 early_light_cruiser = 1 } set_naval_oob = "WET_A03_naval_legacy" } }
+else = { set_technology = { early_destroyer = 1 early_light_cruiser = 1 } } }
 add_equipment_to_stockpile = { type = convoy_1 amount = 10 producer = A03 }
 
 # BEGIN WET Reikland setup
@@ -113,7 +140,6 @@ recruit_character = WET_A03_advisor_specialist
 # BEGIN WET racial starting research
 set_technology = {
   wet_rr_empire_colleges_1 = 1
-  wet_rr_empire_steam_tanks_1 = 1
   wet_rr_empire_gunnery_1 = 1
 }
 # END WET racial starting research

@@ -8,22 +8,26 @@
 
 	Give Sylvania an early mission for claims on neighboring states
 
-	Make Copy more Warhammery
+	Make Wording more Warhammery
+
+	Weaken Cathay a bit?
+
+	Buff Everchosen a bit?
+
+	Unit models are too big?
 
 	Make most focus trees one or two steps taller
 		Nagash focus to give Black crag a war goal on Nehekhara
 		Naggaroth focus to give dread fleet a war goal on Ulthuan
-		Most Focuses should give another reearch slot by the end.
 		Still need to get Cathay and/or the the everchosen to declare on the hobgoblin Khanate
 		Add a Kislev tree to join chaos
 		For Skaven, they really should get a lot of bonuses for espionage, or at least operatives as there are multiple operations you can do as them, at least many of the same type
-		Nagashizzard - After the throne of Nehekhara, there should be a focus to give black crag a war goal on nhekhara. There should also be a focus to start a civil war in nehekhara (hidden nagash cult cells) after 30 days.
 
 	Athel Loren's Trust the hidden path shoudl give big volunteer sending bonuses
 
-	You can't make fronts across the underground areas - try getting a little of the province across the area.
+	The Nehekharan tree to remove the negative Nagash penalties should take longer. And They should probably start with the modifiers
 
-	Get rid of the rivers in the empire and Cathay
+	You can't make fronts across the underground areas - try getting a little of the province across the area.
 
 	More operations
 
@@ -38,8 +42,6 @@
 	in mp, we get to 100% world tension in just a few months
 
 	The command abilities are gone? Maybe that's ... good?
-
-	Urzguth needs more land connectors
 
 	Require higher world tension for most of the focus trees that give war goals
 

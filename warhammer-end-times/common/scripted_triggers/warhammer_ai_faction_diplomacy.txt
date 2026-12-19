@@ -1,135 +1,10 @@
 is_diplomatic_action_valid_join_faction = {
-  OR = {
-    FROM = {
-      is_ai = no
-    }
-    AND = {
-      OR = {
-        AND = {
-          is_in_faction = no
-          has_government = democratic
-        }
-        AND = {
-          is_in_faction = yes
-          faction_leader = {
-            has_government = democratic
-          }
-        }
-      }
+  hidden_trigger = {
+    OR = {
       FROM = {
-        has_government = democratic
+        is_ai = no
       }
-    }
-    AND = {
-      OR = {
-        AND = {
-          is_in_faction = no
-          has_government = neutrality
-        }
-        AND = {
-          is_in_faction = yes
-          faction_leader = {
-            has_government = neutrality
-          }
-        }
-      }
-      FROM = {
-        has_government = neutrality
-      }
-    }
-    AND = {
-      OR = {
-        AND = {
-          is_in_faction = no
-          has_government = fascism
-        }
-        AND = {
-          is_in_faction = yes
-          faction_leader = {
-            has_government = fascism
-          }
-        }
-      }
-      FROM = {
-        has_government = fascism
-      }
-    }
-    AND = {
-      OR = {
-        AND = {
-          is_in_faction = no
-          has_government = communism
-        }
-        AND = {
-          is_in_faction = yes
-          faction_leader = {
-            has_government = communism
-          }
-        }
-      }
-      FROM = {
-        has_government = communism
-      }
-    }
-    AND = {
-      OR = {
-        AND = {
-          is_in_faction = no
-          has_government = waaagh
-        }
-        AND = {
-          is_in_faction = yes
-          faction_leader = {
-            has_government = waaagh
-          }
-        }
-      }
-      FROM = {
-        has_government = waaagh
-      }
-    }
-    AND = {
-      OR = {
-        AND = {
-          is_in_faction = no
-          has_government = horned_rat
-        }
-        AND = {
-          is_in_faction = yes
-          faction_leader = {
-            has_government = horned_rat
-          }
-        }
-      }
-      FROM = {
-        has_government = horned_rat
-      }
-    }
-  }
-  FROM = {
-    NOT = {
       AND = {
-        tag = H12
-        is_ai = yes
-        is_in_faction = no
-      }
-    }
-  }
-  FROM = {
-    wet_faction_membership_permitted = yes
-  }
-  FROM = {
-    is_in_faction = no
-  }
-}
-is_diplomatic_action_valid_offer_join_faction = {
-  OR = {
-    FROM = {
-      is_ai = no
-    }
-    AND = {
-      has_government = democratic
-      FROM = {
         OR = {
           AND = {
             is_in_faction = no
@@ -142,11 +17,11 @@ is_diplomatic_action_valid_offer_join_faction = {
             }
           }
         }
+        FROM = {
+          has_government = democratic
+        }
       }
-    }
-    AND = {
-      has_government = neutrality
-      FROM = {
+      AND = {
         OR = {
           AND = {
             is_in_faction = no
@@ -159,11 +34,11 @@ is_diplomatic_action_valid_offer_join_faction = {
             }
           }
         }
+        FROM = {
+          has_government = neutrality
+        }
       }
-    }
-    AND = {
-      has_government = fascism
-      FROM = {
+      AND = {
         OR = {
           AND = {
             is_in_faction = no
@@ -176,11 +51,11 @@ is_diplomatic_action_valid_offer_join_faction = {
             }
           }
         }
+        FROM = {
+          has_government = fascism
+        }
       }
-    }
-    AND = {
-      has_government = communism
-      FROM = {
+      AND = {
         OR = {
           AND = {
             is_in_faction = no
@@ -193,11 +68,11 @@ is_diplomatic_action_valid_offer_join_faction = {
             }
           }
         }
+        FROM = {
+          has_government = communism
+        }
       }
-    }
-    AND = {
-      has_government = waaagh
-      FROM = {
+      AND = {
         OR = {
           AND = {
             is_in_faction = no
@@ -210,11 +85,11 @@ is_diplomatic_action_valid_offer_join_faction = {
             }
           }
         }
+        FROM = {
+          has_government = waaagh
+        }
       }
-    }
-    AND = {
-      has_government = horned_rat
-      FROM = {
+      AND = {
         OR = {
           AND = {
             is_in_faction = no
@@ -227,14 +102,147 @@ is_diplomatic_action_valid_offer_join_faction = {
             }
           }
         }
+        FROM = {
+          has_government = horned_rat
+        }
       }
     }
   }
-  NOT = {
-    AND = {
-      tag = H12
-      is_ai = yes
-      is_in_faction = no
+  FROM = {
+    hidden_trigger = {
+      NOT = {
+        AND = {
+          tag = H12
+          is_ai = yes
+          is_in_faction = no
+        }
+      }
+    }
+  }
+  FROM = {
+    wet_faction_membership_permitted = yes
+  }
+  FROM = {
+    is_in_faction = no
+  }
+}
+is_diplomatic_action_valid_offer_join_faction = {
+  hidden_trigger = {
+    OR = {
+      FROM = {
+        is_ai = no
+      }
+      AND = {
+        has_government = democratic
+        FROM = {
+          OR = {
+            AND = {
+              is_in_faction = no
+              has_government = democratic
+            }
+            AND = {
+              is_in_faction = yes
+              faction_leader = {
+                has_government = democratic
+              }
+            }
+          }
+        }
+      }
+      AND = {
+        has_government = neutrality
+        FROM = {
+          OR = {
+            AND = {
+              is_in_faction = no
+              has_government = neutrality
+            }
+            AND = {
+              is_in_faction = yes
+              faction_leader = {
+                has_government = neutrality
+              }
+            }
+          }
+        }
+      }
+      AND = {
+        has_government = fascism
+        FROM = {
+          OR = {
+            AND = {
+              is_in_faction = no
+              has_government = fascism
+            }
+            AND = {
+              is_in_faction = yes
+              faction_leader = {
+                has_government = fascism
+              }
+            }
+          }
+        }
+      }
+      AND = {
+        has_government = communism
+        FROM = {
+          OR = {
+            AND = {
+              is_in_faction = no
+              has_government = communism
+            }
+            AND = {
+              is_in_faction = yes
+              faction_leader = {
+                has_government = communism
+              }
+            }
+          }
+        }
+      }
+      AND = {
+        has_government = waaagh
+        FROM = {
+          OR = {
+            AND = {
+              is_in_faction = no
+              has_government = waaagh
+            }
+            AND = {
+              is_in_faction = yes
+              faction_leader = {
+                has_government = waaagh
+              }
+            }
+          }
+        }
+      }
+      AND = {
+        has_government = horned_rat
+        FROM = {
+          OR = {
+            AND = {
+              is_in_faction = no
+              has_government = horned_rat
+            }
+            AND = {
+              is_in_faction = yes
+              faction_leader = {
+                has_government = horned_rat
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  hidden_trigger = {
+    NOT = {
+      AND = {
+        tag = H12
+        is_ai = yes
+        is_in_faction = no
+      }
     }
   }
   OR = {
@@ -247,8 +255,10 @@ is_diplomatic_action_valid_offer_join_faction = {
   }
 }
 is_diplomatic_action_valid_create_faction = {
-  FROM = {
-    is_ai = no
+  hidden_trigger = {
+    FROM = {
+      is_ai = no
+    }
   }
   FROM = {
     wet_can_create_faction = yes

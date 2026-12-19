@@ -2938,6 +2938,7 @@ focus_tree = {
   }
   focus = {
     id = WET_NGS_P04
+    will_lead_to_war_with = U22
     icon = GFX_focus_generic_mountain_troops
     x = 21
     y = 10
@@ -3997,12 +3998,12 @@ focus_tree = {
   }
   focus = {
     id = WET_NGS_N00
-    icon = GFX_focus_generic_advisors
-    x = 20
-    y = 18
+    icon = GFX_focus_generic_annex_country_2
+    x = 17
+    y = 19
     cost = 3
     prerequisite = {
-      focus = WET_NGS_R09
+      focus = WET_NGS_N17
     }
     cancel_if_invalid = no
     continue_if_invalid = yes
@@ -4031,13 +4032,19 @@ focus_tree = {
           has_war_with = PREV
         }
       }
+      modifier = {
+        factor = 0
+        Z01 = {
+          wet_neh_bows = yes
+        }
+      }
     }
   }
   focus = {
     id = WET_NGS_N01
     icon = GFX_focus_generic_annex_country
-    x = 18
-    y = 19
+    x = 15
+    y = 20
     cost = 3
     prerequisite = {
       focus = WET_NGS_N00
@@ -4055,7 +4062,10 @@ focus_tree = {
     continue_if_invalid = yes
     available_if_capitulated = no
     complete_tooltip = {
-      custom_effect_tooltip = WET_NGS_N01_special_tt
+      add_timed_idea = {
+        idea = wet_ngs_campaign_n01
+        days = 180
+      }
     }
     completion_reward = {
       effect_tooltip = {
@@ -4085,8 +4095,8 @@ focus_tree = {
   focus = {
     id = WET_NGS_N02
     icon = GFX_goal_generic_occupy_states_ongoing_war
-    x = 18
-    y = 20
+    x = 15
+    y = 21
     cost = 2
     prerequisite = {
       focus = WET_NGS_N01
@@ -4208,8 +4218,8 @@ focus_tree = {
   focus = {
     id = WET_NGS_N03
     icon = GFX_goal_generic_military_sphere
-    x = 18
-    y = 21
+    x = 15
+    y = 22
     cost = 4
     prerequisite = {
       focus = WET_NGS_N02
@@ -4239,8 +4249,8 @@ focus_tree = {
   focus = {
     id = WET_NGS_N04
     icon = GFX_focus_generic_navy_research_bonus
-    x = 20
-    y = 19
+    x = 17
+    y = 20
     cost = 4
     prerequisite = {
       focus = WET_NGS_N00
@@ -4292,8 +4302,8 @@ focus_tree = {
   focus = {
     id = WET_NGS_N05
     icon = GFX_goal_generic_navy_submarine
-    x = 20
-    y = 20
+    x = 17
+    y = 21
     cost = 3
     prerequisite = {
       focus = WET_NGS_N04
@@ -4330,8 +4340,8 @@ focus_tree = {
   focus = {
     id = WET_NGS_N06
     icon = GFX_focus_generic_merchant_fleet
-    x = 20
-    y = 21
+    x = 17
+    y = 22
     cost = 3
     prerequisite = {
       focus = WET_NGS_N05
@@ -4607,8 +4617,8 @@ focus_tree = {
   focus = {
     id = WET_NGS_N07
     icon = GFX_focus_generic_reinforcing_the_supply_network
-    x = 22
-    y = 19
+    x = 19
+    y = 20
     cost = 3
     prerequisite = {
       focus = WET_NGS_N00
@@ -4658,8 +4668,8 @@ focus_tree = {
   focus = {
     id = WET_NGS_N08
     icon = GFX_focus_generic_monetary_union
-    x = 23
-    y = 20
+    x = 20
+    y = 21
     cost = 4
     prerequisite = {
       focus = WET_NGS_N07
@@ -4698,8 +4708,8 @@ focus_tree = {
   focus = {
     id = WET_NGS_N09
     icon = GFX_goal_generic_demand_territory
-    x = 22
-    y = 21
+    x = 19
+    y = 22
     cost = 2
     prerequisite = {
       focus = WET_NGS_N08
@@ -4753,8 +4763,8 @@ focus_tree = {
   focus = {
     id = WET_NGS_N10
     icon = GFX_goal_generic_secret_weapon
-    x = 22
-    y = 22
+    x = 19
+    y = 23
     cost = 2
     prerequisite = {
       focus = WET_NGS_N09
@@ -4790,8 +4800,8 @@ focus_tree = {
   focus = {
     id = WET_NGS_N11
     icon = GFX_goal_generic_dangerous_deal
-    x = 24
-    y = 21
+    x = 21
+    y = 22
     cost = 1
     prerequisite = {
       focus = WET_NGS_N08
@@ -4831,8 +4841,8 @@ focus_tree = {
   focus = {
     id = WET_NGS_N12
     icon = GFX_focus_generic_treaty
-    x = 24
-    y = 22
+    x = 21
+    y = 23
     cost = 2
     prerequisite = {
       focus = WET_NGS_N11
@@ -4868,8 +4878,8 @@ focus_tree = {
   focus = {
     id = WET_NGS_N13
     icon = GFX_goal_generic_construct_civ_factory
-    x = 20
-    y = 22
+    x = 17
+    y = 23
     cost = 4
     prerequisite = {
       focus = WET_NGS_N09
@@ -4900,8 +4910,8 @@ focus_tree = {
   focus = {
     id = WET_NGS_N14
     icon = GFX_focus_generic_world_peace
-    x = 25
-    y = 23
+    x = 22
+    y = 24
     cost = 4
     prerequisite = {
       focus = WET_NGS_N12
@@ -5651,8 +5661,8 @@ focus_tree = {
   focus = {
     id = WET_NGS_N15
     icon = GFX_focus_generic_education
-    x = 23
-    y = 23
+    x = 20
+    y = 24
     cost = 3
     prerequisite = {
       focus = WET_NGS_N12
@@ -6828,13 +6838,15 @@ focus_tree = {
           }
         }
       }
-      OR = {
-        is_ai = no
-        NOT = {
-          OR = {
-            threat
-            <
-            1.0
+      hidden_trigger = {
+        OR = {
+          is_ai = no
+          NOT = {
+            OR = {
+              threat
+              <
+              1.0
+            }
           }
         }
       }
@@ -6891,13 +6903,15 @@ focus_tree = {
           }
         }
       }
-      OR = {
-        is_ai = no
-        NOT = {
-          OR = {
-            threat
-            <
-            1.0
+      hidden_trigger = {
+        OR = {
+          is_ai = no
+          NOT = {
+            OR = {
+              threat
+              <
+              1.0
+            }
           }
         }
       }
@@ -6957,13 +6971,15 @@ focus_tree = {
           }
         }
       }
-      OR = {
-        is_ai = no
-        NOT = {
-          OR = {
-            threat
-            <
-            1.0
+      hidden_trigger = {
+        OR = {
+          is_ai = no
+          NOT = {
+            OR = {
+              threat
+              <
+              1.0
+            }
           }
         }
       }
@@ -8717,28 +8733,18 @@ focus_tree = {
   focus = {
     id = WET_NGS_N16
     icon = GFX_focus_generic_whispers
-    x = 16
-    y = 19
+    x = 26
+    y = 18
     cost = 2
     prerequisite = {
-      focus = WET_NGS_N00
+      focus = WET_NGS_R09
     }
     available = {
       tag = U24
       custom_trigger_tooltip = {
-        tooltip = wet_cults_nagash_tt
-        wet_ngs_restored = yes
-      }
-      custom_trigger_tooltip = {
-        tooltip = wet_cults_emerged_tt
-        Z01 = {
-          has_country_flag = wet_neh_cults_emerged
-        }
-      }
-      custom_trigger_tooltip = {
         tooltip = wet_cults_target_tt
         Z01 = {
-          wet_neh_cult_target = yes
+          wet_neh_cults_can_rise = yes
         }
       }
       hidden_trigger = {
@@ -8747,7 +8753,7 @@ focus_tree = {
         }
       }
     }
-    cancel_if_invalid = yes
+    cancel_if_invalid = no
     continue_if_invalid = no
     available_if_capitulated = no
     complete_tooltip = {
@@ -8770,6 +8776,442 @@ focus_tree = {
     }
     search_filters = {
       FOCUS_FILTER_ARMY
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_NGS_N17
+    icon = GFX_focus_generic_advisors
+    x = 20
+    y = 18
+    cost = 3
+    prerequisite = {
+      focus = WET_NGS_R09
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_political_power = 50
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_political_power = 50
+      }
+      hidden_effect = {
+        add_political_power = 50
+      }
+    }
+    ai_will_do = {
+      factor = 80
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_NGS_N18
+    icon = GFX_goal_generic_improve_relations
+    x = 25
+    y = 19
+    cost = 3
+    prerequisite = {
+      focus = WET_NGS_N17
+    }
+    available = {
+      Z01 = {
+        exists = yes
+        has_government = communism
+        is_in_faction_with = U24
+        has_civil_war = no
+        NOT = {
+          has_war_with = U24
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = no
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_stability = 0.10
+      Z01 = {
+        add_stability = 0.05
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_stability = 0.10
+        Z01 = {
+          add_stability = 0.05
+        }
+      }
+      hidden_effect = {
+        add_stability = 0.10
+        Z01 = {
+          add_stability = 0.05
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 90
+    }
+    search_filters = {
+      FOCUS_FILTER_STABILITY
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_NGS_N19
+    icon = GFX_focus_generic_military_mission
+    x = 24
+    y = 20
+    cost = 3
+    prerequisite = {
+      focus = WET_NGS_N18
+    }
+    available = {
+      Z01 = {
+        exists = yes
+        has_government = communism
+        is_in_faction_with = U24
+        has_civil_war = no
+        NOT = {
+          has_war_with = U24
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = no
+    available_if_capitulated = no
+    complete_tooltip = {
+      army_experience = 40
+      Z01 = {
+        army_experience = 40
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        army_experience = 40
+        Z01 = {
+          army_experience = 40
+        }
+      }
+      hidden_effect = {
+        army_experience = 40
+        Z01 = {
+          army_experience = 40
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+    }
+  }
+  focus = {
+    id = WET_NGS_N20
+    icon = GFX_focus_generic_industrial_experts
+    x = 26
+    y = 20
+    cost = 3
+    prerequisite = {
+      focus = WET_NGS_N18
+    }
+    available = {
+      Z01 = {
+        exists = yes
+        has_government = communism
+        is_in_faction_with = U24
+        has_civil_war = no
+        NOT = {
+          has_war_with = U24
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = no
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_tech_bonus = {
+        name = WET_NGS_N20
+        bonus = 0.5
+        uses = 1
+        category = industry
+      }
+      Z01 = {
+        add_tech_bonus = {
+          name = WET_NGS_N20
+          bonus = 0.5
+          uses = 1
+          category = industry
+        }
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_tech_bonus = {
+          name = WET_NGS_N20
+          bonus = 0.5
+          uses = 1
+          category = industry
+        }
+        Z01 = {
+          add_tech_bonus = {
+            name = WET_NGS_N20
+            bonus = 0.5
+            uses = 1
+            category = industry
+          }
+        }
+      }
+      hidden_effect = {
+        add_tech_bonus = {
+          name = WET_NGS_N20
+          bonus = 0.5
+          uses = 1
+          category = industry
+        }
+        Z01 = {
+          add_tech_bonus = {
+            name = WET_NGS_N20
+            bonus = 0.5
+            uses = 1
+            category = industry
+          }
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_RESEARCH
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_NGS_N21
+    icon = GFX_focus_generic_diverse_army
+    x = 24
+    y = 21
+    cost = 4
+    prerequisite = {
+      focus = WET_NGS_N19
+    }
+    available = {
+      Z01 = {
+        exists = yes
+        has_government = communism
+        is_in_faction_with = U24
+        has_civil_war = no
+        NOT = {
+          has_war_with = U24
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = no
+    available_if_capitulated = no
+    complete_tooltip = {
+      custom_effect_tooltip = WET_NGS_N21_special_tt
+    }
+    completion_reward = {
+      effect_tooltip = {
+        custom_effect_tooltip = WET_NGS_N21_special_tt
+      }
+      hidden_effect = {
+        add_to_variable = {
+          wet_ngs_programme_army_attack_factor = 0.10
+        }
+        add_to_variable = {
+          wet_ngs_programme_army_defence_factor = 0.10
+        }
+        add_to_variable = {
+          wet_ngs_programme_army_org_factor = 0.10
+        }
+        add_dynamic_modifier = {
+          modifier = wet_ngs_programmes
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+    }
+  }
+  focus = {
+    id = WET_NGS_N22
+    icon = GFX_focus_generic_military_industry
+    x = 26
+    y = 21
+    cost = 4
+    prerequisite = {
+      focus = WET_NGS_N20
+    }
+    available = {
+      Z01 = {
+        exists = yes
+        has_government = communism
+        is_in_faction_with = U24
+        has_civil_war = no
+        NOT = {
+          has_war_with = U24
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = no
+    available_if_capitulated = no
+    complete_tooltip = {
+      custom_effect_tooltip = WET_NGS_N22_special_tt
+    }
+    completion_reward = {
+      effect_tooltip = {
+        custom_effect_tooltip = WET_NGS_N22_special_tt
+      }
+      hidden_effect = {
+        add_to_variable = {
+          wet_ngs_programme_industrial_capacity_factory = 0.10
+        }
+        add_dynamic_modifier = {
+          modifier = wet_ngs_programmes
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+  }
+  focus = {
+    id = WET_NGS_N23
+    icon = GFX_goal_generic_scientific_exchange
+    x = 25
+    y = 22
+    cost = 3
+    prerequisite = {
+      focus = WET_NGS_N21
+    }
+    prerequisite = {
+      focus = WET_NGS_N22
+    }
+    available = {
+      Z01 = {
+        exists = yes
+        has_government = communism
+        is_in_faction_with = U24
+        has_civil_war = no
+        NOT = {
+          has_war_with = U24
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = no
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_tech_bonus = {
+        name = WET_NGS_N23
+        bonus = 0.5
+        uses = 2
+        category = wet_rr_research
+      }
+      Z01 = {
+        add_popularity = {
+          ideology = communism
+          popularity = 0.10
+        }
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_tech_bonus = {
+          name = WET_NGS_N23
+          bonus = 0.5
+          uses = 2
+          category = wet_rr_research
+        }
+        Z01 = {
+          add_popularity = {
+            ideology = communism
+            popularity = 0.10
+          }
+        }
+      }
+      hidden_effect = {
+        add_tech_bonus = {
+          name = WET_NGS_N23
+          bonus = 0.5
+          uses = 2
+          category = wet_rr_research
+        }
+        Z01 = {
+          add_popularity = {
+            ideology = communism
+            popularity = 0.10
+          }
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_RESEARCH
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_NGS_N24
+    icon = GFX_focus_generic_subjugation
+    x = 25
+    y = 23
+    cost = 3
+    prerequisite = {
+      focus = WET_NGS_N23
+    }
+    available = {
+      Z01 = {
+        exists = yes
+        has_government = communism
+        is_in_faction_with = U24
+        has_civil_war = no
+        NOT = {
+          has_war_with = U24
+        }
+      }
+      is_subject = no
+      Z01 = {
+        is_subject = no
+        NOT = {
+          communism < 0.90
+        }
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = no
+    available_if_capitulated = no
+    complete_tooltip = {
+      custom_effect_tooltip = wet_neh_offer_tribute_tt
+    }
+    completion_reward = {
+      effect_tooltip = {
+        custom_effect_tooltip = wet_neh_offer_tribute_tt
+      }
+      hidden_effect = {
+        wet_ngs_offer_nehekhara = yes
+      }
+    }
+    ai_will_do = {
+      factor = 100
+    }
+    search_filters = {
       FOCUS_FILTER_POLITICAL
     }
   }

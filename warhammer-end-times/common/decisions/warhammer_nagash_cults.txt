@@ -16,7 +16,7 @@ wet_neh_cult_crisis = {
     days_mission_timeout = 14
     cancel_if_not_visible = no
     visible = {
-      always = yes
+      has_country_flag = wet_neh_cult_warning
     }
     cancel_trigger = {
       OR = {
@@ -32,45 +32,128 @@ wet_neh_cult_crisis = {
       clr_country_flag = wet_neh_cult_warning
     }
     timeout_effect = {
-      if = {
-        limit = {
-          count_triggers = {
-            amount = 3
-            has_idea = wet_neh_subversion_hidden
-            has_idea = wet_neh_subversion_sealed
-            has_idea = wet_neh_subversion_informants
+      custom_effect_tooltip = wet_cults_strength_tt
+      hidden_effect = {
+        if = {
+          limit = {
+            has_country_flag = wet_neh_cult_warning
+            wet_neh_cults_can_rise = yes
           }
+          wet_neh_resolve_cults = yes
         }
-        custom_effect_tooltip = wet_cults_strength_3_tt
+        else = {
+          clr_country_flag = wet_neh_cult_warning
+        }
       }
-      else_if = {
-        limit = {
-          count_triggers = {
-            amount = 2
-            has_idea = wet_neh_subversion_hidden
-            has_idea = wet_neh_subversion_sealed
-            has_idea = wet_neh_subversion_informants
+    }
+  }
+  wet_neh_shatter_crown = {
+    desc = wet_neh_shatter_crown_desc
+    icon = generic_prepare_civil_war
+    allowed = {
+      tag = Z01
+    }
+    visible = {
+      wet_neh_crown_open = yes
+    }
+    available = {
+      NOT = {
+        communism < 0.30
+      }
+      custom_trigger_tooltip = {
+        tooltip = wet_neh_cult_land_tt
+        any_owned_state = {
+          wet_neh_cult_land = yes
+        }
+      }
+    }
+    cost = 0
+    fire_only_once = yes
+    complete_effect = {
+      custom_effect_tooltip = wet_neh_take_rebels_tt
+      custom_effect_tooltip = wet_cults_strength_tt
+      hidden_effect = {
+        if = {
+          limit = {
+            wet_neh_crown_open = yes
+            NOT = {
+              communism < 0.30
+            }
+            any_owned_state = {
+              wet_neh_cult_land = yes
+            }
           }
+          set_country_flag = wet_neh_lead_rebels
+          wet_neh_resolve_cults = yes
+          clr_country_flag = wet_neh_lead_rebels
         }
-        custom_effect_tooltip = wet_cults_strength_2_tt
       }
-      else_if = {
-        limit = {
-          count_triggers = {
-            amount = 1
-            has_idea = wet_neh_subversion_hidden
-            has_idea = wet_neh_subversion_sealed
-            has_idea = wet_neh_subversion_informants
-          }
+    }
+    ai_will_do = {
+      factor = 1
+      modifier = {
+        factor = 0
+        NOT = {
+          communism < 0.60
         }
-        custom_effect_tooltip = wet_cults_strength_1_tt
       }
-      else = {
-        custom_effect_tooltip = wet_cults_strength_0_tt
+    }
+  }
+  wet_neh_palace_coup = {
+    desc = wet_neh_palace_coup_desc
+    icon = generic_political_discourse
+    allowed = {
+      tag = Z01
+    }
+    visible = {
+      wet_neh_crown_open = yes
+    }
+    available = {
+      NOT = {
+        communism < 0.60
+      }
+    }
+    cost = 0
+    fire_only_once = yes
+    complete_effect = {
+      custom_effect_tooltip = wet_neh_depose_settra_tt
+      effect_tooltip = {
+        add_stability = -0.25
       }
       hidden_effect = {
-        wet_neh_resolve_cults = yes
+        if = {
+          limit = {
+            wet_neh_crown_open = yes
+            NOT = {
+              communism < 0.60
+            }
+          }
+          set_country_flag = wet_neh_crown_settled
+          clr_country_flag = wet_neh_cult_warning
+          wet_neh_council_rules = yes
+          if = {
+            limit = {
+              has_character = WET_Z01_leader
+            }
+            retire_character = WET_Z01_leader
+          }
+          add_stability = -0.25
+          every_country = {
+            limit = {
+              exists = yes
+              NOT = {
+                tag = WST
+              }
+            }
+            news_event = {
+              id = wet_nagash_cults.7
+            }
+          }
+        }
       }
+    }
+    ai_will_do = {
+      factor = 5
     }
   }
 }

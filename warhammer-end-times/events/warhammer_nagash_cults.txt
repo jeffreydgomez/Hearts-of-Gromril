@@ -1,53 +1,7 @@
 add_namespace = wet_nagash_cults
 country_event = {
-  id = wet_nagash_cults.1
-	picture = GFX_wet_event_nagash_return
-  title = wet_nagash_cults.1.t
-  desc = {
-    trigger = {
-      NOT = {
-        has_global_flag = wet_story_nagash_resurrected
-      }
-    }
-    text = wet_nagash_cults.1.d
-  }
-  desc = {
-    trigger = {
-      has_global_flag = wet_story_nagash_resurrected
-    }
-    text = wet_nagash_cults.1.returned
-  }
-  is_triggered_only = yes
-  fire_only_once = yes
-  trigger = {
-    tag = Z01
-    NOT = {
-      has_country_flag = wet_neh_cults_emerged
-    }
-  }
-  immediate = {
-    set_country_flag = wet_neh_cults_emerged
-    add_ideas = {
-      wet_neh_subversion_hidden
-      wet_neh_subversion_sealed
-      wet_neh_subversion_informants
-    }
-  }
-  option = {
-    name = wet_nagash_cults.1.a
-    effect_tooltip = {
-      add_ideas = {
-        wet_neh_subversion_hidden
-        wet_neh_subversion_sealed
-        wet_neh_subversion_informants
-      }
-    }
-    custom_effect_tooltip = wet_cults_open_tt
-  }
-}
-country_event = {
   id = wet_nagash_cults.2
-	picture = GFX_wet_event_nehekharan_court
+  picture = GFX_wet_event_nehekharan_court
   title = wet_nagash_cults.2.t
   desc = wet_nagash_cults.2.d
   is_triggered_only = yes
@@ -58,47 +12,12 @@ country_event = {
   }
   option = {
     name = wet_nagash_cults.2.a
-    if = {
-      limit = {
-        count_triggers = {
-          amount = 3
-          has_idea = wet_neh_subversion_hidden
-          has_idea = wet_neh_subversion_sealed
-          has_idea = wet_neh_subversion_informants
-        }
-      }
-      custom_effect_tooltip = wet_cults_strength_3_tt
-    }
-    else_if = {
-      limit = {
-        count_triggers = {
-          amount = 2
-          has_idea = wet_neh_subversion_hidden
-          has_idea = wet_neh_subversion_sealed
-          has_idea = wet_neh_subversion_informants
-        }
-      }
-      custom_effect_tooltip = wet_cults_strength_2_tt
-    }
-    else_if = {
-      limit = {
-        count_triggers = {
-          amount = 1
-          has_idea = wet_neh_subversion_hidden
-          has_idea = wet_neh_subversion_sealed
-          has_idea = wet_neh_subversion_informants
-        }
-      }
-      custom_effect_tooltip = wet_cults_strength_1_tt
-    }
-    else = {
-      custom_effect_tooltip = wet_cults_strength_0_tt
-    }
+    custom_effect_tooltip = wet_cults_strength_tt
   }
 }
 country_event = {
   id = wet_nagash_cults.3
-	picture = GFX_wet_event_nagash_return
+  picture = GFX_wet_event_nagash_return
   title = wet_nagash_cults.3.t
   desc = wet_nagash_cults.3.d
   is_triggered_only = yes
@@ -108,5 +27,140 @@ country_event = {
   option = {
     name = wet_nagash_cults.3.a
     custom_effect_tooltip = wet_event_close_report_tt
+  }
+}
+country_event = {
+  id = wet_nagash_cults.4
+  picture = GFX_wet_event_nehekharan_court
+  title = wet_nagash_cults.4.t
+  desc = wet_nagash_cults.4.d
+  is_triggered_only = yes
+  timeout_days = 30
+  option = {
+    name = wet_nagash_cults.4.b
+    ai_chance = {
+      factor = 0
+    }
+    custom_effect_tooltip = wet_neh_independent_tt
+    hidden_effect = {
+      clr_country_flag = wet_neh_tribute_pending
+      U24 = {
+        country_event = {
+          id = wet_nagash_cults.6
+        }
+      }
+    }
+  }
+  option = {
+    name = wet_nagash_cults.4.a
+    ai_chance = {
+      factor = 100
+    }
+    trigger = {
+      has_country_flag = wet_neh_tribute_pending
+      wet_neh_vassal_ready = yes
+    }
+    custom_effect_tooltip = wet_neh_tribute_tt
+    hidden_effect = {
+      if = {
+        limit = {
+          has_country_flag = wet_neh_tribute_pending
+          wet_neh_vassal_ready = yes
+        }
+        U24 = {
+          puppet = {
+            target = Z01
+            end_wars = no
+            end_civil_wars = no
+          }
+        }
+        wet_nd_queue_relationships = yes
+      }
+      clr_country_flag = wet_neh_tribute_pending
+      if = {
+        limit = {
+          is_subject_of = U24
+        }
+        U24 = {
+          country_event = {
+            id = wet_nagash_cults.5
+          }
+        }
+      }
+      else = {
+        U24 = {
+          country_event = {
+            id = wet_nagash_cults.6
+          }
+        }
+      }
+    }
+  }
+}
+country_event = {
+  id = wet_nagash_cults.5
+  picture = GFX_wet_event_nehekharan_court
+  title = wet_nagash_cults.5.t
+  desc = wet_nagash_cults.5.d
+  is_triggered_only = yes
+  option = {
+    name = wet_nagash_cults.5.a
+    custom_effect_tooltip = wet_event_close_report_tt
+  }
+}
+country_event = {
+  id = wet_nagash_cults.6
+  picture = GFX_wet_event_nehekharan_court
+  title = wet_nagash_cults.6.t
+  desc = wet_nagash_cults.6.d
+  is_triggered_only = yes
+  option = {
+    name = wet_nagash_cults.6.a
+    custom_effect_tooltip = wet_event_close_report_tt
+  }
+}
+news_event = {
+  id = wet_nagash_cults.7
+  picture = GFX_wet_news_nehekharan_court
+  title = wet_nagash_cults.7.t
+  desc = wet_nagash_cults.7.d
+  is_triggered_only = yes
+  timeout_days = 30
+  option = {
+    name = wet_nagash_cults.7.a
+    custom_effect_tooltip = wet_event_close_report_tt
+    ai_chance = {
+      factor = 1
+    }
+  }
+}
+news_event = {
+  id = wet_nagash_cults.8
+  picture = GFX_wet_news_src_tombking
+  title = wet_nagash_cults.8.t
+  desc = wet_nagash_cults.8.d
+  is_triggered_only = yes
+  timeout_days = 30
+  option = {
+    name = wet_nagash_cults.8.a
+    custom_effect_tooltip = wet_event_close_report_tt
+    ai_chance = {
+      factor = 1
+    }
+  }
+}
+news_event = {
+  id = wet_nagash_cults.9
+  picture = GFX_wet_news_undead_court
+  title = wet_nagash_cults.9.t
+  desc = wet_nagash_cults.9.d
+  is_triggered_only = yes
+  timeout_days = 30
+  option = {
+    name = wet_nagash_cults.9.a
+    custom_effect_tooltip = wet_event_close_report_tt
+    ai_chance = {
+      factor = 1
+    }
   }
 }

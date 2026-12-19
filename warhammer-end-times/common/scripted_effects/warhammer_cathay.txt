@@ -2084,25 +2084,25 @@ wet_cat_fixed_E09_5963_redeem = {
   clear_variable = wet_once_before_wet_cat_fixed_E09_5963_pending
   clear_variable = wet_once_progress_wet_cat_fixed_E09_5963_pending
 }
-wet_cat_fixed_E09_5295_redeem = {
+wet_cat_fixed_E09_5298_redeem = {
   set_variable = {
-    wet_once_progress_wet_cat_fixed_E09_5295_pending = 1
+    wet_once_progress_wet_cat_fixed_E09_5298_pending = 1
   }
   while_loop_effect = {
     limit = {
       check_variable = {
-        wet_cat_fixed_E09_5295_pending
+        wet_cat_fixed_E09_5298_pending
         >
         0
       }
       check_variable = {
-        wet_once_progress_wet_cat_fixed_E09_5295_pending
+        wet_once_progress_wet_cat_fixed_E09_5298_pending
         >
         0
       }
     }
     set_variable = {
-      wet_once_before_wet_cat_fixed_E09_5295_pending = wet_cat_fixed_E09_5295_pending
+      wet_once_before_wet_cat_fixed_E09_5298_pending = wet_cat_fixed_E09_5298_pending
     }
     if = {
       limit = {
@@ -2110,16 +2110,16 @@ wet_cat_fixed_E09_5295_redeem = {
           is_owned_by = I25
           is_fully_controlled_by = I25
         }
-        controls_province = 5295
+        controls_province = 5298
         check_variable = {
-          wet_cat_fixed_E09_5295_pending
+          wet_cat_fixed_E09_5298_pending
           >
           0
         }
         148 = {
           any_province_building_level = {
             province = {
-              id = 5295
+              id = 5298
             }
             building = naval_base
             level
@@ -2131,31 +2131,31 @@ wet_cat_fixed_E09_5295_redeem = {
       148 = {
         add_building_construction = {
           type = naval_base
-          province = 5295
+          province = 5298
           level = 1
           instant_build = yes
         }
       }
       subtract_from_variable = {
-        wet_cat_fixed_E09_5295_pending = 1
+        wet_cat_fixed_E09_5298_pending = 1
       }
     }
     if = {
       limit = {
         check_variable = {
-          var = wet_cat_fixed_E09_5295_pending
-          value = wet_once_before_wet_cat_fixed_E09_5295_pending
+          var = wet_cat_fixed_E09_5298_pending
+          value = wet_once_before_wet_cat_fixed_E09_5298_pending
           compare = greater_than_or_equals
         }
       }
       set_variable = {
-        wet_once_progress_wet_cat_fixed_E09_5295_pending = 0
+        wet_once_progress_wet_cat_fixed_E09_5298_pending = 0
       }
     }
   }
-  clear_variable = wet_cat_fixed_E09_5295_pending
-  clear_variable = wet_once_before_wet_cat_fixed_E09_5295_pending
-  clear_variable = wet_once_progress_wet_cat_fixed_E09_5295_pending
+  clear_variable = wet_cat_fixed_E09_5298_pending
+  clear_variable = wet_once_before_wet_cat_fixed_E09_5298_pending
+  clear_variable = wet_once_progress_wet_cat_fixed_E09_5298_pending
 }
 wet_cat_build_W06_I25_infrastructure_place = {
   if = {
@@ -5991,7 +5991,7 @@ wet_cat_award_E09 = {
         is_owned_by = I25
         is_fully_controlled_by = I25
       }
-      controls_province = 5295
+      controls_province = 5298
     }
     set_country_flag = wet_cat_reward_E09
     set_variable = {
@@ -5999,9 +5999,9 @@ wet_cat_award_E09 = {
     }
     wet_cat_fixed_E09_5963_redeem = yes
     set_variable = {
-      wet_cat_fixed_E09_5295_pending = 1
+      wet_cat_fixed_E09_5298_pending = 1
     }
-    wet_cat_fixed_E09_5295_redeem = yes
+    wet_cat_fixed_E09_5298_redeem = yes
   }
   if = {
     limit = {
@@ -6534,6 +6534,87 @@ wet_cat_award_W08 = {
       has_country_flag = wet_cat_earned_W08
       NOT = {
         has_country_flag = wet_cat_reward_W08
+      }
+    }
+    set_country_flag = wet_vn_reward_pending
+  }
+}
+wet_cat_award_W23 = {
+  if = {
+    limit = {
+      tag = I25
+      has_country_flag = wet_cat_earned_W23
+      NOT = {
+        has_country_flag = wet_cat_reward_W23
+      }
+      116 = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+        NOT = {
+          OR = {
+            compliance
+            <
+            50
+          }
+        }
+      }
+      118 = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+        NOT = {
+          OR = {
+            compliance
+            <
+            50
+          }
+        }
+      }
+      121 = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+        NOT = {
+          OR = {
+            compliance
+            <
+            50
+          }
+        }
+      }
+      144 = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+        NOT = {
+          OR = {
+            compliance
+            <
+            50
+          }
+        }
+      }
+      254 = {
+        is_owned_by = I25
+        is_fully_controlled_by = I25
+        NOT = {
+          OR = {
+            compliance
+            <
+            50
+          }
+        }
+      }
+    }
+    set_country_flag = wet_cat_reward_W23
+    add_state_core = 116
+    add_state_core = 118
+    add_state_core = 121
+    add_state_core = 144
+    add_state_core = 254
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_cat_earned_W23
+      NOT = {
+        has_country_flag = wet_cat_reward_W23
       }
     }
     set_country_flag = wet_vn_reward_pending
@@ -8164,6 +8245,15 @@ wet_cat_resolve_earned = {
       }
     }
     wet_cat_award_W22 = yes
+  }
+  if = {
+    limit = {
+      has_country_flag = wet_cat_earned_W23
+      NOT = {
+        has_country_flag = wet_cat_reward_W23
+      }
+    }
+    wet_cat_award_W23 = yes
   }
 }
 wet_cat_daily = {

@@ -101,10 +101,34 @@ wet_can_join_faction = {
         }
         wet_rei_coalition_transaction = yes
       }
+      OR = {
+        NOT = {
+          has_government = waaagh
+        }
+        NOT = {
+          OR = {
+            threat
+            <
+            0.25
+          }
+        }
+      }
+      OR = {
+        NOT = {
+          has_government = horned_rat
+        }
+        NOT = {
+          OR = {
+            threat
+            <
+            0.50
+          }
+        }
+      }
     }
     AND = {
       OR = {
-        tag = Z01
+        original_tag = Z01
         tag = U24
       }
       has_country_flag = wet_neh_faction_transaction
@@ -138,11 +162,24 @@ wet_can_create_faction = {
           has_country_flag = wet_ult_concord_transaction
         }
       }
-      wet_can_join_faction = yes
+      wet_faction_membership_permitted = yes
+      OR = {
+        NOT = {
+          has_government = democratic
+        }
+        NOT = {
+          OR = {
+            threat
+            <
+            1.0
+          }
+        }
+        wet_rei_coalition_transaction = yes
+      }
     }
     AND = {
       OR = {
-        tag = Z01
+        original_tag = Z01
         tag = U24
       }
       has_country_flag = wet_neh_faction_transaction
@@ -179,7 +216,7 @@ wet_faction_membership_permitted = {
     }
     AND = {
       OR = {
-        tag = Z01
+        original_tag = Z01
         tag = U24
       }
       has_country_flag = wet_neh_faction_transaction

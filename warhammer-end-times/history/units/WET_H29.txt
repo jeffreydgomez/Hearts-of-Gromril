@@ -9,8 +9,60 @@ division = { name = "1. Elithis Silver Helms" location = 4909 division_template 
 }
 instant_effect = {
 add_equipment_production = { equipment = { type = infantry_equipment_1 creator = H29 } requested_factories = 1 progress = 0.1 efficiency = 0.5 }
-add_equipment_production = { equipment = { type = wet_rr_phoenixes_1 creator = H29 } requested_factories = 1 progress = 0.1 efficiency = 0.5 }
-add_equipment_to_stockpile = { type = wet_rr_phoenixes_1 amount = 15 producer = H29 }
+if = {
+  limit = {
+    has_dlc = "By Blood Alone"
+  }
+  add_equipment_production = {
+    equipment = {
+      type = wet_rr_phoenixes_airframe_1
+      creator = H29
+      version_name = "Phoenixes I"
+    }
+    requested_factories = 1
+    progress = 0.1
+    efficiency = 0.5
+  }
+}
+if = {
+  limit = {
+    NOT = {
+      has_dlc = "By Blood Alone"
+    }
+  }
+  add_equipment_production = {
+    equipment = {
+      type = wet_rr_phoenixes_1
+      creator = H29
+    }
+    requested_factories = 1
+    progress = 0.1
+    efficiency = 0.5
+  }
+}
+if = {
+  limit = {
+    has_dlc = "By Blood Alone"
+  }
+  add_equipment_to_stockpile = {
+    type = wet_rr_phoenixes_airframe_1
+    amount = 15
+    producer = H29
+    variant_name = "Phoenixes I"
+  }
+}
+if = {
+  limit = {
+    NOT = {
+      has_dlc = "By Blood Alone"
+    }
+  }
+  add_equipment_to_stockpile = {
+    type = wet_rr_phoenixes_1
+    amount = 15
+    producer = H29
+  }
+}
 add_equipment_to_stockpile = { type = wet_cavalry_equipment_1 amount = 600 producer = H29 }
 if = { limit = { has_dlc = "No Step Back" } add_equipment_to_stockpile = { type = light_tank_chassis_1 amount = 100 producer = H29 variant_name = "Silver Helms Equipment I" }
  }

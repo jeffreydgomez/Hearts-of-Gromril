@@ -1695,17 +1695,75 @@ wet_ath_recall_volunteers = {
     }
   }
 }
+wet_ath_empty_state = {
+  set_temp_variable = {
+    wet_ath_population_k = state_population_k
+  }
+  while_loop_effect = {
+    limit = {
+      check_variable = {
+        wet_ath_population_k
+        >
+        1000
+      }
+    }
+    add_manpower = -900000
+    subtract_from_temp_variable = {
+      wet_ath_population_k = 1000
+    }
+  }
+  multiply_temp_variable = {
+    wet_ath_population_k = -900
+  }
+  round_temp_variable = wet_ath_population_k
+  add_manpower = var:wet_ath_population_k
+  set_temp_variable = {
+    wet_ath_levels = building_level@infrastructure
+  }
+  for_loop_effect = {
+    end = wet_ath_levels
+    damage_building = {
+      type = infrastructure
+      damage = 0.75
+    }
+  }
+  set_temp_variable = {
+    wet_ath_levels = building_level@industrial_complex
+  }
+  for_loop_effect = {
+    end = wet_ath_levels
+    damage_building = {
+      type = industrial_complex
+      damage = 0.75
+    }
+  }
+  set_temp_variable = {
+    wet_ath_levels = building_level@arms_factory
+  }
+  for_loop_effect = {
+    end = wet_ath_levels
+    damage_building = {
+      type = arms_factory
+      damage = 0.75
+    }
+  }
+  set_temp_variable = {
+    wet_ath_levels = building_level@dockyard
+  }
+  for_loop_effect = {
+    end = wet_ath_levels
+    damage_building = {
+      type = dockyard
+      damage = 0.75
+    }
+  }
+}
 wet_ath_depart = {
   if = {
     limit = {
       wet_ath_can_depart = yes
     }
     set_global_flag = wet_ath_escaped
-    every_other_country = {
-      news_event = {
-        id = wet_athel_loren.14
-      }
-    }
     every_subject_country = {
       PREV = {
         set_autonomy = {
@@ -1727,11 +1785,55 @@ wet_ath_depart = {
       }
       end_exile = yes
     }
-    WST = {
+    every_owned_state = {
+      wet_ath_empty_state = yes
+      if = {
+        limit = {
+          is_core_of = B01
+        }
+        add_core_of = WAB
+      }
+    }
+    WAB = {
+      transfer_state = 7
+      set_popularities = {
+        neutrality = 34
+        democratic = 33
+        fascism = 33
+      }
+      set_politics = {
+        ruling_party = neutrality
+        elections_allowed = no
+      }
+      if = {
+        limit = {
+          NOT = {
+            has_idea = wet_race_wood_elf
+          }
+        }
+        add_ideas = wet_race_wood_elf
+      }
+      load_oob = WET_abandoned
+      wet_nd_queue_relationships = yes
+    }
+    every_country = {
+      limit = {
+        exists = yes
+      }
+      news_event = {
+        id = wet_athel_loren.14
+      }
+    }
+    WAB = {
       annex_country = {
         target = B01
         transfer_troops = no
       }
+      set_capital = {
+        state = 752
+        remember_old_capital = no
+      }
+      wet_apply_political_permissions = yes
     }
   }
   else = {

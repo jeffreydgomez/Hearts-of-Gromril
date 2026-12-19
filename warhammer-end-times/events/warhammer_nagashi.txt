@@ -5564,9 +5564,11 @@ country_event = {
               wet_ngs_goal_legal = yes
               has_war_with = PREV.PREV
               U24 = {
-                OR = {
-                  is_ai = no
-                  wet_ngs_ai_goal_slot_free = yes
+                hidden_trigger = {
+                  OR = {
+                    is_ai = no
+                    wet_ngs_ai_goal_slot_free = yes
+                  }
                 }
               }
             }
@@ -5757,9 +5759,11 @@ country_event = {
               wet_ngs_goal_legal = yes
               has_war_with = PREV.PREV
               U24 = {
-                OR = {
-                  is_ai = no
-                  wet_ngs_ai_goal_slot_free = yes
+                hidden_trigger = {
+                  OR = {
+                    is_ai = no
+                    wet_ngs_ai_goal_slot_free = yes
+                  }
                 }
               }
             }
@@ -7294,6 +7298,9 @@ news_event = {
       has_country_flag = wet_ngs_return_notice_received
     }
     tag = Z01
+    NOT = {
+      has_government = communism
+    }
   }
   immediate = {
     hidden_effect = {
@@ -7356,6 +7363,12 @@ news_event = {
     }
     NOT = {
       tag = Z01
+    }
+    NOT = {
+      AND = {
+        original_tag = Z01
+        has_government = communism
+      }
     }
     wet_rr_vampires_access = yes
   }
@@ -7420,6 +7433,12 @@ news_event = {
     }
     NOT = {
       tag = Z01
+    }
+    NOT = {
+      AND = {
+        original_tag = Z01
+        has_government = communism
+      }
     }
     NOT = {
       wet_rr_vampires_access = yes
@@ -7617,5 +7636,38 @@ country_event = {
   }
   immediate = {
     set_country_flag = wet_ngs_settra_choice_pending
+  }
+}
+
+news_event = {
+  id = wet_nagashi.968
+  title = wet_nagashi.968.t
+  desc = wet_nagashi.968.d
+  picture = GFX_wet_news_nehekharan_court
+  is_triggered_only = yes
+  timeout_days = 30
+  trigger = {
+    exists = yes
+    NOT = {
+      tag = WST
+    }
+    has_global_flag = wet_story_nagash_resurrected
+    NOT = {
+      has_country_flag = wet_ngs_return_notice_received
+    }
+    original_tag = Z01
+    has_government = communism
+  }
+  immediate = {
+    hidden_effect = {
+      set_country_flag = wet_ngs_return_notice_received
+    }
+  }
+  option = {
+    name = wet_nagashi.968.a
+    ai_chance = {
+      factor = 1
+    }
+    custom_effect_tooltip = wet_ngs_return_nagashi_nehekhara_tt
   }
 }

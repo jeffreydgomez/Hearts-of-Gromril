@@ -1145,27 +1145,6 @@ focus_tree = {
     prerequisite = {
       focus = WET_NEH_I00
     }
-    available = {
-      any_owned_state = {
-        is_owned_by = Z01
-        is_fully_controlled_by = Z01
-        impassable = no
-        NOT = {
-          OR = {
-            industrial_complex
-            >
-            9
-          }
-        }
-        free_building_slots = {
-          building = industrial_complex
-          size
-          >
-          0
-          include_locked = yes
-        }
-      }
-    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
@@ -1254,27 +1233,6 @@ focus_tree = {
     cost = 5
     prerequisite = {
       focus = WET_NEH_I00
-    }
-    available = {
-      any_owned_state = {
-        is_owned_by = Z01
-        is_fully_controlled_by = Z01
-        impassable = no
-        NOT = {
-          OR = {
-            arms_factory
-            >
-            9
-          }
-        }
-        free_building_slots = {
-          building = arms_factory
-          size
-          >
-          0
-          include_locked = yes
-        }
-      }
     }
     cancel_if_invalid = no
     continue_if_invalid = yes
@@ -1794,27 +1752,6 @@ focus_tree = {
     cost = 5
     prerequisite = {
       focus = WET_NEH_I06
-    }
-    available = {
-      any_owned_state = {
-        is_owned_by = Z01
-        is_fully_controlled_by = Z01
-        impassable = no
-        NOT = {
-          OR = {
-            industrial_complex
-            >
-            9
-          }
-        }
-        free_building_slots = {
-          building = industrial_complex
-          size
-          >
-          0
-          include_locked = yes
-        }
-      }
     }
     cancel_if_invalid = no
     continue_if_invalid = yes
@@ -2632,28 +2569,6 @@ focus_tree = {
     prerequisite = {
       focus = WET_NEH_R00
     }
-    available = {
-      any_owned_state = {
-        is_owned_by = Z01
-        is_fully_controlled_by = Z01
-        impassable = no
-        NOT = {
-          OR = {
-            dockyard
-            >
-            9
-          }
-        }
-        is_coastal = yes
-        free_building_slots = {
-          building = dockyard
-          size
-          >
-          0
-          include_locked = yes
-        }
-      }
-    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
@@ -2807,28 +2722,6 @@ focus_tree = {
     cost = 5
     prerequisite = {
       focus = WET_NEH_R00
-    }
-    available = {
-      any_owned_state = {
-        is_owned_by = Z01
-        is_fully_controlled_by = Z01
-        impassable = no
-        NOT = {
-          OR = {
-            dockyard
-            >
-            9
-          }
-        }
-        is_coastal = yes
-        free_building_slots = {
-          building = dockyard
-          size
-          >
-          0
-          include_locked = yes
-        }
-      }
     }
     cancel_if_invalid = no
     continue_if_invalid = yes
@@ -4188,6 +4081,7 @@ focus_tree = {
   }
   focus = {
     id = WET_NEH_D01
+    will_lead_to_war_with = Z14
     icon = GFX_focus_generic_infiltration
     x = 39
     y = 1
@@ -4211,11 +4105,13 @@ focus_tree = {
       NOT = {
         is_subject_of = Z14
       }
-      OR = {
-        is_ai = no
-        NOT = {
-          any_neighbor_country = {
-            has_war_with = PREV
+      hidden_trigger = {
+        OR = {
+          is_ai = no
+          NOT = {
+            any_neighbor_country = {
+              has_war_with = PREV
+            }
           }
         }
       }
@@ -4493,29 +4389,6 @@ focus_tree = {
     cost = 5
     prerequisite = {
       focus = WET_NEH_D05
-    }
-    available = {
-      any_owned_state = {
-        is_owned_by = Z01
-        is_fully_controlled_by = Z01
-        impassable = no
-        NOT = {
-          OR = {
-            dockyard
-            >
-            9
-          }
-        }
-        has_state_flag = wet_neh_arabyan_home
-        is_coastal = yes
-        free_building_slots = {
-          building = dockyard
-          size
-          >
-          0
-          include_locked = yes
-        }
-      }
     }
     cancel_if_invalid = no
     continue_if_invalid = yes
@@ -4831,50 +4704,6 @@ focus_tree = {
     prerequisite = {
       focus = WET_NEH_D10
     }
-    available = {
-      any_owned_state = {
-        is_owned_by = Z01
-        is_fully_controlled_by = Z01
-        impassable = no
-        NOT = {
-          OR = {
-            dockyard
-            >
-            9
-          }
-        }
-        is_coastal = yes
-        free_building_slots = {
-          building = dockyard
-          size
-          >
-          0
-          include_locked = yes
-        }
-      }
-      Z14 = {
-        any_owned_state = {
-          is_owned_by = Z14
-          is_fully_controlled_by = Z14
-          impassable = no
-          NOT = {
-            OR = {
-              dockyard
-              >
-              9
-            }
-          }
-          is_coastal = yes
-          free_building_slots = {
-            building = dockyard
-            size
-            >
-            0
-            include_locked = yes
-          }
-        }
-      }
-    }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
@@ -5069,22 +4898,19 @@ focus_tree = {
     }
     available = {
       tag = Z01
-      custom_trigger_tooltip = {
-        tooltip = wet_neh_stirs_tt
-        has_country_flag = wet_neh_cults_emerged
+      NOT = {
+        has_government = communism
       }
     }
     cancel_if_invalid = no
-    continue_if_invalid = yes
+    continue_if_invalid = no
     available_if_capitulated = no
     complete_tooltip = {
-      remove_ideas = wet_neh_subversion_hidden
       army_experience = 25
       custom_effect_tooltip = WET_NEH_N00_investigation_tt
     }
     completion_reward = {
       effect_tooltip = {
-        remove_ideas = wet_neh_subversion_hidden
         army_experience = 25
         custom_effect_tooltip = WET_NEH_N00_investigation_tt
       }
@@ -5099,17 +4925,17 @@ focus_tree = {
     search_filters = {
       FOCUS_FILTER_ARMY
       FOCUS_FILTER_POLITICAL
-      FOCUS_FILTER_STABILITY
     }
   }
   focus = {
     id = WET_NEH_N01
+    will_lead_to_war_with = U24
     icon = GFX_focus_generic_infiltration
-    x = 48
-    y = 3
+    x = 47
+    y = 9
     cost = 5
     prerequisite = {
-      focus = WET_NEH_N06
+      focus = WET_NEH_N07
     }
     available = {
       U24 = {
@@ -5124,9 +4950,11 @@ focus_tree = {
       NOT = {
         is_subject_of = U24
       }
-      OR = {
-        is_ai = no
-        has_country_flag = wet_neh_rare_campaign
+      hidden_trigger = {
+        OR = {
+          is_ai = no
+          has_country_flag = wet_neh_rare_campaign
+        }
       }
     }
     cancel_if_invalid = no
@@ -5169,12 +4997,12 @@ focus_tree = {
   }
   focus = {
     id = WET_NEH_N02
-    icon = GFX_focus_generic_whispers
+    icon = GFX_goal_generic_fortify_city
     x = 46
-    y = 1
+    y = 2
     cost = 5
     prerequisite = {
-      focus = WET_NEH_N00
+      focus = WET_NEH_N10
     }
     mutually_exclusive = {
       focus = WET_NEH_N03
@@ -5183,11 +5011,11 @@ focus_tree = {
     continue_if_invalid = yes
     available_if_capitulated = no
     complete_tooltip = {
-      remove_ideas = wet_neh_subversion_sealed
+      add_stability = 0.05
     }
     completion_reward = {
       effect_tooltip = {
-        remove_ideas = wet_neh_subversion_sealed
+        add_stability = 0.05
       }
       hidden_effect = {
         set_country_flag = wet_neh_earned_N02
@@ -5198,19 +5026,17 @@ focus_tree = {
       factor = 10
     }
     search_filters = {
-      FOCUS_FILTER_ARMY
-      FOCUS_FILTER_POLITICAL
       FOCUS_FILTER_STABILITY
     }
   }
   focus = {
     id = WET_NEH_N03
-    icon = GFX_focus_generic_secret_service_agency
+    icon = GFX_focus_generic_secret_agent_operative
     x = 48
-    y = 1
+    y = 2
     cost = 5
     prerequisite = {
-      focus = WET_NEH_N00
+      focus = WET_NEH_N10
     }
     mutually_exclusive = {
       focus = WET_NEH_N02
@@ -5219,12 +5045,10 @@ focus_tree = {
     continue_if_invalid = yes
     available_if_capitulated = no
     complete_tooltip = {
-      remove_ideas = wet_neh_subversion_informants
       army_experience = 25
     }
     completion_reward = {
       effect_tooltip = {
-        remove_ideas = wet_neh_subversion_informants
         army_experience = 25
       }
       hidden_effect = {
@@ -5237,15 +5061,13 @@ focus_tree = {
     }
     search_filters = {
       FOCUS_FILTER_ARMY
-      FOCUS_FILTER_POLITICAL
-      FOCUS_FILTER_STABILITY
     }
   }
   focus = {
     id = WET_NEH_N04
     icon = GFX_focus_generic_swooping_falcon
-    x = 49
-    y = 4
+    x = 48
+    y = 10
     cost = 5
     prerequisite = {
       focus = WET_NEH_N01
@@ -5286,8 +5108,8 @@ focus_tree = {
   focus = {
     id = WET_NEH_N05
     icon = GFX_focus_generic_subjugation
-    x = 47
-    y = 4
+    x = 46
+    y = 10
     cost = 5
     prerequisite = {
       focus = WET_NEH_N01
@@ -5333,17 +5155,22 @@ focus_tree = {
     id = WET_NEH_N06
     icon = GFX_goal_generic_secret_weapon
     x = 47
-    y = 2
+    y = 5
     cost = 5
     prerequisite = {
-      focus = WET_NEH_N02
-      focus = WET_NEH_N03
+      focus = WET_NEH_N12
+    }
+    prerequisite = {
+      focus = WET_NEH_N13
     }
     cancel_if_invalid = no
     continue_if_invalid = yes
     available_if_capitulated = no
     complete_tooltip = {
-      custom_effect_tooltip = wet_neh_last_cult_tt
+      swap_ideas = {
+        remove_idea = wet_neh_nagash_cults_2
+        add_idea = wet_neh_nagash_cults_1
+      }
       add_tech_bonus = {
         name = wet_neh_studies
         bonus = 0.5
@@ -5353,7 +5180,10 @@ focus_tree = {
     }
     completion_reward = {
       effect_tooltip = {
-        custom_effect_tooltip = wet_neh_last_cult_tt
+        swap_ideas = {
+          remove_idea = wet_neh_nagash_cults_2
+          add_idea = wet_neh_nagash_cults_1
+        }
         add_tech_bonus = {
           name = wet_neh_studies
           bonus = 0.5
@@ -5370,20 +5200,19 @@ focus_tree = {
       factor = 10
     }
     search_filters = {
-      FOCUS_FILTER_ARMY
-      FOCUS_FILTER_NAVY
       FOCUS_FILTER_RESEARCH
       FOCUS_FILTER_STABILITY
+      FOCUS_FILTER_POLITICAL
     }
   }
   focus = {
     id = WET_NEH_N07
     icon = GFX_focus_generic_whispers
-    x = 46
-    y = 3
+    x = 47
+    y = 8
     cost = 7
     prerequisite = {
-      focus = WET_NEH_N06
+      focus = WET_NEH_N16
     }
     available = {
       custom_trigger_tooltip = {
@@ -5395,13 +5224,15 @@ focus_tree = {
       }
     }
     cancel_if_invalid = no
-    continue_if_invalid = yes
+    continue_if_invalid = no
     available_if_capitulated = no
     complete_tooltip = {
+      remove_ideas = wet_neh_nagash_cults_1
       add_political_power = 50
     }
     completion_reward = {
       effect_tooltip = {
+        remove_ideas = wet_neh_nagash_cults_1
         add_political_power = 50
       }
       hidden_effect = {
@@ -5413,7 +5244,6 @@ focus_tree = {
       factor = 10
     }
     search_filters = {
-      FOCUS_FILTER_ARMY
       FOCUS_FILTER_POLITICAL
       FOCUS_FILTER_STABILITY
     }
@@ -5421,11 +5251,11 @@ focus_tree = {
   focus = {
     id = WET_NEH_N08
     icon = GFX_goal_generic_intelligence_exchange
-    x = 47
-    y = 5
+    x = 46
+    y = 12
     cost = 5
     prerequisite = {
-      focus = WET_NEH_N05
+      focus = WET_NEH_N17
     }
     available = {
       208 = {
@@ -5473,7 +5303,7 @@ focus_tree = {
     id = WET_NEH_N09
     icon = GFX_focus_generic_infiltration
     x = 47
-    y = 6
+    y = 13
     cost = 5
     prerequisite = {
       focus = WET_NEH_N08
@@ -6007,39 +5837,51 @@ focus_tree = {
     }
     available = {
       tag = Z01
-      is_ai = no
       is_subject = no
       NOT = {
-        has_country_flag = wet_neh_uprising
+        has_government = communism
       }
-      custom_trigger_tooltip = {
-        tooltip = wet_neh_stirs_tt
-        has_country_flag = wet_neh_cults_emerged
+      NOT = {
+        has_country_flag = wet_neh_crown_settled
+      }
+      hidden_trigger = {
+        has_idea = wet_neh_nagash_cults_3
       }
     }
     cancel_if_invalid = no
-    continue_if_invalid = yes
+    continue_if_invalid = no
     available_if_capitulated = no
     complete_tooltip = {
-      remove_ideas = wet_neh_subversion_hidden
+      swap_ideas = {
+        remove_idea = wet_neh_nagash_cults_3
+        add_idea = wet_neh_nagash_cults_4
+      }
       add_popularity = {
         ideology = communism
-        popularity = 0.10
+        popularity = 0.03
       }
-      add_ideas = wet_neh_secret_congregations
     }
     completion_reward = {
       effect_tooltip = {
-        remove_ideas = wet_neh_subversion_hidden
+        swap_ideas = {
+          remove_idea = wet_neh_nagash_cults_3
+          add_idea = wet_neh_nagash_cults_4
+        }
         add_popularity = {
           ideology = communism
-          popularity = 0.10
+          popularity = 0.03
         }
-        add_ideas = wet_neh_secret_congregations
       }
       hidden_effect = {
-        set_country_flag = wet_neh_earned_S00
-        wet_neh_award_S00 = yes
+        set_country_flag = wet_neh_embrace
+        swap_ideas = {
+          remove_idea = wet_neh_nagash_cults_3
+          add_idea = wet_neh_nagash_cults_4
+        }
+        add_popularity = {
+          ideology = communism
+          popularity = 0.03
+        }
       }
     }
     ai_will_do = {
@@ -6059,29 +5901,55 @@ focus_tree = {
     prerequisite = {
       focus = WET_NEH_S00
     }
+    available = {
+      tag = Z01
+      is_subject = no
+      NOT = {
+        has_government = communism
+      }
+      NOT = {
+        has_country_flag = wet_neh_crown_settled
+      }
+      hidden_trigger = {
+        has_idea = wet_neh_nagash_cults_4
+      }
+    }
     cancel_if_invalid = no
-    continue_if_invalid = yes
+    continue_if_invalid = no
     available_if_capitulated = no
     complete_tooltip = {
-      remove_ideas = wet_neh_subversion_informants
+      swap_ideas = {
+        remove_idea = wet_neh_nagash_cults_4
+        add_idea = wet_neh_nagash_cults_5
+      }
       add_popularity = {
         ideology = communism
-        popularity = 0.10
+        popularity = 0.03
       }
       add_political_power = 50
     }
     completion_reward = {
       effect_tooltip = {
-        remove_ideas = wet_neh_subversion_informants
+        swap_ideas = {
+          remove_idea = wet_neh_nagash_cults_4
+          add_idea = wet_neh_nagash_cults_5
+        }
         add_popularity = {
           ideology = communism
-          popularity = 0.10
+          popularity = 0.03
         }
         add_political_power = 50
       }
       hidden_effect = {
-        set_country_flag = wet_neh_earned_S01
-        wet_neh_award_S01 = yes
+        swap_ideas = {
+          remove_idea = wet_neh_nagash_cults_4
+          add_idea = wet_neh_nagash_cults_5
+        }
+        add_popularity = {
+          ideology = communism
+          popularity = 0.03
+        }
+        add_political_power = 50
       }
     }
     ai_will_do = {
@@ -6101,14 +5969,30 @@ focus_tree = {
     prerequisite = {
       focus = WET_NEH_S01
     }
+    available = {
+      tag = Z01
+      is_subject = no
+      NOT = {
+        has_government = communism
+      }
+      NOT = {
+        has_country_flag = wet_neh_crown_settled
+      }
+      hidden_trigger = {
+        has_idea = wet_neh_nagash_cults_5
+      }
+    }
     cancel_if_invalid = no
-    continue_if_invalid = yes
+    continue_if_invalid = no
     available_if_capitulated = no
     complete_tooltip = {
-      remove_ideas = wet_neh_subversion_sealed
+      swap_ideas = {
+        remove_idea = wet_neh_nagash_cults_5
+        add_idea = wet_neh_nagash_cults_6
+      }
       add_popularity = {
         ideology = communism
-        popularity = 0.15
+        popularity = 0.03
       }
       add_tech_bonus = {
         name = wet_neh_studies
@@ -6116,13 +6000,34 @@ focus_tree = {
         uses = 1
         category = wet_neh_mortuary
       }
+      custom_effect_tooltip = wet_neh_crown_choices_tt
     }
     completion_reward = {
       effect_tooltip = {
-        remove_ideas = wet_neh_subversion_sealed
+        swap_ideas = {
+          remove_idea = wet_neh_nagash_cults_5
+          add_idea = wet_neh_nagash_cults_6
+        }
         add_popularity = {
           ideology = communism
-          popularity = 0.15
+          popularity = 0.03
+        }
+        add_tech_bonus = {
+          name = wet_neh_studies
+          bonus = 0.5
+          uses = 1
+          category = wet_neh_mortuary
+        }
+        custom_effect_tooltip = wet_neh_crown_choices_tt
+      }
+      hidden_effect = {
+        swap_ideas = {
+          remove_idea = wet_neh_nagash_cults_5
+          add_idea = wet_neh_nagash_cults_6
+        }
+        add_popularity = {
+          ideology = communism
+          popularity = 0.03
         }
         add_tech_bonus = {
           name = wet_neh_studies
@@ -6131,270 +6036,185 @@ focus_tree = {
           category = wet_neh_mortuary
         }
       }
-      hidden_effect = {
-        set_country_flag = wet_neh_earned_S02
-        wet_neh_award_S02 = yes
-      }
     }
     ai_will_do = {
       factor = 0
     }
     search_filters = {
-      FOCUS_FILTER_ARMY
-      FOCUS_FILTER_NAVY
       FOCUS_FILTER_POLITICAL
-      FOCUS_FILTER_RESEARCH
       FOCUS_FILTER_STABILITY
+      FOCUS_FILTER_RESEARCH
     }
   }
   focus = {
     id = WET_NEH_S03
     icon = GFX_goal_generic_national_unity
+    x = 55
+    y = 3
+    cost = 3
+    prerequisite = {
+      focus = WET_NEH_S02
+    }
+    available = {
+      original_tag = Z01
+      has_government = communism
+      has_civil_war = no
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = no
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_stability = 0.05
+      custom_effect_tooltip = wet_neh_restore_order_cults_tt
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_stability = 0.05
+        custom_effect_tooltip = wet_neh_restore_order_cults_tt
+      }
+      hidden_effect = {
+        add_stability = 0.05
+        wet_neh_clear_cults = yes
+      }
+    }
+    ai_will_do = {
+      factor = 100
+    }
+    search_filters = {
+      FOCUS_FILTER_STABILITY
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_NEH_S04
+    icon = GFX_goal_generic_alliance
+    x = 51
+    y = 3
+    cost = 5
+    prerequisite = {
+      focus = WET_NEH_S02
+    }
+    mutually_exclusive = {
+      focus = WET_NEH_S05
+    }
+    available = {
+      original_tag = Z01
+      has_government = communism
+      OR = {
+        is_in_faction_with = U24
+        wet_neh_can_petition = yes
+      }
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = no
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_ideas = wet_ngs_covenant
+      custom_effect_tooltip = wet_neh_bow_tt
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_ideas = wet_ngs_covenant
+        custom_effect_tooltip = wet_neh_bow_tt
+      }
+      hidden_effect = {
+        if = {
+          limit = {
+            NOT = {
+              has_idea = wet_ngs_covenant
+            }
+          }
+          add_ideas = wet_ngs_covenant
+        }
+        if = {
+          limit = {
+            NOT = {
+              is_in_faction_with = U24
+            }
+          }
+          wet_neh_send_nagash = yes
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 1000
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+      FOCUS_FILTER_INDUSTRY
+      FOCUS_FILTER_ARMY
+    }
+  }
+  focus = {
+    id = WET_NEH_S05
+    will_lead_to_war_with = U24
+    icon = GFX_goal_generic_major_war
     x = 53
     y = 3
     cost = 5
     prerequisite = {
       focus = WET_NEH_S02
     }
-    available = {
-      is_in_faction = no
-      NOT = {
-        has_civil_war = yes
-      }
-      communism
-      >
-      0.299
-      610 = {
-        is_owned_by = Z01
-        is_fully_controlled_by = Z01
-      }
-      618 = {
-        is_owned_by = Z01
-        is_fully_controlled_by = Z01
-      }
-      617 = {
-        is_owned_by = Z01
-        is_fully_controlled_by = Z01
-      }
-      605 = {
-        is_owned_by = Z01
-        is_fully_controlled_by = Z01
-      }
-      607 = {
-        is_owned_by = Z01
-        is_fully_controlled_by = Z01
-      }
-      615 = {
-        is_owned_by = Z01
-        is_fully_controlled_by = Z01
-      }
-      612 = {
-        is_owned_by = Z01
-        is_fully_controlled_by = Z01
-      }
-      614 = {
-        is_owned_by = Z01
-        is_fully_controlled_by = Z01
-      }
-      613 = {
-        is_owned_by = Z01
-        is_fully_controlled_by = Z01
-      }
-      601 = {
-        is_owned_by = Z01
-        is_fully_controlled_by = Z01
-      }
-      604 = {
-        is_owned_by = Z01
-        is_fully_controlled_by = Z01
-      }
-    }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
-      custom_effect_tooltip = wet_neh_S03_tt
-    }
-    completion_reward = {
-      effect_tooltip = {
-        custom_effect_tooltip = wet_neh_S03_tt
-      }
-      hidden_effect = {
-        set_country_flag = wet_neh_earned_S03
-        wet_neh_award_S03 = yes
-      }
-    }
-    ai_will_do = {
-      factor = 0
-    }
-    search_filters = {
-      FOCUS_FILTER_POLITICAL
-    }
-  }
-  focus = {
-    id = WET_NEH_S04
-    icon = GFX_goal_generic_military_deal
-    x = 51
-    y = 4
-    cost = 5
-    prerequisite = {
-      focus = WET_NEH_S03
-    }
-    available = {
-      exists = yes
-      has_government = communism
-      has_country_flag = wet_neh_uprising
-      is_in_faction_with = U24
-      U24 = {
-        exists = yes
-      }
-    }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
-      add_ideas = wet_neh_sovereign_covenant
-    }
-    completion_reward = {
-      effect_tooltip = {
-        add_ideas = wet_neh_sovereign_covenant
-      }
-      hidden_effect = {
-        set_country_flag = wet_neh_earned_S04
-        wet_neh_award_S04 = yes
-      }
-    }
-    ai_will_do = {
-      factor = 0
-    }
-    search_filters = {
-      FOCUS_FILTER_ARMY
-      FOCUS_FILTER_POLITICAL
-      FOCUS_FILTER_RESEARCH
-    }
-  }
-  focus = {
-    id = WET_NEH_S05
-    icon = GFX_focus_generic_happy_cheer
-    x = 55
-    y = 4
-    cost = 3
-    prerequisite = {
-      focus = WET_NEH_S03
-    }
-    available = {
-      wet_neh_royalist_war = yes
-    }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
-      add_timed_idea = {
-        idea = wet_neh_s05
-        days = 180
-      }
-    }
-    completion_reward = {
-      effect_tooltip = {
-        add_timed_idea = {
-          idea = wet_neh_s05
-          days = 180
-        }
-      }
-      hidden_effect = {
-        set_country_flag = wet_neh_earned_S05
-        wet_neh_award_S05 = yes
-      }
-    }
-    ai_will_do = {
-      factor = 0
-    }
-    search_filters = {
-      FOCUS_FILTER_ARMY
-    }
-  }
-  focus = {
-    id = WET_NEH_S06
-    icon = GFX_goal_generic_political_pressure
-    x = 53
-    y = 4
-    cost = 5
-    prerequisite = {
-      focus = WET_NEH_S03
-    }
-    available = {
-      wet_neh_uprising_won = yes
-    }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
-      remove_ideas = wet_neh_secret_congregations
-      add_stability = 0.1
-      set_capital = {
-        state = 618
-        remember_old_capital = no
-      }
-    }
-    completion_reward = {
-      effect_tooltip = {
-        remove_ideas = wet_neh_secret_congregations
-        add_stability = 0.1
-        set_capital = {
-          state = 618
-          remember_old_capital = no
-        }
-      }
-      hidden_effect = {
-        set_country_flag = wet_neh_earned_S06
-        wet_neh_award_S06 = yes
-      }
-    }
-    ai_will_do = {
-      factor = 0
-    }
-    search_filters = {
-      FOCUS_FILTER_POLITICAL
-      FOCUS_FILTER_STABILITY
-    }
-  }
-  focus = {
-    id = WET_NEH_S07
-    icon = GFX_goal_generic_alliance
-    x = 52
-    y = 5
-    cost = 7
-    prerequisite = {
+    mutually_exclusive = {
       focus = WET_NEH_S04
     }
-    prerequisite = {
-      focus = WET_NEH_S06
+    available = {
+      original_tag = Z01
+      has_government = communism
+      has_civil_war = no
+      hidden_trigger = {
+        is_ai = no
+      }
+      is_subject = no
+      U24 = {
+        exists = yes
+        NOT = {
+          is_subject_of = ROOT
+        }
+      }
+      NOT = {
+        has_war_with = U24
+      }
     }
     cancel_if_invalid = no
-    continue_if_invalid = yes
+    continue_if_invalid = no
     available_if_capitulated = no
     complete_tooltip = {
-      add_tech_bonus = {
-        name = wet_neh_studies
-        bonus = 0.5
-        uses = 2
-        category = wet_neh_mortuary
+      custom_effect_tooltip = wet_neh_claim_tt
+      create_wargoal = {
+        type = annex_everything
+        target = U24
       }
-      army_experience = 25
     }
     completion_reward = {
       effect_tooltip = {
-        add_tech_bonus = {
-          name = wet_neh_studies
-          bonus = 0.5
-          uses = 2
-          category = wet_neh_mortuary
+        custom_effect_tooltip = wet_neh_claim_tt
+        create_wargoal = {
+          type = annex_everything
+          target = U24
         }
-        army_experience = 25
       }
       hidden_effect = {
-        set_country_flag = wet_neh_earned_S07
-        wet_neh_award_S07 = yes
+        if = {
+          limit = {
+            is_in_faction_with = U24
+          }
+          leave_faction = yes
+        }
+        if = {
+          limit = {
+            has_non_aggression_pact_with = U24
+          }
+          diplomatic_relation = {
+            country = U24
+            relation = non_aggression_pact
+            active = no
+          }
+        }
+        create_wargoal = {
+          type = annex_everything
+          target = U24
+        }
       }
     }
     ai_will_do = {
@@ -6402,8 +6222,7 @@ focus_tree = {
     }
     search_filters = {
       FOCUS_FILTER_ARMY
-      FOCUS_FILTER_NAVY
-      FOCUS_FILTER_RESEARCH
+      FOCUS_FILTER_ANNEXATION
     }
   }
   focus = {
@@ -7100,6 +6919,397 @@ focus_tree = {
     }
     search_filters = {
       FOCUS_FILTER_RESEARCH
+    }
+  }
+  focus = {
+    id = WET_NEH_N10
+    icon = GFX_focus_generic_improve_the_administration_2
+    x = 47
+    y = 1
+    cost = 3
+    prerequisite = {
+      focus = WET_NEH_N00
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      swap_ideas = {
+        remove_idea = wet_neh_nagash_cults_3
+        add_idea = wet_neh_nagash_cults_2
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        swap_ideas = {
+          remove_idea = wet_neh_nagash_cults_3
+          add_idea = wet_neh_nagash_cults_2
+        }
+      }
+      hidden_effect = {
+        if = {
+          limit = {
+            has_idea = wet_neh_nagash_cults_3
+          }
+          swap_ideas = {
+            remove_idea = wet_neh_nagash_cults_3
+            add_idea = wet_neh_nagash_cults_2
+          }
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_STABILITY
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_NEH_N11
+    icon = GFX_focus_generic_national_security
+    x = 47
+    y = 3
+    cost = 3
+    prerequisite = {
+      focus = WET_NEH_N02
+      focus = WET_NEH_N03
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_political_power = 35
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_political_power = 35
+      }
+      hidden_effect = {
+        add_political_power = 35
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_NEH_N12
+    icon = GFX_focus_generic_home_defense
+    x = 46
+    y = 4
+    cost = 3
+    prerequisite = {
+      focus = WET_NEH_N11
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_war_support = 0.05
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_war_support = 0.05
+      }
+      hidden_effect = {
+        add_war_support = 0.05
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_WAR_SUPPORT
+    }
+  }
+  focus = {
+    id = WET_NEH_N13
+    icon = GFX_focus_generic_secret_agent_operative
+    x = 48
+    y = 4
+    cost = 3
+    prerequisite = {
+      focus = WET_NEH_N11
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_popularity = {
+        ideology = communism
+        popularity = -0.05
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_popularity = {
+          ideology = communism
+          popularity = -0.05
+        }
+      }
+      hidden_effect = {
+        add_popularity = {
+          ideology = communism
+          popularity = -0.05
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_NEH_N14
+    icon = GFX_goal_generic_intelligence_exchange
+    x = 46
+    y = 6
+    cost = 3
+    prerequisite = {
+      focus = WET_NEH_N06
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_tech_bonus = {
+        name = WET_NEH_N14
+        bonus = 0.5
+        uses = 1
+        category = electronics
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_tech_bonus = {
+          name = WET_NEH_N14
+          bonus = 0.5
+          uses = 1
+          category = electronics
+        }
+      }
+      hidden_effect = {
+        add_tech_bonus = {
+          name = WET_NEH_N14
+          bonus = 0.5
+          uses = 1
+          category = electronics
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_RESEARCH
+    }
+  }
+  focus = {
+    id = WET_NEH_N15
+    icon = GFX_focus_generic_military_academy
+    x = 48
+    y = 6
+    cost = 3
+    prerequisite = {
+      focus = WET_NEH_N06
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      army_experience = 20
+    }
+    completion_reward = {
+      effect_tooltip = {
+        army_experience = 20
+      }
+      hidden_effect = {
+        army_experience = 20
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+    }
+  }
+  focus = {
+    id = WET_NEH_N16
+    icon = GFX_goal_generic_propaganda
+    x = 47
+    y = 7
+    cost = 3
+    prerequisite = {
+      focus = WET_NEH_N14
+    }
+    prerequisite = {
+      focus = WET_NEH_N15
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_popularity = {
+        ideology = communism
+        popularity = -0.05
+      }
+      add_political_power = 25
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_popularity = {
+          ideology = communism
+          popularity = -0.05
+        }
+        add_political_power = 25
+      }
+      hidden_effect = {
+        add_popularity = {
+          ideology = communism
+          popularity = -0.05
+        }
+        add_political_power = 25
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+    }
+  }
+  focus = {
+    id = WET_NEH_N17
+    icon = GFX_focus_generic_reinforcing_the_supply_network
+    x = 46
+    y = 11
+    cost = 5
+    prerequisite = {
+      focus = WET_NEH_N05
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_tech_bonus = {
+        name = WET_NEH_N17
+        bonus = 0.5
+        uses = 1
+        category = support_tech
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_tech_bonus = {
+          name = WET_NEH_N17
+          bonus = 0.5
+          uses = 1
+          category = support_tech
+        }
+      }
+      hidden_effect = {
+        add_tech_bonus = {
+          name = WET_NEH_N17
+          bonus = 0.5
+          uses = 1
+          category = support_tech
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_RESEARCH
+      FOCUS_FILTER_ARMY
+    }
+  }
+  focus = {
+    id = WET_NEH_N18
+    icon = GFX_focus_generic_mountain_fortification
+    x = 48
+    y = 11
+    cost = 5
+    prerequisite = {
+      focus = WET_NEH_N04
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      add_tech_bonus = {
+        name = WET_NEH_N18
+        bonus = 0.5
+        uses = 1
+        category = wet_neh_ushabti
+      }
+    }
+    completion_reward = {
+      effect_tooltip = {
+        add_tech_bonus = {
+          name = WET_NEH_N18
+          bonus = 0.5
+          uses = 1
+          category = wet_neh_ushabti
+        }
+      }
+      hidden_effect = {
+        add_tech_bonus = {
+          name = WET_NEH_N18
+          bonus = 0.5
+          uses = 1
+          category = wet_neh_ushabti
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_RESEARCH
+      FOCUS_FILTER_ARMY
+    }
+  }
+  focus = {
+    id = WET_NEH_N19
+    icon = GFX_focus_generic_army_doctrines_2
+    x = 48
+    y = 12
+    cost = 5
+    prerequisite = {
+      focus = WET_NEH_N18
+    }
+    cancel_if_invalid = no
+    continue_if_invalid = yes
+    available_if_capitulated = no
+    complete_tooltip = {
+      army_experience = 30
+      add_war_support = 0.05
+    }
+    completion_reward = {
+      effect_tooltip = {
+        army_experience = 30
+        add_war_support = 0.05
+      }
+      hidden_effect = {
+        army_experience = 30
+        add_war_support = 0.05
+      }
+    }
+    ai_will_do = {
+      factor = 10
+    }
+    search_filters = {
+      FOCUS_FILTER_ARMY
+      FOCUS_FILTER_WAR_SUPPORT
     }
   }
 }
