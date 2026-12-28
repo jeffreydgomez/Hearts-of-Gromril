@@ -6,7 +6,35 @@
 
 	Make sure Ulthuan and Kislev is joining Order faction at 100% world tension
 
+	Change Undead's supply consumption, make it normal?
+		And other undead notes: https://discord.com/channels/1569469815310127106/1569469816077815850/1585057936303067337
+
+	Add Gyrocopters
+
+	Is AI not recruiting/designing new templates?
+
+	"Squeak to the Northern Warren" and similar missions appear to do nothing.
+
 	Give Sylvania an early mission for claims on neighboring states
+
+	Make all focuses a little stronger - minimum pp, two factories, stability, etc…
+
+	Simplify mountains
+
+	More advisors and design companies
+
+	Different images for blueprints
+
+	Workshops? What is this? DLC thing?
+
+	Make sure empire gets an easy cb on
+	Sylvania.
+
+	In order to annex empire nations, need certain opinion.
+
+	Start off with them as very loose electors puppets that break when declared on?
+
+	In my Naggarond game I seem to have stumbled into befriending a bunch of the order factions, so I decided to try out the Ulthuan reconciliation focus path. I’m stuck right now on the requirement to have “no chaos government.” The ruling party is unaligned, I took the path to kick out the pleasure cult, and Morathi is in house arrest. Do I need to reduce the chaos faction in the government to 0% popularity, or is there some other step I missed?
 
 	Make Wording more Warhammery
 
@@ -14,7 +42,13 @@
 
 	Buff Everchosen a bit?
 
+	Integrate Toolpack: https://steamcommunity.com/sharedfiles/filedetails/?edit=true&id=3862606463
+
 	Unit models are too big?
+
+	Integrate 
+
+	I’m early into a Naggarond game and Athel Loren was just wiped out. That would be a great place for an event as the wood elves flee to the other major elf factions. Maybe give an injection of manpower, or a national spirit to reflect absorbing them into the ranks.
 
 	Make most focus trees one or two steps taller
 		Nagash focus to give Black crag a war goal on Nehekhara
