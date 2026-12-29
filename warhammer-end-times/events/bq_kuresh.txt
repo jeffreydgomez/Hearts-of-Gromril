@@ -1,0 +1,1671 @@
+add_namespace = BQK
+country_event = {
+	id = BQK.1001
+	title = BQK.1001.t
+	desc = BQK.1001.d
+	picture = GFX_BQK_event_ev_1001
+	is_triggered_only = yes
+	option = {
+		name = BQK.1001.o1
+		ai_chance = { factor = 100 }
+		Z69 = {
+			add_war_support = 0.1
+			add_political_power = 50
+		}
+	}
+}
+country_event = {
+	id = BQK.1002
+	title = BQK.1002.t
+	desc = BQK.1002.d
+	picture = GFX_BQK_event_ev_1002
+	is_triggered_only = yes
+	option = {
+		name = BQK.1002.o1
+		ai_chance = { factor = 10 }
+		Z69 = {
+			add_ideas = BQK_spirit_sp_1
+		}
+	}
+}
+country_event = {
+	id = BQK.1003
+	title = BQK.1003.t
+	desc = BQK.1003.d
+	picture = GFX_BQK_event_ev_1003
+	is_triggered_only = yes
+	option = {
+		name = BQK.1003.o1
+		ai_chance = { factor = 10 }
+		Z69 = {
+			if = {
+				limit = {
+					Z66 = { exists = yes }
+					NOT = { is_in_faction_with = Z66 }
+					NOT = { has_war_with = Z66 }
+					NOT = { is_subject_of = Z66 }
+					NOT = { Z66 = { is_subject_of = Z69 } }
+				}
+				declare_war_on = {
+					target = Z66
+					type = annex_everything
+				}
+			}
+			if = {
+				limit = { Z66 = { exists = yes } }
+				Z66 = {
+					add_timed_idea = {
+						idea = BQK_spirit_sp_2
+						days = 180
+					}
+				}
+			}
+		}
+	}
+}
+country_event = {
+	id = BQK.1004
+	title = BQK.1004.t
+	desc = BQK.1004.d
+	picture = GFX_BQK_event_ev_1004
+	is_triggered_only = yes
+	option = {
+		name = BQK.1004.o1
+		ai_chance = { factor = 10 }
+		Z69 = {
+			if = {
+				limit = { has_power_balance = { id = BQK_balance } }
+				add_power_balance_value = {
+					id = BQK_balance
+					value = 0.1
+					tooltip_side = BQK_balance_right
+				}
+			}
+		}
+	}
+	option = {
+		name = BQK.1004.o2
+		ai_chance = { factor = 12 }
+		Z69 = {
+			if = {
+				limit = { has_power_balance = { id = BQK_balance } }
+				add_power_balance_value = {
+					id = BQK_balance
+					value = -0.1
+					tooltip_side = BQK_balance_left
+				}
+			}
+		}
+	}
+}
+country_event = {
+	id = BQK.1005
+	title = BQK.1005.t
+	desc = BQK.1005.d
+	picture = GFX_wet_event_temple_reliquary
+	is_triggered_only = yes
+	option = {
+		name = BQK.1005.o1
+		ai_chance = { factor = 10 }
+		Z69 = {
+			add_political_power = 60
+			add_stability = -0.03
+			if = {
+				limit = { has_power_balance = { id = BQK_balance } }
+				add_power_balance_value = {
+					id = BQK_balance
+					value = 0.05
+					tooltip_side = BQK_balance_right
+				}
+			}
+		}
+	}
+	option = {
+		name = BQK.1005.o2
+		ai_chance = { factor = 10 }
+		Z69 = {
+			army_experience = 15
+			add_manpower = -3000
+			if = {
+				limit = { has_power_balance = { id = BQK_balance } }
+				add_power_balance_value = {
+					id = BQK_balance
+					value = -0.05
+					tooltip_side = BQK_balance_left
+				}
+			}
+		}
+	}
+}
+country_event = {
+	id = BQK.1
+	title = BQK.1.t
+	desc = BQK.1.d
+	picture = GFX_wet_event_cathayan_court
+	is_triggered_only = yes
+	option = {
+		name = BQK.1.a
+	}
+}
+country_event = {
+	id = BQK.2
+	title = BQK.2.t
+	desc = BQK.2.d
+	picture = GFX_wet_event_cathayan_court
+	is_triggered_only = yes
+	option = {
+		name = BQK.2.a
+	}
+}
+country_event = {
+	id = BQK.3
+	title = BQK.3.t
+	desc = BQK.3.d
+	picture = GFX_wet_event_temple_reliquary
+	is_triggered_only = yes
+	option = {
+		name = BQK.3.a
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 4
+				strength_ratio = { tag = Z69 ratio > 0.9 }
+			}
+		}
+		Z69 = {
+			add_war_support = 0.05
+		}
+		Z69 = {
+			create_wargoal = {
+				type = annex_everything
+				target = ROOT
+				expire = 0
+			}
+			country_event = { id = BQK.2 }
+		}
+	}
+	option = {
+		name = BQK.3.b
+		trigger = {
+			is_subject = no
+			is_in_faction = no
+			NOT = { has_war_with = Z69 }
+		}
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 5
+				NOT = { strength_ratio = { tag = Z69 ratio > 0.5 } }
+			}
+		}
+		Z69 = {
+			add_stability = -0.06
+			if = {
+				limit = { Z69 = { exists = yes } }
+				Z69 = { country_event = { id = BQK.1005 days = 3 } }
+			}
+		}
+		Z69 = {
+			country_event = { id = BQK.1 }
+			annex_country = {
+				target = ROOT
+				transfer_troops = yes
+			}
+		}
+	}
+}
+country_event = {
+	id = BQK.1006
+	title = BQK.1006.t
+	desc = BQK.1006.d
+	picture = GFX_wet_event_temple_reliquary
+	is_triggered_only = yes
+	option = {
+		name = BQK.1006.o1
+		ai_chance = { factor = 70 }
+		Z69 = {
+			if = {
+				limit = {
+					Z65 = { exists = yes }
+					NOT = { is_in_faction_with = Z65 }
+					NOT = { has_war_with = Z65 }
+					NOT = { is_subject_of = Z65 }
+					NOT = { Z65 = { is_subject_of = Z69 } }
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = Z65
+					expire = 0
+				}
+			}
+			add_war_support = 0.05
+			if = {
+				limit = { has_power_balance = { id = BQK_balance } }
+				add_power_balance_value = {
+					id = BQK_balance
+					value = -0.05
+					tooltip_side = BQK_balance_left
+				}
+			}
+		}
+	}
+	option = {
+		name = BQK.1006.o2
+		trigger = {
+			NOT = { has_political_power < 150 }
+			Z65 = {
+				exists = yes
+				NOT = { has_war_with = Z69 }
+				NOT = { is_subject_of = Z69 }
+				NOT = { is_in_faction_with = Z69 }
+			}
+		}
+		ai_chance = { factor = 30 }
+		Z69 = {
+			add_political_power = -150
+			if = {
+				limit = { has_power_balance = { id = BQK_balance } }
+				add_power_balance_value = {
+					id = BQK_balance
+					value = 0.05
+					tooltip_side = BQK_balance_right
+				}
+			}
+			if = {
+				limit = {
+					Z65 = { exists = yes }
+					NOT = { is_in_faction_with = Z65 }
+					NOT = { has_war_with = Z65 }
+					NOT = { is_subject_of = Z65 }
+					NOT = { Z65 = { is_subject_of = Z69 } }
+				}
+				Z65 = { country_event = { id = BQK.3 hours = 6 } }
+			}
+		}
+	}
+}
+country_event = {
+	id = BQK.1007
+	title = BQK.1007.t
+	desc = BQK.1007.d
+	picture = GFX_wet_event_undead_court
+	is_triggered_only = yes
+	option = {
+		name = BQK.1007.o1
+		ai_chance = { factor = 10 }
+		Z69 = {
+			add_manpower = -8000
+			add_war_support = 0.05
+			if = {
+				limit = { has_power_balance = { id = BQK_balance } }
+				add_power_balance_value = {
+					id = BQK_balance
+					value = -0.1
+					tooltip_side = BQK_balance_left
+				}
+			}
+		}
+	}
+	option = {
+		name = BQK.1007.o2
+		ai_chance = { factor = 10 }
+		Z69 = {
+			add_stability = 0.03
+			add_political_power = -40
+			if = {
+				limit = { has_power_balance = { id = BQK_balance } }
+				add_power_balance_value = {
+					id = BQK_balance
+					value = 0.05
+					tooltip_side = BQK_balance_right
+				}
+			}
+		}
+	}
+}
+country_event = {
+	id = BQK.4
+	title = BQK.4.t
+	desc = BQK.4.d
+	picture = GFX_wet_event_cathayan_court
+	is_triggered_only = yes
+	option = {
+		name = BQK.4.a
+	}
+}
+country_event = {
+	id = BQK.5
+	title = BQK.5.t
+	desc = BQK.5.d
+	picture = GFX_wet_event_cathayan_court
+	is_triggered_only = yes
+	option = {
+		name = BQK.5.a
+	}
+}
+country_event = {
+	id = BQK.6
+	title = BQK.6.t
+	desc = BQK.6.d
+	picture = GFX_wet_event_undead_court
+	is_triggered_only = yes
+	option = {
+		name = BQK.6.a
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 4
+				strength_ratio = { tag = Z69 ratio > 0.9 }
+			}
+		}
+		Z69 = {
+			add_war_support = 0.05
+		}
+		Z69 = {
+			create_wargoal = {
+				type = annex_everything
+				target = ROOT
+				expire = 0
+			}
+			country_event = { id = BQK.5 }
+		}
+	}
+	option = {
+		name = BQK.6.b
+		trigger = {
+			is_subject = no
+			is_in_faction = no
+			NOT = { has_war_with = Z69 }
+		}
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 5
+				NOT = { strength_ratio = { tag = Z69 ratio > 0.5 } }
+			}
+		}
+		Z69 = {
+			add_stability = -0.08
+			if = {
+				limit = { Z69 = { exists = yes } }
+				Z69 = { country_event = { id = BQK.1007 days = 3 } }
+			}
+		}
+		Z69 = {
+			country_event = { id = BQK.4 }
+			annex_country = {
+				target = ROOT
+				transfer_troops = yes
+			}
+		}
+	}
+}
+country_event = {
+	id = BQK.1008
+	title = BQK.1008.t
+	desc = BQK.1008.d
+	picture = GFX_wet_event_undead_court
+	is_triggered_only = yes
+	option = {
+		name = BQK.1008.o1
+		ai_chance = { factor = 70 }
+		Z69 = {
+			if = {
+				limit = {
+					Z63 = { exists = yes }
+					NOT = { is_in_faction_with = Z63 }
+					NOT = { has_war_with = Z63 }
+					NOT = { is_subject_of = Z63 }
+					NOT = { Z63 = { is_subject_of = Z69 } }
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = Z63
+					expire = 0
+				}
+			}
+			add_war_support = 0.05
+			if = {
+				limit = { has_power_balance = { id = BQK_balance } }
+				add_power_balance_value = {
+					id = BQK_balance
+					value = -0.05
+					tooltip_side = BQK_balance_left
+				}
+			}
+		}
+	}
+	option = {
+		name = BQK.1008.o2
+		trigger = {
+			NOT = { has_political_power < 200 }
+			Z63 = {
+				exists = yes
+				NOT = { has_war_with = Z69 }
+				NOT = { is_subject_of = Z69 }
+				NOT = { is_in_faction_with = Z69 }
+			}
+		}
+		ai_chance = { factor = 30 }
+		Z69 = {
+			add_political_power = -200
+			if = {
+				limit = { has_power_balance = { id = BQK_balance } }
+				add_power_balance_value = {
+					id = BQK_balance
+					value = 0.05
+					tooltip_side = BQK_balance_right
+				}
+			}
+			if = {
+				limit = {
+					Z63 = { exists = yes }
+					NOT = { is_in_faction_with = Z63 }
+					NOT = { has_war_with = Z63 }
+					NOT = { is_subject_of = Z63 }
+					NOT = { Z63 = { is_subject_of = Z69 } }
+				}
+				Z63 = { country_event = { id = BQK.6 hours = 6 } }
+			}
+		}
+	}
+}
+country_event = {
+	id = BQK.1009
+	title = BQK.1009.t
+	desc = BQK.1009.d
+	picture = GFX_wet_event_covert_mission
+	is_triggered_only = yes
+	option = {
+		name = BQK.1009.o1
+		ai_chance = { factor = 10 }
+		Z69 = {
+			add_stability = -0.03
+			army_experience = 20
+			if = {
+				limit = { has_power_balance = { id = BQK_balance } }
+				add_power_balance_value = {
+					id = BQK_balance
+					value = -0.05
+					tooltip_side = BQK_balance_left
+				}
+			}
+		}
+	}
+	option = {
+		name = BQK.1009.o2
+		ai_chance = { factor = 10 }
+		Z69 = {
+			add_political_power = -50
+			add_stability = 0.04
+			if = {
+				limit = { has_power_balance = { id = BQK_balance } }
+				add_power_balance_value = {
+					id = BQK_balance
+					value = 0.05
+					tooltip_side = BQK_balance_right
+				}
+			}
+		}
+	}
+}
+country_event = {
+	id = BQK.7
+	title = BQK.7.t
+	desc = BQK.7.d
+	picture = GFX_wet_event_cathayan_court
+	is_triggered_only = yes
+	option = {
+		name = BQK.7.a
+	}
+}
+country_event = {
+	id = BQK.8
+	title = BQK.8.t
+	desc = BQK.8.d
+	picture = GFX_wet_event_cathayan_court
+	is_triggered_only = yes
+	option = {
+		name = BQK.8.a
+	}
+}
+country_event = {
+	id = BQK.9
+	title = BQK.9.t
+	desc = BQK.9.d
+	picture = GFX_wet_event_covert_mission
+	is_triggered_only = yes
+	option = {
+		name = BQK.9.a
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 4
+				strength_ratio = { tag = Z69 ratio > 0.9 }
+			}
+		}
+		Z69 = {
+			add_war_support = 0.05
+		}
+		Z69 = {
+			create_wargoal = {
+				type = annex_everything
+				target = ROOT
+				expire = 0
+			}
+			country_event = { id = BQK.8 }
+		}
+	}
+	option = {
+		name = BQK.9.b
+		trigger = {
+			is_subject = no
+			is_in_faction = no
+			NOT = { has_war_with = Z69 }
+		}
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 5
+				NOT = { strength_ratio = { tag = Z69 ratio > 0.5 } }
+			}
+		}
+		Z69 = {
+			add_stability = -0.06
+			if = {
+				limit = { Z69 = { exists = yes } }
+				Z69 = { country_event = { id = BQK.1009 days = 3 } }
+			}
+		}
+		Z69 = {
+			country_event = { id = BQK.7 }
+			annex_country = {
+				target = ROOT
+				transfer_troops = yes
+			}
+		}
+	}
+}
+country_event = {
+	id = BQK.1010
+	title = BQK.1010.t
+	desc = BQK.1010.d
+	picture = GFX_wet_event_covert_mission
+	is_triggered_only = yes
+	option = {
+		name = BQK.1010.o1
+		ai_chance = { factor = 70 }
+		Z69 = {
+			if = {
+				limit = {
+					Z62 = { exists = yes }
+					NOT = { is_in_faction_with = Z62 }
+					NOT = { has_war_with = Z62 }
+					NOT = { is_subject_of = Z62 }
+					NOT = { Z62 = { is_subject_of = Z69 } }
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = Z62
+					expire = 0
+				}
+			}
+			add_war_support = 0.05
+			if = {
+				limit = { has_power_balance = { id = BQK_balance } }
+				add_power_balance_value = {
+					id = BQK_balance
+					value = -0.05
+					tooltip_side = BQK_balance_left
+				}
+			}
+		}
+	}
+	option = {
+		name = BQK.1010.o2
+		trigger = {
+			NOT = { has_political_power < 150 }
+			Z62 = {
+				exists = yes
+				NOT = { has_war_with = Z69 }
+				NOT = { is_subject_of = Z69 }
+				NOT = { is_in_faction_with = Z69 }
+			}
+		}
+		ai_chance = { factor = 30 }
+		Z69 = {
+			add_political_power = -150
+			if = {
+				limit = { has_power_balance = { id = BQK_balance } }
+				add_power_balance_value = {
+					id = BQK_balance
+					value = 0.05
+					tooltip_side = BQK_balance_right
+				}
+			}
+			if = {
+				limit = {
+					Z62 = { exists = yes }
+					NOT = { is_in_faction_with = Z62 }
+					NOT = { has_war_with = Z62 }
+					NOT = { is_subject_of = Z62 }
+					NOT = { Z62 = { is_subject_of = Z69 } }
+				}
+				Z62 = { country_event = { id = BQK.9 hours = 6 } }
+			}
+		}
+	}
+}
+country_event = {
+	id = BQK.1011
+	title = BQK.1011.t
+	desc = BQK.1011.d
+	picture = GFX_wet_event_forbidden_ritual
+	is_triggered_only = yes
+	option = {
+		name = BQK.1011.o1
+		ai_chance = { factor = 10 }
+		Z69 = {
+			add_war_support = 0.04
+			add_manpower = 5000
+			add_stability = -0.03
+			if = {
+				limit = { has_power_balance = { id = BQK_balance } }
+				add_power_balance_value = {
+					id = BQK_balance
+					value = -0.05
+					tooltip_side = BQK_balance_left
+				}
+			}
+		}
+	}
+	option = {
+		name = BQK.1011.o2
+		ai_chance = { factor = 10 }
+		Z69 = {
+			add_stability = 0.04
+			add_war_support = -0.03
+			if = {
+				limit = { has_power_balance = { id = BQK_balance } }
+				add_power_balance_value = {
+					id = BQK_balance
+					value = 0.05
+					tooltip_side = BQK_balance_right
+				}
+			}
+		}
+	}
+}
+country_event = {
+	id = BQK.10
+	title = BQK.10.t
+	desc = BQK.10.d
+	picture = GFX_wet_event_cathayan_court
+	is_triggered_only = yes
+	option = {
+		name = BQK.10.a
+	}
+}
+country_event = {
+	id = BQK.11
+	title = BQK.11.t
+	desc = BQK.11.d
+	picture = GFX_wet_event_cathayan_court
+	is_triggered_only = yes
+	option = {
+		name = BQK.11.a
+	}
+}
+country_event = {
+	id = BQK.12
+	title = BQK.12.t
+	desc = BQK.12.d
+	picture = GFX_wet_event_forbidden_ritual
+	is_triggered_only = yes
+	option = {
+		name = BQK.12.a
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 4
+				strength_ratio = { tag = Z69 ratio > 0.9 }
+			}
+		}
+		Z69 = {
+			add_war_support = 0.05
+		}
+		Z69 = {
+			create_wargoal = {
+				type = annex_everything
+				target = ROOT
+				expire = 0
+			}
+			country_event = { id = BQK.11 }
+		}
+	}
+	option = {
+		name = BQK.12.b
+		trigger = {
+			is_subject = no
+			is_in_faction = no
+			NOT = { has_war_with = Z69 }
+		}
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 5
+				NOT = { strength_ratio = { tag = Z69 ratio > 0.5 } }
+			}
+		}
+		Z69 = {
+			add_stability = -0.06
+			if = {
+				limit = { Z69 = { exists = yes } }
+				Z69 = { country_event = { id = BQK.1011 days = 3 } }
+			}
+		}
+		Z69 = {
+			country_event = { id = BQK.10 }
+			annex_country = {
+				target = ROOT
+				transfer_troops = yes
+			}
+		}
+	}
+}
+country_event = {
+	id = BQK.1012
+	title = BQK.1012.t
+	desc = BQK.1012.d
+	picture = GFX_BQK_event_ev_1012
+	is_triggered_only = yes
+	option = {
+		name = BQK.1012.o1
+		ai_chance = { factor = 70 }
+		Z69 = {
+			if = {
+				limit = {
+					Z68 = { exists = yes }
+					NOT = { is_in_faction_with = Z68 }
+					NOT = { has_war_with = Z68 }
+					NOT = { is_subject_of = Z68 }
+					NOT = { Z68 = { is_subject_of = Z69 } }
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = Z68
+					expire = 0
+				}
+			}
+			add_war_support = 0.05
+			if = {
+				limit = { has_power_balance = { id = BQK_balance } }
+				add_power_balance_value = {
+					id = BQK_balance
+					value = -0.05
+					tooltip_side = BQK_balance_left
+				}
+			}
+		}
+	}
+	option = {
+		name = BQK.1012.o2
+		trigger = {
+			NOT = { has_political_power < 150 }
+			Z68 = {
+				exists = yes
+				NOT = { has_war_with = Z69 }
+				NOT = { is_subject_of = Z69 }
+				NOT = { is_in_faction_with = Z69 }
+			}
+		}
+		ai_chance = { factor = 30 }
+		Z69 = {
+			add_political_power = -150
+			if = {
+				limit = { has_power_balance = { id = BQK_balance } }
+				add_power_balance_value = {
+					id = BQK_balance
+					value = 0.05
+					tooltip_side = BQK_balance_right
+				}
+			}
+			if = {
+				limit = {
+					Z68 = { exists = yes }
+					NOT = { is_in_faction_with = Z68 }
+					NOT = { has_war_with = Z68 }
+					NOT = { is_subject_of = Z68 }
+					NOT = { Z68 = { is_subject_of = Z69 } }
+				}
+				Z68 = { country_event = { id = BQK.12 hours = 6 } }
+			}
+		}
+	}
+}
+country_event = {
+	id = BQK.1013
+	title = BQK.1013.t
+	desc = BQK.1013.d
+	picture = GFX_wet_event_wind_shadow
+	is_triggered_only = yes
+	option = {
+		name = BQK.1013.o1
+		ai_chance = { factor = 10 }
+		Z69 = {
+			add_political_power = 75
+			add_stability = -0.03
+			if = {
+				limit = { has_power_balance = { id = BQK_balance } }
+				add_power_balance_value = {
+					id = BQK_balance
+					value = 0.1
+					tooltip_side = BQK_balance_right
+				}
+			}
+		}
+	}
+	option = {
+		name = BQK.1013.o2
+		ai_chance = { factor = 10 }
+		Z69 = {
+			random_owned_controlled_state = {
+				limit = {
+					is_owned_by = Z69
+					impassable = no
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_war_support = 0.03
+			if = {
+				limit = { has_power_balance = { id = BQK_balance } }
+				add_power_balance_value = {
+					id = BQK_balance
+					value = -0.05
+					tooltip_side = BQK_balance_left
+				}
+			}
+		}
+	}
+}
+country_event = {
+	id = BQK.13
+	title = BQK.13.t
+	desc = BQK.13.d
+	picture = GFX_wet_event_cathayan_court
+	is_triggered_only = yes
+	option = {
+		name = BQK.13.a
+	}
+}
+country_event = {
+	id = BQK.14
+	title = BQK.14.t
+	desc = BQK.14.d
+	picture = GFX_wet_event_cathayan_court
+	is_triggered_only = yes
+	option = {
+		name = BQK.14.a
+	}
+}
+country_event = {
+	id = BQK.15
+	title = BQK.15.t
+	desc = BQK.15.d
+	picture = GFX_wet_event_wind_shadow
+	is_triggered_only = yes
+	option = {
+		name = BQK.15.a
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 4
+				strength_ratio = { tag = Z69 ratio > 0.9 }
+			}
+		}
+		Z69 = {
+			add_war_support = 0.05
+		}
+		Z69 = {
+			create_wargoal = {
+				type = annex_everything
+				target = ROOT
+				expire = 0
+			}
+			country_event = { id = BQK.14 }
+		}
+	}
+	option = {
+		name = BQK.15.b
+		trigger = {
+			is_subject = no
+			is_in_faction = no
+			NOT = { has_war_with = Z69 }
+		}
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 5
+				NOT = { strength_ratio = { tag = Z69 ratio > 0.5 } }
+			}
+		}
+		Z69 = {
+			add_stability = -0.08
+			if = {
+				limit = { Z69 = { exists = yes } }
+				Z69 = { country_event = { id = BQK.1013 days = 3 } }
+			}
+		}
+		Z69 = {
+			country_event = { id = BQK.13 }
+			annex_country = {
+				target = ROOT
+				transfer_troops = yes
+			}
+		}
+	}
+}
+country_event = {
+	id = BQK.1014
+	title = BQK.1014.t
+	desc = BQK.1014.d
+	picture = GFX_wet_event_wind_shadow
+	is_triggered_only = yes
+	option = {
+		name = BQK.1014.o1
+		ai_chance = { factor = 70 }
+		Z69 = {
+			if = {
+				limit = {
+					Z67 = { exists = yes }
+					NOT = { is_in_faction_with = Z67 }
+					NOT = { has_war_with = Z67 }
+					NOT = { is_subject_of = Z67 }
+					NOT = { Z67 = { is_subject_of = Z69 } }
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = Z67
+					expire = 0
+				}
+			}
+			add_war_support = 0.05
+			if = {
+				limit = { has_power_balance = { id = BQK_balance } }
+				add_power_balance_value = {
+					id = BQK_balance
+					value = -0.05
+					tooltip_side = BQK_balance_left
+				}
+			}
+		}
+	}
+	option = {
+		name = BQK.1014.o2
+		trigger = {
+			NOT = { has_political_power < 200 }
+			Z67 = {
+				exists = yes
+				NOT = { has_war_with = Z69 }
+				NOT = { is_subject_of = Z69 }
+				NOT = { is_in_faction_with = Z69 }
+			}
+		}
+		ai_chance = { factor = 30 }
+		Z69 = {
+			add_political_power = -200
+			if = {
+				limit = { has_power_balance = { id = BQK_balance } }
+				add_power_balance_value = {
+					id = BQK_balance
+					value = 0.05
+					tooltip_side = BQK_balance_right
+				}
+			}
+			if = {
+				limit = {
+					Z67 = { exists = yes }
+					NOT = { is_in_faction_with = Z67 }
+					NOT = { has_war_with = Z67 }
+					NOT = { is_subject_of = Z67 }
+					NOT = { Z67 = { is_subject_of = Z69 } }
+				}
+				Z67 = { country_event = { id = BQK.15 hours = 6 } }
+			}
+		}
+	}
+}
+country_event = {
+	id = BQK.1015
+	title = BQK.1015.t
+	desc = BQK.1015.d
+	picture = GFX_wet_event_captive_chamber
+	is_triggered_only = yes
+	option = {
+		name = BQK.1015.o1
+		ai_chance = { factor = 35 }
+		Z69 = {
+			add_war_support = 0.05
+			add_stability = -0.03
+			if = {
+				limit = { has_power_balance = { id = BQK_balance } }
+				add_power_balance_value = {
+					id = BQK_balance
+					value = -0.1
+					tooltip_side = BQK_balance_left
+				}
+			}
+		}
+	}
+	option = {
+		name = BQK.1015.o2
+		ai_chance = { factor = 35 }
+		Z69 = {
+			random_owned_controlled_state = {
+				limit = {
+					is_owned_by = Z69
+					impassable = no
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			if = {
+				limit = { has_power_balance = { id = BQK_balance } }
+				add_power_balance_value = {
+					id = BQK_balance
+					value = 0.1
+					tooltip_side = BQK_balance_right
+				}
+			}
+		}
+	}
+	option = {
+		name = BQK.1015.o3
+		ai_chance = { factor = 30 }
+		Z69 = {
+			add_manpower = 15000
+			army_experience = 10
+			add_stability = -0.02
+		}
+	}
+}
+country_event = {
+	id = BQK.1016
+	title = BQK.1016.t
+	desc = BQK.1016.d
+	picture = GFX_BQK_event_ev_1016
+	is_triggered_only = yes
+	option = {
+		name = BQK.1016.o1
+		ai_chance = { factor = 10 }
+		Z69 = {
+			add_political_power = 5
+		}
+	}
+}
+country_event = {
+	id = BQK.1017
+	title = BQK.1017.t
+	desc = BQK.1017.d
+	picture = GFX_wet_event_chains_break
+	is_triggered_only = yes
+	option = {
+		name = BQK.1017.o1
+		ai_chance = { factor = 50 }
+		Z69 = {
+			set_country_flag = BQK_unlock_cat_integrate
+			unlock_decision_category_tooltip = BQK_cat_integrate
+			add_political_power = 25
+		}
+	}
+	option = {
+		name = BQK.1017.o2
+		ai_chance = { factor = 50 }
+		Z69 = {
+			set_country_flag = BQK_unlock_cat_integrate
+			unlock_decision_category_tooltip = BQK_cat_integrate
+			add_war_support = 0.03
+			if = {
+				limit = { has_power_balance = { id = BQK_balance } }
+				add_power_balance_value = {
+					id = BQK_balance
+					value = -0.05
+					tooltip_side = BQK_balance_left
+				}
+			}
+		}
+	}
+}
+country_event = {
+	id = BQK.1018
+	title = BQK.1018.t
+	desc = BQK.1018.d
+	picture = GFX_wet_event_chains_break
+	is_triggered_only = yes
+	option = {
+		name = BQK.1018.o1
+		ai_chance = { factor = 50 }
+		Z69 = {
+			set_country_flag = BQK_unlock_cat_integrate
+			unlock_decision_category_tooltip = BQK_cat_integrate
+			add_political_power = 25
+		}
+	}
+	option = {
+		name = BQK.1018.o2
+		ai_chance = { factor = 50 }
+		Z69 = {
+			set_country_flag = BQK_unlock_cat_integrate
+			unlock_decision_category_tooltip = BQK_cat_integrate
+			add_war_support = 0.03
+			if = {
+				limit = { has_power_balance = { id = BQK_balance } }
+				add_power_balance_value = {
+					id = BQK_balance
+					value = -0.05
+					tooltip_side = BQK_balance_left
+				}
+			}
+		}
+	}
+}
+country_event = {
+	id = BQK.1019
+	title = BQK.1019.t
+	desc = BQK.1019.d
+	picture = GFX_wet_event_chains_break
+	is_triggered_only = yes
+	option = {
+		name = BQK.1019.o1
+		ai_chance = { factor = 50 }
+		Z69 = {
+			set_country_flag = BQK_unlock_cat_integrate
+			unlock_decision_category_tooltip = BQK_cat_integrate
+			add_political_power = 25
+		}
+	}
+	option = {
+		name = BQK.1019.o2
+		ai_chance = { factor = 50 }
+		Z69 = {
+			set_country_flag = BQK_unlock_cat_integrate
+			unlock_decision_category_tooltip = BQK_cat_integrate
+			add_war_support = 0.03
+			if = {
+				limit = { has_power_balance = { id = BQK_balance } }
+				add_power_balance_value = {
+					id = BQK_balance
+					value = -0.05
+					tooltip_side = BQK_balance_left
+				}
+			}
+		}
+	}
+}
+country_event = {
+	id = BQK.1020
+	title = BQK.1020.t
+	desc = BQK.1020.d
+	picture = GFX_wet_event_chains_break
+	is_triggered_only = yes
+	option = {
+		name = BQK.1020.o1
+		ai_chance = { factor = 50 }
+		Z69 = {
+			set_country_flag = BQK_unlock_cat_integrate
+			unlock_decision_category_tooltip = BQK_cat_integrate
+			add_political_power = 25
+		}
+	}
+	option = {
+		name = BQK.1020.o2
+		ai_chance = { factor = 50 }
+		Z69 = {
+			set_country_flag = BQK_unlock_cat_integrate
+			unlock_decision_category_tooltip = BQK_cat_integrate
+			add_war_support = 0.03
+			if = {
+				limit = { has_power_balance = { id = BQK_balance } }
+				add_power_balance_value = {
+					id = BQK_balance
+					value = -0.05
+					tooltip_side = BQK_balance_left
+				}
+			}
+		}
+	}
+}
+country_event = {
+	id = BQK.1021
+	title = BQK.1021.t
+	desc = BQK.1021.d
+	picture = GFX_BQK_event_ev_1021
+	is_triggered_only = yes
+	option = {
+		name = BQK.1021.o1
+		ai_chance = { factor = 10 }
+		Z69 = {
+			set_country_flag = BQK_unlock_cat_reform
+			unlock_decision_category_tooltip = BQK_cat_reform
+		}
+	}
+}
+country_event = {
+	id = BQK.1022
+	title = BQK.1022.t
+	desc = BQK.1022.d
+	picture = GFX_BQK_event_ev_1022
+	is_triggered_only = yes
+	option = {
+		name = BQK.1022.o1
+		trigger = {
+			OR = {
+				NOT = { has_power_balance = { id = BQK_balance } }
+				NOT = { power_balance_value = { id = BQK_balance value > 0.6 } }
+			}
+		}
+		ai_chance = { factor = 10 }
+		Z69 = {
+			add_stability = -0.1
+			add_war_support = 0.1
+			custom_effect_tooltip = BQK_VERMILLION_EMPIRE_KHORNE_tt
+			hidden_effect = {
+				set_cosmetic_tag = BQK_VERMILLION_EMPIRE_KHORNE
+			}
+			if = {
+				limit = { has_power_balance = { id = BQK_balance } }
+				if = {
+					limit = { power_balance_value = { id = BQK_balance value < -0.6 } }
+					add_ideas = BQK_stage_1
+				}
+				else_if = {
+					limit = { power_balance_value = { id = BQK_balance value < -0.2 } }
+					add_ideas = BQK_stage_2
+				}
+				else_if = {
+					limit = { power_balance_value = { id = BQK_balance value < 0.2 } }
+					add_ideas = BQK_stage_3
+				}
+				else_if = {
+					limit = { power_balance_value = { id = BQK_balance value < 0.6 } }
+					add_ideas = BQK_stage_4
+				}
+				else = {
+					add_ideas = BQK_stage_5
+				}
+				set_country_flag = BQK_balance_closed
+				remove_power_balance = { id = BQK_balance }
+			}
+		}
+	}
+	option = {
+		name = BQK.1022.o2
+		trigger = {
+			OR = {
+				NOT = { has_power_balance = { id = BQK_balance } }
+				NOT = { power_balance_value = { id = BQK_balance value < -0.6 } }
+			}
+		}
+		ai_chance = { factor = 10 }
+		Z69 = {
+			custom_effect_tooltip = BQK_VERMILLION_EMPIRE_UNDIVIDED_tt
+			hidden_effect = {
+				set_cosmetic_tag = BQK_VERMILLION_EMPIRE_UNDIVIDED
+			}
+			if = {
+				limit = { has_power_balance = { id = BQK_balance } }
+				if = {
+					limit = { power_balance_value = { id = BQK_balance value < -0.6 } }
+					add_ideas = BQK_stage_1
+				}
+				else_if = {
+					limit = { power_balance_value = { id = BQK_balance value < -0.2 } }
+					add_ideas = BQK_stage_2
+				}
+				else_if = {
+					limit = { power_balance_value = { id = BQK_balance value < 0.2 } }
+					add_ideas = BQK_stage_3
+				}
+				else_if = {
+					limit = { power_balance_value = { id = BQK_balance value < 0.6 } }
+					add_ideas = BQK_stage_4
+				}
+				else = {
+					add_ideas = BQK_stage_5
+				}
+				set_country_flag = BQK_balance_closed
+				remove_power_balance = { id = BQK_balance }
+			}
+		}
+	}
+}
+country_event = {
+	id = BQK.1023
+	title = BQK.1023.t
+	desc = BQK.1023.d
+	picture = GFX_wet_event_wind_beasts
+	is_triggered_only = yes
+	option = {
+		name = BQK.1023.o1
+		ai_chance = { factor = 50 }
+		Z69 = {
+			custom_effect_tooltip = BQK_reorg_tt
+			hidden_effect = {
+				BQK_ref_begin = yes
+				set_country_flag = BQK_path_army
+				set_country_flag = BQK_reorganized
+				if = {
+					limit = { has_dynamic_modifier = { modifier = BQK_unconventional_army } }
+					remove_dynamic_modifier = { modifier = BQK_unconventional_army }
+					add_dynamic_modifier = { modifier = BQK_reorganized_army }
+				}
+			}
+			custom_effect_tooltip = BQK_reform_change_1
+			hidden_effect = {
+				BQK_ref_begin = yes
+				add_to_variable = { BQK_ref_superior_firepower_mastery_gain_factor = 0.2 }
+				add_to_variable = { BQK_ref_grand_battleplan_mastery_gain_factor = 0.2 }
+				add_to_variable = { BQK_ref_army_org_factor = 0.05 }
+				force_update_dynamic_modifier = yes
+				BQK_ref_check = yes
+			}
+		}
+	}
+	option = {
+		name = BQK.1023.o2
+		ai_chance = { factor = 50 }
+		Z69 = {
+			custom_effect_tooltip = BQK_reorg_tt
+			hidden_effect = {
+				BQK_ref_begin = yes
+				set_country_flag = BQK_path_beast
+				set_country_flag = BQK_reorganized
+				if = {
+					limit = { has_dynamic_modifier = { modifier = BQK_unconventional_army } }
+					remove_dynamic_modifier = { modifier = BQK_unconventional_army }
+					add_dynamic_modifier = { modifier = BQK_reorganized_army }
+				}
+			}
+			custom_effect_tooltip = BQK_reform_change_2
+			hidden_effect = {
+				BQK_ref_begin = yes
+				add_to_variable = { BQK_ref_new_mobile_warfare_mastery_gain_factor = 0.2 }
+				add_to_variable = { BQK_ref_mass_assault_mastery_gain_factor = 0.2 }
+				add_to_variable = { BQK_ref_army_speed_factor = 0.05 }
+				force_update_dynamic_modifier = yes
+				BQK_ref_check = yes
+			}
+		}
+	}
+}
+country_event = {
+	id = BQK.1024
+	title = BQK.1024.t
+	desc = BQK.1024.d
+	picture = GFX_wet_event_cathayan_court
+	is_triggered_only = yes
+	option = {
+		name = BQK.1024.o1
+		ai_chance = { factor = 10 }
+		Z69 = {
+			custom_effect_tooltip = BQK_navy_pick_open
+			hidden_effect = {
+				set_country_flag = BQK_navy_open
+				clr_country_flag = BQK_navy_deep
+			}
+		}
+	}
+	option = {
+		name = BQK.1024.o2
+		ai_chance = { factor = 10 }
+		Z69 = {
+			custom_effect_tooltip = BQK_navy_pick_deep
+			hidden_effect = {
+				set_country_flag = BQK_navy_deep
+				clr_country_flag = BQK_navy_open
+			}
+		}
+	}
+}
+country_event = {
+	id = BQK.1025
+	title = BQK.1025.t
+	desc = BQK.1025.d
+	picture = GFX_wet_event_cathayan_court
+	is_triggered_only = yes
+	option = {
+		name = BQK.1025.o1
+		ai_chance = { factor = 10 }
+	}
+}
+country_event = {
+	id = BQK.16
+	title = BQK.16.t
+	desc = BQK.16.d
+	picture = GFX_wet_event_cathayan_court
+	is_triggered_only = yes
+	option = {
+		name = BQK.16.a
+	}
+}
+country_event = {
+	id = BQK.17
+	title = BQK.17.t
+	desc = BQK.17.d
+	picture = GFX_wet_event_cathayan_court
+	is_triggered_only = yes
+	option = {
+		name = BQK.17.a
+	}
+}
+country_event = {
+	id = BQK.18
+	title = BQK.18.t
+	desc = BQK.18.d
+	picture = GFX_wet_event_cathayan_court
+	is_triggered_only = yes
+	option = {
+		name = BQK.18.a
+		trigger = {
+			wet_is_everchosen_leader = yes
+			NOT = { has_war_with = Z69 }
+			Z69 = {
+				is_in_faction = no
+				is_subject = no
+				wet_can_join_faction = yes
+			}
+		}
+		ai_chance = { factor = 90 }
+		add_to_faction = Z69
+		Z69 = { country_event = { id = BQK.16 } }
+	}
+	option = {
+		name = BQK.18.b
+		ai_chance = { factor = 10 }
+		Z69 = { country_event = { id = BQK.17 } }
+	}
+}
+country_event = {
+	id = BQK.19
+	title = BQK.19.t
+	desc = BQK.19.d
+	picture = GFX_wet_event_cathayan_court
+	is_triggered_only = yes
+	option = {
+		name = BQK.19.a
+	}
+}
+country_event = {
+	id = BQK.20
+	title = BQK.20.t
+	desc = BQK.20.d
+	picture = GFX_wet_event_cathayan_court
+	is_triggered_only = yes
+	option = {
+		name = BQK.20.a
+	}
+}
+country_event = {
+	id = BQK.21
+	title = BQK.21.t
+	desc = BQK.21.d
+	picture = GFX_wet_event_undead_court
+	is_triggered_only = yes
+	option = {
+		name = BQK.21.a
+		trigger = {
+			is_subject = no
+			NOT = { has_war_with = Z69 }
+			Z69 = { is_faction_leader = yes }
+		}
+		ai_chance = { factor = 100 }
+		if = {
+			limit = {
+				is_in_faction = yes
+				NOT = { is_in_faction_with = Z69 }
+			}
+			leave_faction = yes
+		}
+		Z69 = { add_to_faction = ROOT }
+		Z69 = { country_event = { id = BQK.19 } }
+	}
+	option = {
+		name = BQK.21.b
+		ai_chance = { factor = 0 }
+		Z69 = { country_event = { id = BQK.20 } }
+	}
+}
+country_event = {
+	id = BQK.22
+	title = BQK.22.t
+	desc = BQK.22.d
+	picture = GFX_wet_event_cathayan_court
+	is_triggered_only = yes
+	option = {
+		name = BQK.22.a
+	}
+}
+country_event = {
+	id = BQK.23
+	title = BQK.23.t
+	desc = BQK.23.d
+	picture = GFX_wet_event_cathayan_court
+	is_triggered_only = yes
+	option = {
+		name = BQK.23.a
+	}
+}
+country_event = {
+	id = BQK.24
+	title = BQK.24.t
+	desc = BQK.24.d
+	picture = GFX_wet_event_src_vampire_coast
+	is_triggered_only = yes
+	option = {
+		name = BQK.24.a
+		trigger = {
+			is_subject = no
+			NOT = { has_war_with = Z69 }
+			Z69 = { is_faction_leader = yes }
+		}
+		ai_chance = { factor = 100 }
+		if = {
+			limit = {
+				is_in_faction = yes
+				NOT = { is_in_faction_with = Z69 }
+			}
+			leave_faction = yes
+		}
+		Z69 = { add_to_faction = ROOT }
+		Z69 = { country_event = { id = BQK.22 } }
+	}
+	option = {
+		name = BQK.24.b
+		ai_chance = { factor = 0 }
+		Z69 = { country_event = { id = BQK.23 } }
+	}
+}
+country_event = {
+	id = BQK.900
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		load_focus_tree = {
+			tree = BQK_blood_queen_focus
+			keep_completed = yes
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_idea = BQK_spirit_sp_10
+				}
+				NOT = { has_country_flag = BQK_ref_on }
+			}
+			add_ideas = BQK_spirit_sp_10
+		}
+		if = {
+			limit = {
+				NOT = {
+					OR = {
+						has_idea = BQK_spirit_sp_11
+						has_idea = BQK_spirit_sp_11_v1
+						has_idea = BQK_spirit_sp_11_v2
+						has_idea = BQK_spirit_sp_11_v3
+						has_idea = BQK_spirit_sp_11_v4
+						has_idea = BQK_spirit_sp_11_v5
+						has_idea = BQK_spirit_sp_11_v6
+						has_idea = BQK_spirit_sp_11_v7
+						has_idea = BQK_spirit_sp_11_v8
+						has_idea = BQK_spirit_sp_11_v9
+						has_idea = BQK_spirit_sp_11_v10
+						has_idea = BQK_spirit_sp_11_v11
+						has_idea = BQK_spirit_sp_11_v12
+						has_idea = BQK_spirit_sp_11_v13
+						has_idea = BQK_spirit_sp_11_v14
+						has_idea = BQK_spirit_sp_11_v15
+						has_idea = BQK_spirit_sp_11_v16
+						has_idea = BQK_spirit_sp_11_v17
+						has_idea = BQK_spirit_sp_11_v18
+						has_idea = BQK_spirit_sp_11_v19
+						has_idea = BQK_spirit_sp_11_v20
+						has_idea = BQK_spirit_sp_11_v21
+						has_idea = BQK_spirit_sp_11_v22
+						has_idea = BQK_spirit_sp_11_v23
+						has_idea = BQK_spirit_sp_11_v24
+						has_idea = BQK_spirit_sp_11_v25
+						has_idea = BQK_spirit_sp_11_v26
+						has_idea = BQK_spirit_sp_11_v27
+						has_idea = BQK_spirit_sp_11_v28
+						has_idea = BQK_spirit_sp_11_v29
+						has_idea = BQK_spirit_sp_11_v30
+						has_idea = BQK_spirit_sp_11_v31
+						has_idea = BQK_spirit_sp_12
+					}
+				}
+			}
+			add_ideas = BQK_spirit_sp_11
+		}
+		Z69 = { set_country_flag = wet_ai_war_cooldown }
+		424 = { set_state_name = "Death Marshes" }
+		438 = { set_state_name = "Blood Marsh" }
+		every_country = {
+			limit = {
+				has_idea = wet_race_snakefolk
+				NOT = { has_tech = BQK_jungle_warfare }
+			}
+			set_technology = {
+				BQK_jungle_warfare = 1
+				popup = no
+			}
+		}
+	}
+}

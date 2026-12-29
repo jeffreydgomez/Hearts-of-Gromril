@@ -1,0 +1,252 @@
+BQK_ref_begin = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = BQK_ref_on }
+			has_idea = BQK_spirit_sp_10
+		}
+		set_country_flag = BQK_ref_on
+		set_variable = { BQK_ref_army_org_factor = -0.1 }
+		set_variable = { BQK_ref_army_morale_factor = -0.1 }
+		set_variable = { BQK_ref_army_attack_against_major_factor = -0.5 }
+		set_variable = { BQK_ref_army_defence_against_major_factor = -0.5 }
+		set_variable = { BQK_ref_BQK_fort_attack = -0.2 }
+		set_variable = { BQK_ref_supply_consumption_factor = 0.1 }
+		set_variable = { BQK_ref_attrition = 0.1 }
+		set_variable = { BQK_ref_recon_factor = 0.1 }
+		set_variable = { BQK_ref_land_night_attack = 0.1 }
+		set_variable = { BQK_ref_army_core_attack_factor = 0.1 }
+		set_variable = { BQK_ref_army_core_defence_factor = 0.1 }
+		set_variable = { BQK_ref_experience_gain_army = 0 }
+		set_variable = { BQK_ref_command_power_gain = 0 }
+		set_variable = { BQK_ref_training_time_army_factor = 0 }
+		set_variable = { BQK_ref_army_artillery_attack_factor = 0 }
+		set_variable = { BQK_ref_army_infantry_defence_factor = 0 }
+		set_variable = { BQK_ref_max_dig_in_factor = 0 }
+		set_variable = { BQK_ref_army_infantry_attack_factor = 0 }
+		set_variable = { BQK_ref_experience_loss_factor = 0 }
+		set_variable = { BQK_ref_out_of_supply_factor = 0 }
+		set_variable = { BQK_ref_superior_firepower_mastery_gain_factor = 0 }
+		set_variable = { BQK_ref_army_artillery_defence_factor = 0 }
+		set_variable = { BQK_ref_planning_speed = 0 }
+		set_variable = { BQK_ref_max_planning_factor = 0 }
+		set_variable = { BQK_ref_army_speed_factor = 0 }
+		set_variable = { BQK_ref_land_reinforce_rate = 0 }
+		set_variable = { BQK_ref_modifier_army_sub_unit_category_support_battalions_attack_factor = 0 }
+		set_variable = { BQK_ref_modifier_army_sub_unit_category_support_battalions_defence_factor = 0 }
+		set_variable = { BQK_ref_grand_battleplan_mastery_gain_factor = 0 }
+		set_variable = { BQK_ref_new_mobile_warfare_mastery_gain_factor = 0 }
+		set_variable = { BQK_ref_mass_assault_mastery_gain_factor = 0 }
+		if = {
+			limit = { has_idea = BQK_spirit_sp_10 }
+			remove_ideas = BQK_spirit_sp_10
+		}
+		add_dynamic_modifier = { modifier = BQK_unconventional_army }
+	}
+}
+BQK_ref_check = {
+	if = {
+		limit = {
+			has_country_flag = BQK_ref_on
+			NOT = { has_country_flag = BQK_ref_asked }
+			check_variable = { BQK_ref_army_org_factor > -0.0005 }
+			check_variable = { BQK_ref_army_morale_factor > -0.0005 }
+			check_variable = { BQK_ref_army_attack_against_major_factor > -0.0005 }
+			check_variable = { BQK_ref_army_defence_against_major_factor > -0.0005 }
+			check_variable = { BQK_ref_BQK_fort_attack > -0.0005 }
+			check_variable = { BQK_ref_supply_consumption_factor < 0.0005 }
+			check_variable = { BQK_ref_attrition < 0.0005 }
+		}
+		set_country_flag = BQK_ref_asked
+		country_event = { id = BQK.1023 }
+	}
+}
+BQK_pit_begin = {
+	if = {
+		limit = { NOT = { has_country_flag = BQK_pit_on } }
+		set_country_flag = BQK_pit_on
+		set_variable = { BQK_pit_army_armor_attack_factor = 0 }
+		set_variable = { BQK_pit_army_armor_defence_factor = 0 }
+		set_variable = { BQK_pit_army_armor_speed_factor = 0 }
+		set_variable = { BQK_pit_new_mobile_warfare_mastery_gain_factor = 0 }
+		set_variable = { BQK_pit_modifier_army_sub_unit_medium_armor_defence_factor = 0 }
+		set_variable = { BQK_pit_modifier_army_sub_unit_medium_armor_attack_factor = 0 }
+		set_variable = { BQK_pit_supply_consumption_factor = 0 }
+		set_variable = { BQK_pit_out_of_supply_factor = 0 }
+		set_variable = { BQK_pit_breakthrough_factor = 0 }
+		set_variable = { BQK_pit_modifier_army_sub_unit_heavy_armor_attack_factor = 0 }
+		set_variable = { BQK_pit_mass_assault_mastery_gain_factor = 0 }
+		set_variable = { BQK_pit_land_reinforce_rate = 0 }
+		set_variable = { BQK_pit_modifier_army_sub_unit_heavy_armor_defence_factor = 0 }
+		set_variable = { BQK_pit_modifier_army_sub_unit_heavy_armor_breakthrough_factor = 0 }
+		set_variable = { BQK_pit_training_time_army_factor = 0 }
+		set_variable = { BQK_pit_modifier_army_sub_unit_BQK_thunder_lizard_attack_factor = 0 }
+		set_variable = { BQK_pit_modifier_army_sub_unit_BQK_thunder_lizard_defence_factor = 0 }
+		set_variable = { BQK_pit_modifier_army_sub_unit_super_heavy_armor_attack_factor = 0 }
+		set_variable = { BQK_pit_modifier_army_sub_unit_super_heavy_armor_defence_factor = 0 }
+		set_variable = { BQK_pit_modifier_army_sub_unit_BQK_thunder_lizard_max_org_factor = 0 }
+		set_variable = { BQK_pit_modifier_army_sub_unit_super_heavy_armor_max_org_factor = 0 }
+		set_variable = { BQK_pit_army_fuel_consumption_factor = 0 }
+		set_variable = { BQK_pit_army_fuel_capacity_factor = 0 }
+		add_dynamic_modifier = { modifier = BQK_pits_spirit }
+	}
+}
+BQK_beast_designs = {
+	if = {
+		limit = { has_dlc = "No Step Back" }
+		if = {
+			limit = {
+				has_country_flag = BQK_beast_bog
+				NOT = { has_country_flag = BQK_made_bog1 }
+				has_tech = basic_medium_tank_chassis
+				has_tech = gw_artillery
+			}
+			set_country_flag = BQK_made_bog1
+			create_equipment_variant = {
+				name = "Bog Monster I"
+				type = medium_tank_chassis_1
+				parent_version = 0
+				modules = {
+					main_armament_slot = tank_small_cannon
+					turret_type_slot = tank_medium_three_man_tank_turret
+					suspension_type_slot = tank_christie_suspension
+					armor_type_slot = tank_riveted_armor
+					engine_type_slot = tank_gasoline_engine
+				}
+				icon = "GFX_BQK_bog_medium"
+			}
+		}
+		if = {
+			limit = {
+				has_country_flag = BQK_beast_bog
+				NOT = { has_country_flag = BQK_made_bog2 }
+				has_tech = improved_medium_tank_chassis
+				has_tech = artillery1
+			}
+			set_country_flag = BQK_made_bog2
+			create_equipment_variant = {
+				name = "Bog Monster II"
+				type = medium_tank_chassis_2
+				parent_version = 0
+				modules = {
+					main_armament_slot = tank_medium_cannon
+					turret_type_slot = tank_medium_three_man_tank_turret
+					suspension_type_slot = tank_christie_suspension
+					armor_type_slot = tank_cast_armor
+					engine_type_slot = tank_gasoline_engine
+				}
+				icon = "GFX_BQK_bog_medium"
+			}
+		}
+		if = {
+			limit = {
+				has_country_flag = BQK_beast_bog
+				NOT = { has_country_flag = BQK_made_bog3 }
+				has_tech = advanced_medium_tank_chassis
+				has_tech = artillery4
+			}
+			set_country_flag = BQK_made_bog3
+			create_equipment_variant = {
+				name = "Bog Monster III"
+				type = medium_tank_chassis_3
+				parent_version = 0
+				modules = {
+					main_armament_slot = tank_medium_cannon_2
+					turret_type_slot = tank_medium_three_man_tank_turret
+					suspension_type_slot = tank_christie_suspension
+					armor_type_slot = tank_cast_armor
+					engine_type_slot = tank_gasoline_engine
+					special_type_slot_1 = sloped_armor
+				}
+				icon = "GFX_BQK_bog_medium"
+			}
+		}
+		if = {
+			limit = {
+				has_country_flag = BQK_beast_dnaga
+				NOT = { has_country_flag = BQK_made_dnaga1 }
+				has_tech = basic_heavy_tank_chassis
+				has_tech = gw_artillery
+			}
+			set_country_flag = BQK_made_dnaga1
+			create_equipment_variant = {
+				name = "Great Death Naga I"
+				type = heavy_tank_chassis_1
+				parent_version = 0
+				modules = {
+					main_armament_slot = tank_small_cannon
+					turret_type_slot = tank_heavy_three_man_tank_turret
+					suspension_type_slot = tank_torsion_bar_suspension
+					armor_type_slot = tank_cast_armor
+					engine_type_slot = tank_gasoline_engine
+				}
+				icon = "GFX_BQK_dnaga_medium"
+			}
+		}
+		if = {
+			limit = {
+				has_country_flag = BQK_beast_dnaga
+				NOT = { has_country_flag = BQK_made_dnaga2 }
+				has_tech = improved_heavy_tank_chassis
+				has_tech = interwar_antitank
+			}
+			set_country_flag = BQK_made_dnaga2
+			create_equipment_variant = {
+				name = "Great Death Naga II"
+				type = heavy_tank_chassis_2
+				parent_version = 0
+				modules = {
+					main_armament_slot = tank_heavy_cannon
+					turret_type_slot = tank_heavy_three_man_tank_turret
+					suspension_type_slot = tank_torsion_bar_suspension
+					armor_type_slot = tank_cast_armor
+					engine_type_slot = tank_gasoline_engine
+				}
+				icon = "GFX_BQK_dnaga_medium"
+			}
+		}
+		if = {
+			limit = {
+				has_country_flag = BQK_beast_dnaga
+				NOT = { has_country_flag = BQK_made_dnaga3 }
+				has_tech = advanced_heavy_tank_chassis
+				has_tech = antitank2
+			}
+			set_country_flag = BQK_made_dnaga3
+			create_equipment_variant = {
+				name = "Great Death Naga III"
+				type = heavy_tank_chassis_3
+				parent_version = 0
+				modules = {
+					main_armament_slot = tank_heavy_cannon_2
+					turret_type_slot = tank_heavy_three_man_tank_turret
+					suspension_type_slot = tank_torsion_bar_suspension
+					armor_type_slot = tank_cast_armor
+					engine_type_slot = tank_gasoline_engine
+					special_type_slot_1 = sloped_armor
+				}
+				icon = "GFX_BQK_dnaga_medium"
+			}
+		}
+		if = {
+			limit = {
+				has_country_flag = BQK_beast_lizard
+				NOT = { has_country_flag = BQK_made_lizard1 }
+				has_tech = super_heavy_tank_chassis
+			}
+			set_country_flag = BQK_made_lizard1
+			create_equipment_variant = {
+				name = "Khureshi Thunder Lizard"
+				type = super_heavy_tank_chassis_1
+				parent_version = 0
+				modules = {
+					main_armament_slot = tank_super_heavy_cannon
+					turret_type_slot = tank_super_heavy_four_man_tank_turret
+					suspension_type_slot = tank_christie_suspension
+					armor_type_slot = tank_cast_armor
+					engine_type_slot = tank_gasoline_engine
+				}
+				icon = "GFX_BQK_lizard_medium"
+			}
+		}
+	}
+}
