@@ -1,0 +1,93 @@
+BQK_cut_count = {
+	set_temp_variable = { cut_n = 0 }
+	if = {
+		limit = { has_country_flag = BQK_thrift_1 }
+		add_to_temp_variable = { cut_n = 1 }
+	}
+	if = {
+		limit = { has_country_flag = BQK_thrift_2 }
+		add_to_temp_variable = { cut_n = 1 }
+	}
+	if = {
+		limit = { has_country_flag = BQK_thrift_3 }
+		add_to_temp_variable = { cut_n = 1 }
+	}
+	if = {
+		limit = { has_country_flag = BQK_thrift_4 }
+		add_to_temp_variable = { cut_n = 1 }
+	}
+	if = {
+		limit = { has_country_flag = BQK_rcut_1 }
+		add_to_temp_variable = { cut_n = 1 }
+	}
+	if = {
+		limit = { has_country_flag = BQK_rcut_2 }
+		add_to_temp_variable = { cut_n = 1 }
+	}
+	if = {
+		limit = { has_country_flag = BQK_rcut_3 }
+		add_to_temp_variable = { cut_n = 1 }
+	}
+	set_variable = { BQK_cut_steps = cut_n }
+}
+BQK_marsh_begin = {
+	if = {
+		limit = { NOT = { has_country_flag = BQK_marsh_on } }
+		set_country_flag = BQK_marsh_on
+		set_variable = { BQK_marsh_points = 0 }
+		set_variable = { BQK_marsh_taken = 0 }
+		set_variable = { BQK_marsh_rate = 1 }
+		set_variable = { BQK_marsh_add_local_resources_steel_factor = 0 }
+		set_variable = { BQK_marsh_add_local_resources_chromium_factor = 0 }
+		set_variable = { BQK_marsh_add_production_lack_of_resource_penalty_factor = 0 }
+		set_variable = { BQK_marsh_add_monthly_population = 0 }
+		set_variable = { BQK_marsh_add_conscription_factor = 0 }
+		BQK_marsh_sum = yes
+		add_dynamic_modifier = { modifier = BQK_marsh }
+	}
+}
+BQK_marsh_step = {
+	add_to_variable = { BQK_marsh_points = BQK_marsh_rate }
+	add_to_variable = { BQK_marsh_taken = 1 }
+	BQK_marsh_sum = yes
+}
+BQK_marsh_sum = {
+	set_variable = { BQK_marsh_local_resources_factor = BQK_marsh_points }
+	divide_variable = { BQK_marsh_local_resources_factor = 2000 }
+	set_variable = { BQK_marsh_global_building_slots_factor = BQK_marsh_points }
+	divide_variable = { BQK_marsh_global_building_slots_factor = 2000 }
+	set_variable = { BQK_marsh_industry_air_damage_factor = BQK_marsh_points }
+	divide_variable = { BQK_marsh_industry_air_damage_factor = 2000 }
+	set_variable = { BQK_marsh_resistance_growth_on_our_occupied_states = BQK_marsh_points }
+	divide_variable = { BQK_marsh_resistance_growth_on_our_occupied_states = 4000 }
+	multiply_variable = { BQK_marsh_resistance_growth_on_our_occupied_states = -1 }
+	set_variable = { BQK_marsh_army_core_attack_factor = BQK_marsh_points }
+	divide_variable = { BQK_marsh_army_core_attack_factor = 20000 }
+	multiply_variable = { BQK_marsh_army_core_attack_factor = -1 }
+	set_variable = { BQK_marsh_army_core_defence_factor = BQK_marsh_points }
+	divide_variable = { BQK_marsh_army_core_defence_factor = 20000 }
+	multiply_variable = { BQK_marsh_army_core_defence_factor = -1 }
+	set_variable = { BQK_marsh_local_resources_steel_factor = 0 }
+	add_to_variable = { BQK_marsh_local_resources_steel_factor = BQK_marsh_add_local_resources_steel_factor }
+	set_variable = { BQK_marsh_local_resources_chromium_factor = 0 }
+	add_to_variable = { BQK_marsh_local_resources_chromium_factor = BQK_marsh_add_local_resources_chromium_factor }
+	set_variable = { BQK_marsh_production_lack_of_resource_penalty_factor = 0 }
+	add_to_variable = { BQK_marsh_production_lack_of_resource_penalty_factor = BQK_marsh_add_production_lack_of_resource_penalty_factor }
+	set_variable = { BQK_marsh_monthly_population = 0 }
+	add_to_variable = { BQK_marsh_monthly_population = BQK_marsh_add_monthly_population }
+	set_variable = { BQK_marsh_conscription_factor = 0 }
+	add_to_variable = { BQK_marsh_conscription_factor = BQK_marsh_add_conscription_factor }
+	set_variable = { BQK_marsh_show_local_resources_factor = BQK_marsh_rate }
+	multiply_variable = { BQK_marsh_show_local_resources_factor = 0.05 }
+	set_variable = { BQK_marsh_show_global_building_slots_factor = BQK_marsh_rate }
+	multiply_variable = { BQK_marsh_show_global_building_slots_factor = 0.05 }
+	set_variable = { BQK_marsh_show_industry_air_damage_factor = BQK_marsh_rate }
+	multiply_variable = { BQK_marsh_show_industry_air_damage_factor = 0.05 }
+	set_variable = { BQK_marsh_show_resistance_growth_on_our_occupied_states = BQK_marsh_rate }
+	multiply_variable = { BQK_marsh_show_resistance_growth_on_our_occupied_states = 0.025 }
+	set_variable = { BQK_marsh_show_army_core_attack_factor = BQK_marsh_rate }
+	multiply_variable = { BQK_marsh_show_army_core_attack_factor = 0.005 }
+	set_variable = { BQK_marsh_show_army_core_defence_factor = BQK_marsh_rate }
+	multiply_variable = { BQK_marsh_show_army_core_defence_factor = 0.005 }
+	force_update_dynamic_modifier = yes
+}
