@@ -10,11 +10,11 @@ focus_tree = {
 	default = no
 	reset_on_civilwar = no
 	initial_show_position = { focus = BQK_throne }
-	continuous_focus_position = { x = 50 y = 2860 }
+	continuous_focus_position = { x = 50 y = 3640 }
 	focus = {
 		id = BQK_throne
 		icon = GFX_BQK_throne
-		x = 17
+		x = 15
 		y = 0
 		cost = 2.14
 		cancel_if_invalid = no
@@ -34,7 +34,7 @@ focus_tree = {
 	focus = {
 		id = BQK_fangs
 		icon = GFX_BQK_fangs
-		x = 7
+		x = 5
 		y = 2
 		cost = 5
 		prerequisite = { focus = BQK_focus_1 }
@@ -69,7 +69,7 @@ focus_tree = {
 	focus = {
 		id = BQK_khorne
 		icon = GFX_BQK_khorne
-		x = 17
+		x = 15
 		y = 2
 		cost = 5
 		prerequisite = { focus = BQK_focus_1 }
@@ -106,7 +106,7 @@ focus_tree = {
 	focus = {
 		id = BQK_roads
 		icon = GFX_BQK_roads
-		x = 5
+		x = 3
 		y = 3
 		cost = 5
 		prerequisite = { focus = BQK_fangs }
@@ -171,7 +171,7 @@ focus_tree = {
 	focus = {
 		id = BQK_seseh
 		icon = GFX_goal_generic_territory_or_war
-		x = 17
+		x = 15
 		y = 6
 		cost = 1.43
 		prerequisite = { focus = BQK_grut }
@@ -234,7 +234,7 @@ focus_tree = {
 	focus = {
 		id = BQK_hsst
 		icon = GFX_goal_generic_demand_territory
-		x = 17
+		x = 15
 		y = 4
 		cost = 1.43
 		prerequisite = { focus = BQK_camp_south }
@@ -296,8 +296,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_south
-		icon = GFX_BQK_south
-		x = 17
+		icon = GFX_goal_generic_national_unity
+		x = 15
 		y = 7
 		cost = 5
 		prerequisite = { focus = BQK_hsst }
@@ -326,13 +326,13 @@ focus_tree = {
 			add_manpower = 60000
 		}
 		ai_will_do = {
-			factor = 10
+			factor = 100
 		}
 	}
 	focus = {
 		id = BQK_long
-		icon = GFX_goal_generic_occupy_start_war
-		x = 14
+		icon = GFX_BQK_long
+		x = 12
 		y = 4
 		cost = 1.43
 		prerequisite = { focus = BQK_camp_north }
@@ -395,7 +395,7 @@ focus_tree = {
 	focus = {
 		id = BQK_twin
 		icon = GFX_goal_generic_demand_territory
-		x = 14
+		x = 12
 		y = 5
 		cost = 1.43
 		prerequisite = { focus = BQK_long }
@@ -477,7 +477,7 @@ focus_tree = {
 	focus = {
 		id = BQK_grut
 		icon = GFX_goal_generic_special_forces
-		x = 17
+		x = 15
 		y = 5
 		cost = 1.43
 		prerequisite = { focus = BQK_hsst }
@@ -551,7 +551,7 @@ focus_tree = {
 	focus = {
 		id = BQK_green
 		icon = GFX_goal_generic_occupy_start_war
-		x = 10
+		x = 8
 		y = 5
 		cost = 1.43
 		prerequisite = { focus = BQK_camp_z65 }
@@ -644,7 +644,7 @@ focus_tree = {
 	focus = {
 		id = BQK_kuresh
 		icon = GFX_BQK_kuresh
-		x = 17
+		x = 15
 		y = 9
 		cost = 10
 		prerequisite = { focus = BQK_camp_g45 }
@@ -771,8 +771,8 @@ focus_tree = {
 	focus = {
 		id = BQK_star
 		icon = GFX_goal_generic_alliance
-		x = 14
-		y = 13
+		x = 10
+		y = 15
 		cost = 5
 		prerequisite = { focus = BQK_kuresh }
 		mutually_exclusive = { focus = BQK_alone }
@@ -781,13 +781,21 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			random_other_country = {
+			if = {
 				limit = {
-					wet_is_everchosen_leader = yes
-					NOT = { has_war_with = Z69 }
+					B99 = { exists = yes }
+					NOT = { is_in_faction_with = B99 }
+					NOT = { has_war_with = B99 }
+					NOT = { is_subject_of = B99 }
+					NOT = { B99 = { is_subject_of = Z69 } }
 				}
-				country_event = { id = BQK.18 hours = 6 }
+				diplomatic_relation = {
+					country = B99
+					relation = non_aggression_pact
+					active = yes
+				}
 			}
+			unlock_decision_tooltip = BQK_dec_answer_everchosen
 		}
 		ai_will_do = {
 			factor = 10
@@ -804,8 +812,8 @@ focus_tree = {
 	focus = {
 		id = BQK_alone
 		icon = GFX_goal_generic_neutrality_focus
-		x = 18
-		y = 13
+		x = 14
+		y = 15
 		cost = 5
 		prerequisite = { focus = BQK_kuresh }
 		mutually_exclusive = { focus = BQK_star }
@@ -843,16 +851,16 @@ focus_tree = {
 					is_in_faction = no
 					is_subject = no
 				}
-				create_faction = BQK_FACTION_SOUTHERN_ALLIANCE
+				create_faction = BQK_FACTION_THE_SOUTHERN_APOCALYPSE
 			}
 			else_if = {
 				limit = { is_faction_leader = yes }
-				set_faction_name = BQK_FACTION_SOUTHERN_ALLIANCE
+				set_faction_name = BQK_FACTION_THE_SOUTHERN_APOCALYPSE
 			}
 			hidden_effect = {
 				set_country_flag = BQK_may_found
 				set_country_flag = {
-					flag = BQK_FACTION_SOUTHERN_ALLIANCE
+					flag = BQK_FACTION_THE_SOUTHERN_APOCALYPSE
 					value = 1
 					days = 4
 				}
@@ -874,12 +882,21 @@ focus_tree = {
 	focus = {
 		id = BQK_doom
 		icon = GFX_BQK_doom
-		x = 16
-		y = 15
-		cost = 10
+		x = 12
+		y = 17
+		cost = 6.43
 		prerequisite = { focus = BQK_star focus = BQK_lost_damned }
 		will_lead_to_war_with = I25
 		will_lead_to_war_with = H30
+		select_effect = {
+			hidden_effect = {
+				set_country_flag = {
+					flag = BQK_panic_doom
+					value = 1
+					days = 75
+				}
+			}
+		}
 		bypass = {
 			I25 = { exists = no }
 			H30 = { exists = no }
@@ -887,11 +904,11 @@ focus_tree = {
 		cancel_if_invalid = no
 		continue_if_invalid = yes
 		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_ARMY }
+		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_ARMY FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			add_timed_idea = {
 				idea = BQK_spirit_the_southern_fang
-				days = 365
+				days = 367
 			}
 			if = {
 				limit = {
@@ -919,9 +936,69 @@ focus_tree = {
 					type = annex_everything
 				}
 			}
+			if = {
+				limit = { has_completed_focus = BQK_deep_teeth }
+				custom_effect_tooltip = BQK_grant_1_yes
+				hidden_effect = {
+					add_timed_idea = {
+						idea = BQK_spirit_sp_17
+						days = 120
+					}
+				}
+			}
+			else = {
+				custom_effect_tooltip = BQK_grant_1_no
+			}
+			if = {
+				limit = { has_completed_focus = BQK_open_final }
+				custom_effect_tooltip = BQK_grant_2_yes
+				hidden_effect = {
+					add_timed_idea = {
+						idea = BQK_spirit_sp_19
+						days = 90
+					}
+				}
+			}
+			else = {
+				custom_effect_tooltip = BQK_grant_2_no
+			}
+			if = {
+				limit = {
+					is_in_faction = no
+					is_subject = no
+					wet_can_join_faction = yes
+					has_completed_focus = BQK_star
+				}
+				custom_effect_tooltip = BQK_ask_everchosen_tt
+				hidden_effect = {
+					random_other_country = {
+						limit = {
+							wet_is_everchosen_leader = yes
+							NOT = { has_war_with = Z69 }
+						}
+						country_event = { id = BQK.21 hours = 6 }
+					}
+					hidden_effect = {
+						set_country_flag = {
+							flag = BQK_asked_everchosen
+							value = 1
+							days = 30
+						}
+					}
+				}
+			}
 		}
 		ai_will_do = {
 			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { has_completed_focus = BQK_deep_teeth }
+				NOT = { has_completed_focus = BQK_open_final }
+			}
+			modifier = {
+				factor = 0
+				NOT = { check_variable = { deployed_army_manpower_k > 999.999 } }
+			}
 			modifier = {
 				factor = 0.01
 				OR = {
@@ -935,7 +1012,7 @@ focus_tree = {
 	focus = {
 		id = BQK_focus_1
 		icon = GFX_BQK_focus_1
-		x = 17
+		x = 15
 		y = 1
 		cost = 5
 		prerequisite = { focus = BQK_throne }
@@ -943,7 +1020,7 @@ focus_tree = {
 		cancel_if_invalid = no
 		continue_if_invalid = yes
 		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_ARMY }
+		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_ARMY FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			if = {
 				limit = { Z69 = { exists = yes } }
@@ -961,7 +1038,7 @@ focus_tree = {
 	focus = {
 		id = BQK_camp_north
 		icon = GFX_goal_generic_occupy_start_war
-		x = 12
+		x = 10
 		y = 3
 		cost = 1.43
 		prerequisite = { focus = BQK_khorne }
@@ -978,8 +1055,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_camp_south
-		icon = GFX_goal_generic_demand_territory
-		x = 17
+		icon = GFX_BQK_camp_south
+		x = 15
 		y = 3
 		cost = 1.43
 		prerequisite = { focus = BQK_khorne }
@@ -997,7 +1074,7 @@ focus_tree = {
 	focus = {
 		id = BQK_camp_z65
 		icon = GFX_goal_generic_demand_territory
-		x = 10
+		x = 8
 		y = 4
 		cost = 1.43
 		prerequisite = { focus = BQK_camp_north }
@@ -1060,7 +1137,7 @@ focus_tree = {
 	focus = {
 		id = BQK_camp_g45
 		icon = GFX_goal_generic_occupy_start_war
-		x = 12
+		x = 10
 		y = 6
 		cost = 1.43
 		prerequisite = { focus = BQK_green focus = BQK_twin }
@@ -1169,7 +1246,7 @@ focus_tree = {
 	focus = {
 		id = BQK_camp_lash
 		icon = GFX_BQK_camp_lash
-		x = 7
+		x = 5
 		y = 3
 		cost = 5
 		prerequisite = { focus = BQK_fangs }
@@ -1189,7 +1266,7 @@ focus_tree = {
 	focus = {
 		id = BQK_camp_levyroll
 		icon = GFX_BQK_camp_levyroll
-		x = 30
+		x = 28
 		y = 2
 		cost = 5
 		prerequisite = { focus = BQK_focus_1 }
@@ -1208,7 +1285,7 @@ focus_tree = {
 	focus = {
 		id = BQK_camp_furnace
 		icon = GFX_BQK_camp_furnace
-		x = 7
+		x = 5
 		y = 4
 		cost = 5
 		prerequisite = { focus = BQK_camp_lash }
@@ -1239,7 +1316,7 @@ focus_tree = {
 	focus = {
 		id = BQK_camp_saddles
 		icon = GFX_goal_generic_special_forces
-		x = 23
+		x = 21
 		y = 8
 		cost = 5
 		prerequisite = { focus = BQK_clans_united }
@@ -1267,7 +1344,7 @@ focus_tree = {
 	focus = {
 		id = BQK_camp_mines
 		icon = GFX_BQK_camp_mines
-		x = 6
+		x = 4
 		y = 5
 		cost = 5
 		prerequisite = { focus = BQK_camp_furnace }
@@ -1285,8 +1362,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_camp_logging
-		icon = GFX_goal_generic_construct_civ_factory
-		x = 8
+		icon = GFX_BQK_camp_logging
+		x = 6
 		y = 5
 		cost = 5
 		prerequisite = { focus = BQK_camp_furnace }
@@ -1304,8 +1381,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_camp_horses
-		icon = GFX_goal_generic_special_forces
-		x = 8
+		icon = GFX_BQK_camp_horses
+		x = 6
 		y = 6
 		cost = 5
 		prerequisite = { focus = BQK_camp_logging }
@@ -1323,8 +1400,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_camp_cut1
-		icon = GFX_goal_generic_demand_territory
-		x = 7
+		icon = GFX_BQK_camp_cut1
+		x = 5
 		y = 7
 		cost = 7.14
 		prerequisite = { focus = BQK_camp_horses }
@@ -1335,6 +1412,10 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			if = {
+				limit = { has_country_flag = BQK_thrift_3 }
+				set_country_flag = BQK_thrift_4
+			}
+			else_if = {
 				limit = { has_country_flag = BQK_thrift_2 }
 				set_country_flag = BQK_thrift_3
 			}
@@ -1353,8 +1434,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_camp_cut2
-		icon = GFX_goal_generic_demand_territory
-		x = 7
+		icon = GFX_BQK_camp_cut2
+		x = 5
 		y = 10
 		cost = 7.14
 		prerequisite = { focus = BQK_quota_scaffold }
@@ -1365,6 +1446,10 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			if = {
+				limit = { has_country_flag = BQK_thrift_3 }
+				set_country_flag = BQK_thrift_4
+			}
+			else_if = {
 				limit = { has_country_flag = BQK_thrift_2 }
 				set_country_flag = BQK_thrift_3
 			}
@@ -1383,8 +1468,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_camp_cut3
-		icon = GFX_goal_generic_demand_territory
-		x = 7
+		icon = GFX_BQK_camp_cut3
+		x = 5
 		y = 12
 		cost = 7.14
 		prerequisite = { focus = BQK_quota_meat }
@@ -1395,6 +1480,10 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			if = {
+				limit = { has_country_flag = BQK_thrift_3 }
+				set_country_flag = BQK_thrift_4
+			}
+			else_if = {
 				limit = { has_country_flag = BQK_thrift_2 }
 				set_country_flag = BQK_thrift_3
 			}
@@ -1414,7 +1503,7 @@ focus_tree = {
 	focus = {
 		id = BQK_focus_2
 		icon = GFX_BQK_focus_2
-		x = 27
+		x = 25
 		y = 3
 		cost = 5
 		prerequisite = { focus = BQK_camp_levyroll }
@@ -1444,7 +1533,7 @@ focus_tree = {
 	focus = {
 		id = BQK_focus_3
 		icon = GFX_BQK_focus_3
-		x = 33
+		x = 31
 		y = 3
 		cost = 5
 		prerequisite = { focus = BQK_camp_levyroll }
@@ -1470,7 +1559,7 @@ focus_tree = {
 	focus = {
 		id = BQK_legion_drill
 		icon = GFX_focus_generic_jungle_training
-		x = 27
+		x = 25
 		y = 4
 		cost = 5
 		prerequisite = { focus = BQK_focus_2 }
@@ -1505,7 +1594,7 @@ focus_tree = {
 	focus = {
 		id = BQK_legion_skin
 		icon = GFX_goal_generic_small_arms
-		x = 25
+		x = 23
 		y = 5
 		cost = 5
 		prerequisite = { focus = BQK_legion_drill }
@@ -1543,7 +1632,7 @@ focus_tree = {
 	focus = {
 		id = BQK_legion_scale
 		icon = GFX_goal_generic_cavalry
-		x = 27
+		x = 25
 		y = 5
 		cost = 5
 		prerequisite = { focus = BQK_legion_drill }
@@ -1593,7 +1682,7 @@ focus_tree = {
 	focus = {
 		id = BQK_legion_thunder
 		icon = GFX_goal_generic_army_artillery
-		x = 29
+		x = 27
 		y = 5
 		cost = 5
 		prerequisite = { focus = BQK_legion_drill }
@@ -1631,7 +1720,7 @@ focus_tree = {
 	focus = {
 		id = BQK_legion_bread
 		icon = GFX_focus_generic_jungle_troops
-		x = 26
+		x = 24
 		y = 6
 		cost = 5
 		prerequisite = { focus = BQK_legion_skin focus = BQK_legion_scale }
@@ -1673,7 +1762,7 @@ focus_tree = {
 	focus = {
 		id = BQK_legion_brood
 		icon = GFX_goal_generic_special_forces
-		x = 28
+		x = 26
 		y = 6
 		cost = 5
 		prerequisite = { focus = BQK_legion_scale focus = BQK_legion_thunder }
@@ -1757,7 +1846,7 @@ focus_tree = {
 	focus = {
 		id = BQK_legion_host
 		icon = GFX_BQK_legion_host
-		x = 27
+		x = 25
 		y = 7
 		cost = 7
 		prerequisite = { focus = BQK_legion_bread }
@@ -1808,7 +1897,7 @@ focus_tree = {
 	focus = {
 		id = BQK_wing_roost
 		icon = GFX_goal_generic_build_airforce
-		x = 33
+		x = 31
 		y = 4
 		cost = 5
 		prerequisite = { focus = BQK_focus_3 }
@@ -1844,7 +1933,7 @@ focus_tree = {
 	focus = {
 		id = BQK_wing_hunters
 		icon = GFX_goal_generic_air_fighter
-		x = 32
+		x = 30
 		y = 5
 		cost = 5
 		prerequisite = { focus = BQK_wing_roost }
@@ -1881,7 +1970,7 @@ focus_tree = {
 	focus = {
 		id = BQK_wing_strike
 		icon = GFX_goal_generic_CAS
-		x = 34
+		x = 32
 		y = 5
 		cost = 5
 		prerequisite = { focus = BQK_wing_roost }
@@ -1918,7 +2007,7 @@ focus_tree = {
 	focus = {
 		id = BQK_wing_feed
 		icon = GFX_BQK_wing_feed
-		x = 32
+		x = 30
 		y = 6
 		cost = 5
 		prerequisite = { focus = BQK_wing_hunters }
@@ -1961,7 +2050,7 @@ focus_tree = {
 	focus = {
 		id = BQK_wing_fallen
 		icon = GFX_goal_generic_air_doctrine
-		x = 34
+		x = 32
 		y = 6
 		cost = 5
 		prerequisite = { focus = BQK_wing_strike }
@@ -2002,7 +2091,7 @@ focus_tree = {
 	focus = {
 		id = BQK_wing_sky
 		icon = GFX_BQK_wing_sky
-		x = 33
+		x = 31
 		y = 7
 		cost = 7
 		prerequisite = { focus = BQK_wing_feed }
@@ -2045,7 +2134,7 @@ focus_tree = {
 	focus = {
 		id = BQK_focus_4
 		icon = GFX_goal_generic_political_pressure
-		x = 33
+		x = 31
 		y = 8
 		cost = 5
 		prerequisite = { focus = BQK_wing_sky }
@@ -2090,7 +2179,7 @@ focus_tree = {
 	focus = {
 		id = BQK_focus_5
 		icon = GFX_goal_generic_political_pressure
-		x = 27
+		x = 25
 		y = 8
 		cost = 5
 		prerequisite = { focus = BQK_legion_host }
@@ -2142,8 +2231,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_focus_6
-		icon = GFX_goal_generic_political_pressure
-		x = 6
+		icon = GFX_BQK_focus_6
+		x = 4
 		y = 6
 		cost = 5
 		prerequisite = { focus = BQK_camp_mines }
@@ -2166,7 +2255,7 @@ focus_tree = {
 	focus = {
 		id = BQK_clans_grudge
 		icon = GFX_goal_generic_occupy_states_ongoing_war
-		x = 21
+		x = 19
 		y = 4
 		cost = 5
 		prerequisite = { focus = BQK_focus_7 }
@@ -2337,7 +2426,7 @@ focus_tree = {
 	focus = {
 		id = BQK_clans_hostage
 		icon = GFX_focus_generic_treaty
-		x = 20
+		x = 18
 		y = 5
 		cost = 5
 		prerequisite = { focus = BQK_clans_grudge }
@@ -2508,7 +2597,7 @@ focus_tree = {
 	focus = {
 		id = BQK_clans_drum
 		icon = GFX_goal_generic_propaganda
-		x = 22
+		x = 20
 		y = 5
 		cost = 5
 		prerequisite = { focus = BQK_clans_grudge }
@@ -2679,7 +2768,7 @@ focus_tree = {
 	focus = {
 		id = BQK_clans_united
 		icon = GFX_BQK_clans_united
-		x = 21
+		x = 19
 		y = 7
 		cost = 7
 		prerequisite = { focus = BQK_clans_hatch }
@@ -2924,7 +3013,7 @@ focus_tree = {
 	focus = {
 		id = BQK_focus_7
 		icon = GFX_goal_generic_political_pressure
-		x = 21
+		x = 19
 		y = 3
 		cost = 5
 		prerequisite = { focus = BQK_khorne }
@@ -2942,7 +3031,7 @@ focus_tree = {
 	focus = {
 		id = BQK_clans_hatch
 		icon = GFX_focus_generic_population_growth
-		x = 20
+		x = 18
 		y = 6
 		cost = 5
 		prerequisite = { focus = BQK_clans_hostage }
@@ -3113,7 +3202,7 @@ focus_tree = {
 	focus = {
 		id = BQK_clans_spears
 		icon = GFX_goal_generic_small_arms
-		x = 22
+		x = 20
 		y = 6
 		cost = 5
 		prerequisite = { focus = BQK_clans_drum }
@@ -3283,8 +3372,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_quota_stones
-		icon = GFX_focus_generic_industry_1
-		x = 7
+		icon = GFX_BQK_quota_stones
+		x = 5
 		y = 8
 		cost = 5
 		prerequisite = { focus = BQK_camp_cut1 }
@@ -3328,8 +3417,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_quota_scaffold
-		icon = GFX_goal_generic_construction
-		x = 6
+		icon = GFX_BQK_quota_scaffold
+		x = 4
 		y = 9
 		cost = 5
 		prerequisite = { focus = BQK_quota_stones }
@@ -3433,8 +3522,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_quota_shafts
-		icon = GFX_focus_generic_mining_industry
-		x = 8
+		icon = GFX_BQK_quota_shafts
+		x = 6
 		y = 9
 		cost = 5
 		prerequisite = { focus = BQK_quota_stones }
@@ -3538,8 +3627,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_quota_meat
-		icon = GFX_focus_generic_agricultural_subsidies
-		x = 6
+		icon = GFX_BQK_quota_meat
+		x = 4
 		y = 11
 		cost = 5
 		prerequisite = { focus = BQK_camp_cut2 }
@@ -3644,8 +3733,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_quota_shift
-		icon = GFX_focus_generic_mass_production
-		x = 8
+		icon = GFX_BQK_quota_shift
+		x = 6
 		y = 11
 		cost = 5
 		prerequisite = { focus = BQK_camp_cut2 }
@@ -3749,10 +3838,10 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_craft_summon
-		icon = GFX_focus_generic_industrial_experts
-		x = 3
+		icon = GFX_BQK_craft_summon
+		x = 1
 		y = 8
-		cost = 5
+		cost = 3
 		prerequisite = { focus = BQK_camp_cut1 }
 		cancel_if_invalid = no
 		continue_if_invalid = yes
@@ -3794,7 +3883,7 @@ focus_tree = {
 			}
 		}
 		ai_will_do = {
-			factor = 5
+			factor = 1
 			modifier = {
 				factor = 0.01
 				OR = {
@@ -3807,10 +3896,10 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_craft_blades
-		icon = GFX_goal_generic_small_arms
-		x = 2
+		icon = GFX_BQK_craft_blades
+		x = 0
 		y = 9
-		cost = 5
+		cost = 3
 		prerequisite = { focus = BQK_craft_summon }
 		cancel_if_invalid = no
 		continue_if_invalid = yes
@@ -3836,7 +3925,7 @@ focus_tree = {
 			}
 		}
 		ai_will_do = {
-			factor = 5
+			factor = 1
 			modifier = {
 				factor = 0.01
 				OR = {
@@ -3849,10 +3938,10 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_craft_guns
-		icon = GFX_goal_generic_army_artillery
-		x = 4
+		icon = GFX_BQK_craft_guns
+		x = 2
 		y = 9
-		cost = 5
+		cost = 3
 		prerequisite = { focus = BQK_craft_summon }
 		cancel_if_invalid = no
 		continue_if_invalid = yes
@@ -3877,7 +3966,7 @@ focus_tree = {
 			}
 		}
 		ai_will_do = {
-			factor = 5
+			factor = 1
 			modifier = {
 				factor = 0.01
 				OR = {
@@ -3890,10 +3979,10 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_craft_hall
-		icon = GFX_focus_generic_military_industry
-		x = 2
+		icon = GFX_BQK_craft_hall
+		x = 0
 		y = 10
-		cost = 5
+		cost = 3
 		prerequisite = { focus = BQK_craft_blades }
 		cancel_if_invalid = no
 		continue_if_invalid = yes
@@ -3919,7 +4008,7 @@ focus_tree = {
 			}
 		}
 		ai_will_do = {
-			factor = 5
+			factor = 1
 			modifier = {
 				factor = 0.01
 				OR = {
@@ -3932,10 +4021,10 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_craft_canopy
-		icon = GFX_goal_generic_air_production
-		x = 4
+		icon = GFX_BQK_craft_canopy
+		x = 2
 		y = 10
-		cost = 5
+		cost = 3
 		prerequisite = { focus = BQK_craft_guns }
 		cancel_if_invalid = no
 		continue_if_invalid = yes
@@ -3961,33 +4050,7 @@ focus_tree = {
 			}
 		}
 		ai_will_do = {
-			factor = 5
-			modifier = {
-				factor = 0.01
-				OR = {
-					NOT = { has_completed_focus = BQK_kuresh }
-					NOT = { has_completed_focus = BQK_camp_cut3 }
-				}
-				BQK_goal_focus_open = yes
-			}
-		}
-	}
-	focus = {
-		id = BQK_branch
-		icon = GFX_goal_generic_political_pressure
-		x = 0
-		y = 2
-		cost = 5
-		prerequisite = { focus = BQK_focus_1 }
-		cancel_if_invalid = no
-		continue_if_invalid = yes
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {
-
-		}
-		ai_will_do = {
-			factor = 0
+			factor = 1
 			modifier = {
 				factor = 0.01
 				OR = {
@@ -4001,7 +4064,7 @@ focus_tree = {
 	focus = {
 		id = BQK_focus_8
 		icon = GFX_goal_generic_political_pressure
-		x = 30
+		x = 28
 		y = 11
 		cost = 5
 		prerequisite = { focus = BQK_kuresh }
@@ -4033,8 +4096,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_host_standing
-		icon = GFX_goal_generic_allies_build_infantry
-		x = 25
+		icon = GFX_BQK_host_standing
+		x = 23
 		y = 12
 		cost = 5
 		prerequisite = { focus = BQK_focus_8 }
@@ -4067,8 +4130,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_host_choir
-		icon = GFX_goal_generic_army_artillery
-		x = 22
+		icon = GFX_BQK_host_choir
+		x = 20
 		y = 13
 		cost = 5
 		prerequisite = { focus = BQK_host_standing }
@@ -4105,8 +4168,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_host_manuals
-		icon = GFX_focus_generic_advanced_military_studies
-		x = 25
+		icon = GFX_BQK_host_manuals
+		x = 23
 		y = 13
 		cost = 5
 		prerequisite = { focus = BQK_host_standing }
@@ -4146,8 +4209,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_host_unsung
-		icon = GFX_focus_generic_diverse_army
-		x = 28
+		icon = GFX_BQK_host_unsung
+		x = 26
 		y = 13
 		cost = 5
 		prerequisite = { focus = BQK_host_standing }
@@ -4190,8 +4253,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_host_powder
-		icon = GFX_goal_generic_army_artillery2
-		x = 21
+		icon = GFX_BQK_host_powder
+		x = 19
 		y = 14
 		cost = 5
 		prerequisite = { focus = BQK_host_choir }
@@ -4228,8 +4291,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_host_hunters
-		icon = GFX_focus_generic_anti_tank_guns
-		x = 23
+		icon = GFX_BQK_host_hunters
+		x = 21
 		y = 14
 		cost = 5
 		prerequisite = { focus = BQK_host_choir }
@@ -4272,8 +4335,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_host_legion
-		icon = GFX_focus_generic_army_attack
-		x = 25
+		icon = GFX_BQK_host_legion
+		x = 23
 		y = 14
 		cost = 5
 		prerequisite = { focus = BQK_host_manuals }
@@ -4346,8 +4409,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_host_surgeons
-		icon = GFX_focus_generic_women_in_military
-		x = 27
+		icon = GFX_BQK_host_surgeons
+		x = 25
 		y = 14
 		cost = 5
 		prerequisite = { focus = BQK_host_unsung }
@@ -4385,8 +4448,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_host_baggage
-		icon = GFX_goal_generic_army_motorized
-		x = 29
+		icon = GFX_BQK_host_baggage
+		x = 27
 		y = 14
 		cost = 5
 		prerequisite = { focus = BQK_host_unsung }
@@ -4424,8 +4487,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_host_count
-		icon = GFX_focus_generic_army_doctrines_2
-		x = 22
+		icon = GFX_BQK_host_count
+		x = 20
 		y = 15
 		cost = 5
 		prerequisite = { focus = BQK_host_powder }
@@ -4464,8 +4527,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_host_officers
-		icon = GFX_focus_generic_military_academy
-		x = 25
+		icon = GFX_BQK_host_officers
+		x = 23
 		y = 15
 		cost = 5
 		prerequisite = { focus = BQK_host_legion }
@@ -4499,8 +4562,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_host_column
-		icon = GFX_goal_generic_construct_military
-		x = 28
+		icon = GFX_BQK_host_column
+		x = 26
 		y = 15
 		cost = 5
 		prerequisite = { focus = BQK_host_surgeons }
@@ -4550,8 +4613,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_host_weight
-		icon = GFX_goal_generic_axis_build_infantry
-		x = 23
+		icon = GFX_BQK_host_weight
+		x = 21
 		y = 16
 		cost = 5
 		prerequisite = { focus = BQK_host_count }
@@ -4585,8 +4648,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_host_wall
-		icon = GFX_focus_generic_hill_training
-		x = 27
+		icon = GFX_BQK_host_wall
+		x = 25
 		y = 16
 		cost = 5
 		prerequisite = { focus = BQK_host_officers }
@@ -4620,8 +4683,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_host_fangs
-		icon = GFX_goal_generic_special_forces
-		x = 25
+		icon = GFX_BQK_host_fangs
+		x = 23
 		y = 17
 		cost = 5
 		prerequisite = { focus = BQK_host_weight }
@@ -4704,8 +4767,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_host_final
-		icon = GFX_goal_generic_major_war
-		x = 25
+		icon = GFX_BQK_host_final
+		x = 23
 		y = 18
 		cost = 10
 		prerequisite = { focus = BQK_host_fangs }
@@ -4750,8 +4813,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_beast_pits
-		icon = GFX_focus_generic_crush_the_military
-		x = 35
+		icon = GFX_BQK_beast_pits
+		x = 33
 		y = 12
 		cost = 5
 		prerequisite = { focus = BQK_focus_8 }
@@ -4788,7 +4851,7 @@ focus_tree = {
 	focus = {
 		id = BQK_beast_bog
 		icon = GFX_BQK_beast_bog
-		x = 32
+		x = 30
 		y = 13
 		cost = 5
 		prerequisite = { focus = BQK_beast_pits }
@@ -4868,8 +4931,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_beast_handlers
-		icon = GFX_focus_generic_support_the_left_right
-		x = 35
+		icon = GFX_BQK_beast_handlers
+		x = 33
 		y = 13
 		cost = 5
 		prerequisite = { focus = BQK_beast_pits }
@@ -4902,8 +4965,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_beast_run
-		icon = GFX_focus_generic_jungle_troops
-		x = 38
+		icon = GFX_BQK_beast_run
+		x = 36
 		y = 13
 		cost = 5
 		prerequisite = { focus = BQK_beast_pits }
@@ -4934,8 +4997,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_beast_silt
-		icon = GFX_focus_generic_tankette
-		x = 31
+		icon = GFX_BQK_beast_silt
+		x = 29
 		y = 14
 		cost = 5
 		prerequisite = { focus = BQK_beast_bog }
@@ -4971,8 +5034,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_beast_violets
-		icon = GFX_focus_generic_jungle_training
-		x = 33
+		icon = GFX_BQK_beast_violets
+		x = 31
 		y = 14
 		cost = 5
 		prerequisite = { focus = BQK_beast_bog }
@@ -5004,7 +5067,7 @@ focus_tree = {
 	focus = {
 		id = BQK_beast_naga
 		icon = GFX_BQK_beast_naga
-		x = 35
+		x = 33
 		y = 14
 		cost = 5
 		prerequisite = { focus = BQK_beast_handlers }
@@ -5081,8 +5144,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_beast_fodder
-		icon = GFX_focus_generic_horse_studs
-		x = 37
+		icon = GFX_BQK_beast_fodder
+		x = 35
 		y = 14
 		cost = 5
 		prerequisite = { focus = BQK_beast_run }
@@ -5113,8 +5176,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_beast_stampede
-		icon = GFX_goal_generic_wolf_pack
-		x = 39
+		icon = GFX_BQK_beast_stampede
+		x = 37
 		y = 14
 		cost = 5
 		prerequisite = { focus = BQK_beast_run }
@@ -5150,8 +5213,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_beast_broods
-		icon = GFX_focus_generic_tank_assembly
-		x = 32
+		icon = GFX_BQK_beast_broods
+		x = 30
 		y = 15
 		cost = 5
 		prerequisite = { focus = BQK_beast_silt }
@@ -5200,8 +5263,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_beast_venom
-		icon = GFX_focus_generic_tank_assault
-		x = 35
+		icon = GFX_BQK_beast_venom
+		x = 33
 		y = 15
 		cost = 5
 		prerequisite = { focus = BQK_beast_naga }
@@ -5237,8 +5300,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_beast_tide
-		icon = GFX_focus_generic_army_tanks2
-		x = 38
+		icon = GFX_BQK_beast_tide
+		x = 36
 		y = 15
 		cost = 5
 		prerequisite = { focus = BQK_beast_fodder }
@@ -5270,8 +5333,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_beast_voices
-		icon = GFX_focus_generic_tank_production
-		x = 33
+		icon = GFX_BQK_beast_voices
+		x = 31
 		y = 16
 		cost = 5
 		prerequisite = { focus = BQK_beast_broods }
@@ -5303,8 +5366,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_beast_eggs
-		icon = GFX_focus_generic_tank_air_support
-		x = 37
+		icon = GFX_BQK_beast_eggs
+		x = 35
 		y = 16
 		cost = 5
 		prerequisite = { focus = BQK_beast_venom }
@@ -5354,7 +5417,7 @@ focus_tree = {
 	focus = {
 		id = BQK_beast_lizard
 		icon = GFX_BQK_beast_lizard
-		x = 35
+		x = 33
 		y = 17
 		cost = 7
 		prerequisite = { focus = BQK_beast_voices }
@@ -5435,8 +5498,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_beast_altars
-		icon = GFX_focus_generic_armored_air_support
-		x = 35
+		icon = GFX_BQK_beast_altars
+		x = 33
 		y = 18
 		cost = 5
 		prerequisite = { focus = BQK_beast_lizard }
@@ -5472,8 +5535,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_beast_final
-		icon = GFX_goal_generic_major_war
-		x = 35
+		icon = GFX_BQK_beast_final
+		x = 33
 		y = 19
 		cost = 10
 		prerequisite = { focus = BQK_beast_altars }
@@ -5515,8 +5578,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_path_stones
-		icon = GFX_goal_generic_construct_infrastructure
-		x = 3
+		icon = GFX_BQK_path_stones
+		x = 1
 		y = 4
 		cost = 5
 		prerequisite = { focus = BQK_roads }
@@ -5686,8 +5749,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_path_caches
-		icon = GFX_focus_generic_agricultural_subsidies
-		x = 2
+		icon = GFX_BQK_path_caches
+		x = 0
 		y = 5
 		cost = 5
 		prerequisite = { focus = BQK_path_stones }
@@ -5857,8 +5920,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_path_guides
-		icon = GFX_focus_generic_jungle_training
-		x = 4
+		icon = GFX_BQK_path_guides
+		x = 2
 		y = 5
 		cost = 5
 		prerequisite = { focus = BQK_path_stones }
@@ -6028,8 +6091,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_path_porters
-		icon = GFX_goal_generic_army_motorized
-		x = 3
+		icon = GFX_BQK_path_porters
+		x = 1
 		y = 6
 		cost = 5
 		prerequisite = { focus = BQK_path_caches }
@@ -6200,8 +6263,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_path_provides
-		icon = GFX_focus_generic_jungle_troops
-		x = 3
+		icon = GFX_BQK_path_provides
+		x = 1
 		y = 7
 		cost = 5
 		prerequisite = { focus = BQK_path_porters }
@@ -6372,7 +6435,7 @@ focus_tree = {
 	focus = {
 		id = BQK_focus_9
 		icon = GFX_goal_generic_political_pressure
-		x = 50
+		x = 48
 		y = 11
 		cost = 5
 		prerequisite = { focus = BQK_kuresh }
@@ -6389,6 +6452,13 @@ focus_tree = {
 		ai_will_do = {
 			factor = 10
 			modifier = {
+				factor = 10
+				OR = {
+					has_completed_focus = BQK_star
+					has_completed_focus = BQK_alone
+				}
+			}
+			modifier = {
 				factor = 0.01
 				OR = {
 					NOT = { has_completed_focus = BQK_kuresh }
@@ -6400,8 +6470,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_food_teeth
-		icon = GFX_focus_generic_stockpile_fuel
-		x = 41
+		icon = GFX_BQK_food_teeth
+		x = 39
 		y = 14
 		cost = 4
 		prerequisite = { focus = BQK_beast_run }
@@ -6440,8 +6510,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_food_halls
-		icon = GFX_focus_generic_modernizing_agriculture
-		x = 41
+		icon = GFX_BQK_food_halls
+		x = 39
 		y = 15
 		cost = 4
 		prerequisite = { focus = BQK_food_teeth }
@@ -6497,8 +6567,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_food_waste
-		icon = GFX_goal_generic_oil_refinery
-		x = 41
+		icon = GFX_BQK_food_waste
+		x = 39
 		y = 16
 		cost = 4
 		prerequisite = { focus = BQK_food_halls }
@@ -6528,8 +6598,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_food_valleys
-		icon = GFX_focus_generic_farmland
-		x = 41
+		icon = GFX_BQK_food_valleys
+		x = 39
 		y = 17
 		cost = 4
 		prerequisite = { focus = BQK_food_waste }
@@ -6580,8 +6650,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_food_salt
-		icon = GFX_focus_generic_agricultural_subsidies
-		x = 41
+		icon = GFX_BQK_food_salt
+		x = 39
 		y = 18
 		cost = 4
 		prerequisite = { focus = BQK_food_valleys }
@@ -6641,8 +6711,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_food_fast
-		icon = GFX_focus_generic_jungle_training
-		x = 41
+		icon = GFX_BQK_food_fast
+		x = 39
 		y = 19
 		cost = 4
 		prerequisite = { focus = BQK_food_salt }
@@ -6674,8 +6744,8 @@ focus_tree = {
 	}
 	focus = {
 		id = BQK_food_larder
-		icon = GFX_focus_generic_modernize_agriculture_2
-		x = 41
+		icon = GFX_BQK_food_larder
+		x = 39
 		y = 20
 		cost = 7
 		prerequisite = { focus = BQK_food_fast }
@@ -6702,7 +6772,7 @@ focus_tree = {
 	focus = {
 		id = BQK_deep_call
 		icon = GFX_BQK_deep_call
-		x = 46
+		x = 44
 		y = 12
 		cost = 4
 		prerequisite = { focus = BQK_focus_9 }
@@ -6789,6 +6859,13 @@ focus_tree = {
 		ai_will_do = {
 			factor = 10
 			modifier = {
+				factor = 10
+				OR = {
+					has_completed_focus = BQK_star
+					has_completed_focus = BQK_alone
+				}
+			}
+			modifier = {
 				factor = 0.01
 				OR = {
 					NOT = { has_completed_focus = BQK_kuresh }
@@ -6801,7 +6878,7 @@ focus_tree = {
 	focus = {
 		id = BQK_deep_pens
 		icon = GFX_goal_generic_construct_naval_dockyard
-		x = 44
+		x = 42
 		y = 13
 		cost = 4
 		prerequisite = { focus = BQK_deep_call }
@@ -6856,6 +6933,13 @@ focus_tree = {
 		ai_will_do = {
 			factor = 10
 			modifier = {
+				factor = 10
+				OR = {
+					has_completed_focus = BQK_star
+					has_completed_focus = BQK_alone
+				}
+			}
+			modifier = {
 				factor = 0.01
 				OR = {
 					NOT = { has_completed_focus = BQK_kuresh }
@@ -6868,7 +6952,7 @@ focus_tree = {
 	focus = {
 		id = BQK_deep_stone
 		icon = GFX_focus_generic_refit_civilian_ships
-		x = 48
+		x = 46
 		y = 13
 		cost = 4
 		prerequisite = { focus = BQK_deep_call }
@@ -6896,6 +6980,13 @@ focus_tree = {
 		ai_will_do = {
 			factor = 10
 			modifier = {
+				factor = 10
+				OR = {
+					has_completed_focus = BQK_star
+					has_completed_focus = BQK_alone
+				}
+			}
+			modifier = {
 				factor = 0.01
 				OR = {
 					NOT = { has_completed_focus = BQK_kuresh }
@@ -6908,7 +6999,7 @@ focus_tree = {
 	focus = {
 		id = BQK_deep_brood
 		icon = GFX_BQK_deep_brood
-		x = 43
+		x = 41
 		y = 14
 		cost = 4
 		prerequisite = { focus = BQK_deep_pens }
@@ -6954,6 +7045,13 @@ focus_tree = {
 		ai_will_do = {
 			factor = 10
 			modifier = {
+				factor = 10
+				OR = {
+					has_completed_focus = BQK_star
+					has_completed_focus = BQK_alone
+				}
+			}
+			modifier = {
 				factor = 0.01
 				OR = {
 					NOT = { has_completed_focus = BQK_kuresh }
@@ -6966,7 +7064,7 @@ focus_tree = {
 	focus = {
 		id = BQK_deep_silent
 		icon = GFX_focus_generic_midget_submarines
-		x = 45
+		x = 43
 		y = 14
 		cost = 4
 		prerequisite = { focus = BQK_deep_pens }
@@ -7133,6 +7231,13 @@ focus_tree = {
 		ai_will_do = {
 			factor = 10
 			modifier = {
+				factor = 10
+				OR = {
+					has_completed_focus = BQK_star
+					has_completed_focus = BQK_alone
+				}
+			}
+			modifier = {
 				factor = 0.01
 				OR = {
 					NOT = { has_completed_focus = BQK_kuresh }
@@ -7145,7 +7250,7 @@ focus_tree = {
 	focus = {
 		id = BQK_deep_jaws
 		icon = GFX_focus_generic_torpedo_production
-		x = 47
+		x = 45
 		y = 14
 		cost = 4
 		prerequisite = { focus = BQK_deep_stone }
@@ -7312,6 +7417,13 @@ focus_tree = {
 		ai_will_do = {
 			factor = 10
 			modifier = {
+				factor = 10
+				OR = {
+					has_completed_focus = BQK_star
+					has_completed_focus = BQK_alone
+				}
+			}
+			modifier = {
 				factor = 0.01
 				OR = {
 					NOT = { has_completed_focus = BQK_kuresh }
@@ -7324,7 +7436,7 @@ focus_tree = {
 	focus = {
 		id = BQK_deep_grain
 		icon = GFX_goal_generic_wolf_pack
-		x = 49
+		x = 47
 		y = 14
 		cost = 4
 		prerequisite = { focus = BQK_deep_stone }
@@ -7491,6 +7603,13 @@ focus_tree = {
 		ai_will_do = {
 			factor = 10
 			modifier = {
+				factor = 10
+				OR = {
+					has_completed_focus = BQK_star
+					has_completed_focus = BQK_alone
+				}
+			}
+			modifier = {
 				factor = 0.01
 				OR = {
 					NOT = { has_completed_focus = BQK_kuresh }
@@ -7503,7 +7622,7 @@ focus_tree = {
 	focus = {
 		id = BQK_deep_hide
 		icon = GFX_goal_generic_navy_anti_submarine
-		x = 44
+		x = 42
 		y = 15
 		cost = 4
 		prerequisite = { focus = BQK_deep_brood }
@@ -7677,6 +7796,13 @@ focus_tree = {
 		ai_will_do = {
 			factor = 10
 			modifier = {
+				factor = 10
+				OR = {
+					has_completed_focus = BQK_star
+					has_completed_focus = BQK_alone
+				}
+			}
+			modifier = {
 				factor = 0.01
 				OR = {
 					NOT = { has_completed_focus = BQK_kuresh }
@@ -7689,7 +7815,7 @@ focus_tree = {
 	focus = {
 		id = BQK_deep_rings
 		icon = GFX_goal_generic_navy_doctrines_tactics
-		x = 48
+		x = 46
 		y = 15
 		cost = 4
 		prerequisite = { focus = BQK_deep_jaws }
@@ -7710,6 +7836,13 @@ focus_tree = {
 		ai_will_do = {
 			factor = 10
 			modifier = {
+				factor = 10
+				OR = {
+					has_completed_focus = BQK_star
+					has_completed_focus = BQK_alone
+				}
+			}
+			modifier = {
 				factor = 0.01
 				OR = {
 					NOT = { has_completed_focus = BQK_kuresh }
@@ -7722,7 +7855,7 @@ focus_tree = {
 	focus = {
 		id = BQK_deep_elder
 		icon = GFX_BQK_deep_elder
-		x = 46
+		x = 44
 		y = 16
 		cost = 4
 		prerequisite = { focus = BQK_deep_hide }
@@ -7771,6 +7904,13 @@ focus_tree = {
 		ai_will_do = {
 			factor = 10
 			modifier = {
+				factor = 10
+				OR = {
+					has_completed_focus = BQK_star
+					has_completed_focus = BQK_alone
+				}
+			}
+			modifier = {
 				factor = 0.01
 				OR = {
 					NOT = { has_completed_focus = BQK_kuresh }
@@ -7783,7 +7923,7 @@ focus_tree = {
 	focus = {
 		id = BQK_deep_temple
 		icon = GFX_focus_generic_coastal_fort
-		x = 46
+		x = 44
 		y = 17
 		cost = 4
 		prerequisite = { focus = BQK_deep_elder }
@@ -7841,6 +7981,13 @@ focus_tree = {
 		ai_will_do = {
 			factor = 10
 			modifier = {
+				factor = 10
+				OR = {
+					has_completed_focus = BQK_star
+					has_completed_focus = BQK_alone
+				}
+			}
+			modifier = {
 				factor = 0.01
 				OR = {
 					NOT = { has_completed_focus = BQK_kuresh }
@@ -7853,7 +8000,7 @@ focus_tree = {
 	focus = {
 		id = BQK_deep_teeth
 		icon = GFX_focus_generic_large_navy
-		x = 46
+		x = 44
 		y = 18
 		cost = 7
 		prerequisite = { focus = BQK_deep_temple }
@@ -8050,9 +8197,17 @@ focus_tree = {
 				}
 			}
 			add_war_support = 0.05
+			custom_effect_tooltip = BQK_unlocks_deep_teeth_doom_0
 		}
 		ai_will_do = {
 			factor = 15
+			modifier = {
+				factor = 10
+				OR = {
+					has_completed_focus = BQK_star
+					has_completed_focus = BQK_alone
+				}
+			}
 			modifier = {
 				factor = 0.01
 				OR = {
@@ -8066,7 +8221,7 @@ focus_tree = {
 	focus = {
 		id = BQK_open_keel
 		icon = GFX_BQK_open_keel
-		x = 57
+		x = 55
 		y = 12
 		cost = 4
 		prerequisite = { focus = BQK_focus_9 }
@@ -8106,44 +8261,17 @@ focus_tree = {
 				set_country_flag = BQK_ship_gal
 				BQK_ship_designs = yes
 			}
-			if = {
-				limit = { NOT = { OR = {
-				has_idea = BQK_spirit_sp_16
-				has_idea = BQK_spirit_sp_16_v1
-				has_idea = BQK_spirit_sp_16_v2
-				has_idea = BQK_spirit_sp_16_v3
-				has_idea = BQK_spirit_sp_16_v4
-				has_idea = BQK_spirit_sp_16_v5
-				has_idea = BQK_spirit_sp_16_v6
-				has_idea = BQK_spirit_sp_16_v7
-				has_idea = BQK_spirit_sp_16_v8
-				has_idea = BQK_spirit_sp_16_v9
-				has_idea = BQK_spirit_sp_16_v10
-				has_idea = BQK_spirit_sp_16_v11
-				has_idea = BQK_spirit_sp_16_v12
-				has_idea = BQK_spirit_sp_16_v13
-				has_idea = BQK_spirit_sp_16_v14
-				has_idea = BQK_spirit_sp_16_v15
-				has_idea = BQK_spirit_sp_16_v16
-				has_idea = BQK_spirit_sp_16_v17
-				has_idea = BQK_spirit_sp_16_v18
-				has_idea = BQK_spirit_sp_16_v19
-				has_idea = BQK_spirit_sp_16_v20
-				has_idea = BQK_spirit_sp_16_v21
-				has_idea = BQK_spirit_sp_16_v22
-				has_idea = BQK_spirit_sp_16_v23
-				has_idea = BQK_spirit_sp_16_v24
-				has_idea = BQK_spirit_sp_16_v25
-				has_idea = BQK_spirit_sp_16_v26
-				has_idea = BQK_spirit_sp_16_v27
-				has_idea = BQK_spirit_sp_16_v28
-				has_idea = BQK_spirit_sp_16_v29
-				has_idea = BQK_spirit_sp_16_v30
-				has_idea = BQK_spirit_sp_16_v31
-			} } }
-				add_ideas = BQK_spirit_sp_16
+			custom_effect_tooltip = BQK_dyn_sp_16_on_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_country_flag = BQK_dyn_sp_16_on } }
+					set_country_flag = BQK_dyn_sp_16_on
+					add_to_variable = { BQK_dyn_sp_16_navy_org_factor = 0.05 }
+					add_to_variable = { BQK_dyn_sp_16_naval_speed_factor = 0.05 }
+					add_dynamic_modifier = { modifier = BQK_dyn_sp_16 }
+					force_update_dynamic_modifier = yes
+				}
 			}
-			hidden_effect = { BQK_spirit_mods = yes }
 			random_owned_controlled_state = {
 				limit = {
 					is_owned_by = Z69
@@ -8174,6 +8302,13 @@ focus_tree = {
 		ai_will_do = {
 			factor = 10
 			modifier = {
+				factor = 10
+				OR = {
+					has_completed_focus = BQK_star
+					has_completed_focus = BQK_alone
+				}
+			}
+			modifier = {
 				factor = 0.01
 				OR = {
 					NOT = { has_completed_focus = BQK_kuresh }
@@ -8186,7 +8321,7 @@ focus_tree = {
 	focus = {
 		id = BQK_open_timber
 		icon = GFX_focus_generic_merchant_fleet
-		x = 53
+		x = 51
 		y = 13
 		cost = 4
 		prerequisite = { focus = BQK_open_keel }
@@ -8221,6 +8356,13 @@ focus_tree = {
 		ai_will_do = {
 			factor = 10
 			modifier = {
+				factor = 10
+				OR = {
+					has_completed_focus = BQK_star
+					has_completed_focus = BQK_alone
+				}
+			}
+			modifier = {
 				factor = 0.01
 				OR = {
 					NOT = { has_completed_focus = BQK_kuresh }
@@ -8233,7 +8375,7 @@ focus_tree = {
 	focus = {
 		id = BQK_open_guns
 		icon = GFX_focus_generic_battleship_guns
-		x = 57
+		x = 55
 		y = 13
 		cost = 4
 		prerequisite = { focus = BQK_open_keel }
@@ -8242,160 +8384,11 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_NAVY }
 		completion_reward = {
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16
-					add_idea = BQK_spirit_sp_16_v1
-				}
+			custom_effect_tooltip = BQK_dyn_sp_16_change_1
+			hidden_effect = {
+				add_to_variable = { BQK_dyn_sp_16_navy_screen_attack_factor = 0.1 }
+				force_update_dynamic_modifier = yes
 			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v2 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v2
-					add_idea = BQK_spirit_sp_16_v3
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v4 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v4
-					add_idea = BQK_spirit_sp_16_v5
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v6 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v6
-					add_idea = BQK_spirit_sp_16_v7
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v8 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v8
-					add_idea = BQK_spirit_sp_16_v9
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v10 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v10
-					add_idea = BQK_spirit_sp_16_v11
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v12 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v12
-					add_idea = BQK_spirit_sp_16_v13
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v14 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v14
-					add_idea = BQK_spirit_sp_16_v15
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v16 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v16
-					add_idea = BQK_spirit_sp_16_v17
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v18 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v18
-					add_idea = BQK_spirit_sp_16_v19
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v20 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v20
-					add_idea = BQK_spirit_sp_16_v21
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v22 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v22
-					add_idea = BQK_spirit_sp_16_v23
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v24 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v24
-					add_idea = BQK_spirit_sp_16_v25
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v26 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v26
-					add_idea = BQK_spirit_sp_16_v27
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v28 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v28
-					add_idea = BQK_spirit_sp_16_v29
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v30 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v30
-					add_idea = BQK_spirit_sp_16_v31
-				}
-			}
-			if = {
-				limit = {
-					NOT = {
-						OR = {
-							has_idea = BQK_spirit_sp_16
-							has_idea = BQK_spirit_sp_16_v1
-							has_idea = BQK_spirit_sp_16_v2
-							has_idea = BQK_spirit_sp_16_v3
-							has_idea = BQK_spirit_sp_16_v4
-							has_idea = BQK_spirit_sp_16_v5
-							has_idea = BQK_spirit_sp_16_v6
-							has_idea = BQK_spirit_sp_16_v7
-							has_idea = BQK_spirit_sp_16_v8
-							has_idea = BQK_spirit_sp_16_v9
-							has_idea = BQK_spirit_sp_16_v10
-							has_idea = BQK_spirit_sp_16_v11
-							has_idea = BQK_spirit_sp_16_v12
-							has_idea = BQK_spirit_sp_16_v13
-							has_idea = BQK_spirit_sp_16_v14
-							has_idea = BQK_spirit_sp_16_v15
-							has_idea = BQK_spirit_sp_16_v16
-							has_idea = BQK_spirit_sp_16_v17
-							has_idea = BQK_spirit_sp_16_v18
-							has_idea = BQK_spirit_sp_16_v19
-							has_idea = BQK_spirit_sp_16_v20
-							has_idea = BQK_spirit_sp_16_v21
-							has_idea = BQK_spirit_sp_16_v22
-							has_idea = BQK_spirit_sp_16_v23
-							has_idea = BQK_spirit_sp_16_v24
-							has_idea = BQK_spirit_sp_16_v25
-							has_idea = BQK_spirit_sp_16_v26
-							has_idea = BQK_spirit_sp_16_v27
-							has_idea = BQK_spirit_sp_16_v28
-							has_idea = BQK_spirit_sp_16_v29
-							has_idea = BQK_spirit_sp_16_v30
-							has_idea = BQK_spirit_sp_16_v31
-						}
-					}
-				}
-				custom_effect_tooltip = BQK_mod_sp_16_0_tt
-			}
-			hidden_effect = { set_country_flag = BQK_mod_sp_16_0 }
 			add_tech_bonus = {
 				name = BQK_bonus_ca_tech
 				bonus = 0.75
@@ -8405,6 +8398,13 @@ focus_tree = {
 		}
 		ai_will_do = {
 			factor = 10
+			modifier = {
+				factor = 10
+				OR = {
+					has_completed_focus = BQK_star
+					has_completed_focus = BQK_alone
+				}
+			}
 			modifier = {
 				factor = 0.01
 				OR = {
@@ -8418,7 +8418,7 @@ focus_tree = {
 	focus = {
 		id = BQK_open_crew
 		icon = GFX_focus_generic_naval_discipline
-		x = 61
+		x = 59
 		y = 13
 		cost = 4
 		prerequisite = { focus = BQK_open_keel }
@@ -8428,163 +8428,21 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_NAVY }
 		completion_reward = {
 			navy_experience = 50
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16
-					add_idea = BQK_spirit_sp_16_v2
-				}
+			custom_effect_tooltip = BQK_dyn_sp_16_change_2
+			hidden_effect = {
+				add_to_variable = { BQK_dyn_sp_16_navy_org_factor = 0.1 }
+				force_update_dynamic_modifier = yes
 			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v1 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v1
-					add_idea = BQK_spirit_sp_16_v3
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v4 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v4
-					add_idea = BQK_spirit_sp_16_v6
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v5 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v5
-					add_idea = BQK_spirit_sp_16_v7
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v8 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v8
-					add_idea = BQK_spirit_sp_16_v10
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v9 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v9
-					add_idea = BQK_spirit_sp_16_v11
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v12 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v12
-					add_idea = BQK_spirit_sp_16_v14
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v13 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v13
-					add_idea = BQK_spirit_sp_16_v15
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v16 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v16
-					add_idea = BQK_spirit_sp_16_v18
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v17 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v17
-					add_idea = BQK_spirit_sp_16_v19
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v20 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v20
-					add_idea = BQK_spirit_sp_16_v22
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v21 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v21
-					add_idea = BQK_spirit_sp_16_v23
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v24 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v24
-					add_idea = BQK_spirit_sp_16_v26
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v25 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v25
-					add_idea = BQK_spirit_sp_16_v27
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v28 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v28
-					add_idea = BQK_spirit_sp_16_v30
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v29 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v29
-					add_idea = BQK_spirit_sp_16_v31
-				}
-			}
-			if = {
-				limit = {
-					NOT = {
-						OR = {
-							has_idea = BQK_spirit_sp_16
-							has_idea = BQK_spirit_sp_16_v1
-							has_idea = BQK_spirit_sp_16_v2
-							has_idea = BQK_spirit_sp_16_v3
-							has_idea = BQK_spirit_sp_16_v4
-							has_idea = BQK_spirit_sp_16_v5
-							has_idea = BQK_spirit_sp_16_v6
-							has_idea = BQK_spirit_sp_16_v7
-							has_idea = BQK_spirit_sp_16_v8
-							has_idea = BQK_spirit_sp_16_v9
-							has_idea = BQK_spirit_sp_16_v10
-							has_idea = BQK_spirit_sp_16_v11
-							has_idea = BQK_spirit_sp_16_v12
-							has_idea = BQK_spirit_sp_16_v13
-							has_idea = BQK_spirit_sp_16_v14
-							has_idea = BQK_spirit_sp_16_v15
-							has_idea = BQK_spirit_sp_16_v16
-							has_idea = BQK_spirit_sp_16_v17
-							has_idea = BQK_spirit_sp_16_v18
-							has_idea = BQK_spirit_sp_16_v19
-							has_idea = BQK_spirit_sp_16_v20
-							has_idea = BQK_spirit_sp_16_v21
-							has_idea = BQK_spirit_sp_16_v22
-							has_idea = BQK_spirit_sp_16_v23
-							has_idea = BQK_spirit_sp_16_v24
-							has_idea = BQK_spirit_sp_16_v25
-							has_idea = BQK_spirit_sp_16_v26
-							has_idea = BQK_spirit_sp_16_v27
-							has_idea = BQK_spirit_sp_16_v28
-							has_idea = BQK_spirit_sp_16_v29
-							has_idea = BQK_spirit_sp_16_v30
-							has_idea = BQK_spirit_sp_16_v31
-						}
-					}
-				}
-				custom_effect_tooltip = BQK_mod_sp_16_1_tt
-			}
-			hidden_effect = { set_country_flag = BQK_mod_sp_16_1 }
 		}
 		ai_will_do = {
 			factor = 10
+			modifier = {
+				factor = 10
+				OR = {
+					has_completed_focus = BQK_star
+					has_completed_focus = BQK_alone
+				}
+			}
 			modifier = {
 				factor = 0.01
 				OR = {
@@ -8598,7 +8456,7 @@ focus_tree = {
 	focus = {
 		id = BQK_open_harbour
 		icon = GFX_goal_generic_construct_naval_dockyard
-		x = 52
+		x = 50
 		y = 14
 		cost = 4
 		prerequisite = { focus = BQK_open_timber }
@@ -8666,6 +8524,13 @@ focus_tree = {
 		ai_will_do = {
 			factor = 10
 			modifier = {
+				factor = 10
+				OR = {
+					has_completed_focus = BQK_star
+					has_completed_focus = BQK_alone
+				}
+			}
+			modifier = {
 				factor = 0.01
 				OR = {
 					NOT = { has_completed_focus = BQK_kuresh }
@@ -8678,7 +8543,7 @@ focus_tree = {
 	focus = {
 		id = BQK_open_great
 		icon = GFX_BQK_open_great
-		x = 54
+		x = 52
 		y = 14
 		cost = 4
 		prerequisite = { focus = BQK_open_timber }
@@ -8705,31 +8570,21 @@ focus_tree = {
 				set_country_flag = BQK_ship_great
 				BQK_ship_designs = yes
 			}
-			if = {
-				limit = { NOT = { OR = {
-				has_idea = BQK_spirit_sp_17
-				has_idea = BQK_spirit_sp_17_v1
-				has_idea = BQK_spirit_sp_17_v2
-				has_idea = BQK_spirit_sp_17_v3
-				has_idea = BQK_spirit_sp_17_v4
-				has_idea = BQK_spirit_sp_17_v5
-				has_idea = BQK_spirit_sp_17_v6
-				has_idea = BQK_spirit_sp_17_v7
-				has_idea = BQK_spirit_sp_17_v8
-				has_idea = BQK_spirit_sp_17_v9
-				has_idea = BQK_spirit_sp_17_v10
-				has_idea = BQK_spirit_sp_17_v11
-				has_idea = BQK_spirit_sp_17_v12
-				has_idea = BQK_spirit_sp_17_v13
-				has_idea = BQK_spirit_sp_17_v14
-				has_idea = BQK_spirit_sp_17_v15
-			} } }
-				add_ideas = BQK_spirit_sp_17
+			custom_effect_tooltip = BQK_dyn_sp_16_change_3
+			hidden_effect = {
+				add_to_variable = { BQK_dyn_sp_16_navy_capital_ship_attack_factor = 0.05 }
+				force_update_dynamic_modifier = yes
 			}
-			hidden_effect = { BQK_spirit_mods = yes }
 		}
 		ai_will_do = {
 			factor = 10
+			modifier = {
+				factor = 10
+				OR = {
+					has_completed_focus = BQK_star
+					has_completed_focus = BQK_alone
+				}
+			}
 			modifier = {
 				factor = 0.01
 				OR = {
@@ -8743,7 +8598,7 @@ focus_tree = {
 	focus = {
 		id = BQK_open_first
 		icon = GFX_BQK_open_first
-		x = 56
+		x = 54
 		y = 14
 		cost = 4
 		prerequisite = { focus = BQK_open_guns }
@@ -8785,6 +8640,13 @@ focus_tree = {
 		ai_will_do = {
 			factor = 10
 			modifier = {
+				factor = 10
+				OR = {
+					has_completed_focus = BQK_star
+					has_completed_focus = BQK_alone
+				}
+			}
+			modifier = {
 				factor = 0.01
 				OR = {
 					NOT = { has_completed_focus = BQK_kuresh }
@@ -8797,7 +8659,7 @@ focus_tree = {
 	focus = {
 		id = BQK_open_hounds
 		icon = GFX_goal_generic_navy_cruiser
-		x = 58
+		x = 56
 		y = 14
 		cost = 4
 		prerequisite = { focus = BQK_open_guns }
@@ -8819,163 +8681,21 @@ focus_tree = {
 				uses = 2
 				category = dd_tech
 			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16
-					add_idea = BQK_spirit_sp_16_v4
-				}
+			custom_effect_tooltip = BQK_dyn_sp_16_change_4
+			hidden_effect = {
+				add_to_variable = { BQK_dyn_sp_16_screening_efficiency = 0.1 }
+				force_update_dynamic_modifier = yes
 			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v1 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v1
-					add_idea = BQK_spirit_sp_16_v5
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v2 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v2
-					add_idea = BQK_spirit_sp_16_v6
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v3 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v3
-					add_idea = BQK_spirit_sp_16_v7
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v8 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v8
-					add_idea = BQK_spirit_sp_16_v12
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v9 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v9
-					add_idea = BQK_spirit_sp_16_v13
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v10 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v10
-					add_idea = BQK_spirit_sp_16_v14
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v11 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v11
-					add_idea = BQK_spirit_sp_16_v15
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v16 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v16
-					add_idea = BQK_spirit_sp_16_v20
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v17 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v17
-					add_idea = BQK_spirit_sp_16_v21
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v18 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v18
-					add_idea = BQK_spirit_sp_16_v22
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v19 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v19
-					add_idea = BQK_spirit_sp_16_v23
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v24 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v24
-					add_idea = BQK_spirit_sp_16_v28
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v25 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v25
-					add_idea = BQK_spirit_sp_16_v29
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v26 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v26
-					add_idea = BQK_spirit_sp_16_v30
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v27 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v27
-					add_idea = BQK_spirit_sp_16_v31
-				}
-			}
-			if = {
-				limit = {
-					NOT = {
-						OR = {
-							has_idea = BQK_spirit_sp_16
-							has_idea = BQK_spirit_sp_16_v1
-							has_idea = BQK_spirit_sp_16_v2
-							has_idea = BQK_spirit_sp_16_v3
-							has_idea = BQK_spirit_sp_16_v4
-							has_idea = BQK_spirit_sp_16_v5
-							has_idea = BQK_spirit_sp_16_v6
-							has_idea = BQK_spirit_sp_16_v7
-							has_idea = BQK_spirit_sp_16_v8
-							has_idea = BQK_spirit_sp_16_v9
-							has_idea = BQK_spirit_sp_16_v10
-							has_idea = BQK_spirit_sp_16_v11
-							has_idea = BQK_spirit_sp_16_v12
-							has_idea = BQK_spirit_sp_16_v13
-							has_idea = BQK_spirit_sp_16_v14
-							has_idea = BQK_spirit_sp_16_v15
-							has_idea = BQK_spirit_sp_16_v16
-							has_idea = BQK_spirit_sp_16_v17
-							has_idea = BQK_spirit_sp_16_v18
-							has_idea = BQK_spirit_sp_16_v19
-							has_idea = BQK_spirit_sp_16_v20
-							has_idea = BQK_spirit_sp_16_v21
-							has_idea = BQK_spirit_sp_16_v22
-							has_idea = BQK_spirit_sp_16_v23
-							has_idea = BQK_spirit_sp_16_v24
-							has_idea = BQK_spirit_sp_16_v25
-							has_idea = BQK_spirit_sp_16_v26
-							has_idea = BQK_spirit_sp_16_v27
-							has_idea = BQK_spirit_sp_16_v28
-							has_idea = BQK_spirit_sp_16_v29
-							has_idea = BQK_spirit_sp_16_v30
-							has_idea = BQK_spirit_sp_16_v31
-						}
-					}
-				}
-				custom_effect_tooltip = BQK_mod_sp_16_2_tt
-			}
-			hidden_effect = { set_country_flag = BQK_mod_sp_16_2 }
 		}
 		ai_will_do = {
 			factor = 10
+			modifier = {
+				factor = 10
+				OR = {
+					has_completed_focus = BQK_star
+					has_completed_focus = BQK_alone
+				}
+			}
 			modifier = {
 				factor = 0.01
 				OR = {
@@ -8989,7 +8709,7 @@ focus_tree = {
 	focus = {
 		id = BQK_open_charts
 		icon = GFX_focus_generic_navy_research_bonus
-		x = 60
+		x = 58
 		y = 14
 		cost = 4
 		prerequisite = { focus = BQK_open_crew }
@@ -8998,163 +8718,22 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_NAVY }
 		completion_reward = {
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16
-					add_idea = BQK_spirit_sp_16_v8
-				}
+			custom_effect_tooltip = BQK_dyn_sp_16_change_5
+			hidden_effect = {
+				add_to_variable = { BQK_dyn_sp_16_spotting_chance = 0.1 }
+				add_to_variable = { BQK_dyn_sp_16_navy_max_range_factor = 0.15 }
+				force_update_dynamic_modifier = yes
 			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v1 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v1
-					add_idea = BQK_spirit_sp_16_v9
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v2 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v2
-					add_idea = BQK_spirit_sp_16_v10
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v3 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v3
-					add_idea = BQK_spirit_sp_16_v11
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v4 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v4
-					add_idea = BQK_spirit_sp_16_v12
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v5 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v5
-					add_idea = BQK_spirit_sp_16_v13
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v6 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v6
-					add_idea = BQK_spirit_sp_16_v14
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v7 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v7
-					add_idea = BQK_spirit_sp_16_v15
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v16 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v16
-					add_idea = BQK_spirit_sp_16_v24
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v17 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v17
-					add_idea = BQK_spirit_sp_16_v25
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v18 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v18
-					add_idea = BQK_spirit_sp_16_v26
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v19 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v19
-					add_idea = BQK_spirit_sp_16_v27
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v20 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v20
-					add_idea = BQK_spirit_sp_16_v28
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v21 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v21
-					add_idea = BQK_spirit_sp_16_v29
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v22 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v22
-					add_idea = BQK_spirit_sp_16_v30
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v23 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v23
-					add_idea = BQK_spirit_sp_16_v31
-				}
-			}
-			if = {
-				limit = {
-					NOT = {
-						OR = {
-							has_idea = BQK_spirit_sp_16
-							has_idea = BQK_spirit_sp_16_v1
-							has_idea = BQK_spirit_sp_16_v2
-							has_idea = BQK_spirit_sp_16_v3
-							has_idea = BQK_spirit_sp_16_v4
-							has_idea = BQK_spirit_sp_16_v5
-							has_idea = BQK_spirit_sp_16_v6
-							has_idea = BQK_spirit_sp_16_v7
-							has_idea = BQK_spirit_sp_16_v8
-							has_idea = BQK_spirit_sp_16_v9
-							has_idea = BQK_spirit_sp_16_v10
-							has_idea = BQK_spirit_sp_16_v11
-							has_idea = BQK_spirit_sp_16_v12
-							has_idea = BQK_spirit_sp_16_v13
-							has_idea = BQK_spirit_sp_16_v14
-							has_idea = BQK_spirit_sp_16_v15
-							has_idea = BQK_spirit_sp_16_v16
-							has_idea = BQK_spirit_sp_16_v17
-							has_idea = BQK_spirit_sp_16_v18
-							has_idea = BQK_spirit_sp_16_v19
-							has_idea = BQK_spirit_sp_16_v20
-							has_idea = BQK_spirit_sp_16_v21
-							has_idea = BQK_spirit_sp_16_v22
-							has_idea = BQK_spirit_sp_16_v23
-							has_idea = BQK_spirit_sp_16_v24
-							has_idea = BQK_spirit_sp_16_v25
-							has_idea = BQK_spirit_sp_16_v26
-							has_idea = BQK_spirit_sp_16_v27
-							has_idea = BQK_spirit_sp_16_v28
-							has_idea = BQK_spirit_sp_16_v29
-							has_idea = BQK_spirit_sp_16_v30
-							has_idea = BQK_spirit_sp_16_v31
-						}
-					}
-				}
-				custom_effect_tooltip = BQK_mod_sp_16_3_tt
-			}
-			hidden_effect = { set_country_flag = BQK_mod_sp_16_3 }
 		}
 		ai_will_do = {
 			factor = 10
+			modifier = {
+				factor = 10
+				OR = {
+					has_completed_focus = BQK_star
+					has_completed_focus = BQK_alone
+				}
+			}
 			modifier = {
 				factor = 0.01
 				OR = {
@@ -9168,7 +8747,7 @@ focus_tree = {
 	focus = {
 		id = BQK_open_back
 		icon = GFX_BQK_open_back
-		x = 62
+		x = 60
 		y = 14
 		cost = 4
 		prerequisite = { focus = BQK_open_crew }
@@ -9211,6 +8790,13 @@ focus_tree = {
 		ai_will_do = {
 			factor = 10
 			modifier = {
+				factor = 10
+				OR = {
+					has_completed_focus = BQK_star
+					has_completed_focus = BQK_alone
+				}
+			}
+			modifier = {
 				factor = 0.01
 				OR = {
 					NOT = { has_completed_focus = BQK_kuresh }
@@ -9223,7 +8809,7 @@ focus_tree = {
 	focus = {
 		id = BQK_open_iron
 		icon = GFX_focus_generic_navy_battleship2
-		x = 52
+		x = 50
 		y = 15
 		cost = 4
 		prerequisite = { focus = BQK_open_harbour }
@@ -9238,91 +8824,21 @@ focus_tree = {
 				uses = 2
 				category = bb_tech
 			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_17 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_17
-					add_idea = BQK_spirit_sp_17_v1
-				}
+			custom_effect_tooltip = BQK_dyn_sp_16_change_6
+			hidden_effect = {
+				add_to_variable = { BQK_dyn_sp_16_navy_capital_ship_defence_factor = 0.1 }
+				force_update_dynamic_modifier = yes
 			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_17_v2 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_17_v2
-					add_idea = BQK_spirit_sp_17_v3
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_17_v4 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_17_v4
-					add_idea = BQK_spirit_sp_17_v5
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_17_v6 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_17_v6
-					add_idea = BQK_spirit_sp_17_v7
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_17_v8 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_17_v8
-					add_idea = BQK_spirit_sp_17_v9
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_17_v10 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_17_v10
-					add_idea = BQK_spirit_sp_17_v11
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_17_v12 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_17_v12
-					add_idea = BQK_spirit_sp_17_v13
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_17_v14 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_17_v14
-					add_idea = BQK_spirit_sp_17_v15
-				}
-			}
-			if = {
-				limit = {
-					NOT = {
-						OR = {
-							has_idea = BQK_spirit_sp_17
-							has_idea = BQK_spirit_sp_17_v1
-							has_idea = BQK_spirit_sp_17_v2
-							has_idea = BQK_spirit_sp_17_v3
-							has_idea = BQK_spirit_sp_17_v4
-							has_idea = BQK_spirit_sp_17_v5
-							has_idea = BQK_spirit_sp_17_v6
-							has_idea = BQK_spirit_sp_17_v7
-							has_idea = BQK_spirit_sp_17_v8
-							has_idea = BQK_spirit_sp_17_v9
-							has_idea = BQK_spirit_sp_17_v10
-							has_idea = BQK_spirit_sp_17_v11
-							has_idea = BQK_spirit_sp_17_v12
-							has_idea = BQK_spirit_sp_17_v13
-							has_idea = BQK_spirit_sp_17_v14
-							has_idea = BQK_spirit_sp_17_v15
-						}
-					}
-				}
-				custom_effect_tooltip = BQK_mod_sp_17_0_tt
-			}
-			hidden_effect = { set_country_flag = BQK_mod_sp_17_0 }
 		}
 		ai_will_do = {
 			factor = 10
+			modifier = {
+				factor = 10
+				OR = {
+					has_completed_focus = BQK_star
+					has_completed_focus = BQK_alone
+				}
+			}
 			modifier = {
 				factor = 0.01
 				OR = {
@@ -9336,7 +8852,7 @@ focus_tree = {
 	focus = {
 		id = BQK_open_drum
 		icon = GFX_focus_generic_battleship_guns
-		x = 54
+		x = 52
 		y = 15
 		cost = 4
 		prerequisite = { focus = BQK_open_great }
@@ -9345,91 +8861,21 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_NAVY }
 		completion_reward = {
-			if = {
-				limit = { has_idea = BQK_spirit_sp_17 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_17
-					add_idea = BQK_spirit_sp_17_v2
-				}
+			custom_effect_tooltip = BQK_dyn_sp_16_change_7
+			hidden_effect = {
+				add_to_variable = { BQK_dyn_sp_16_navy_capital_ship_attack_factor = 0.1 }
+				force_update_dynamic_modifier = yes
 			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_17_v1 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_17_v1
-					add_idea = BQK_spirit_sp_17_v3
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_17_v4 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_17_v4
-					add_idea = BQK_spirit_sp_17_v6
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_17_v5 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_17_v5
-					add_idea = BQK_spirit_sp_17_v7
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_17_v8 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_17_v8
-					add_idea = BQK_spirit_sp_17_v10
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_17_v9 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_17_v9
-					add_idea = BQK_spirit_sp_17_v11
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_17_v12 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_17_v12
-					add_idea = BQK_spirit_sp_17_v14
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_17_v13 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_17_v13
-					add_idea = BQK_spirit_sp_17_v15
-				}
-			}
-			if = {
-				limit = {
-					NOT = {
-						OR = {
-							has_idea = BQK_spirit_sp_17
-							has_idea = BQK_spirit_sp_17_v1
-							has_idea = BQK_spirit_sp_17_v2
-							has_idea = BQK_spirit_sp_17_v3
-							has_idea = BQK_spirit_sp_17_v4
-							has_idea = BQK_spirit_sp_17_v5
-							has_idea = BQK_spirit_sp_17_v6
-							has_idea = BQK_spirit_sp_17_v7
-							has_idea = BQK_spirit_sp_17_v8
-							has_idea = BQK_spirit_sp_17_v9
-							has_idea = BQK_spirit_sp_17_v10
-							has_idea = BQK_spirit_sp_17_v11
-							has_idea = BQK_spirit_sp_17_v12
-							has_idea = BQK_spirit_sp_17_v13
-							has_idea = BQK_spirit_sp_17_v14
-							has_idea = BQK_spirit_sp_17_v15
-						}
-					}
-				}
-				custom_effect_tooltip = BQK_mod_sp_17_1_tt
-			}
-			hidden_effect = { set_country_flag = BQK_mod_sp_17_1 }
 		}
 		ai_will_do = {
 			factor = 10
+			modifier = {
+				factor = 10
+				OR = {
+					has_completed_focus = BQK_star
+					has_completed_focus = BQK_alone
+				}
+			}
 			modifier = {
 				factor = 0.01
 				OR = {
@@ -9443,7 +8889,7 @@ focus_tree = {
 	focus = {
 		id = BQK_open_line
 		icon = GFX_goal_generic_navy_doctrines_tactics
-		x = 57
+		x = 55
 		y = 15
 		cost = 4
 		prerequisite = { focus = BQK_open_first }
@@ -9459,91 +8905,21 @@ focus_tree = {
 				uses = 1
 				category = naval_doctrine
 			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_17 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_17
-					add_idea = BQK_spirit_sp_17_v4
-				}
+			custom_effect_tooltip = BQK_dyn_sp_16_change_8
+			hidden_effect = {
+				add_to_variable = { BQK_dyn_sp_16_new_fleet_in_being_mastery_gain_factor = 0.15 }
+				force_update_dynamic_modifier = yes
 			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_17_v1 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_17_v1
-					add_idea = BQK_spirit_sp_17_v5
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_17_v2 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_17_v2
-					add_idea = BQK_spirit_sp_17_v6
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_17_v3 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_17_v3
-					add_idea = BQK_spirit_sp_17_v7
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_17_v8 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_17_v8
-					add_idea = BQK_spirit_sp_17_v12
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_17_v9 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_17_v9
-					add_idea = BQK_spirit_sp_17_v13
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_17_v10 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_17_v10
-					add_idea = BQK_spirit_sp_17_v14
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_17_v11 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_17_v11
-					add_idea = BQK_spirit_sp_17_v15
-				}
-			}
-			if = {
-				limit = {
-					NOT = {
-						OR = {
-							has_idea = BQK_spirit_sp_17
-							has_idea = BQK_spirit_sp_17_v1
-							has_idea = BQK_spirit_sp_17_v2
-							has_idea = BQK_spirit_sp_17_v3
-							has_idea = BQK_spirit_sp_17_v4
-							has_idea = BQK_spirit_sp_17_v5
-							has_idea = BQK_spirit_sp_17_v6
-							has_idea = BQK_spirit_sp_17_v7
-							has_idea = BQK_spirit_sp_17_v8
-							has_idea = BQK_spirit_sp_17_v9
-							has_idea = BQK_spirit_sp_17_v10
-							has_idea = BQK_spirit_sp_17_v11
-							has_idea = BQK_spirit_sp_17_v12
-							has_idea = BQK_spirit_sp_17_v13
-							has_idea = BQK_spirit_sp_17_v14
-							has_idea = BQK_spirit_sp_17_v15
-						}
-					}
-				}
-				custom_effect_tooltip = BQK_mod_sp_17_2_tt
-			}
-			hidden_effect = { set_country_flag = BQK_mod_sp_17_2 }
 		}
 		ai_will_do = {
 			factor = 10
+			modifier = {
+				factor = 10
+				OR = {
+					has_completed_focus = BQK_star
+					has_completed_focus = BQK_alone
+				}
+			}
 			modifier = {
 				factor = 0.01
 				OR = {
@@ -9557,7 +8933,7 @@ focus_tree = {
 	focus = {
 		id = BQK_open_barges
 		icon = GFX_focus_generic_naval_invasion
-		x = 60
+		x = 58
 		y = 15
 		cost = 4
 		prerequisite = { focus = BQK_open_charts }
@@ -9616,6 +8992,13 @@ focus_tree = {
 		ai_will_do = {
 			factor = 10
 			modifier = {
+				factor = 10
+				OR = {
+					has_completed_focus = BQK_star
+					has_completed_focus = BQK_alone
+				}
+			}
+			modifier = {
 				factor = 0.01
 				OR = {
 					NOT = { has_completed_focus = BQK_kuresh }
@@ -9628,7 +9011,7 @@ focus_tree = {
 	focus = {
 		id = BQK_open_swim
 		icon = GFX_focus_generic_air_carrier
-		x = 62
+		x = 60
 		y = 15
 		cost = 4
 		prerequisite = { focus = BQK_open_back }
@@ -9693,6 +9076,13 @@ focus_tree = {
 		ai_will_do = {
 			factor = 10
 			modifier = {
+				factor = 10
+				OR = {
+					has_completed_focus = BQK_star
+					has_completed_focus = BQK_alone
+				}
+			}
+			modifier = {
 				factor = 0.01
 				OR = {
 					NOT = { has_completed_focus = BQK_kuresh }
@@ -9705,7 +9095,7 @@ focus_tree = {
 	focus = {
 		id = BQK_open_flag
 		icon = GFX_BQK_open_flag
-		x = 53
+		x = 51
 		y = 16
 		cost = 4
 		prerequisite = { focus = BQK_open_iron }
@@ -9740,6 +9130,13 @@ focus_tree = {
 		ai_will_do = {
 			factor = 10
 			modifier = {
+				factor = 10
+				OR = {
+					has_completed_focus = BQK_star
+					has_completed_focus = BQK_alone
+				}
+			}
+			modifier = {
 				factor = 0.01
 				OR = {
 					NOT = { has_completed_focus = BQK_kuresh }
@@ -9752,7 +9149,7 @@ focus_tree = {
 	focus = {
 		id = BQK_open_asur
 		icon = GFX_goal_generic_navy_anti_submarine
-		x = 57
+		x = 55
 		y = 16
 		cost = 4
 		prerequisite = { focus = BQK_open_line }
@@ -9762,163 +9159,22 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_NAVY }
 		completion_reward = {
 			navy_experience = 50
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16
-					add_idea = BQK_spirit_sp_16_v16
-				}
+			custom_effect_tooltip = BQK_dyn_sp_16_change_9
+			hidden_effect = {
+				add_to_variable = { BQK_dyn_sp_16_positioning = 0.1 }
+				add_to_variable = { BQK_dyn_sp_16_naval_coordination = 0.1 }
+				force_update_dynamic_modifier = yes
 			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v1 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v1
-					add_idea = BQK_spirit_sp_16_v17
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v2 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v2
-					add_idea = BQK_spirit_sp_16_v18
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v3 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v3
-					add_idea = BQK_spirit_sp_16_v19
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v4 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v4
-					add_idea = BQK_spirit_sp_16_v20
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v5 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v5
-					add_idea = BQK_spirit_sp_16_v21
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v6 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v6
-					add_idea = BQK_spirit_sp_16_v22
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v7 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v7
-					add_idea = BQK_spirit_sp_16_v23
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v8 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v8
-					add_idea = BQK_spirit_sp_16_v24
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v9 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v9
-					add_idea = BQK_spirit_sp_16_v25
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v10 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v10
-					add_idea = BQK_spirit_sp_16_v26
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v11 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v11
-					add_idea = BQK_spirit_sp_16_v27
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v12 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v12
-					add_idea = BQK_spirit_sp_16_v28
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v13 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v13
-					add_idea = BQK_spirit_sp_16_v29
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v14 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v14
-					add_idea = BQK_spirit_sp_16_v30
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_16_v15 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_16_v15
-					add_idea = BQK_spirit_sp_16_v31
-				}
-			}
-			if = {
-				limit = {
-					NOT = {
-						OR = {
-							has_idea = BQK_spirit_sp_16
-							has_idea = BQK_spirit_sp_16_v1
-							has_idea = BQK_spirit_sp_16_v2
-							has_idea = BQK_spirit_sp_16_v3
-							has_idea = BQK_spirit_sp_16_v4
-							has_idea = BQK_spirit_sp_16_v5
-							has_idea = BQK_spirit_sp_16_v6
-							has_idea = BQK_spirit_sp_16_v7
-							has_idea = BQK_spirit_sp_16_v8
-							has_idea = BQK_spirit_sp_16_v9
-							has_idea = BQK_spirit_sp_16_v10
-							has_idea = BQK_spirit_sp_16_v11
-							has_idea = BQK_spirit_sp_16_v12
-							has_idea = BQK_spirit_sp_16_v13
-							has_idea = BQK_spirit_sp_16_v14
-							has_idea = BQK_spirit_sp_16_v15
-							has_idea = BQK_spirit_sp_16_v16
-							has_idea = BQK_spirit_sp_16_v17
-							has_idea = BQK_spirit_sp_16_v18
-							has_idea = BQK_spirit_sp_16_v19
-							has_idea = BQK_spirit_sp_16_v20
-							has_idea = BQK_spirit_sp_16_v21
-							has_idea = BQK_spirit_sp_16_v22
-							has_idea = BQK_spirit_sp_16_v23
-							has_idea = BQK_spirit_sp_16_v24
-							has_idea = BQK_spirit_sp_16_v25
-							has_idea = BQK_spirit_sp_16_v26
-							has_idea = BQK_spirit_sp_16_v27
-							has_idea = BQK_spirit_sp_16_v28
-							has_idea = BQK_spirit_sp_16_v29
-							has_idea = BQK_spirit_sp_16_v30
-							has_idea = BQK_spirit_sp_16_v31
-						}
-					}
-				}
-				custom_effect_tooltip = BQK_mod_sp_16_4_tt
-			}
-			hidden_effect = { set_country_flag = BQK_mod_sp_16_4 }
 		}
 		ai_will_do = {
 			factor = 10
+			modifier = {
+				factor = 10
+				OR = {
+					has_completed_focus = BQK_star
+					has_completed_focus = BQK_alone
+				}
+			}
 			modifier = {
 				factor = 0.01
 				OR = {
@@ -9932,7 +9188,7 @@ focus_tree = {
 	focus = {
 		id = BQK_open_riders
 		icon = GFX_goal_generic_air_naval_bomber
-		x = 61
+		x = 59
 		y = 16
 		cost = 4
 		prerequisite = { focus = BQK_open_swim }
@@ -9993,6 +9249,13 @@ focus_tree = {
 		ai_will_do = {
 			factor = 10
 			modifier = {
+				factor = 10
+				OR = {
+					has_completed_focus = BQK_star
+					has_completed_focus = BQK_alone
+				}
+			}
+			modifier = {
 				factor = 0.01
 				OR = {
 					NOT = { has_completed_focus = BQK_kuresh }
@@ -10005,7 +9268,7 @@ focus_tree = {
 	focus = {
 		id = BQK_open_wings
 		icon = GFX_BQK_open_wings
-		x = 61
+		x = 59
 		y = 17
 		cost = 4
 		prerequisite = { focus = BQK_open_riders }
@@ -10042,6 +9305,13 @@ focus_tree = {
 		ai_will_do = {
 			factor = 10
 			modifier = {
+				factor = 10
+				OR = {
+					has_completed_focus = BQK_star
+					has_completed_focus = BQK_alone
+				}
+			}
+			modifier = {
 				factor = 0.01
 				OR = {
 					NOT = { has_completed_focus = BQK_kuresh }
@@ -10054,9 +9324,9 @@ focus_tree = {
 	focus = {
 		id = BQK_open_final
 		icon = GFX_focus_generic_large_navy
-		x = 57
+		x = 55
 		y = 18
-		cost = 10
+		cost = 7
 		prerequisite = { focus = BQK_open_flag }
 		prerequisite = { focus = BQK_open_asur }
 		prerequisite = { focus = BQK_open_wings }
@@ -10065,88 +9335,12 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_NAVY }
 		completion_reward = {
-			if = {
-				limit = { has_idea = BQK_spirit_sp_17 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_17
-					add_idea = BQK_spirit_sp_17_v8
-				}
+			custom_effect_tooltip = BQK_dyn_sp_16_change_10
+			hidden_effect = {
+				add_to_variable = { BQK_dyn_sp_16_naval_damage_factor = 0.1 }
+				add_to_variable = { BQK_dyn_sp_16_naval_defense_factor = 0.1 }
+				force_update_dynamic_modifier = yes
 			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_17_v1 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_17_v1
-					add_idea = BQK_spirit_sp_17_v9
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_17_v2 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_17_v2
-					add_idea = BQK_spirit_sp_17_v10
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_17_v3 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_17_v3
-					add_idea = BQK_spirit_sp_17_v11
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_17_v4 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_17_v4
-					add_idea = BQK_spirit_sp_17_v12
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_17_v5 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_17_v5
-					add_idea = BQK_spirit_sp_17_v13
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_17_v6 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_17_v6
-					add_idea = BQK_spirit_sp_17_v14
-				}
-			}
-			if = {
-				limit = { has_idea = BQK_spirit_sp_17_v7 }
-				swap_ideas = {
-					remove_idea = BQK_spirit_sp_17_v7
-					add_idea = BQK_spirit_sp_17_v15
-				}
-			}
-			if = {
-				limit = {
-					NOT = {
-						OR = {
-							has_idea = BQK_spirit_sp_17
-							has_idea = BQK_spirit_sp_17_v1
-							has_idea = BQK_spirit_sp_17_v2
-							has_idea = BQK_spirit_sp_17_v3
-							has_idea = BQK_spirit_sp_17_v4
-							has_idea = BQK_spirit_sp_17_v5
-							has_idea = BQK_spirit_sp_17_v6
-							has_idea = BQK_spirit_sp_17_v7
-							has_idea = BQK_spirit_sp_17_v8
-							has_idea = BQK_spirit_sp_17_v9
-							has_idea = BQK_spirit_sp_17_v10
-							has_idea = BQK_spirit_sp_17_v11
-							has_idea = BQK_spirit_sp_17_v12
-							has_idea = BQK_spirit_sp_17_v13
-							has_idea = BQK_spirit_sp_17_v14
-							has_idea = BQK_spirit_sp_17_v15
-						}
-					}
-				}
-				custom_effect_tooltip = BQK_mod_sp_17_3_tt
-			}
-			hidden_effect = { set_country_flag = BQK_mod_sp_17_3 }
 			custom_effect_tooltip = BQK_launch_gal_3_tt
 			hidden_effect = {
 				if = {
@@ -10195,9 +9389,17 @@ focus_tree = {
 				}
 			}
 			add_war_support = 0.1
+			custom_effect_tooltip = BQK_unlocks_open_final_doom_0
 		}
 		ai_will_do = {
 			factor = 15
+			modifier = {
+				factor = 10
+				OR = {
+					has_completed_focus = BQK_star
+					has_completed_focus = BQK_alone
+				}
+			}
 			modifier = {
 				factor = 0.01
 				OR = {
@@ -10211,9 +9413,9 @@ focus_tree = {
 	focus = {
 		id = BQK_lost_damned
 		icon = GFX_focus_generic_large_navy
-		x = 18
-		y = 14
-		cost = 5
+		x = 14
+		y = 16
+		cost = 1.43
 		prerequisite = { focus = BQK_alone }
 		bypass = {
 			H32 = { exists = no }
@@ -10224,13 +9426,15 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			if = {
-				limit = {
-					is_in_faction = no
-					is_subject = no
+			hidden_effect = {
+				if = {
+					limit = {
+						is_in_faction = no
+						is_subject = no
+					}
+					set_rule = { can_create_factions = yes }
+					create_faction = BQK_FACTION_THE_SOUTHERN_APOCALYPSE
 				}
-				set_rule = { can_create_factions = yes }
-				create_faction = BQK_FACTION_SOUTHERN_ALLIANCE
 			}
 			if = {
 				limit = {
@@ -10240,15 +9444,17 @@ focus_tree = {
 					NOT = { is_subject_of = H32 }
 					NOT = { H32 = { is_subject_of = Z69 } }
 				}
-				H32 = { country_event = { id = BQK.21 hours = 6 } }
+				H32 = { country_event = { id = BQK.24 hours = 6 } }
 			}
-			if = {
-				limit = {
-					is_in_faction = no
-					is_subject = no
+			hidden_effect = {
+				if = {
+					limit = {
+						is_in_faction = no
+						is_subject = no
+					}
+					set_rule = { can_create_factions = yes }
+					create_faction = BQK_FACTION_THE_SOUTHERN_APOCALYPSE
 				}
-				set_rule = { can_create_factions = yes }
-				create_faction = BQK_FACTION_SOUTHERN_ALLIANCE
 			}
 			if = {
 				limit = {
@@ -10258,7 +9464,11 @@ focus_tree = {
 					NOT = { is_subject_of = V20 }
 					NOT = { V20 = { is_subject_of = Z69 } }
 				}
-				V20 = { country_event = { id = BQK.24 hours = 6 } }
+				V20 = { country_event = { id = BQK.27 hours = 6 } }
+			}
+			if = {
+				limit = { Z69 = { exists = yes } }
+				Z69 = { country_event = { id = BQK.1025 } }
 			}
 		}
 		ai_will_do = {
@@ -10267,6 +9477,1125 @@ focus_tree = {
 				factor = 0
 				NOT = { has_completed_focus = BQK_deep_teeth }
 				NOT = { has_completed_focus = BQK_open_final }
+			}
+		}
+	}
+	focus = {
+		id = BQK_focus_10
+		icon = GFX_goal_generic_political_pressure
+		x = 66
+		y = 11
+		cost = 5
+		prerequisite = { focus = BQK_kuresh }
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+
+		}
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0.01
+				OR = {
+					NOT = { has_completed_focus = BQK_kuresh }
+					NOT = { has_completed_focus = BQK_camp_cut3 }
+				}
+				BQK_goal_focus_open = yes
+			}
+		}
+	}
+	focus = {
+		id = BQK_focus_11
+		icon = GFX_goal_generic_political_pressure
+		x = 5
+		y = 13
+		cost = 5
+		prerequisite = { focus = BQK_camp_cut3 }
+		prerequisite = { focus = BQK_kuresh }
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = {
+				limit = { Z69 = { exists = yes } }
+				Z69 = { country_event = { id = BQK.1026 } }
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0.01
+				OR = {
+					NOT = { has_completed_focus = BQK_kuresh }
+					NOT = { has_completed_focus = BQK_camp_cut3 }
+				}
+				BQK_goal_focus_open = yes
+			}
+		}
+	}
+	focus = {
+		id = BQK_mr_survey
+		icon = GFX_BQK_mr_survey
+		x = 3
+		y = 14
+		cost = 3
+		prerequisite = { focus = BQK_focus_11 }
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = {
+				name = BQK_bonus_excavation_tech
+				bonus = 0.5
+				uses = 1
+				category = excavation_tech
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0.01
+				OR = {
+					NOT = { has_completed_focus = BQK_kuresh }
+					NOT = { has_completed_focus = BQK_camp_cut3 }
+				}
+				BQK_goal_focus_open = yes
+			}
+		}
+	}
+	focus = {
+		id = BQK_mr_bogiron
+		icon = GFX_BQK_mr_bogiron
+		x = 2
+		y = 15
+		cost = 3
+		prerequisite = { focus = BQK_mr_survey }
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			438 = {
+				if = {
+					limit = { is_owned_by = Z69 }
+					add_resource = {
+						type = steel
+						amount = 8
+					}
+				}
+			}
+			424 = {
+				if = {
+					limit = { is_owned_by = Z69 }
+					add_resource = {
+						type = steel
+						amount = 8
+					}
+				}
+			}
+			439 = {
+				if = {
+					limit = { is_owned_by = Z69 }
+					add_resource = {
+						type = steel
+						amount = 8
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0.01
+				OR = {
+					NOT = { has_completed_focus = BQK_kuresh }
+					NOT = { has_completed_focus = BQK_camp_cut3 }
+				}
+				BQK_goal_focus_open = yes
+			}
+		}
+	}
+	focus = {
+		id = BQK_mr_drain
+		icon = GFX_BQK_mr_drain
+		x = 3
+		y = 16
+		cost = 3
+		prerequisite = { focus = BQK_mr_bogiron }
+		prerequisite = { focus = BQK_mr_green }
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = BQK_marsh_change_1
+			hidden_effect = {
+				BQK_marsh_begin = yes
+				add_to_variable = { BQK_marsh_rate = 2 }
+				BQK_marsh_sum = yes
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0.01
+				OR = {
+					NOT = { has_completed_focus = BQK_kuresh }
+					NOT = { has_completed_focus = BQK_camp_cut3 }
+				}
+				BQK_goal_focus_open = yes
+			}
+		}
+	}
+	focus = {
+		id = BQK_mr_green
+		icon = GFX_BQK_mr_green
+		x = 4
+		y = 15
+		cost = 3
+		prerequisite = { focus = BQK_mr_survey }
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			424 = {
+				if = {
+					limit = { is_owned_by = Z69 }
+					add_resource = {
+						type = chromium
+						amount = 4
+					}
+				}
+			}
+			438 = {
+				if = {
+					limit = { is_owned_by = Z69 }
+					add_resource = {
+						type = chromium
+						amount = 4
+					}
+				}
+			}
+			427 = {
+				if = {
+					limit = { is_owned_by = Z69 }
+					add_resource = {
+						type = chromium
+						amount = 4
+					}
+				}
+			}
+			unlock_decision_tooltip = BQK_dec_warpstone
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0.01
+				OR = {
+					NOT = { has_completed_focus = BQK_kuresh }
+					NOT = { has_completed_focus = BQK_camp_cut3 }
+				}
+				BQK_goal_focus_open = yes
+			}
+		}
+	}
+	focus = {
+		id = BQK_mr_stilts
+		icon = GFX_BQK_mr_stilts
+		x = 2
+		y = 17
+		cost = 3
+		prerequisite = { focus = BQK_mr_idols }
+		prerequisite = { focus = BQK_mr_drain }
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = BQK_marsh_change_2
+			hidden_effect = {
+				BQK_marsh_begin = yes
+				add_to_variable = { BQK_marsh_add_local_resources_steel_factor = 0.05 }
+				BQK_marsh_sum = yes
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0.01
+				OR = {
+					NOT = { has_completed_focus = BQK_kuresh }
+					NOT = { has_completed_focus = BQK_camp_cut3 }
+				}
+				BQK_goal_focus_open = yes
+			}
+		}
+	}
+	focus = {
+		id = BQK_mr_idols
+		icon = GFX_BQK_mr_idols
+		x = 1
+		y = 16
+		cost = 3
+		prerequisite = { focus = BQK_mr_bogiron }
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			439 = {
+				if = {
+					limit = { is_owned_by = Z69 }
+					add_resource = {
+						type = steel
+						amount = 6
+					}
+				}
+			}
+			434 = {
+				if = {
+					limit = { is_owned_by = Z69 }
+					add_resource = {
+						type = steel
+						amount = 6
+					}
+				}
+			}
+			435 = {
+				if = {
+					limit = { is_owned_by = Z69 }
+					add_resource = {
+						type = steel
+						amount = 6
+					}
+				}
+			}
+			425 = {
+				if = {
+					limit = { is_owned_by = Z69 }
+					add_resource = {
+						type = steel
+						amount = 16
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0.01
+				OR = {
+					NOT = { has_completed_focus = BQK_kuresh }
+					NOT = { has_completed_focus = BQK_camp_cut3 }
+				}
+				BQK_goal_focus_open = yes
+			}
+		}
+	}
+	focus = {
+		id = BQK_mr_reeds
+		icon = GFX_BQK_mr_reeds
+		x = 3
+		y = 18
+		cost = 3
+		prerequisite = { focus = BQK_mr_stilts }
+		prerequisite = { focus = BQK_mr_gloves }
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = {
+				limit = { has_country_flag = BQK_rcut_2 }
+				set_country_flag = BQK_rcut_3
+			}
+			else_if = {
+				limit = { has_country_flag = BQK_rcut_1 }
+				set_country_flag = BQK_rcut_2
+			}
+			else = {
+				set_country_flag = BQK_rcut_1
+			}
+			custom_effect_tooltip = BQK_rcut_tt
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0.01
+				OR = {
+					NOT = { has_completed_focus = BQK_kuresh }
+					NOT = { has_completed_focus = BQK_camp_cut3 }
+				}
+				BQK_goal_focus_open = yes
+			}
+		}
+	}
+	focus = {
+		id = BQK_mr_dikes
+		icon = GFX_BQK_mr_dikes
+		x = 3
+		y = 20
+		cost = 3
+		prerequisite = { focus = BQK_mr_vein }
+		prerequisite = { focus = BQK_mr_lanterns }
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = BQK_marsh_change_3
+			hidden_effect = {
+				BQK_marsh_begin = yes
+				add_to_variable = { BQK_marsh_rate = 2 }
+				BQK_marsh_sum = yes
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0.01
+				OR = {
+					NOT = { has_completed_focus = BQK_kuresh }
+					NOT = { has_completed_focus = BQK_camp_cut3 }
+				}
+				BQK_goal_focus_open = yes
+			}
+		}
+	}
+	focus = {
+		id = BQK_mr_gloves
+		icon = GFX_BQK_mr_gloves
+		x = 4
+		y = 17
+		cost = 3
+		prerequisite = { focus = BQK_mr_drain }
+		prerequisite = { focus = BQK_mr_sumps }
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = BQK_marsh_change_4
+			hidden_effect = {
+				BQK_marsh_begin = yes
+				add_to_variable = { BQK_marsh_add_local_resources_chromium_factor = 0.05 }
+				BQK_marsh_sum = yes
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0.01
+				OR = {
+					NOT = { has_completed_focus = BQK_kuresh }
+					NOT = { has_completed_focus = BQK_camp_cut3 }
+				}
+				BQK_goal_focus_open = yes
+			}
+		}
+	}
+	focus = {
+		id = BQK_mr_sumps
+		icon = GFX_BQK_mr_sumps
+		x = 5
+		y = 16
+		cost = 3
+		prerequisite = { focus = BQK_mr_green }
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			439 = {
+				if = {
+					limit = { is_owned_by = Z69 }
+					add_resource = {
+						type = rubber
+						amount = 6
+					}
+				}
+			}
+			427 = {
+				if = {
+					limit = { is_owned_by = Z69 }
+					add_resource = {
+						type = rubber
+						amount = 6
+					}
+				}
+			}
+			438 = {
+				if = {
+					limit = { is_owned_by = Z69 }
+					add_resource = {
+						type = rubber
+						amount = 6
+					}
+				}
+			}
+			439 = {
+				if = {
+					limit = { is_owned_by = Z69 }
+					add_resource = {
+						type = steel
+						amount = 6
+					}
+				}
+			}
+			427 = {
+				if = {
+					limit = { is_owned_by = Z69 }
+					add_resource = {
+						type = steel
+						amount = 6
+					}
+				}
+			}
+			438 = {
+				if = {
+					limit = { is_owned_by = Z69 }
+					add_resource = {
+						type = steel
+						amount = 6
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0.01
+				OR = {
+					NOT = { has_completed_focus = BQK_kuresh }
+					NOT = { has_completed_focus = BQK_camp_cut3 }
+				}
+				BQK_goal_focus_open = yes
+			}
+		}
+	}
+	focus = {
+		id = BQK_mr_vein
+		icon = GFX_BQK_mr_vein
+		x = 2
+		y = 19
+		cost = 3
+		prerequisite = { focus = BQK_mr_reeds }
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			437 = {
+				if = {
+					limit = { is_owned_by = Z69 }
+					add_resource = {
+						type = steel
+						amount = 10
+					}
+				}
+			}
+			427 = {
+				if = {
+					limit = { is_owned_by = Z69 }
+					add_resource = {
+						type = steel
+						amount = 10
+					}
+				}
+			}
+			438 = {
+				if = {
+					limit = { is_owned_by = Z69 }
+					add_resource = {
+						type = steel
+						amount = 10
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0.01
+				OR = {
+					NOT = { has_completed_focus = BQK_kuresh }
+					NOT = { has_completed_focus = BQK_camp_cut3 }
+				}
+				BQK_goal_focus_open = yes
+			}
+		}
+	}
+	focus = {
+		id = BQK_mr_swim
+		icon = GFX_BQK_mr_swim
+		x = 4
+		y = 25
+		cost = 3
+		prerequisite = { focus = BQK_mr_measured }
+		prerequisite = { focus = BQK_mr_census }
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = BQK_marsh_change_5
+			hidden_effect = {
+				BQK_marsh_begin = yes
+				add_to_variable = { BQK_marsh_add_local_resources_chromium_factor = 0.05 }
+				BQK_marsh_sum = yes
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0.01
+				OR = {
+					NOT = { has_completed_focus = BQK_kuresh }
+					NOT = { has_completed_focus = BQK_camp_cut3 }
+				}
+				BQK_goal_focus_open = yes
+			}
+		}
+	}
+	focus = {
+		id = BQK_mr_lanterns
+		icon = GFX_BQK_mr_lanterns
+		x = 4
+		y = 19
+		cost = 3
+		prerequisite = { focus = BQK_mr_reeds }
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			427 = {
+				if = {
+					limit = { is_owned_by = Z69 }
+					add_resource = {
+						type = chromium
+						amount = 6
+					}
+				}
+			}
+			437 = {
+				if = {
+					limit = { is_owned_by = Z69 }
+					add_resource = {
+						type = chromium
+						amount = 6
+					}
+				}
+			}
+			424 = {
+				if = {
+					limit = { is_owned_by = Z69 }
+					add_resource = {
+						type = chromium
+						amount = 6
+					}
+				}
+			}
+			427 = {
+				if = {
+					limit = { is_owned_by = Z69 }
+					add_resource = {
+						type = chromium
+						amount = 4
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0.01
+				OR = {
+					NOT = { has_completed_focus = BQK_kuresh }
+					NOT = { has_completed_focus = BQK_camp_cut3 }
+				}
+				BQK_goal_focus_open = yes
+			}
+		}
+	}
+	focus = {
+		id = BQK_mr_quench
+		icon = GFX_BQK_mr_quench
+		x = 1
+		y = 20
+		cost = 3
+		prerequisite = { focus = BQK_mr_vein }
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = BQK_marsh_change_6
+			hidden_effect = {
+				BQK_marsh_begin = yes
+				add_to_variable = { BQK_marsh_add_production_lack_of_resource_penalty_factor = -0.1 }
+				BQK_marsh_sum = yes
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0.01
+				OR = {
+					NOT = { has_completed_focus = BQK_kuresh }
+					NOT = { has_completed_focus = BQK_camp_cut3 }
+				}
+				BQK_goal_focus_open = yes
+			}
+		}
+	}
+	focus = {
+		id = BQK_mr_hammers
+		icon = GFX_BQK_mr_hammers
+		x = 2
+		y = 21
+		cost = 3
+		prerequisite = { focus = BQK_mr_quench }
+		prerequisite = { focus = BQK_mr_dikes }
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = {
+				name = BQK_bonus_cat_production
+				bonus = 0.5
+				uses = 2
+				category = cat_production
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0.01
+				OR = {
+					NOT = { has_completed_focus = BQK_kuresh }
+					NOT = { has_completed_focus = BQK_camp_cut3 }
+				}
+				BQK_goal_focus_open = yes
+			}
+		}
+	}
+	focus = {
+		id = BQK_mr_dry
+		icon = GFX_BQK_mr_dry
+		x = 4
+		y = 23
+		cost = 3
+		prerequisite = { focus = BQK_mr_night }
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = BQK_marsh_change_7
+			hidden_effect = {
+				BQK_marsh_begin = yes
+				add_to_variable = { BQK_marsh_add_monthly_population = 0.1 }
+				BQK_marsh_sum = yes
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0.01
+				OR = {
+					NOT = { has_completed_focus = BQK_kuresh }
+					NOT = { has_completed_focus = BQK_camp_cut3 }
+				}
+				BQK_goal_focus_open = yes
+			}
+		}
+	}
+	focus = {
+		id = BQK_mr_mud
+		icon = GFX_BQK_mr_mud
+		x = 5
+		y = 20
+		cost = 3
+		prerequisite = { focus = BQK_mr_lanterns }
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = BQK_marsh_change_8
+			hidden_effect = {
+				BQK_marsh_begin = yes
+				add_to_variable = { BQK_marsh_add_monthly_population = 0.1 }
+				add_to_variable = { BQK_marsh_add_conscription_factor = 0.02 }
+				BQK_marsh_sum = yes
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0.01
+				OR = {
+					NOT = { has_completed_focus = BQK_kuresh }
+					NOT = { has_completed_focus = BQK_camp_cut3 }
+				}
+				BQK_goal_focus_open = yes
+			}
+		}
+	}
+	focus = {
+		id = BQK_mr_night
+		icon = GFX_BQK_mr_night
+		x = 3
+		y = 22
+		cost = 3
+		prerequisite = { focus = BQK_mr_hammers }
+		prerequisite = { focus = BQK_mr_shallow }
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = {
+				limit = { has_country_flag = BQK_rcut_2 }
+				set_country_flag = BQK_rcut_3
+			}
+			else_if = {
+				limit = { has_country_flag = BQK_rcut_1 }
+				set_country_flag = BQK_rcut_2
+			}
+			else = {
+				set_country_flag = BQK_rcut_1
+			}
+			custom_effect_tooltip = BQK_rcut_tt
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0.01
+				OR = {
+					NOT = { has_completed_focus = BQK_kuresh }
+					NOT = { has_completed_focus = BQK_camp_cut3 }
+				}
+				BQK_goal_focus_open = yes
+			}
+		}
+	}
+	focus = {
+		id = BQK_mr_shallow
+		icon = GFX_BQK_mr_shallow
+		x = 4
+		y = 21
+		cost = 3
+		prerequisite = { focus = BQK_mr_dikes }
+		prerequisite = { focus = BQK_mr_mud }
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			437 = {
+				if = {
+					limit = { is_owned_by = Z69 }
+					add_resource = {
+						type = rubber
+						amount = 8
+					}
+				}
+			}
+			434 = {
+				if = {
+					limit = { is_owned_by = Z69 }
+					add_resource = {
+						type = rubber
+						amount = 8
+					}
+				}
+			}
+			435 = {
+				if = {
+					limit = { is_owned_by = Z69 }
+					add_resource = {
+						type = rubber
+						amount = 8
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0.01
+				OR = {
+					NOT = { has_completed_focus = BQK_kuresh }
+					NOT = { has_completed_focus = BQK_camp_cut3 }
+				}
+				BQK_goal_focus_open = yes
+			}
+		}
+	}
+	focus = {
+		id = BQK_mr_mountain
+		icon = GFX_BQK_mr_mountain
+		x = 2
+		y = 23
+		cost = 3
+		prerequisite = { focus = BQK_mr_night }
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			435 = {
+				if = {
+					limit = { is_owned_by = Z69 }
+					add_resource = {
+						type = steel
+						amount = 12
+					}
+				}
+			}
+			434 = {
+				if = {
+					limit = { is_owned_by = Z69 }
+					add_resource = {
+						type = steel
+						amount = 12
+					}
+				}
+			}
+			424 = {
+				if = {
+					limit = { is_owned_by = Z69 }
+					add_resource = {
+						type = steel
+						amount = 12
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0.01
+				OR = {
+					NOT = { has_completed_focus = BQK_kuresh }
+					NOT = { has_completed_focus = BQK_camp_cut3 }
+				}
+				BQK_goal_focus_open = yes
+			}
+		}
+	}
+	focus = {
+		id = BQK_mr_measured
+		icon = GFX_BQK_mr_measured
+		x = 3
+		y = 24
+		cost = 3
+		prerequisite = { focus = BQK_mr_mountain }
+		prerequisite = { focus = BQK_mr_dry }
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = BQK_marsh_change_9
+			hidden_effect = {
+				BQK_marsh_begin = yes
+				add_to_variable = { BQK_marsh_rate = 2 }
+				BQK_marsh_sum = yes
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0.01
+				OR = {
+					NOT = { has_completed_focus = BQK_kuresh }
+					NOT = { has_completed_focus = BQK_camp_cut3 }
+				}
+				BQK_goal_focus_open = yes
+			}
+		}
+	}
+	focus = {
+		id = BQK_mr_ledgers
+		icon = GFX_BQK_mr_ledgers
+		x = 1
+		y = 24
+		cost = 3
+		prerequisite = { focus = BQK_mr_mountain }
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			427 = {
+				if = {
+					limit = { is_owned_by = Z69 }
+					add_resource = {
+						type = chromium
+						amount = 8
+					}
+				}
+			}
+			437 = {
+				if = {
+					limit = { is_owned_by = Z69 }
+					add_resource = {
+						type = chromium
+						amount = 8
+					}
+				}
+			}
+			439 = {
+				if = {
+					limit = { is_owned_by = Z69 }
+					add_resource = {
+						type = chromium
+						amount = 8
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0.01
+				OR = {
+					NOT = { has_completed_focus = BQK_kuresh }
+					NOT = { has_completed_focus = BQK_camp_cut3 }
+				}
+				BQK_goal_focus_open = yes
+			}
+		}
+	}
+	focus = {
+		id = BQK_mr_causeway
+		icon = GFX_BQK_mr_causeway
+		x = 2
+		y = 25
+		cost = 3
+		prerequisite = { focus = BQK_mr_ledgers }
+		prerequisite = { focus = BQK_mr_measured }
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = BQK_marsh_change_10
+			hidden_effect = {
+				BQK_marsh_begin = yes
+				add_to_variable = { BQK_marsh_add_local_resources_steel_factor = 0.05 }
+				BQK_marsh_sum = yes
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0.01
+				OR = {
+					NOT = { has_completed_focus = BQK_kuresh }
+					NOT = { has_completed_focus = BQK_camp_cut3 }
+				}
+				BQK_goal_focus_open = yes
+			}
+		}
+	}
+	focus = {
+		id = BQK_mr_census
+		icon = GFX_BQK_mr_census
+		x = 5
+		y = 24
+		cost = 3
+		prerequisite = { focus = BQK_mr_dry }
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = BQK_marsh_change_11
+			hidden_effect = {
+				BQK_marsh_begin = yes
+				add_to_variable = { BQK_marsh_add_monthly_population = 0.15 }
+				BQK_marsh_sum = yes
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0.01
+				OR = {
+					NOT = { has_completed_focus = BQK_kuresh }
+					NOT = { has_completed_focus = BQK_camp_cut3 }
+				}
+				BQK_goal_focus_open = yes
+			}
+		}
+	}
+	focus = {
+		id = BQK_mr_tamed
+		icon = GFX_BQK_mr_tamed
+		x = 3
+		y = 26
+		cost = 7
+		prerequisite = { focus = BQK_mr_causeway }
+		prerequisite = { focus = BQK_mr_swim }
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = BQK_marsh_change_12
+			hidden_effect = {
+				BQK_marsh_begin = yes
+				add_to_variable = { BQK_marsh_rate = 3 }
+				BQK_marsh_sum = yes
+			}
+			if = {
+				limit = { has_country_flag = BQK_rcut_2 }
+				set_country_flag = BQK_rcut_3
+			}
+			else_if = {
+				limit = { has_country_flag = BQK_rcut_1 }
+				set_country_flag = BQK_rcut_2
+			}
+			else = {
+				set_country_flag = BQK_rcut_1
+			}
+			custom_effect_tooltip = BQK_rcut_tt
+			if = {
+				limit = { has_country_flag = BQK_thrift_3 }
+				set_country_flag = BQK_thrift_4
+			}
+			else_if = {
+				limit = { has_country_flag = BQK_thrift_2 }
+				set_country_flag = BQK_thrift_3
+			}
+			else_if = {
+				limit = { has_country_flag = BQK_thrift_1 }
+				set_country_flag = BQK_thrift_2
+			}
+			else = {
+				set_country_flag = BQK_thrift_1
+			}
+			custom_effect_tooltip = BQK_thrift_tt
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0.01
+				OR = {
+					NOT = { has_completed_focus = BQK_kuresh }
+					NOT = { has_completed_focus = BQK_camp_cut3 }
+				}
+				BQK_goal_focus_open = yes
 			}
 		}
 	}

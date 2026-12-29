@@ -1,0 +1,36 @@
+# TEMPORARY: keeps the AI Archaon away from Cathay until a set date.
+TMP_archaon_no_cathay = {
+	name = TMP_archaon_no_cathay
+	desc = TMP_archaon_no_cathay
+	allowed = { original_tag = B99 }
+	enable = {
+		date < 2521.7.1
+		OR = {
+			NOT = { wet_arc_historical_ai = yes }
+			AND = {
+				NOT = { wet_arc_historical_goal_ready = yes }
+				any_neighbor_country = { has_war_with = PREV }
+			}
+		}
+	}
+	abort = {
+		OR = {
+			NOT = { date < 2521.7.1 }
+			NOT = {
+				OR = {
+					NOT = { wet_arc_historical_ai = yes }
+					AND = {
+						NOT = { wet_arc_historical_goal_ready = yes }
+						any_neighbor_country = { has_war_with = PREV }
+					}
+				}
+			}
+		}
+	}
+	focus_factors = {
+		WET_ARC_KC01 = 0
+	}
+	weight = {
+		factor = 1
+	}
+}

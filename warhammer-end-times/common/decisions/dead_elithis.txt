@@ -1,0 +1,38 @@
+# SKELETON: while the Vermillion Host is at war with Calith, Nocthyrion may declare war on Elithis. Rework or delete these files freely; nothing else depends on them.
+DEAD_cat_nocthyrion = {
+	DEAD_war_elithis = {
+		icon = generic_prepare_civil_war
+		desc = DEAD_war_elithis_desc
+		cost = 25
+		visible = {
+			H29 = { exists = yes }
+			NOT = { has_war_with = H29 }
+		}
+		available = {
+			Z69 = {
+				exists = yes
+				has_war_with = H30
+			}
+			is_subject = no
+			NOT = { is_in_faction_with = H29 }
+		}
+		fire_only_once = no
+		days_re_enable = 180
+		war_with_on_complete = H29
+		complete_effect = {
+			if = {
+				limit = { has_non_aggression_pact_with = H29 }
+				diplomatic_relation = {
+					country = H29
+					relation = non_aggression_pact
+					active = no
+				}
+			}
+			declare_war_on = {
+				target = H29
+				type = annex_everything
+			}
+		}
+		ai_will_do = { factor = 100 }
+	}
+}

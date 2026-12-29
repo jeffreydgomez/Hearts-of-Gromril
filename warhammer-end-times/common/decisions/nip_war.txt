@@ -1,0 +1,337 @@
+NIP_cat_Z72 = {
+	NIP_claim_Z72 = {
+		icon = generic_prepare_civil_war
+		desc = NIP_claim_Z72_desc
+		cost = 35
+		targets = {
+			U28 Z70 Z71 Z73 Z74 Z75 Z76 Z77 Z78 Z96
+		}
+		target_root_trigger = { is_subject = no }
+		target_trigger = {
+			FROM = {
+				exists = yes
+				NIP_holds_island = yes
+				NOT = { is_subject_of = ROOT }
+			}
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = NIP_one_tt
+				NOT = { has_country_flag = NIP_claiming }
+				NOT = { NIP_at_war_over_islands = yes }
+			}
+			custom_trigger_tooltip = {
+				tooltip = NIP_near_tt
+				OR = {
+					AND = {
+						is_neighbor_of = FROM
+						FROM = { NOT = { NIP_is_sea_realm = yes } }
+					}
+					AND = {
+						NIP_won_islands = yes
+						FROM = { NIP_is_sea_realm = yes }
+					}
+				}
+			}
+			NOT = { is_in_faction_with = FROM }
+		}
+		fire_only_once = no
+		days_remove = 21
+		war_with_target_on_remove = yes
+		cancel_trigger = {
+			OR = {
+				is_subject = yes
+				FROM = { exists = no }
+				FROM = { is_subject_of = ROOT }
+				is_in_faction_with = FROM
+			}
+		}
+		complete_effect = {
+			custom_effect_tooltip = NIP_war_tt
+			hidden_effect = {
+				set_country_flag = {
+					flag = NIP_claiming
+					value = 1
+					days = 81
+				}
+			}
+		}
+		remove_effect = {
+			if = {
+				limit = {
+					FROM = { exists = yes }
+					NOT = { has_war_with = FROM }
+				}
+				if = {
+					limit = { has_non_aggression_pact_with = FROM }
+					diplomatic_relation = {
+						country = FROM
+						relation = non_aggression_pact
+						active = no
+					}
+				}
+				declare_war_on = {
+					target = FROM
+					type = annex_everything
+				}
+				hidden_effect = {
+					if = {
+						limit = { FROM = { tag = Z77 } }
+						set_country_flag = NIP_landing_Z77
+					}
+					if = {
+						limit = { FROM = { tag = Z74 } }
+						set_country_flag = NIP_landing_Z74
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 50
+			modifier = {
+				factor = 0
+				OR = {
+					has_war = yes
+					AND = {
+						NOT = { is_neighbor_of = FROM }
+						FROM = { NOT = { NIP_is_sea_realm = yes } }
+					}
+					FROM = { is_subject = yes }
+					NOT = { strength_ratio = { tag = FROM ratio > 0.8 } }
+				}
+			}
+			# the rival comes last
+			modifier = {
+				factor = 0
+				FROM = { tag = Z96 }
+				any_neighbor_country = {
+					NOT = { tag = Z96 }
+					NOT = { NIP_is_sea_realm = yes }
+					NIP_holds_island = yes
+					is_subject = no
+					NOT = { is_in_faction_with = ROOT }
+				}
+			}
+		}
+	}
+	NIP_join_Z72 = {
+		icon = generic_political_discourse
+		desc = NIP_join_Z72_desc
+		cost = 0
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = NIP_won_tt
+				NIP_won_islands = yes
+			}
+			is_in_faction = no
+			is_subject = no
+			custom_trigger_tooltip = {
+				tooltip = NIP_join_Z72_tt
+				wet_can_join_faction = yes
+				any_other_country = {
+					wet_is_everchosen_leader = yes
+					NOT = { has_war_with = ROOT }
+				}
+			}
+		}
+		visible = { is_in_faction = no }
+		fire_only_once = no
+		days_re_enable = 60
+		complete_effect = {
+			random_other_country = {
+				limit = {
+					wet_is_everchosen_leader = yes
+					NOT = { has_war_with = ROOT }
+				}
+				country_event = { id = nip.1 hours = 6 }
+			}
+		}
+		ai_will_do = {
+			factor = 100
+			# the two sea realms first, for up to two years
+			modifier = {
+				factor = 0
+				NOT = {
+					has_country_flag = {
+						flag = NIP_unified
+						days > 730
+					}
+				}
+				any_other_country = {
+					NIP_is_sea_realm = yes
+					NIP_holds_island = yes
+					is_subject = no
+				}
+			}
+		}
+	}
+}
+NIP_cat_Z96 = {
+	NIP_claim_Z96 = {
+		icon = generic_prepare_civil_war
+		desc = NIP_claim_Z96_desc
+		cost = 35
+		targets = {
+			U28 Z70 Z71 Z73 Z74 Z75 Z76 Z77 Z78 Z72
+		}
+		target_root_trigger = { is_subject = no }
+		target_trigger = {
+			FROM = {
+				exists = yes
+				NIP_holds_island = yes
+				NOT = { is_subject_of = ROOT }
+			}
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = NIP_one_tt
+				NOT = { has_country_flag = NIP_claiming }
+				NOT = { NIP_at_war_over_islands = yes }
+			}
+			custom_trigger_tooltip = {
+				tooltip = NIP_near_tt
+				OR = {
+					AND = {
+						is_neighbor_of = FROM
+						FROM = { NOT = { NIP_is_sea_realm = yes } }
+					}
+					AND = {
+						NIP_won_islands = yes
+						FROM = { NIP_is_sea_realm = yes }
+					}
+				}
+			}
+			NOT = { is_in_faction_with = FROM }
+		}
+		fire_only_once = no
+		days_remove = 21
+		war_with_target_on_remove = yes
+		cancel_trigger = {
+			OR = {
+				is_subject = yes
+				FROM = { exists = no }
+				FROM = { is_subject_of = ROOT }
+				is_in_faction_with = FROM
+			}
+		}
+		complete_effect = {
+			custom_effect_tooltip = NIP_war_tt
+			hidden_effect = {
+				set_country_flag = {
+					flag = NIP_claiming
+					value = 1
+					days = 81
+				}
+			}
+		}
+		remove_effect = {
+			if = {
+				limit = {
+					FROM = { exists = yes }
+					NOT = { has_war_with = FROM }
+				}
+				if = {
+					limit = { has_non_aggression_pact_with = FROM }
+					diplomatic_relation = {
+						country = FROM
+						relation = non_aggression_pact
+						active = no
+					}
+				}
+				declare_war_on = {
+					target = FROM
+					type = annex_everything
+				}
+				hidden_effect = {
+					if = {
+						limit = { FROM = { tag = Z77 } }
+						set_country_flag = NIP_landing_Z77
+					}
+					if = {
+						limit = { FROM = { tag = Z74 } }
+						set_country_flag = NIP_landing_Z74
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 50
+			modifier = {
+				factor = 0
+				OR = {
+					has_war = yes
+					AND = {
+						NOT = { is_neighbor_of = FROM }
+						FROM = { NOT = { NIP_is_sea_realm = yes } }
+					}
+					FROM = { is_subject = yes }
+					NOT = { strength_ratio = { tag = FROM ratio > 0.8 } }
+				}
+			}
+			# the rival comes last
+			modifier = {
+				factor = 0
+				FROM = { tag = Z72 }
+				any_neighbor_country = {
+					NOT = { tag = Z72 }
+					NOT = { NIP_is_sea_realm = yes }
+					NIP_holds_island = yes
+					is_subject = no
+					NOT = { is_in_faction_with = ROOT }
+				}
+			}
+		}
+	}
+	NIP_join_Z96 = {
+		icon = generic_political_discourse
+		desc = NIP_join_Z96_desc
+		cost = 0
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = NIP_won_tt
+				NIP_won_islands = yes
+			}
+			is_in_faction = no
+			is_subject = no
+			custom_trigger_tooltip = {
+				tooltip = NIP_join_Z96_tt
+				A01 = {
+					exists = yes
+					is_in_faction = yes
+					faction_leader = {
+						has_government = democratic
+						NOT = { has_war_with = ROOT }
+					}
+				}
+			}
+		}
+		visible = { is_in_faction = no }
+		fire_only_once = no
+		days_re_enable = 60
+		complete_effect = {
+			A01 = {
+				faction_leader = {
+					country_event = { id = nip.4 hours = 6 }
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 100
+			# the two sea realms first, for up to two years
+			modifier = {
+				factor = 0
+				NOT = {
+					has_country_flag = {
+						flag = NIP_unified
+						days > 730
+					}
+				}
+				any_other_country = {
+					NIP_is_sea_realm = yes
+					NIP_holds_island = yes
+					is_subject = no
+				}
+			}
+		}
+	}
+}
