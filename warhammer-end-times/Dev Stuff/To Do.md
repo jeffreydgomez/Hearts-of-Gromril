@@ -6,6 +6,8 @@
 
 	Make sure Ulthuan and Kislev is joining Order faction at 100% world tension
 
+	Empire should have the ability to declare on one eye as well
+
 	Change Undead's supply consumption, make it normal?
 		And other undead notes: https://discord.com/channels/1569469815310127106/1569469816077815850/1585057936303067337
 

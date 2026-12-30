@@ -1,0 +1,470 @@
+wet_ideology_changes = {
+  wet_referendum_democratic = {
+    icon = generic_political_discourse
+    visible = {
+      NOT = { tag = WST }
+      NOT = { has_government = democratic }
+      OR = { democratic > 0.2499 has_idea_with_trait = wet_promoter_democratic }
+    }
+    available = {
+      democratic > 0.5
+      has_civil_war = no
+      is_puppet = no
+    }
+    fire_only_once = no
+    cost = 100
+    days_re_enable = 30
+    ai_will_do = { factor = 1 modifier = { factor = 0 NOT = { democratic > 0.6 } } }
+    complete_effect = {
+      set_politics = { ruling_party = democratic elections_allowed = yes }
+      add_stability = -0.05
+    }
+  }
+  wet_civil_war_democratic = {
+    icon = generic_ignite_civil_war
+    visible = {
+      NOT = { tag = WST }
+      NOT = { has_government = democratic }
+      OR = { democratic > 0.2499 has_idea_with_trait = wet_promoter_democratic }
+    }
+    available = {
+      democratic > 0.5
+      has_civil_war = no
+      is_puppet = no
+    }
+    fire_only_once = no
+    cost = 50
+    days_re_enable = 30
+    ai_will_do = { factor = 0 }
+    complete_effect = {
+      if = {
+        limit = { num_of_controlled_states > 1 }
+        if = {
+          limit = { has_government = democratic }
+          set_variable = { var = wet_ideology_civil_war_size value = party_popularity@democratic }
+        }
+        if = {
+          limit = { has_government = neutrality }
+          set_variable = { var = wet_ideology_civil_war_size value = party_popularity@neutrality }
+        }
+        if = {
+          limit = { has_government = fascism }
+          set_variable = { var = wet_ideology_civil_war_size value = party_popularity@fascism }
+        }
+        if = {
+          limit = { has_government = communism }
+          set_variable = { var = wet_ideology_civil_war_size value = party_popularity@communism }
+        }
+        if = {
+          limit = { has_government = waaagh }
+          set_variable = { var = wet_ideology_civil_war_size value = party_popularity@waaagh }
+        }
+        if = {
+          limit = { has_government = horned_rat }
+          set_variable = { var = wet_ideology_civil_war_size value = party_popularity@horned_rat }
+        }
+        clamp_variable = { var = wet_ideology_civil_war_size min = 0.3 max = 0.8 }
+        start_civil_war = {
+          ruling_party = democratic
+          ideology = ROOT
+          size = wet_ideology_civil_war_size
+          keep_unit_leaders_trigger = { has_trait = hidden_sympathies }
+        }
+        set_country_flag = ideology_civil_war
+      }
+      else = {
+        set_politics = { ruling_party = democratic elections_allowed = yes }
+      }
+    }
+  }
+  wet_referendum_neutrality = {
+    icon = generic_political_discourse
+    visible = {
+      NOT = { tag = WST }
+      NOT = { has_government = neutrality }
+      OR = { neutrality > 0.2499 has_idea_with_trait = wet_promoter_neutrality }
+    }
+    available = {
+      neutrality > 0.5
+      has_civil_war = no
+      is_puppet = no
+    }
+    fire_only_once = no
+    cost = 100
+    days_re_enable = 30
+    ai_will_do = { factor = 1 modifier = { factor = 0 NOT = { neutrality > 0.6 } } }
+    complete_effect = {
+      set_politics = { ruling_party = neutrality elections_allowed = no }
+      add_stability = -0.05
+    }
+  }
+  wet_civil_war_neutrality = {
+    icon = generic_ignite_civil_war
+    visible = {
+      NOT = { tag = WST }
+      NOT = { has_government = neutrality }
+      OR = { neutrality > 0.2499 has_idea_with_trait = wet_promoter_neutrality }
+    }
+    available = {
+      neutrality > 0.5
+      has_civil_war = no
+      is_puppet = no
+    }
+    fire_only_once = no
+    cost = 50
+    days_re_enable = 30
+    ai_will_do = { factor = 0 }
+    complete_effect = {
+      if = {
+        limit = { num_of_controlled_states > 1 }
+        if = {
+          limit = { has_government = democratic }
+          set_variable = { var = wet_ideology_civil_war_size value = party_popularity@democratic }
+        }
+        if = {
+          limit = { has_government = neutrality }
+          set_variable = { var = wet_ideology_civil_war_size value = party_popularity@neutrality }
+        }
+        if = {
+          limit = { has_government = fascism }
+          set_variable = { var = wet_ideology_civil_war_size value = party_popularity@fascism }
+        }
+        if = {
+          limit = { has_government = communism }
+          set_variable = { var = wet_ideology_civil_war_size value = party_popularity@communism }
+        }
+        if = {
+          limit = { has_government = waaagh }
+          set_variable = { var = wet_ideology_civil_war_size value = party_popularity@waaagh }
+        }
+        if = {
+          limit = { has_government = horned_rat }
+          set_variable = { var = wet_ideology_civil_war_size value = party_popularity@horned_rat }
+        }
+        clamp_variable = { var = wet_ideology_civil_war_size min = 0.3 max = 0.8 }
+        start_civil_war = {
+          ruling_party = neutrality
+          ideology = ROOT
+          size = wet_ideology_civil_war_size
+          keep_unit_leaders_trigger = { has_trait = hidden_sympathies }
+        }
+        set_country_flag = ideology_civil_war
+      }
+      else = {
+        set_politics = { ruling_party = neutrality elections_allowed = no }
+      }
+    }
+  }
+  wet_referendum_fascism = {
+    icon = generic_political_discourse
+    visible = {
+      NOT = { tag = WST }
+      NOT = { has_government = fascism }
+      OR = { fascism > 0.2499 has_idea_with_trait = wet_promoter_fascism }
+    }
+    available = {
+      fascism > 0.5
+      has_civil_war = no
+      is_puppet = no
+    }
+    fire_only_once = no
+    cost = 100
+    days_re_enable = 30
+    ai_will_do = { factor = 1 modifier = { factor = 0 NOT = { fascism > 0.6 } } }
+    complete_effect = {
+      set_politics = { ruling_party = fascism elections_allowed = no }
+      add_stability = -0.05
+    }
+  }
+  wet_civil_war_fascism = {
+    icon = generic_ignite_civil_war
+    visible = {
+      NOT = { tag = WST }
+      NOT = { has_government = fascism }
+      OR = { fascism > 0.2499 has_idea_with_trait = wet_promoter_fascism }
+    }
+    available = {
+      fascism > 0.5
+      has_civil_war = no
+      is_puppet = no
+    }
+    fire_only_once = no
+    cost = 50
+    days_re_enable = 30
+    ai_will_do = { factor = 0 }
+    complete_effect = {
+      if = {
+        limit = { num_of_controlled_states > 1 }
+        if = {
+          limit = { has_government = democratic }
+          set_variable = { var = wet_ideology_civil_war_size value = party_popularity@democratic }
+        }
+        if = {
+          limit = { has_government = neutrality }
+          set_variable = { var = wet_ideology_civil_war_size value = party_popularity@neutrality }
+        }
+        if = {
+          limit = { has_government = fascism }
+          set_variable = { var = wet_ideology_civil_war_size value = party_popularity@fascism }
+        }
+        if = {
+          limit = { has_government = communism }
+          set_variable = { var = wet_ideology_civil_war_size value = party_popularity@communism }
+        }
+        if = {
+          limit = { has_government = waaagh }
+          set_variable = { var = wet_ideology_civil_war_size value = party_popularity@waaagh }
+        }
+        if = {
+          limit = { has_government = horned_rat }
+          set_variable = { var = wet_ideology_civil_war_size value = party_popularity@horned_rat }
+        }
+        clamp_variable = { var = wet_ideology_civil_war_size min = 0.3 max = 0.8 }
+        start_civil_war = {
+          ruling_party = fascism
+          ideology = ROOT
+          size = wet_ideology_civil_war_size
+          keep_unit_leaders_trigger = { has_trait = hidden_sympathies }
+        }
+        set_country_flag = ideology_civil_war
+      }
+      else = {
+        set_politics = { ruling_party = fascism elections_allowed = no }
+      }
+    }
+  }
+  wet_referendum_communism = {
+    icon = generic_political_discourse
+    visible = {
+      NOT = { tag = WST }
+      NOT = { has_government = communism }
+      OR = { communism > 0.2499 has_idea_with_trait = wet_promoter_communism }
+    }
+    available = {
+      communism > 0.5
+      has_civil_war = no
+      is_puppet = no
+    }
+    fire_only_once = no
+    cost = 100
+    days_re_enable = 30
+    ai_will_do = { factor = 1 modifier = { factor = 0 NOT = { communism > 0.6 } } }
+    complete_effect = {
+      set_politics = { ruling_party = communism elections_allowed = no }
+      add_stability = -0.05
+    }
+  }
+  wet_civil_war_communism = {
+    icon = generic_ignite_civil_war
+    visible = {
+      NOT = { tag = WST }
+      NOT = { has_government = communism }
+      OR = { communism > 0.2499 has_idea_with_trait = wet_promoter_communism }
+    }
+    available = {
+      communism > 0.5
+      has_civil_war = no
+      is_puppet = no
+    }
+    fire_only_once = no
+    cost = 50
+    days_re_enable = 30
+    ai_will_do = { factor = 0 }
+    complete_effect = {
+      if = {
+        limit = { num_of_controlled_states > 1 }
+        if = {
+          limit = { has_government = democratic }
+          set_variable = { var = wet_ideology_civil_war_size value = party_popularity@democratic }
+        }
+        if = {
+          limit = { has_government = neutrality }
+          set_variable = { var = wet_ideology_civil_war_size value = party_popularity@neutrality }
+        }
+        if = {
+          limit = { has_government = fascism }
+          set_variable = { var = wet_ideology_civil_war_size value = party_popularity@fascism }
+        }
+        if = {
+          limit = { has_government = communism }
+          set_variable = { var = wet_ideology_civil_war_size value = party_popularity@communism }
+        }
+        if = {
+          limit = { has_government = waaagh }
+          set_variable = { var = wet_ideology_civil_war_size value = party_popularity@waaagh }
+        }
+        if = {
+          limit = { has_government = horned_rat }
+          set_variable = { var = wet_ideology_civil_war_size value = party_popularity@horned_rat }
+        }
+        clamp_variable = { var = wet_ideology_civil_war_size min = 0.3 max = 0.8 }
+        start_civil_war = {
+          ruling_party = communism
+          ideology = ROOT
+          size = wet_ideology_civil_war_size
+          keep_unit_leaders_trigger = { has_trait = hidden_sympathies }
+        }
+        set_country_flag = ideology_civil_war
+      }
+      else = {
+        set_politics = { ruling_party = communism elections_allowed = no }
+      }
+    }
+  }
+  wet_referendum_waaagh = {
+    icon = generic_political_discourse
+    visible = {
+      NOT = { tag = WST }
+      NOT = { has_government = waaagh }
+      OR = { waaagh > 0.2499 has_idea_with_trait = wet_promoter_waaagh }
+    }
+    available = {
+      waaagh > 0.5
+      has_civil_war = no
+      is_puppet = no
+    }
+    fire_only_once = no
+    cost = 100
+    days_re_enable = 30
+    ai_will_do = { factor = 1 modifier = { factor = 0 NOT = { waaagh > 0.6 } } }
+    complete_effect = {
+      set_politics = { ruling_party = waaagh elections_allowed = no }
+      add_stability = -0.05
+    }
+  }
+  wet_civil_war_waaagh = {
+    icon = generic_ignite_civil_war
+    visible = {
+      NOT = { tag = WST }
+      NOT = { has_government = waaagh }
+      OR = { waaagh > 0.2499 has_idea_with_trait = wet_promoter_waaagh }
+    }
+    available = {
+      waaagh > 0.5
+      has_civil_war = no
+      is_puppet = no
+    }
+    fire_only_once = no
+    cost = 50
+    days_re_enable = 30
+    ai_will_do = { factor = 0 }
+    complete_effect = {
+      if = {
+        limit = { num_of_controlled_states > 1 }
+        if = {
+          limit = { has_government = democratic }
+          set_variable = { var = wet_ideology_civil_war_size value = party_popularity@democratic }
+        }
+        if = {
+          limit = { has_government = neutrality }
+          set_variable = { var = wet_ideology_civil_war_size value = party_popularity@neutrality }
+        }
+        if = {
+          limit = { has_government = fascism }
+          set_variable = { var = wet_ideology_civil_war_size value = party_popularity@fascism }
+        }
+        if = {
+          limit = { has_government = communism }
+          set_variable = { var = wet_ideology_civil_war_size value = party_popularity@communism }
+        }
+        if = {
+          limit = { has_government = waaagh }
+          set_variable = { var = wet_ideology_civil_war_size value = party_popularity@waaagh }
+        }
+        if = {
+          limit = { has_government = horned_rat }
+          set_variable = { var = wet_ideology_civil_war_size value = party_popularity@horned_rat }
+        }
+        clamp_variable = { var = wet_ideology_civil_war_size min = 0.3 max = 0.8 }
+        start_civil_war = {
+          ruling_party = waaagh
+          ideology = ROOT
+          size = wet_ideology_civil_war_size
+          keep_unit_leaders_trigger = { has_trait = hidden_sympathies }
+        }
+        set_country_flag = ideology_civil_war
+      }
+      else = {
+        set_politics = { ruling_party = waaagh elections_allowed = no }
+      }
+    }
+  }
+  wet_referendum_horned_rat = {
+    icon = generic_political_discourse
+    visible = {
+      NOT = { tag = WST }
+      NOT = { has_government = horned_rat }
+      OR = { horned_rat > 0.2499 has_idea_with_trait = wet_promoter_horned_rat }
+    }
+    available = {
+      horned_rat > 0.5
+      has_civil_war = no
+      is_puppet = no
+    }
+    fire_only_once = no
+    cost = 100
+    days_re_enable = 30
+    ai_will_do = { factor = 1 modifier = { factor = 0 NOT = { horned_rat > 0.6 } } }
+    complete_effect = {
+      set_politics = { ruling_party = horned_rat elections_allowed = no }
+      add_stability = -0.05
+    }
+  }
+  wet_civil_war_horned_rat = {
+    icon = generic_ignite_civil_war
+    visible = {
+      NOT = { tag = WST }
+      NOT = { has_government = horned_rat }
+      OR = { horned_rat > 0.2499 has_idea_with_trait = wet_promoter_horned_rat }
+    }
+    available = {
+      horned_rat > 0.5
+      has_civil_war = no
+      is_puppet = no
+    }
+    fire_only_once = no
+    cost = 50
+    days_re_enable = 30
+    ai_will_do = { factor = 0 }
+    complete_effect = {
+      if = {
+        limit = { num_of_controlled_states > 1 }
+        if = {
+          limit = { has_government = democratic }
+          set_variable = { var = wet_ideology_civil_war_size value = party_popularity@democratic }
+        }
+        if = {
+          limit = { has_government = neutrality }
+          set_variable = { var = wet_ideology_civil_war_size value = party_popularity@neutrality }
+        }
+        if = {
+          limit = { has_government = fascism }
+          set_variable = { var = wet_ideology_civil_war_size value = party_popularity@fascism }
+        }
+        if = {
+          limit = { has_government = communism }
+          set_variable = { var = wet_ideology_civil_war_size value = party_popularity@communism }
+        }
+        if = {
+          limit = { has_government = waaagh }
+          set_variable = { var = wet_ideology_civil_war_size value = party_popularity@waaagh }
+        }
+        if = {
+          limit = { has_government = horned_rat }
+          set_variable = { var = wet_ideology_civil_war_size value = party_popularity@horned_rat }
+        }
+        clamp_variable = { var = wet_ideology_civil_war_size min = 0.3 max = 0.8 }
+        start_civil_war = {
+          ruling_party = horned_rat
+          ideology = ROOT
+          size = wet_ideology_civil_war_size
+          keep_unit_leaders_trigger = { has_trait = hidden_sympathies }
+        }
+        set_country_flag = ideology_civil_war
+      }
+      else = {
+        set_politics = { ruling_party = horned_rat elections_allowed = no }
+      }
+    }
+  }
+}

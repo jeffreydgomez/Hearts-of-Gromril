@@ -801,3 +801,12 @@ These are the publication and transcription references recorded for the loading 
 | Martin von Krystallbach | Games Workshop, Warhammer World: Throne of Skulls event material | [Reference](https://whfb.lexicanum.com/wiki/Quotes_Empire) |
 | Uwe Diamondscar | Warhammer Siege (3rd Edition) | [Reference](https://whfb.lexicanum.com/wiki/Quotes_Empire) |
 | Queek Head-Taker | Warhammer Armies: Skaven (6th Edition), back cover | [Reference](https://whfb.lexicanum.com/wiki/Skaven_Quotes) |
+
+## Designer and interface artwork, December 29
+
+- Air designer — Crystal Sully, *Dragonnel Dogfight*, [artist portfolio](https://www.crystalsully.com/). Armored dragonnel in flight.
+- Ground designer — Creative Assembly / Games Workshop, [Total War: WARHAMMER Norsca promotional artwork](https://wall.alphacoders.com/big.php?i=863806). Armored mammoth in battle.
+- Ship designer — Marco Gorlei, [Painting Historical Fiction, Learn Squared](https://www.learnsquared.com/courses/painting-historical-fiction/04-3d-scene-setup?video=7139). Shipyard scene.
+- Reikland icon and terrain adjusters use crops of the mod's existing heraldry and terrain panoramas.
+
+Artwork remains the property of its respective rights holders. Source records are in the development workspace.
