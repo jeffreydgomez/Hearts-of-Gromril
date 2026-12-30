@@ -1,0 +1,30 @@
+wet_rei_send_campaign_invite = {
+  if = { limit = { wet_rei_campaign_invitable = yes NOT = { has_country_flag = wet_rei_campaign_invite_pending } }
+    set_country_flag = { flag = wet_rei_campaign_invite_pending days = 30 }
+    country_event = { id = wet_rei_order_campaign.1 }
+  }
+}
+wet_rei_accept_campaign_invite = {
+  set_country_flag = wet_rei_coalition_transaction
+  wet_apply_political_permissions = yes
+  A01 = {
+    set_country_flag = wet_rei_coalition_transaction
+    wet_apply_political_permissions = yes
+    add_to_faction = ROOT
+    wet_nd_queue_relationships = yes
+  }
+  clr_country_flag = wet_rei_coalition_transaction
+  wet_apply_political_permissions = yes
+  A01 = {
+    clr_country_flag = wet_rei_coalition_transaction
+    wet_apply_political_permissions = yes
+    wet_nd_queue_relationships = yes
+  }
+  if = {
+    limit = {
+      is_in_faction_with = A01
+    }
+    set_country_flag = wet_rei_ally_compact
+  }
+  wet_nd_queue_relationships = yes
+}

@@ -4,14 +4,18 @@
 
 #### To DO #####
 
-	Make sure Ulthuan and Kislev is joining Order faction at 100% world tension
+	Strengthen the backup ongoing focuses, make them cost more
 
-	Empire should have the ability to declare on one eye as well
+	Give more focuses worldwide or regional news events
+
+	Those skaven focuses need fixing.
+
+	Allow Hexoatl to Join Factions
+
+	Different AI templates/focuses per race?
 
 	Change Undead's supply consumption, make it normal?
 		And other undead notes: https://discord.com/channels/1569469815310127106/1569469816077815850/1585057936303067337
-
-	Add Gyrocopters
 
 	Is AI not recruiting/designing new templates?
 
@@ -27,55 +31,32 @@
 
 	Different images for blueprints
 
-	Workshops? What is this? DLC thing?
-
-	Make sure empire gets an easy cb on
-	Sylvania.
-
-	In order to annex empire nations, need certain opinion.
-
 	Start off with them as very loose electors puppets that break when declared on?
 
 	In my Naggarond game I seem to have stumbled into befriending a bunch of the order factions, so I decided to try out the Ulthuan reconciliation focus path. I’m stuck right now on the requirement to have “no chaos government.” The ruling party is unaligned, I took the path to kick out the pleasure cult, and Morathi is in house arrest. Do I need to reduce the chaos faction in the government to 0% popularity, or is there some other step I missed?
 
 	Make Wording more Warhammery
 
-	Weaken Cathay a bit?
-
-	Buff Everchosen a bit?
-
 	Integrate Toolpack: https://steamcommunity.com/sharedfiles/filedetails/?edit=true&id=3862606463
 
 	Unit models are too big?
 
-	Integrate 
-
 	I’m early into a Naggarond game and Athel Loren was just wiped out. That would be a great place for an event as the wood elves flee to the other major elf factions. Maybe give an injection of manpower, or a national spirit to reflect absorbing them into the ranks.
 
 	Make most focus trees one or two steps taller
-		Nagash focus to give Black crag a war goal on Nehekhara
 		Naggaroth focus to give dread fleet a war goal on Ulthuan
-		Still need to get Cathay and/or the the everchosen to declare on the hobgoblin Khanate
 		Add a Kislev tree to join chaos
 		For Skaven, they really should get a lot of bonuses for espionage, or at least operatives as there are multiple operations you can do as them, at least many of the same type
 
 	Athel Loren's Trust the hidden path shoudl give big volunteer sending bonuses
 
-	The Nehekharan tree to remove the negative Nagash penalties should take longer. And They should probably start with the modifiers
-
-	You can't make fronts across the underground areas - try getting a little of the province across the area.
-
 	More operations
-
-	Make Everchosen a bit weaker?
 
 	Why are saves so much bigger?
 
-	Disable some of the designers
-
 	There's a pop up every time a war ends? Or any time a player war ends? - Maybe make all countries bigger?
 
-	in mp, we get to 100% world tension in just a few months
+	in mp, we get to 100% world tension in just a few months?
 
 	The command abilities are gone? Maybe that's ... good?
 
@@ -107,33 +88,56 @@
 
 ### Confirm ####
 
+	## AI recruitment, templates and production
+
+	- Use the installed vanilla AI mechanisms and generic policies as the baseline, adapted to the mod's countries, technologies and roles. Keep fantasy-specific exceptions narrow, including Bretonnia's cavalry preference.
+	- Encourage recruitment when manpower and equipment reserves support it, with greater pressure in wartime. Account for reinforcement demand and shortages. Avoid fixed targets or factory minimums that compete with the engine's normal calculations.
+	- Support land, air and naval production. Let actual equipment demand, available industry and resources guide allocation. Favor the latest usable researched models while allowing sensible production transitions.
+	- Use a small shared set of progressive, fantasy-compatible division roles. Advance templates when relevant technology is available and allow appropriate in-field upgrades. Avoid overlapping targets for the same role and unnecessary template churn.
+	- Check behavior in game and in saves where possible. Review recruitment, template changes and production across countries, including smaller countries and coastal nations.
+
+	## Companies, organizations and DLC compatibility
+
+	- Ensure Military Industrial Organizations work with Arms Against Tyranny. Keep the mod functional both with and without Arms Against Tyranny and By Blood Alone, using supported native alternatives where appropriate.
+	- Make sure army headquarters work.
+
+	Instead of The Gods grow impatient, at 100% world tension AI folks should start joining factions. Perhaps a rallying mechanic for the ordertide leader that AI pursues aggressively
+
+	Reikland focus to invite the borderlands into the faction at 75%.
+		Borderlands: 75%
+		Bretonnia: 50%
+		Kislev: 75%
+		Ulthuan: 100%
+		Hexoatl: 100%
+		Grand Cathay: 100%
+
+Okay, let's talk some focus tree changes:
+- Nagashizzar
+ 	- After Nagash is resurrected, the various kidnapping focuses should no longer be available.
+ 	- Add a focus to the left of "From Lahmia into Nehekhara" and requiring the "Claim the Throne" which needs Nehekhara to no longer exist but the Nehekharan Nagashi rebels to exist and be AI and be in the same faction as Nagashizar. This focus immediately fully annexes the rebels.
+  - The Last Waaagh
+  	- The Last Waagh gets focuses under "The Whole World's Ready for a Waagh that gives war goals against various factions. Adjust these slightly. Have these give war goals on each other faction leaders. Then have each have another focus after it which requires being at war with the faction and which gives a powerful permanent bonus, equal to three normal focuses.
+
+	## Other retained requests
+
+	- Make the developer's toolpack/cheatpack enableable or disableable through a game rule.
+	- Gate Reikland's puppet-elector annexation decisions on at least 90 opinion. The original request does not specify the direction of opinion.
+
 	Nagashizzar): you have the pre-La Resistance boost ideology diplomacy UI buttons available even when the focus tree includes Agency stuff, and you have the Ushabti heavy tanks as pre-NSB tanks instead of using the tank designer, despite also having a Necropolis Constructs model that uses the designer.
 
 	K8P winner should get a year long 150% bonus to repair and consturction speed
 
-	Mountaineers should have bonuses in underground and dwarves and skaven should start with them.
-
 	KAK and skaven should be able to absorb their other should be able to aborb their puppeted races - just like empire
-
-	Everchosen is declaring war appropriately
-
-	AI Naggaroth should not join factions, except by focus
 
 	Add a skaven operation to detonate a doomsphere.
 
 	Encourage AI to build different divisions & not retire divisions?
 
-	Give the terrain map more texture
-
 	Adjust default game rules?
 
-	Amaxonia should use the native american models from EU4
-
-	Break the Eastern Lustria coastline naval zone into two
-
-	Lord of Lizards focus should require 75 factoriees, not 50
-
 	Hexotl puppeting thing should be on all lizardfolk who follow the great old ones, no matter where they are
+
+	Nagash should eat the Nash rebels when the war is over - focus
 
 #### LESS URGENT TO DO ####
 

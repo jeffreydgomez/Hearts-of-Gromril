@@ -1,0 +1,78 @@
+scripted_diplomatic_actions = {
+  wet_order_stand_against_end = {
+    allowed = { always = yes }
+    visible = {
+      ROOT = { wet_order_stand_leader = yes NOT = { has_completed_focus = WET_REI_E17 } }
+      is_major = no
+      OR = { has_government = democratic has_government = neutrality }
+    }
+    selectable = {
+      wet_order_stand_recipient = yes
+      NOT = { has_country_flag = wet_order_stand_pending }
+      NOT = { threat < 1.0 }
+      ROOT = { wet_order_stand_leader = yes NOT = { has_completed_focus = WET_REI_E17 } }
+    }
+    can_be_sent = {
+      wet_order_stand_recipient = yes
+      NOT = { has_country_flag = wet_order_stand_pending }
+      NOT = { threat < 1.0 }
+      ROOT = { wet_order_stand_leader = yes NOT = { has_completed_focus = WET_REI_E17 } has_political_power > 24 }
+    }
+    requires_acceptance = no
+    cost = 25
+    show_acceptance_on_action_button = no
+    icon = 1
+    send_description = wet_order_stand_send
+    complete_effect = {
+      ROOT = { save_event_target_as = wet_order_stand_inviter }
+      set_country_flag = { flag = wet_order_stand_pending days = 30 }
+      country_event = { id = wet_order_stand.1 }
+    }
+    ai_desire = {
+      base = 200
+      modifier = { add = 30 num_of_factories > 15 }
+      modifier = { add = 80 num_of_factories > 40 }
+      modifier = { add = 120 num_of_factories > 80 }
+      modifier = { add = 200 any_neighbor_country = { wet_is_everchosen_leader = yes } }
+      modifier = { add = 200 any_neighbor_country = { tag = G24 } }
+    }
+  }
+  wet_order_stand_against_end_rallied = {
+    allowed = { always = yes }
+    visible = {
+      ROOT = { wet_order_stand_leader = yes has_completed_focus = WET_REI_E17 }
+      is_major = no
+      OR = { has_government = democratic has_government = neutrality }
+    }
+    selectable = {
+      wet_order_stand_recipient = yes
+      NOT = { has_country_flag = wet_order_stand_pending }
+      NOT = { threat < 1.0 }
+      ROOT = { wet_order_stand_leader = yes has_completed_focus = WET_REI_E17 }
+    }
+    can_be_sent = {
+      wet_order_stand_recipient = yes
+      NOT = { has_country_flag = wet_order_stand_pending }
+      NOT = { threat < 1.0 }
+      ROOT = { wet_order_stand_leader = yes has_completed_focus = WET_REI_E17 has_political_power > 9 }
+    }
+    requires_acceptance = no
+    cost = 10
+    show_acceptance_on_action_button = no
+    icon = 1
+    send_description = wet_order_stand_send
+    complete_effect = {
+      ROOT = { save_event_target_as = wet_order_stand_inviter }
+      set_country_flag = { flag = wet_order_stand_pending days = 30 }
+      country_event = { id = wet_order_stand.1 }
+    }
+    ai_desire = {
+      base = 200
+      modifier = { add = 30 num_of_factories > 15 }
+      modifier = { add = 80 num_of_factories > 40 }
+      modifier = { add = 120 num_of_factories > 80 }
+      modifier = { add = 200 any_neighbor_country = { wet_is_everchosen_leader = yes } }
+      modifier = { add = 200 any_neighbor_country = { tag = G24 } }
+    }
+  }
+}

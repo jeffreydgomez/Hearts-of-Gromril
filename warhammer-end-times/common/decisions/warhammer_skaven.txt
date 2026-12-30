@@ -171,6 +171,42 @@ wet_skv_council = {
   }
 }
 wet_skv_diplomacy = {
+  wet_skv_coerce_join = {
+    icon = generic_political_discourse
+    allowed = { tag = U25 }
+    visible = { has_completed_focus = WET_SKV_F01 }
+    target_root_trigger = { has_completed_focus = WET_SKV_F01 is_faction_leader = yes is_in_faction = yes wet_name_is_skaven = yes has_political_power > 24 has_stability > 0.03 }
+    target_trigger = { exists = yes wet_name_is_skaven = yes NOT = { tag = U25 } NOT = { has_country_flag = wet_skv_coercion_refused } is_in_faction = no is_subject = no has_war = no NOT = { has_war_with = U25 } NOT = { has_country_flag = wet_skv_coercion_pending } }
+    cost = 25
+    days_re_enable = 0
+    available = { is_faction_leader = yes is_in_faction = yes wet_name_is_skaven = yes has_stability > 0.03 FROM = { exists = yes wet_name_is_skaven = yes NOT = { tag = U25 } NOT = { has_country_flag = wet_skv_coercion_refused } is_in_faction = no is_subject = no has_war = no NOT = { has_war_with = U25 } NOT = { has_country_flag = wet_skv_coercion_pending } } }
+    complete_effect = { add_stability = -0.03 FROM = { set_country_flag = wet_skv_coercion_pending country_event = { id = wet_skaven.191 } } }
+    ai_will_do = { factor = 50 }
+  }
+  wet_skv_coerce_puppet = {
+    icon = generic_political_discourse
+    allowed = { tag = U25 }
+    visible = { has_completed_focus = WET_SKV_F03 }
+    target_root_trigger = { has_completed_focus = WET_SKV_F03 is_faction_leader = yes is_in_faction = yes wet_name_is_skaven = yes has_political_power > 49 has_stability > 0.03 }
+    target_trigger = { exists = yes wet_name_is_skaven = yes NOT = { tag = U25 } NOT = { has_country_flag = wet_skv_coercion_refused } is_in_faction_with = U25 is_subject = no NOT = { has_war_with = U25 } NOT = { has_country_flag = wet_skv_coercion_pending } }
+    cost = 50
+    days_re_enable = 0
+    available = { is_faction_leader = yes is_in_faction = yes wet_name_is_skaven = yes has_stability > 0.03 FROM = { exists = yes wet_name_is_skaven = yes NOT = { tag = U25 } NOT = { has_country_flag = wet_skv_coercion_refused } is_in_faction_with = U25 is_subject = no NOT = { has_war_with = U25 } NOT = { has_country_flag = wet_skv_coercion_pending } } }
+    complete_effect = { add_stability = -0.03 FROM = { set_country_flag = wet_skv_coercion_pending country_event = { id = wet_skaven.192 } } }
+    ai_will_do = { factor = 50 }
+  }
+  wet_skv_coerce_annex = {
+    icon = generic_political_discourse
+    allowed = { tag = U25 }
+    visible = { has_completed_focus = WET_SKV_F05 }
+    target_root_trigger = { has_completed_focus = WET_SKV_F05 is_faction_leader = yes is_in_faction = yes wet_name_is_skaven = yes has_political_power > 74 has_stability > 0.05 }
+    target_trigger = { exists = yes wet_name_is_skaven = yes NOT = { tag = U25 } NOT = { has_country_flag = wet_skv_coercion_refused } is_in_faction_with = U25 is_subject_of = U25 is_neighbor_of = U25 NOT = { has_war_with = U25 } NOT = { has_country_flag = wet_skv_coercion_pending } }
+    cost = 75
+    days_re_enable = 0
+    available = { is_faction_leader = yes is_in_faction = yes wet_name_is_skaven = yes has_stability > 0.05 FROM = { exists = yes wet_name_is_skaven = yes NOT = { tag = U25 } NOT = { has_country_flag = wet_skv_coercion_refused } is_in_faction_with = U25 is_subject_of = U25 is_neighbor_of = U25 NOT = { has_war_with = U25 } NOT = { has_country_flag = wet_skv_coercion_pending } } }
+    complete_effect = { add_stability = -0.05 FROM = { set_country_flag = wet_skv_coercion_pending country_event = { id = wet_skaven.193 } } }
+    ai_will_do = { factor = 50 }
+  }
   wet_skv_internal_eshin = {
     desc = wet_skv_internal_eshin_desc
     icon = generic_political_discourse
@@ -3094,294 +3130,6 @@ wet_skv_recovery = {
       }
       hidden_effect = {
         wet_skv_award_T25 = yes
-      }
-    }
-    ai_will_do = {
-      factor = 5
-    }
-  }
-  wet_skv_recover_F03 = {
-    desc = wet_skv_recover_F03_desc
-    icon = generic_political_discourse
-    allowed = {
-      tag = U25
-    }
-    visible = {
-      has_country_flag = wet_skv_earned_F03
-      NOT = {
-        has_country_flag = wet_skv_reward_F03
-      }
-    }
-    cost = 0
-    days_re_enable = 0
-    available = {
-      has_completed_focus = WET_SKV_F02
-      has_country_flag = wet_skv_earned_F03
-      NOT = {
-        has_country_flag = wet_skv_reward_F03
-      }
-    }
-    complete_effect = {
-      effect_tooltip = {
-        custom_effect_tooltip = WET_SKV_F03_special_tt
-      }
-      hidden_effect = {
-        wet_skv_award_F03 = yes
-      }
-    }
-    ai_will_do = {
-      factor = 5
-    }
-  }
-  wet_skv_recover_F06 = {
-    desc = wet_skv_recover_F06_desc
-    icon = generic_political_discourse
-    allowed = {
-      tag = U25
-    }
-    visible = {
-      has_country_flag = wet_skv_earned_F06
-      NOT = {
-        has_country_flag = wet_skv_reward_F06
-      }
-    }
-    cost = 0
-    days_re_enable = 0
-    available = {
-      has_completed_focus = WET_SKV_F02
-      has_country_flag = wet_skv_earned_F06
-      NOT = {
-        has_country_flag = wet_skv_reward_F06
-      }
-    }
-    complete_effect = {
-      effect_tooltip = {
-        custom_effect_tooltip = WET_SKV_F06_special_tt
-      }
-      hidden_effect = {
-        wet_skv_award_F06 = yes
-      }
-    }
-    ai_will_do = {
-      factor = 5
-    }
-  }
-  wet_skv_recover_F10 = {
-    desc = wet_skv_recover_F10_desc
-    icon = generic_political_discourse
-    allowed = {
-      tag = U25
-    }
-    visible = {
-      has_country_flag = wet_skv_earned_F10
-      NOT = {
-        has_country_flag = wet_skv_reward_F10
-      }
-    }
-    cost = 0
-    days_re_enable = 0
-    available = {
-      has_country_flag = wet_skv_earned_F10
-      NOT = {
-        has_country_flag = wet_skv_reward_F10
-      }
-      count_triggers = {
-        amount = 3
-        U01 = {
-          exists = yes
-          is_subject = no
-          is_in_faction_with = U25
-        }
-        U02 = {
-          exists = yes
-          is_subject = no
-          is_in_faction_with = U25
-        }
-        U03 = {
-          exists = yes
-          is_subject = no
-          is_in_faction_with = U25
-        }
-        U09 = {
-          exists = yes
-          is_subject = no
-          is_in_faction_with = U25
-        }
-        U11 = {
-          exists = yes
-          is_subject = no
-          is_in_faction_with = U25
-        }
-        U12 = {
-          exists = yes
-          is_subject = no
-          is_in_faction_with = U25
-        }
-        U19 = {
-          exists = yes
-          is_subject = no
-          is_in_faction_with = U25
-        }
-        U20 = {
-          exists = yes
-          is_subject = no
-          is_in_faction_with = U25
-        }
-        U23 = {
-          exists = yes
-          is_subject = no
-          is_in_faction_with = U25
-        }
-        U28 = {
-          exists = yes
-          is_subject = no
-          is_in_faction_with = U25
-        }
-        U29 = {
-          exists = yes
-          is_subject = no
-          is_in_faction_with = U25
-        }
-        U31 = {
-          exists = yes
-          is_subject = no
-          is_in_faction_with = U25
-        }
-        U32 = {
-          exists = yes
-          is_subject = no
-          is_in_faction_with = U25
-        }
-        U34 = {
-          exists = yes
-          is_subject = no
-          is_in_faction_with = U25
-        }
-        U35 = {
-          exists = yes
-          is_subject = no
-          is_in_faction_with = U25
-        }
-        U39 = {
-          exists = yes
-          is_subject = no
-          is_in_faction_with = U25
-        }
-        U42 = {
-          exists = yes
-          is_subject = no
-          is_in_faction_with = U25
-        }
-        U43 = {
-          exists = yes
-          is_subject = no
-          is_in_faction_with = U25
-        }
-        U44 = {
-          exists = yes
-          is_subject = no
-          is_in_faction_with = U25
-        }
-        U49 = {
-          exists = yes
-          is_subject = no
-          is_in_faction_with = U25
-        }
-        Z66 = {
-          exists = yes
-          is_subject = no
-          is_in_faction_with = U25
-        }
-      }
-    }
-    complete_effect = {
-      effect_tooltip = {
-        add_stability = 0.05
-        custom_effect_tooltip = wet_dr_preview_WET_SKV_F10_special_tt
-      }
-      hidden_effect = {
-        wet_skv_award_F10 = yes
-      }
-    }
-    ai_will_do = {
-      factor = 5
-    }
-  }
-  wet_skv_recover_F11 = {
-    desc = wet_skv_recover_F11_desc
-    icon = generic_political_discourse
-    allowed = {
-      tag = U25
-    }
-    visible = {
-      has_country_flag = wet_skv_earned_F11
-      NOT = {
-        has_country_flag = wet_skv_reward_F11
-      }
-    }
-    cost = 0
-    days_re_enable = 0
-    available = {
-      has_country_flag = wet_skv_earned_F11
-      NOT = {
-        has_country_flag = wet_skv_reward_F11
-      }
-      any_other_country = {
-        is_in_faction_with = U25
-        any_enemy_country = {
-          has_war_with = U25
-        }
-      }
-    }
-    complete_effect = {
-      effect_tooltip = {
-        add_ideas = wet_skv_f11
-      }
-      hidden_effect = {
-        wet_skv_award_F11 = yes
-      }
-    }
-    ai_will_do = {
-      factor = 5
-    }
-  }
-  wet_skv_recover_F13 = {
-    desc = wet_skv_recover_F13_desc
-    icon = generic_political_discourse
-    allowed = {
-      tag = U25
-    }
-    visible = {
-      has_country_flag = wet_skv_earned_F13
-      NOT = {
-        has_country_flag = wet_skv_reward_F13
-      }
-    }
-    cost = 0
-    days_re_enable = 0
-    available = {
-      is_in_faction = yes
-      has_country_flag = wet_skv_earned_F13
-      NOT = {
-        has_country_flag = wet_skv_reward_F13
-      }
-      NOT = {
-        any_other_country = {
-          exists = yes
-          wet_name_is_skaven = yes
-          NOT = {
-            is_in_faction_with = U25
-          }
-        }
-      }
-    }
-    complete_effect = {
-      effect_tooltip = {
-        add_war_support = 0.08
-        custom_effect_tooltip = WET_SKV_F13_special_tt
-      }
-      hidden_effect = {
-        wet_skv_award_F13 = yes
       }
     }
     ai_will_do = {

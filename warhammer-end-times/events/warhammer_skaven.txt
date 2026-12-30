@@ -4945,3 +4945,83 @@ country_event = {
     }
   }
 }
+country_event = {
+  id = wet_skaven.191
+  title = wet_skv_coerce_join_event
+  desc = wet_skv_coerce_join_event_desc
+  picture = GFX_report_event_generic_sign_treaty2
+  is_triggered_only = yes
+  timeout_days = 30
+  option = {
+    name = wet_skv_coerce_join_accept
+    ai_chance = { factor = 100 }
+    if = { limit = { U25 = { exists = yes is_faction_leader = yes is_in_faction = yes wet_name_is_skaven = yes } exists = yes wet_name_is_skaven = yes NOT = { tag = U25 } NOT = { has_country_flag = wet_skv_coercion_refused } is_in_faction = no is_subject = no has_war = no NOT = { has_war_with = U25 } }
+      U25 = { add_to_faction = ROOT }
+    }
+    clr_country_flag = wet_skv_coercion_pending
+  }
+  option = {
+    name = wet_skv_coerce_refuse
+    trigger = { is_ai = no }
+    ai_chance = { factor = 0 }
+    if = { limit = { U25 = { exists = yes } exists = yes wet_name_is_skaven = yes NOT = { tag = U25 } NOT = { has_country_flag = wet_skv_coercion_refused } is_in_faction = no is_subject = no has_war = no NOT = { has_war_with = U25 } }
+      add_stability = -0.10
+      set_country_flag = wet_skv_coercion_refused
+    }
+    clr_country_flag = wet_skv_coercion_pending
+  }
+}
+
+country_event = {
+  id = wet_skaven.192
+  title = wet_skv_coerce_puppet_event
+  desc = wet_skv_coerce_puppet_event_desc
+  picture = GFX_report_event_generic_sign_treaty2
+  is_triggered_only = yes
+  timeout_days = 30
+  option = {
+    name = wet_skv_coerce_puppet_accept
+    ai_chance = { factor = 100 }
+    if = { limit = { U25 = { exists = yes is_faction_leader = yes is_in_faction = yes wet_name_is_skaven = yes } exists = yes wet_name_is_skaven = yes NOT = { tag = U25 } NOT = { has_country_flag = wet_skv_coercion_refused } is_in_faction_with = U25 is_subject = no NOT = { has_war_with = U25 } }
+      U25 = { puppet = ROOT }
+    }
+    clr_country_flag = wet_skv_coercion_pending
+  }
+  option = {
+    name = wet_skv_coerce_refuse
+    trigger = { is_ai = no }
+    ai_chance = { factor = 0 }
+    if = { limit = { U25 = { exists = yes } exists = yes wet_name_is_skaven = yes NOT = { tag = U25 } NOT = { has_country_flag = wet_skv_coercion_refused } is_in_faction_with = U25 is_subject = no NOT = { has_war_with = U25 } }
+      add_stability = -0.10
+      set_country_flag = wet_skv_coercion_refused
+    }
+    clr_country_flag = wet_skv_coercion_pending
+  }
+}
+
+country_event = {
+  id = wet_skaven.193
+  title = wet_skv_coerce_annex_event
+  desc = wet_skv_coerce_annex_event_desc
+  picture = GFX_report_event_generic_sign_treaty2
+  is_triggered_only = yes
+  timeout_days = 30
+  option = {
+    name = wet_skv_coerce_annex_accept
+    ai_chance = { factor = 100 }
+    if = { limit = { U25 = { exists = yes is_faction_leader = yes is_in_faction = yes wet_name_is_skaven = yes } exists = yes wet_name_is_skaven = yes NOT = { tag = U25 } NOT = { has_country_flag = wet_skv_coercion_refused } is_in_faction_with = U25 is_subject_of = U25 is_neighbor_of = U25 NOT = { has_war_with = U25 } }
+      U25 = { annex_country = { target = ROOT transfer_troops = yes } }
+    }
+    clr_country_flag = wet_skv_coercion_pending
+  }
+  option = {
+    name = wet_skv_coerce_refuse
+    trigger = { is_ai = no }
+    ai_chance = { factor = 0 }
+    if = { limit = { U25 = { exists = yes } exists = yes wet_name_is_skaven = yes NOT = { tag = U25 } NOT = { has_country_flag = wet_skv_coercion_refused } is_in_faction_with = U25 is_subject_of = U25 is_neighbor_of = U25 NOT = { has_war_with = U25 } }
+      add_stability = -0.10
+      set_country_flag = wet_skv_coercion_refused
+    }
+    clr_country_flag = wet_skv_coercion_pending
+  }
+}

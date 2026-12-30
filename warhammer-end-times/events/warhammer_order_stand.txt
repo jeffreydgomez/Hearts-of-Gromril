@@ -1,0 +1,25 @@
+add_namespace = wet_order_stand
+country_event = {
+  id = wet_order_stand.1
+  title = wet_order_stand.1.t
+  desc = wet_order_stand.1.d
+  picture = GFX_wet_event_imperial_council
+  is_triggered_only = yes
+  option = {
+    name = wet_order_stand.accept
+    trigger = { wet_order_stand_valid = yes }
+    ai_chance = {
+      factor = 100
+    }
+    clr_country_flag = wet_order_stand_pending
+    event_target:wet_order_stand_inviter = { add_to_faction = ROOT }
+  }
+  option = {
+    name = wet_order_stand.decline
+    ai_chance = {
+      factor = 100
+      modifier = { factor = 0 is_major = no wet_order_stand_valid = yes }
+    }
+    clr_country_flag = wet_order_stand_pending
+  }
+}
