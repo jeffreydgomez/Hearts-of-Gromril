@@ -1,67 +1,122 @@
-# Shared roles follow the native template selection and replacement system.
+# Native role targets. Each country has one entry per role.
 wet_infantry = {
-  blocked_for = { }
+  blocked_for = { WST }
   role = infantry
   upgrade_prio = { base = 1 }
   wet_infantry_basic = {
-    upgrade_prio = { base = 1 }
+    upgrade_prio = { base = 2 }
     target_template = { regiments = { infantry = 6 } }
-    replace_at_match = 0.9 replace_with = wet_infantry_trained target_min_match = 0.5
-
-    can_upgrade_in_field = { has_equipment = { infantry_equipment > 500 } has_equipment = { artillery_equipment > 24 }  stockpile_ratio = { archetype = infantry_equipment ratio > 1 } }
+    replace_at_match = 0.9 replace_with = wet_infantry_trained target_min_match = 0.5 can_upgrade_in_field = { OR = { has_tech = gw_artillery has_tech = wet_rr_chaos_keepers_of_secrets_1 } has_tech = tech_engineers stockpile_ratio = { archetype = infantry_equipment ratio > 1 } stockpile_ratio = { archetype = artillery_equipment ratio > 0.8 } has_equipment = { support_equipment > 29 } }
   }
   wet_infantry_trained = {
-    enable = { has_tech = gw_artillery }
-    upgrade_prio = { base = 2 }
-
-    target_template = { support = { engineer = 1 } regiments = { infantry = 9 artillery_brigade = 1 } }
+    upgrade_prio = { base = 1 modifier = { factor = 3 OR = { has_manpower < 10000 manpower_per_military_factory < 1000 } } modifier = { factor = 3 OR = { has_tech = gw_artillery has_tech = wet_rr_chaos_keepers_of_secrets_1 } has_tech = tech_engineers stockpile_ratio = { archetype = infantry_equipment ratio > 1 } stockpile_ratio = { archetype = artillery_equipment ratio > 0.8 } has_equipment = { support_equipment > 29 } } }
+    target_template = { regiments = { infantry = 9 artillery_brigade = 1 } support = { engineer = 1 } }
+    enable = { OR = { has_tech = gw_artillery has_tech = wet_rr_chaos_keepers_of_secrets_1 } has_tech = tech_engineers }
+  }
+  wet_infantry_special_1_6 = {
+    upgrade_prio = { base = 2 modifier = { factor = 4 OR = { has_tech = gw_artillery has_tech = wet_rr_chaos_keepers_of_secrets_1 } stockpile_ratio = { archetype = artillery_equipment ratio > 1 } has_equipment = { artillery_equipment > 143 } } modifier = { factor = 1.5 OR = { has_tech = gw_artillery has_tech = wet_rr_chaos_keepers_of_secrets_1 } stockpile_ratio = { archetype = artillery_equipment ratio > 1 } has_equipment = { artillery_equipment > 143 } OR = { has_manpower < 10000 manpower_per_military_factory < 1000 } } }
+    target_template = { regiments = { infantry = 1 artillery_brigade = 6 } }
+    enable = { OR = { original_tag = A32 original_tag = A34 original_tag = A78 original_tag = B06 original_tag = B50 original_tag = B54 original_tag = B99 original_tag = R04 } OR = { has_tech = gw_artillery has_tech = wet_rr_chaos_keepers_of_secrets_1 } has_equipment = { artillery_equipment > 143 } }
+  }
+  wet_infantry_special_7_2 = {
+    upgrade_prio = { base = 2 modifier = { factor = 4 OR = { has_tech = gw_artillery has_tech = wet_rr_chaos_keepers_of_secrets_1 } stockpile_ratio = { archetype = artillery_equipment ratio > 1 } has_equipment = { artillery_equipment > 47 } } modifier = { factor = 1.5 OR = { has_tech = gw_artillery has_tech = wet_rr_chaos_keepers_of_secrets_1 } stockpile_ratio = { archetype = artillery_equipment ratio > 1 } has_equipment = { artillery_equipment > 47 } OR = { has_manpower < 10000 manpower_per_military_factory < 1000 } } }
+    target_template = { regiments = { infantry = 7 artillery_brigade = 2 } }
+    enable = { OR = { original_tag = B02 original_tag = B04 original_tag = B05 original_tag = B14 original_tag = B17 original_tag = B19 original_tag = B20 original_tag = B23 original_tag = B26 original_tag = B29 original_tag = U04 original_tag = U07 original_tag = U13 original_tag = U14 original_tag = U15 original_tag = U16 original_tag = U21 original_tag = U22 original_tag = U25 original_tag = U36 original_tag = U37 } OR = { has_tech = gw_artillery has_tech = wet_rr_chaos_keepers_of_secrets_1 } has_equipment = { artillery_equipment > 47 } }
+  }
+  wet_infantry_racial = {
+    upgrade_prio = { base = 4 modifier = { factor = 3 has_manpower > 30000 manpower_per_military_factory > 3000 } }
+    target_template = { regiments = { infantry = 10 } }
+    enable = { OR = { AND = { OR = { has_tech = wet_rr_chaos_bloodthirsters_1 has_tech = wet_rr_chaos_bloodthirsters_2 has_tech = wet_rr_chaos_bloodthirsters_3 } OR = { has_equipment = { wet_rr_bloodthirsters_1 > 999 } has_equipment = { wet_rr_bloodthirsters_2 > 999 } has_equipment = { wet_rr_bloodthirsters_3 > 999 } } } AND = { OR = { has_tech = wet_rr_skaven_warpstone_weaponry_1 has_tech = wet_rr_skaven_warpstone_weaponry_2 has_tech = wet_rr_skaven_warpstone_weaponry_3 } OR = { has_equipment = { wet_rr_warpstone_weaponry_1 > 999 } has_equipment = { wet_rr_warpstone_weaponry_2 > 999 } has_equipment = { wet_rr_warpstone_weaponry_3 > 999 } } } } }
+  }
+  wet_infantry_racial_artillery = {
+    upgrade_prio = { base = 5 modifier = { factor = 2 OR = { has_manpower < 10000 manpower_per_military_factory < 1000 } } }
+    target_template = { regiments = { infantry = 7 artillery_brigade = 2 } }
+    enable = { OR = { AND = { OR = { has_tech = wet_rr_chaos_dwarves_hellforge_cannons_1 has_tech = wet_rr_chaos_dwarves_hellforge_cannons_2 has_tech = wet_rr_chaos_dwarves_hellforge_cannons_3 has_tech = wet_rr_dwarves_dwarfen_cannons_1 has_tech = wet_rr_dwarves_dwarfen_cannons_2 has_tech = wet_rr_dwarves_dwarfen_cannons_3 has_tech = wet_rr_skaven_skryre_cannons_1 has_tech = wet_rr_skaven_skryre_cannons_2 has_tech = wet_rr_skaven_skryre_cannons_3 } OR = { has_equipment = { wet_rr_cannons_1 > 143 } has_equipment = { wet_rr_cannons_2 > 143 } has_equipment = { wet_rr_cannons_3 > 143 } } } AND = { OR = { has_tech = wet_rr_chaos_keepers_of_secrets_1 has_tech = wet_rr_chaos_keepers_of_secrets_2 has_tech = wet_rr_chaos_keepers_of_secrets_3 } OR = { has_equipment = { wet_rr_keepers_of_secrets_1 > 143 } has_equipment = { wet_rr_keepers_of_secrets_2 > 143 } has_equipment = { wet_rr_keepers_of_secrets_3 > 143 } } } } }
   }
 }
+
 wet_cavalry = {
-  available_for = { A01 A02 A03 A04 A05 A06 A07 A08 A09 A10 A12 A13 A15 A20 A29 A30 A31 A32 A33 A34 A35 A36 A41 A57 A61 A63 A64 A66 A67 A69 A70 A71 A72 A73 A75 A78 A79 A80 A81 A82 A83 A86 A87 A89 A91 A93 A94 A98 B01 B06 B07 B21 B30 B31 B32 B35 B37 B38 B40 B41 B42 B43 B44 B46 B50 B51 B52 B54 B55 B56 B59 B60 B63 B64 B65 B71 B77 B78 B79 B81 B83 B85 B86 B88 B90 B91 B93 B94 B96 B97 B98 B99 G24 G33 G36 H06 H12 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 I25 I35 I42 R01 R03 R04 V03 V04 V05 V17 X15 X27 X28 X29 Z01 Z14 Z23 Z24 Z33 Z38 Z48 Z51 Z52 Z61 Z62 Z65 Z66 Z67 Z68 Z69 Z71 Z72 Z73 Z75 Z76 Z77 Z78 Z83 Z96 }
+  blocked_for = { WST }
   role = mobile
   upgrade_prio = { base = 1 }
-  wet_cavalry_basic = { upgrade_prio = { base = 1 } target_template = { regiments = { cavalry = 6 } }
-    replace_at_match = 0.9 replace_with = wet_cavalry_trained target_min_match = 0.5
-    can_upgrade_in_field = { has_equipment = { wet_cavalry_equipment > 300 } has_equipment = { artillery_equipment > 24 }  stockpile_ratio = { archetype = infantry_equipment ratio > 1 } stockpile_ratio = { archetype = wet_cavalry_equipment ratio > 1 } }
+  wet_cavalry_basic = {
+    upgrade_prio = { base = 2 }
+    target_template = { regiments = { cavalry = 6 } }
+    enable = { OR = { has_tech = wet_light_cavalry has_equipment = { wet_cavalry_equipment > 0 } } } replace_at_match = 0.9 replace_with = wet_cavalry_trained target_min_match = 0.5 can_upgrade_in_field = { OR = { has_tech = gw_artillery has_tech = wet_rr_chaos_keepers_of_secrets_1 } has_tech = tech_engineers stockpile_ratio = { archetype = infantry_equipment ratio > 1 } stockpile_ratio = { archetype = artillery_equipment ratio > 0.8 } has_equipment = { support_equipment > 29 } stockpile_ratio = { archetype = wet_cavalry_equipment ratio > 1 } }
   }
-  wet_cavalry_trained = { enable = { has_tech = gw_artillery } upgrade_prio = { base = 2 }
-
-    target_template = { support = { engineer = 1 } regiments = { cavalry = 9 artillery_brigade = 1 } } }
+  wet_cavalry_trained = {
+    upgrade_prio = { base = 1 modifier = { factor = 3 OR = { has_manpower < 10000 manpower_per_military_factory < 1000 } } modifier = { factor = 3 OR = { has_tech = gw_artillery has_tech = wet_rr_chaos_keepers_of_secrets_1 } has_tech = tech_engineers stockpile_ratio = { archetype = infantry_equipment ratio > 1 } stockpile_ratio = { archetype = artillery_equipment ratio > 0.8 } has_equipment = { support_equipment > 29 } stockpile_ratio = { archetype = wet_cavalry_equipment ratio > 1 } } }
+    target_template = { regiments = { cavalry = 9 artillery_brigade = 1 } support = { engineer = 1 } }
+    enable = { OR = { has_tech = gw_artillery has_tech = wet_rr_chaos_keepers_of_secrets_1 } has_tech = tech_engineers OR = { has_tech = wet_light_cavalry has_equipment = { wet_cavalry_equipment > 0 } } }
+  }
+  wet_cavalry_mass = {
+    upgrade_prio = { base = 6 modifier = { factor = 2 has_equipment = { wet_cavalry_equipment > 10000 } } }
+    target_template = { regiments = { cavalry = 10 } }
+    enable = { has_manpower > 30000 manpower_per_military_factory > 3000 has_tech = wet_light_cavalry has_equipment = { wet_cavalry_equipment > 3000 } OR = { stockpile_ratio = { archetype = wet_cavalry_equipment ratio > 1.5 } has_equipment = { wet_cavalry_equipment > 10000 } } }
+  }
+  wet_cavalry_racial = {
+    upgrade_prio = { base = 3 modifier = { factor = 5 has_manpower > 30000 manpower_per_military_factory > 3000 } }
+    target_template = { regiments = { cavalry = 10 } }
+    enable = { AND = { OR = { has_tech = wet_rr_chaos_pink_horrors_1 has_tech = wet_rr_chaos_pink_horrors_2 has_tech = wet_rr_chaos_pink_horrors_3 } OR = { has_equipment = { wet_rr_pink_horrors_1 > 499 } has_equipment = { wet_rr_pink_horrors_2 > 499 } has_equipment = { wet_rr_pink_horrors_3 > 499 } } } }
+  }
 }
+
 wet_armor = {
-  available_for = { A01 A02 A03 A04 A05 A06 A07 A08 A09 A10 A12 A13 A15 A20 A29 A30 A31 A32 A33 A34 A35 A36 A41 A57 A61 A63 A64 A66 A67 A69 A70 A71 A72 A73 A75 A78 A79 A80 A81 A82 A83 A86 A87 A89 A91 A94 B01 B06 B07 B11 B21 B30 B31 B32 B35 B37 B38 B40 B41 B42 B43 B44 B46 B50 B51 B52 B54 B55 B56 B59 B60 B63 B64 B65 B66 B71 B77 B78 B79 B81 B83 B85 B86 B88 B90 B91 B93 B94 B96 B97 B98 B99 G24 G33 H06 H12 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 I02 I04 I07 I08 I10 I12 I14 I16 I18 I19 I25 I35 I42 R01 R02 R03 R04 U01 U03 U09 U11 U12 U18 U19 U20 U24 U25 U28 U29 U31 U32 U34 U35 U39 U42 U43 U44 U49 V03 V04 V05 V07 V09 V10 V11 V12 V13 V14 V18 X11 X15 X25 X26 X27 X28 X29 Z01 Z23 Z24 Z38 Z42 Z43 Z45 Z48 Z50 Z52 Z56 Z58 Z62 Z65 Z66 Z67 Z68 Z69 Z71 Z72 Z73 Z75 Z76 Z77 Z78 Z83 Z96 }
+  blocked_for = { WST }
   role = armor
   upgrade_prio = { base = 1 }
   wet_armor_light = {
-    enable = { OR = { has_tech = gwtank has_tech = basic_light_tank has_tech = basic_light_tank_chassis has_tech = wet_rr_chaos_beasts_of_nurgle_1 has_tech = wet_rr_skaven_doomwheels_1 } }
     upgrade_prio = { base = 1 }
     target_template = { regiments = { light_armor = 3 infantry = 6 } }
-    can_upgrade_in_field = { has_equipment = { medium_tank_chassis > 0 } has_equipment = { infantry_equipment > 500 }  stockpile_ratio = { archetype = infantry_equipment ratio > 1 } }
-    replace_at_match = 0.9 replace_with = wet_armor_medium target_min_match = 0.5
+    enable = { OR = { has_tech = basic_light_tank has_tech = basic_light_tank_chassis has_tech = gwtank } }
   }
   wet_armor_heavy = {
-    enable = { OR = { has_tech = basic_heavy_tank has_tech = basic_heavy_tank_chassis has_tech = wet_rr_empire_steam_tanks_1 has_tech = wet_rr_cathay_terracotta_sentinels_1 has_tech = wet_rr_nehekhara_ushabti_1 } }
     upgrade_prio = { base = 2 }
     target_template = { regiments = { heavy_armor = 2 infantry = 7 } }
-    can_upgrade_in_field = { has_equipment = { medium_tank_chassis > 0 } has_equipment = { infantry_equipment > 500 }  stockpile_ratio = { archetype = infantry_equipment ratio > 1 } }
-    replace_at_match = 0.9 replace_with = wet_armor_medium target_min_match = 0.5
+    enable = { OR = { has_tech = basic_heavy_tank has_tech = basic_heavy_tank_chassis } }
   }
   wet_armor_medium = {
-    enable = { OR = { has_tech = basic_medium_tank has_tech = basic_medium_tank_chassis has_tech = wet_rr_wood_elves_treemen_1 } }
     upgrade_prio = { base = 3 }
     target_template = { regiments = { medium_armor = 4 infantry = 5 } }
+    enable = { OR = { has_tech = basic_medium_tank has_tech = basic_medium_tank_chassis } }
+  }
+  wet_armor_racial_light = {
+    upgrade_prio = { base = 4 modifier = { factor = 1.5 OR = { has_manpower < 10000 manpower_per_military_factory < 1000 } } }
+    target_template = { regiments = { light_armor = 4 infantry = 5 } }
+    enable = { OR = { AND = { OR = { has_tech = wet_rr_chaos_beasts_of_nurgle_1 has_tech = wet_rr_chaos_beasts_of_nurgle_2 has_tech = wet_rr_chaos_beasts_of_nurgle_3 has_tech = wet_rr_chaos_beasts_of_nurgle_4 } OR = { has_equipment = { wet_rr_beasts_of_nurgle_1 > 599 } has_equipment = { wet_rr_beasts_of_nurgle_2 > 599 } has_equipment = { wet_rr_beasts_of_nurgle_3 > 599 } has_equipment = { wet_rr_beasts_of_nurgle_4 > 599 } has_equipment = { wet_rr_beasts_of_nurgle_chassis_1 > 599 } has_equipment = { wet_rr_beasts_of_nurgle_chassis_2 > 599 } has_equipment = { wet_rr_beasts_of_nurgle_chassis_3 > 599 } has_equipment = { wet_rr_beasts_of_nurgle_chassis_4 > 599 } } } AND = { OR = { has_tech = wet_rr_skaven_doomwheels_1 has_tech = wet_rr_skaven_doomwheels_2 has_tech = wet_rr_skaven_doomwheels_3 has_tech = wet_rr_skaven_doomwheels_4 } OR = { has_equipment = { wet_rr_doomwheels_1 > 599 } has_equipment = { wet_rr_doomwheels_2 > 599 } has_equipment = { wet_rr_doomwheels_3 > 599 } has_equipment = { wet_rr_doomwheels_4 > 599 } has_equipment = { wet_rr_doomwheels_chassis_1 > 599 } has_equipment = { wet_rr_doomwheels_chassis_2 > 599 } has_equipment = { wet_rr_doomwheels_chassis_3 > 599 } has_equipment = { wet_rr_doomwheels_chassis_4 > 599 } } } } }
+  }
+  wet_armor_racial_medium = {
+    upgrade_prio = { base = 4 modifier = { factor = 1.5 OR = { has_manpower < 10000 manpower_per_military_factory < 1000 } } }
+    target_template = { regiments = { medium_armor = 4 infantry = 5 } }
+    enable = { AND = { OR = { has_tech = wet_rr_wood_elves_treemen_1 has_tech = wet_rr_wood_elves_treemen_2 has_tech = wet_rr_wood_elves_treemen_3 } OR = { has_equipment = { wet_rr_treemen_1 > 599 } has_equipment = { wet_rr_treemen_2 > 599 } has_equipment = { wet_rr_treemen_3 > 599 } has_equipment = { wet_rr_treemen_chassis_1 > 599 } has_equipment = { wet_rr_treemen_chassis_2 > 599 } has_equipment = { wet_rr_treemen_chassis_3 > 599 } } } }
+  }
+  wet_armor_racial_heavy = {
+    upgrade_prio = { base = 4 modifier = { factor = 1.5 OR = { has_manpower < 10000 manpower_per_military_factory < 1000 } } }
+    target_template = { regiments = { heavy_armor = 3 infantry = 6 } }
+    enable = { OR = { AND = { OR = { has_tech = wet_rr_empire_steam_tanks_1 has_tech = wet_rr_empire_steam_tanks_2 has_tech = wet_rr_empire_steam_tanks_3 } OR = { has_equipment = { wet_rr_steam_tanks_1 > 599 } has_equipment = { wet_rr_steam_tanks_2 > 599 } has_equipment = { wet_rr_steam_tanks_3 > 599 } has_equipment = { wet_rr_steam_tanks_chassis_1 > 599 } has_equipment = { wet_rr_steam_tanks_chassis_2 > 599 } has_equipment = { wet_rr_steam_tanks_chassis_3 > 599 } } } AND = { OR = { has_tech = wet_rr_cathay_terracotta_sentinels_1 has_tech = wet_rr_cathay_terracotta_sentinels_2 has_tech = wet_rr_cathay_terracotta_sentinels_3 } OR = { has_equipment = { wet_rr_terracotta_sentinels_1 > 599 } has_equipment = { wet_rr_terracotta_sentinels_2 > 599 } has_equipment = { wet_rr_terracotta_sentinels_3 > 599 } has_equipment = { wet_rr_terracotta_sentinels_chassis_1 > 599 } has_equipment = { wet_rr_terracotta_sentinels_chassis_2 > 599 } has_equipment = { wet_rr_terracotta_sentinels_chassis_3 > 599 } } } AND = { OR = { has_tech = wet_rr_nehekhara_ushabti_1 has_tech = wet_rr_nehekhara_ushabti_2 has_tech = wet_rr_nehekhara_ushabti_3 } OR = { has_equipment = { wet_rr_ushabti_1 > 599 } has_equipment = { wet_rr_ushabti_2 > 599 } has_equipment = { wet_rr_ushabti_3 > 599 } has_equipment = { wet_rr_ushabti_chassis_1 > 599 } has_equipment = { wet_rr_ushabti_chassis_2 > 599 } has_equipment = { wet_rr_ushabti_chassis_3 > 599 } } } } }
+  }
+  wet_armor_mounted = {
+    upgrade_prio = { base = 1 modifier = { factor = 4 stockpile_ratio = { archetype = wet_cavalry_equipment ratio > 1 } stockpile_ratio = { archetype = light_tank_chassis ratio > 1 } } modifier = { factor = 1.5 OR = { has_manpower < 10000 manpower_per_military_factory < 1000 } stockpile_ratio = { archetype = wet_cavalry_equipment ratio > 1 } stockpile_ratio = { archetype = light_tank_chassis ratio > 1 } } }
+    target_template = { regiments = { light_armor = 5 cavalry = 5 } }
+    enable = { OR = { original_tag = A01 original_tag = A02 original_tag = A03 original_tag = A04 original_tag = A05 original_tag = A06 original_tag = A07 original_tag = A08 original_tag = A09 original_tag = A10 original_tag = A12 original_tag = A13 original_tag = A20 original_tag = A29 original_tag = A30 original_tag = A31 original_tag = A32 original_tag = A33 original_tag = A34 original_tag = A35 original_tag = A36 original_tag = A41 original_tag = A57 original_tag = A61 original_tag = A63 original_tag = A64 original_tag = A66 original_tag = A67 original_tag = A69 original_tag = A70 original_tag = A71 original_tag = A72 original_tag = A73 original_tag = A75 original_tag = A78 original_tag = A79 original_tag = A80 original_tag = A81 original_tag = A82 original_tag = A83 original_tag = A86 original_tag = A87 original_tag = A89 original_tag = A91 original_tag = A94 original_tag = B06 original_tag = B07 original_tag = B21 original_tag = B30 original_tag = B31 original_tag = B32 original_tag = B35 original_tag = B37 original_tag = B38 original_tag = B40 original_tag = B41 original_tag = B42 original_tag = B43 original_tag = B44 original_tag = B46 original_tag = B50 original_tag = B51 original_tag = B52 original_tag = B54 original_tag = B55 original_tag = B56 original_tag = B59 original_tag = B60 original_tag = B63 original_tag = B64 original_tag = B65 original_tag = B77 original_tag = B78 original_tag = B79 original_tag = B81 original_tag = B83 original_tag = B85 original_tag = B86 original_tag = B88 original_tag = B90 original_tag = B91 original_tag = B93 original_tag = B94 original_tag = B96 original_tag = B97 original_tag = B98 original_tag = B99 original_tag = G33 original_tag = H06 original_tag = H12 original_tag = H19 original_tag = H20 original_tag = H21 original_tag = H22 original_tag = H23 original_tag = H25 original_tag = H26 original_tag = H27 original_tag = H28 original_tag = H29 original_tag = H30 original_tag = H31 original_tag = I25 original_tag = I35 original_tag = I42 original_tag = R01 original_tag = V05 original_tag = X15 original_tag = X27 original_tag = X28 original_tag = X29 original_tag = Z23 original_tag = Z24 original_tag = Z38 original_tag = Z48 original_tag = Z62 original_tag = Z65 original_tag = Z66 original_tag = Z67 original_tag = Z68 original_tag = Z69 original_tag = Z71 original_tag = Z72 original_tag = Z73 original_tag = Z75 original_tag = Z76 original_tag = Z77 original_tag = Z78 original_tag = Z96 } has_tech = wet_light_cavalry }
+  }
+  wet_armor_stormfiends = {
+    upgrade_prio = { base = 4 modifier = { factor = 1.5 OR = { has_manpower < 10000 manpower_per_military_factory < 1000 } } }
+    target_template = { regiments = { wet_stormfiends = 2 infantry = 2 } }
+    enable = { OR = { has_tech = wet_skv_storm_ranged_tech has_tech = wet_skv_storm_grinder_tech } has_equipment = { wet_stormfiend_equipment > 39 } }
   }
 }
+
 wet_mob = {
-  available_for = { A13 A15 A20 A68 A74 A76 A90 B16 B27 G02 G03 G04 G05 G06 G07 G09 G10 G11 G13 G14 G17 G18 G19 G21 G22 G23 G24 G25 G26 G27 G29 G30 G32 G35 G37 G40 G41 G42 G43 G44 G45 G46 G47 G48 H32 I33 I34 R02 U01 U03 U09 U11 U12 U17 U18 U19 U20 U24 U25 U28 U29 U31 U32 U34 U35 U38 U39 U42 U43 U44 U49 U51 V01 V19 V20 X07 Z57 Z59 Z63 Z70 }
+  available_for = { A13 A15 A20 A68 A74 A76 A90 B16 B27 G02 G03 G04 G05 G06 G07 G09 G10 G11 G13 G14 G17 G18 G19 G21 G22 G23 G24 G25 G26 G27 G29 G30 G32 G35 G37 G40 G41 G42 G43 G44 G45 G47 G48 H32 I33 I34 R02 U01 U03 U09 U11 U12 U17 U18 U19 U20 U24 U25 U28 U29 U31 U32 U34 U35 U38 U39 U42 U43 U44 U49 U51 V01 V19 V20 X07 Z57 Z59 Z63 Z70 }
   role = militias
   upgrade_prio = { base = 1 }
-  wet_mob_basic = { upgrade_prio = { base = 1 } target_template = { regiments = { wet_unarmed_mob = 8 } }
-    replace_at_match = 0.9 replace_with = wet_mob_trained target_min_match = 0.5
-    can_upgrade_in_field = { has_equipment = { infantry_equipment > 500 } has_equipment = { artillery_equipment > 24 }  stockpile_ratio = { archetype = infantry_equipment ratio > 1 } }
+  wet_mob_basic = {
+    upgrade_prio = { base = 2 }
+    target_template = { regiments = { wet_unarmed_mob = 8 } }
   }
-  wet_mob_trained = { enable = { has_tech = gw_artillery } upgrade_prio = { base = 2 }
-
-    target_template = { regiments = { wet_unarmed_mob = 9 artillery_brigade = 1 } } }
+  wet_mob_trained = {
+    upgrade_prio = { base = 1 modifier = { factor = 3 has_manpower > 30000 manpower_per_military_factory > 3000 } }
+    target_template = { regiments = { wet_unarmed_mob = 10 } }
+  }
 }

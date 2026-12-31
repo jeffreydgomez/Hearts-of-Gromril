@@ -1,201 +1,31 @@
-# Native demand calculation and generic production weights.
 default_unit_production = {
-	# If adding country-unique ones, bear in mind that they STACK unless excluding countries in the enable
-	enable = { always = yes }
-	abort_when_not_enabled = yes
-
-	# Land division factors
-
-
-
-
-
-
-
-
-
-
-	# Air unit factors
-	ai_strategy = {
-		type = unit_ratio
-		id = fighter
-		value = 80
-	}
-
-	ai_strategy = {
-		type = unit_ratio
-		id = cas
-		value = 10
-	}
-
-	ai_strategy = {
-		type = unit_ratio
-		id = tactical_bomber
-		value = 10
-	}
-
-	ai_strategy = {
-		type = unit_ratio
-		id = strategic_bomber
-		value = 5
-	}
-
-	ai_strategy = {
-		type = unit_ratio
-		id = naval_bomber
-		value = 10
-	}
-
-	ai_strategy = {
-		type = equipment_production_factor
-		id = heavy_fighter
-		value = -40 #Just build a few slowly
-	}
-
-	ai_strategy = {
-		type = unit_ratio
-		id = heavy_fighter
-		value = 20
-	}
-
-	# Naval unit factors
-	ai_strategy = {
-		type = unit_ratio
-		id = capital_ship
-		value = 10
-	}
-
-	ai_strategy = {
-		type = unit_ratio
-		id = submarine
-		value = 10
-	}
-
-	ai_strategy = {
-		type = unit_ratio
-		id = screen_ship
-		value = 40
-	}
-
-	ai_strategy = {
-		type = unit_ratio
-		id = convoy
-		value = 15
-	}
-
-
-
-	ai_strategy = {
-		type = equipment_production_factor
-		id = fighter
-		value = 35
-	}
-
-	ai_strategy = {
-		type = equipment_production_factor
-		id = infantry
-		value = 40
-	}
-
-	ai_strategy = {
-		type = equipment_production_factor
-		id = artillery
-		value = 25
-	}
+  allowed = { NOT = { tag = WST } }
+  enable = { always = yes }
+  abort_when_not_enabled = yes
+  ai_strategy = { type = unit_ratio id = fighter value = 80 }
+  ai_strategy = { type = unit_ratio id = cas value = 10 }
+  ai_strategy = { type = unit_ratio id = tactical_bomber value = 10 }
+  ai_strategy = { type = unit_ratio id = strategic_bomber value = 5 }
+  ai_strategy = { type = unit_ratio id = naval_bomber value = 10 }
+  ai_strategy = { type = unit_ratio id = heavy_fighter value = 20 }
+  ai_strategy = { type = unit_ratio id = capital_ship value = 10 }
+  ai_strategy = { type = unit_ratio id = submarine value = 10 }
+  ai_strategy = { type = unit_ratio id = screen_ship value = 40 }
+  ai_strategy = { type = unit_ratio id = convoy value = 15 }
+  ai_strategy = { type = equipment_production_factor id = heavy_fighter value = -40 }
+  ai_strategy = { type = equipment_production_factor id = fighter value = 35 }
+  ai_strategy = { type = equipment_production_factor id = infantry value = 40 }
+  ai_strategy = { type = equipment_production_factor id = artillery value = 25 }
 }
+
 default_surplus_management = {
-	# If we manage to get all equipment we want, keep producing more stuff according to this
-	enable = {
-		always = yes  # For now, applies to everyone
-	}
-	abort_when_not_enabled = yes
-
-	ai_strategy = {
-		type = equipment_production_surplus_management
-		id = infantry_equipment
-		value = 10
-	}
-
-	ai_strategy = {
-		type = equipment_production_surplus_management
-		id = support_equipment
-		value = 5
-	}
-
-	ai_strategy = {
-		type = equipment_production_surplus_management
-		id = artillery_equipment
-		value = 5
-	}
-
-	ai_strategy = {  # Potentially move into a "specialization" strategy
-		type = equipment_production_surplus_management
-		id = anti_air_equipment
-		value = 3
-	}
-
-	ai_strategy = {  # Potentially move into a "specialization" strategy
-		type = equipment_production_surplus_management
-		id = anti_tank_equipment
-		value = 2
-	}
-
-	ai_strategy = {
-		type = equipment_production_surplus_management
-		id = convoy
-		value = 5
-	}
-}
-wet_land_default = {
+  allowed = { NOT = { tag = WST } }
   enable = { always = yes }
   abort_when_not_enabled = yes
-  ai_strategy = { type = role_ratio id = infantry value = 70 }
-}
-wet_land_cavalry = {
-  allowed = { OR = { original_tag = A01 original_tag = A02 original_tag = A03 original_tag = A04 original_tag = A05 original_tag = A06 original_tag = A07 original_tag = A08 original_tag = A09 original_tag = A10 original_tag = A12 original_tag = A13 original_tag = A15 original_tag = A20 original_tag = A29 original_tag = A30 original_tag = A31 original_tag = A32 original_tag = A33 original_tag = A34 original_tag = A35 original_tag = A36 original_tag = A41 original_tag = A57 original_tag = A61 original_tag = A63 original_tag = A64 original_tag = A66 original_tag = A67 original_tag = A69 original_tag = A70 original_tag = A71 original_tag = A72 original_tag = A73 original_tag = A75 original_tag = A78 original_tag = A79 original_tag = A80 original_tag = A81 original_tag = A82 original_tag = A83 original_tag = A86 original_tag = A87 original_tag = A89 original_tag = A91 original_tag = A93 original_tag = A94 original_tag = A98 original_tag = B01 original_tag = B06 original_tag = B07 original_tag = B21 original_tag = B30 original_tag = B31 original_tag = B32 original_tag = B35 original_tag = B37 original_tag = B38 original_tag = B40 original_tag = B41 original_tag = B42 original_tag = B43 original_tag = B44 original_tag = B46 original_tag = B50 original_tag = B51 original_tag = B52 original_tag = B54 original_tag = B55 original_tag = B56 original_tag = B59 original_tag = B60 original_tag = B63 original_tag = B64 original_tag = B65 original_tag = B71 original_tag = B77 original_tag = B78 original_tag = B79 original_tag = B81 original_tag = B83 original_tag = B85 original_tag = B86 original_tag = B88 original_tag = B90 original_tag = B91 original_tag = B93 original_tag = B94 original_tag = B96 original_tag = B97 original_tag = B98 original_tag = B99 original_tag = G24 original_tag = G33 original_tag = G36 original_tag = H06 original_tag = H12 original_tag = H19 original_tag = H20 original_tag = H21 original_tag = H22 original_tag = H23 original_tag = H24 original_tag = H25 original_tag = H26 original_tag = H27 original_tag = H28 original_tag = H29 original_tag = H30 original_tag = H31 original_tag = I25 original_tag = I35 original_tag = I42 original_tag = R01 original_tag = R03 original_tag = R04 original_tag = V03 original_tag = V04 original_tag = V05 original_tag = V17 original_tag = X15 original_tag = X27 original_tag = X28 original_tag = X29 original_tag = Z01 original_tag = Z14 original_tag = Z23 original_tag = Z24 original_tag = Z33 original_tag = Z38 original_tag = Z48 original_tag = Z51 original_tag = Z52 original_tag = Z61 original_tag = Z62 original_tag = Z65 original_tag = Z66 original_tag = Z67 original_tag = Z68 original_tag = Z69 original_tag = Z71 original_tag = Z72 original_tag = Z73 original_tag = Z75 original_tag = Z76 original_tag = Z77 original_tag = Z78 original_tag = Z83 original_tag = Z96 } }
-  enable = { always = yes }
-  abort_when_not_enabled = yes
-  ai_strategy = { type = role_ratio id = mobile value = 12 }
-}
-wet_bretonnia_cavalry = {
-  allowed = { OR = { original_tag = A15 original_tag = A98 } }
-  enable = { always = yes }
-  abort_when_not_enabled = yes
-  ai_strategy = { type = role_ratio id = mobile value = 70 }
-}
-wet_land_mob = {
-  allowed = { OR = { original_tag = A13 original_tag = A15 original_tag = A20 original_tag = A68 original_tag = A74 original_tag = A76 original_tag = A90 original_tag = B16 original_tag = B27 original_tag = G02 original_tag = G03 original_tag = G04 original_tag = G05 original_tag = G06 original_tag = G07 original_tag = G09 original_tag = G10 original_tag = G11 original_tag = G13 original_tag = G14 original_tag = G17 original_tag = G18 original_tag = G19 original_tag = G21 original_tag = G22 original_tag = G23 original_tag = G24 original_tag = G25 original_tag = G26 original_tag = G27 original_tag = G29 original_tag = G30 original_tag = G32 original_tag = G35 original_tag = G37 original_tag = G40 original_tag = G41 original_tag = G42 original_tag = G43 original_tag = G44 original_tag = G45 original_tag = G46 original_tag = G47 original_tag = G48 original_tag = H32 original_tag = I33 original_tag = I34 original_tag = R02 original_tag = U01 original_tag = U03 original_tag = U09 original_tag = U11 original_tag = U12 original_tag = U17 original_tag = U18 original_tag = U19 original_tag = U20 original_tag = U24 original_tag = U25 original_tag = U28 original_tag = U29 original_tag = U31 original_tag = U32 original_tag = U34 original_tag = U35 original_tag = U38 original_tag = U39 original_tag = U42 original_tag = U43 original_tag = U44 original_tag = U49 original_tag = U51 original_tag = V01 original_tag = V19 original_tag = V20 original_tag = X07 original_tag = Z57 original_tag = Z59 original_tag = Z63 original_tag = Z70 } }
-  enable = { always = yes }
-  abort_when_not_enabled = yes
-  ai_strategy = { type = role_ratio id = militias value = 45 }
-}
-wet_land_armor = {
-  allowed = { OR = { original_tag = A01 original_tag = A02 original_tag = A03 original_tag = A04 original_tag = A05 original_tag = A06 original_tag = A07 original_tag = A08 original_tag = A09 original_tag = A10 original_tag = A12 original_tag = A13 original_tag = A15 original_tag = A20 original_tag = A29 original_tag = A30 original_tag = A31 original_tag = A32 original_tag = A33 original_tag = A34 original_tag = A35 original_tag = A36 original_tag = A41 original_tag = A57 original_tag = A61 original_tag = A63 original_tag = A64 original_tag = A66 original_tag = A67 original_tag = A69 original_tag = A70 original_tag = A71 original_tag = A72 original_tag = A73 original_tag = A75 original_tag = A78 original_tag = A79 original_tag = A80 original_tag = A81 original_tag = A82 original_tag = A83 original_tag = A86 original_tag = A87 original_tag = A89 original_tag = A91 original_tag = A94 original_tag = B01 original_tag = B06 original_tag = B07 original_tag = B11 original_tag = B21 original_tag = B30 original_tag = B31 original_tag = B32 original_tag = B35 original_tag = B37 original_tag = B38 original_tag = B40 original_tag = B41 original_tag = B42 original_tag = B43 original_tag = B44 original_tag = B46 original_tag = B50 original_tag = B51 original_tag = B52 original_tag = B54 original_tag = B55 original_tag = B56 original_tag = B59 original_tag = B60 original_tag = B63 original_tag = B64 original_tag = B65 original_tag = B66 original_tag = B71 original_tag = B77 original_tag = B78 original_tag = B79 original_tag = B81 original_tag = B83 original_tag = B85 original_tag = B86 original_tag = B88 original_tag = B90 original_tag = B91 original_tag = B93 original_tag = B94 original_tag = B96 original_tag = B97 original_tag = B98 original_tag = B99 original_tag = G24 original_tag = G33 original_tag = H06 original_tag = H12 original_tag = H19 original_tag = H20 original_tag = H21 original_tag = H22 original_tag = H23 original_tag = H24 original_tag = H25 original_tag = H26 original_tag = H27 original_tag = H28 original_tag = H29 original_tag = H30 original_tag = H31 original_tag = I02 original_tag = I04 original_tag = I07 original_tag = I08 original_tag = I10 original_tag = I12 original_tag = I14 original_tag = I16 original_tag = I18 original_tag = I19 original_tag = I25 original_tag = I35 original_tag = I42 original_tag = R01 original_tag = R02 original_tag = R03 original_tag = R04 original_tag = U01 original_tag = U03 original_tag = U09 original_tag = U11 original_tag = U12 original_tag = U18 original_tag = U19 original_tag = U20 original_tag = U24 original_tag = U25 original_tag = U28 original_tag = U29 original_tag = U31 original_tag = U32 original_tag = U34 original_tag = U35 original_tag = U39 original_tag = U42 original_tag = U43 original_tag = U44 original_tag = U49 original_tag = V03 original_tag = V04 original_tag = V05 original_tag = V07 original_tag = V09 original_tag = V10 original_tag = V11 original_tag = V12 original_tag = V13 original_tag = V14 original_tag = V18 original_tag = X11 original_tag = X15 original_tag = X25 original_tag = X26 original_tag = X27 original_tag = X28 original_tag = X29 original_tag = Z01 original_tag = Z23 original_tag = Z24 original_tag = Z38 original_tag = Z42 original_tag = Z43 original_tag = Z45 original_tag = Z48 original_tag = Z50 original_tag = Z52 original_tag = Z56 original_tag = Z58 original_tag = Z62 original_tag = Z65 original_tag = Z66 original_tag = Z67 original_tag = Z68 original_tag = Z69 original_tag = Z71 original_tag = Z72 original_tag = Z73 original_tag = Z75 original_tag = Z76 original_tag = Z77 original_tag = Z78 original_tag = Z83 original_tag = Z96 } }
-  enable = { OR = { has_tech = gwtank has_tech = basic_light_tank has_tech = basic_light_tank_chassis has_tech = wet_rr_chaos_beasts_of_nurgle_1 has_tech = wet_rr_skaven_doomwheels_1 has_tech = basic_heavy_tank has_tech = basic_heavy_tank_chassis has_tech = wet_rr_empire_steam_tanks_1 has_tech = wet_rr_cathay_terracotta_sentinels_1 has_tech = wet_rr_nehekhara_ushabti_1 has_tech = basic_medium_tank has_tech = basic_medium_tank_chassis has_tech = wet_rr_wood_elves_treemen_1 } }
-  abort_when_not_enabled = yes
-  ai_strategy = { type = role_ratio id = armor value = 6 }
-}
-# Native recruitment pressure is conditional on reserves relative to demand.
-wet_peace_recruitment = {
-  enable = {
-    has_war = no
-    has_manpower > 5000
-    stockpile_ratio = { archetype = infantry_equipment ratio > 1.25 }
-  }
-  abort_when_not_enabled = yes
-  ai_strategy = { type = force_build_armies value = 20 }
-}
-wet_wartime_recruitment = {
-  enable = {
-    has_war = yes
-    has_manpower > 2000
-    stockpile_ratio = { archetype = infantry_equipment ratio > 1.05 }
-  }
-  abort_when_not_enabled = yes
-  ai_strategy = { type = force_build_armies value = 40 }
-}
-wet_upgrade_air = {
-  enable = { has_tech = improved_small_airframe }
-  abort_when_not_enabled = yes
-  ai_strategy = { type = production_upgrade_desire_offset id = small_plane_airframe_1 value = 50 }
+  ai_strategy = { type = equipment_production_surplus_management id = infantry_equipment value = 10 }
+  ai_strategy = { type = equipment_production_surplus_management id = support_equipment value = 5 }
+  ai_strategy = { type = equipment_production_surplus_management id = artillery_equipment value = 5 }
+  ai_strategy = { type = equipment_production_surplus_management id = anti_air_equipment value = 3 }
+  ai_strategy = { type = equipment_production_surplus_management id = anti_tank_equipment value = 2 }
+  ai_strategy = { type = equipment_production_surplus_management id = convoy value = 5 }
 }

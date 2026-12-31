@@ -416,4 +416,31 @@ instant_effect = {
     amount = 150
     producer = B54
   }
+
+  if = { limit = { has_tech = wet_light_cavalry num_of_military_factories > 1 }
+    add_equipment_production = { equipment = { type = wet_cavalry_equipment_1 creator = B54 } requested_factories = 1 progress = 0.1 efficiency = 0.5 }
+  }
+  if = { limit = { has_tech = gw_artillery num_of_military_factories > 1 }
+    add_equipment_production = { equipment = { type = artillery_equipment_1 creator = B54 } requested_factories = 1 progress = 0.1 efficiency = 0.5 }
+  }
+  if = {
+    limit = {
+      has_tech = basic_light_tank NOT = { has_dlc = "No Step Back" } num_of_military_factories > 3
+    }
+    add_equipment_production = { equipment = { type = light_tank_equipment_1 creator = B54 } requested_factories = 1 progress = 0.1 efficiency = 0.5 }
+  }
+  if = {
+    limit = {
+      has_tech = wet_rr_chaos_beasts_of_nurgle_1 has_dlc = "No Step Back" num_of_military_factories > 3
+      has_dlc = "No Step Back"
+      NOT = {
+        has_idea = wet_deathless_hosts
+      }
+      OR = {
+        has_idea = wet_race_daemon
+        has_idea = wet_race_chaos_mortals
+      }
+    }
+    add_equipment_production = { equipment = { type = wet_rr_beasts_of_nurgle_chassis_1 creator = B54 version_name = "Beasts of Nurgle I" } requested_factories = 1 progress = 0.1 efficiency = 0.5 }
+  }
 }

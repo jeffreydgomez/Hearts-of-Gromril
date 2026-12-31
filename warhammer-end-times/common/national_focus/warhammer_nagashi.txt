@@ -9316,13 +9316,22 @@ focus_tree = {
     cost = 3
     prerequisite = { focus = WET_NGS_N00 }
     available = {
-      Z01 = { exists = no }
+      NOT = {
+        any_other_country = {
+          exists = yes
+          original_tag = Z01
+          NOT = { has_government = communism }
+        }
+      }
       any_other_country = {
-        original_tag = Z01
-        has_country_flag = wet_neh_cult_revolt
-        is_ai = yes
-        is_in_faction_with = U24
-        NOT = { has_war_with = U24 }
+          exists = yes
+          original_tag = Z01
+          has_country_flag = wet_neh_uprising
+          has_government = communism
+          has_civil_war = no
+          is_ai = yes
+          is_in_faction_with = U24
+          NOT = { has_war_with = U24 }
       }
     }
     cancel_if_invalid = yes
@@ -9332,18 +9341,21 @@ focus_tree = {
     completion_reward = {
       effect_tooltip = { custom_effect_tooltip = wet_ngs_annex_council_tt }
       hidden_effect = {
-      every_other_country = {
-        limit = {
+        every_other_country = {
+          limit = {
+          exists = yes
           original_tag = Z01
-          has_country_flag = wet_neh_cult_revolt
+          has_country_flag = wet_neh_uprising
+          has_government = communism
+          has_civil_war = no
           is_ai = yes
           is_in_faction_with = U24
           NOT = { has_war_with = U24 }
+          }
+          U24 = { annex_country = { target = PREV transfer_troops = yes } }
         }
-        U24 = { annex_country = { target = PREV transfer_troops = yes } }
       }
     }
-      }
     search_filters = { FOCUS_FILTER_ANNEXATION }
     ai_will_do = { factor = 100 }
   }
