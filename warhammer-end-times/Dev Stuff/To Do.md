@@ -6,6 +6,7 @@
 		Based on available resources
 		Based on available manpower
 		Based on current stockpiles and daily growth
+		Based on racial bonuses/equipment
 
 	Review Big E's suggestions: https://docs.google.com/document/d/14vtTOuyRV9RZ_M5aq2RvqWeIS0WcX6kPxB13eY7dJJ0/edit?tab=t.0
 
@@ -202,11 +203,23 @@ Okay, let's talk some focus tree changes:
 
 	Design a **Mousillon mission tree**, including build-up, ducal infiltration, Arkhan support, a warned declaration, the shared exact 50/50 duel and recovery/succession on either result.
 
+### AI Logistics, Recruitment, Production, and Template Guidelines
+
+- First production priority is to produce negative stockpiles, as well as negative trending stockpiles
+- Countries should have a tendancy to produce racial specialized equipment (such as Ulthuan Phoenixes or Dwarven Artillery), and racial bonus equipment (such as Bretonnian light cavalry and heavy cavalry)
+- Over 500K available Manpower: Focus on infantry equipment and pumping out simple 20 width infantry 
+- Over 50 military factories: Reserve at least 5 factories for monster or heavy cavalry production and at least 5 factories for aircraft.
+- Significantly reduce production of equipment and templates which require resources we don't have.
+- Between 250K and 50K available Manpower: Produce balanced support equipment, artillery, infantary equipment, tanks, and aircraft and make higher quality infantry templates with plentiful support equipment, as well as some monsters or heavy cavalry.
+- Less than 50K available Manpower: Switch heavily to tanks and aircraft, as well as support and artillery. Convert infantry templates to use more support as equipment becomes available, and produce tank templates.
+
 #### DLC and system reference #####
 
 Checked **6 November 2026**, against the installed HOI4 **1.19.4.2** scripts and the publisher's current catalogue. This covers all 24 entries in the current Steam DLC catalogue (11 gameplay packs, 12 cosmetic/music packs, and the subscription), the four integrated expansions, and legacy/free/bonus content below. Editions, bundles and expansion passes package existing content; they do not add a separate gameplay system. Ownership is not inferred from files present in the installation. [Current catalogue](https://store.steampowered.com/app/394360/Hearts_of_Iron_IV/).
 
 The table describes native HOI4 features. A total conversion still has to provide compatible technologies, equipment, focuses and scripts for those features; owning a pack does not automatically make its WWII content work in this mod.
+
+
 
 ### Gameplay expansions and country packs
 
