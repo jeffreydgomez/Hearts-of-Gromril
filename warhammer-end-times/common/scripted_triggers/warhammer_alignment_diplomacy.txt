@@ -367,7 +367,6 @@ wet_absorption_target = {
 }
 wet_call_to_chaos_target = {
   is_ai = yes
-  has_government = fascism
   is_major = no
   NOT = {
     wet_curated_major = yes
@@ -378,20 +377,35 @@ wet_call_to_chaos_target = {
       tag = R02
       tag = R03
       tag = R04
-      tag = R07
-      tag = R08
-      tag = R09
-      tag = R10
-      tag = R11
-      tag = R12
-      tag = R13
     }
   }
-  wet_absorption_target = yes
-  ROOT = {
-    wet_archaon_rules = yes
+  OR = {
+    AND = {
+      has_government = fascism
+      wet_absorption_target = yes
+      NOT = {
+        OR = {
+          tag = R07
+          tag = R08
+          tag = R09
+          tag = R10
+          tag = R11
+          tag = R12
+          tag = R13
+        }
+      }
+    }
+    AND = {
+      exists = yes
+      is_neighbor_of = ROOT
+      is_in_faction_with = ROOT
+      NOT = {
+        tag = ROOT
+      }
+    }
   }
   ROOT = {
+    wet_archaon_rules = yes
     has_idea = wet_arc_everchosen
   }
 }
@@ -486,8 +500,9 @@ wet_archaon_can_bind_subject = {
       NOT = {
         has_war_with = ROOT
       }
-      hidden_trigger = { is_ai = yes }
-      has_government = fascism
+      hidden_trigger = {
+        is_ai = yes
+      }
       is_major = no
       NOT = {
         wet_curated_major = yes
@@ -506,6 +521,10 @@ wet_archaon_can_bind_subject = {
           tag = R12
           tag = R13
         }
+      }
+      OR = {
+        has_government = fascism
+        is_in_faction_with = ROOT
       }
     }
   }

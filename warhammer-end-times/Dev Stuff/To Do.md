@@ -2,9 +2,14 @@
 
 #### To DO #####
 
+	Make new equipment and division and template and recruitment rules
+		Based on available resources
+		Based on available manpower
+		Based on current stockpiles and daily growth
+
 	Review Big E's suggestions: https://docs.google.com/document/d/14vtTOuyRV9RZ_M5aq2RvqWeIS0WcX6kPxB13eY7dJJ0/edit?tab=t.0
 
-	Make the southern wastes into a beastman nation, take away from Calith
+	Make the 3d models smaller, except for the monsters.
 
 	Different image for high elf council. Different image for Tyrion. More different ruler images in general.
 
@@ -12,11 +17,7 @@
 
 	Add somethign in the Kislev Tree to join the Grand Alliance
 
-	Do people get rid of Karak Azul?
-
-	Better railway connecting the bastion
-
-	Look at Asur Dominion after Big E implements.
+	Do people eat rid of Karak Azul?
 
 	Have Grimgor declare on the border princes more.
 
@@ -78,8 +79,6 @@
 
 	Can generals be captured?
 
-	Custom mechanic for convincing Red Fang to declare on a faction leader. Red fangs should attack the strongest person?
-
 	Naggaroth needs a way of successfully invading Ulthuan.
 
 	Redo racial bonuses
@@ -96,6 +95,21 @@
 
 ### Confirm ####
 
+1. Compare our sea zones with vanilla and make ours smaller where appropriate.
+2. Make AI Naggaroth prioritize its smaller conquest tree while at peace.
+3. Set focus-granted war goals to last at least 365 days.
+4. Set non-aggression pacts to last 1,095 days.
+5. Keep existing rulers when nations flip ideology through national referendums.
+6. Change the Black Crag focus requirement to more than 95% world tension.
+7. Move the Black Crag separated focus branch left to close the gap.
+8. Let the Everchosen absorb neighboring AI-controlled minor nations in its faction, except for Chaos-God nations.
+9. Make the Everchosen aggressively pursue war-goal focuses when at peace with all neighbors.
+10. Standardize the Hexoatl factory-granting focuses to match normal factory-focus formatting.
+11. Fix starting naval designs so countries can build their ships.
+12. Make the southern wastes into a new beastman chaos nation
+13. Hobgoblin Khanate should be undivided, not waaagh ideology.
+14. Connect the Hanto Gate Supply depot to the snake gate depot with a railroad
+
 	## AI recruitment, templates and production
 
 	- Use the installed vanilla AI mechanisms and generic policies as the baseline, adapted to the mod's countries, technologies and roles. Keep fantasy-specific exceptions narrow, including Bretonnia's cavalry preference.
@@ -103,16 +117,6 @@
 	- Support land, air and naval production. Let actual equipment demand, available industry and resources guide allocation. Favor the latest usable researched models while allowing sensible production transitions.
 	- Use a small shared set of progressive, fantasy-compatible division roles. Advance templates when relevant technology is available and allow appropriate in-field upgrades. Avoid overlapping targets for the same role and unnecessary template churn.
 	- Check behavior in game and in saves where possible. Review recruitment, template changes and production across countries, including smaller countries and coastal nations.
-
-	Sea Zones are way too large.
-
-	- AI Naggaroth should follow the smaller conquest tree more aggressively when at peace.
-
-	When nations use the national referendum decision to flip ideologies, they should keep their existing ruler.
-
-- In general, set the minimum war goal time that focuses give to last 1 year days and non aggression pacts to last 3 years.
-
-	AI Naggaroth should more aggressively conquer its own continent
 
 	"Squeak to the Northern Warren" and similar missions appear to do nothing.
 

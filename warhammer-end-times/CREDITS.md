@@ -102,6 +102,8 @@ This is an honest and faithful attempt to list down all those who works I have u
 
 ### Flags
 
+- **Southern Wastes:** the flag and generic Beastman portrait reuse the existing Urzguth assets as stand-ins.
+
 - [Warhammer: Geheimnisnact](https://www.moddb.com/mods/warhammer-geheimnisnact-legacy)
 - [Username PrimeCombination on reddit:](https://www.reddit.com/user/PrimeCombination/)
 
