@@ -898,126 +898,170 @@ wet_rei_campaigns = {
     }
   }
   wet_rei_claim_E31 = {
-    icon = generic_political_discourse
-    allowed = {
-      tag = A01
-    }
-    cost = 0
-    visible = {
-      has_completed_focus = WET_REI_E31
-      has_country_flag = wet_rei_claim_E31
-      NOT = {
-        has_country_flag = wet_rei_claim_E31_done
-      }
-    }
-    available = {
-      NOT = {
-        has_war_support
-        <
-        0.60
-      }
-      NOT = {
-        threat
-        <
-        0.80
-      }
-      custom_trigger_tooltip = {
-        tooltip = WET_REI_E31_target_tt
-        any_other_country = {
-          exists = yes
-          is_subject = no
-          has_country_flag = wet_everchosen_leader
-          NOT = {
-            tag = ROOT
-          }
-          NOT = {
-            has_war_with = ROOT
-          }
-          NOT = {
-            is_in_faction_with = ROOT
-          }
-          NOT = {
-            ROOT = {
-              is_subject_of = PREV
-            }
-          }
-        }
-      }
-    }
-    complete_effect = {
-      custom_effect_tooltip = WET_REI_E31_special_tt
-      hidden_effect = {
-        if = {
-          limit = {
-            NOT = {
-              has_war_support
-              <
-              0.60
-            }
-            NOT = {
-              threat
-              <
-              0.80
-            }
-            any_other_country = {
-              exists = yes
-              is_subject = no
-              has_country_flag = wet_everchosen_leader
-              NOT = {
-                tag = ROOT
-              }
-              NOT = {
-                has_war_with = ROOT
-              }
-              NOT = {
-                is_in_faction_with = ROOT
-              }
-              NOT = {
-                ROOT = {
-                  is_subject_of = PREV
-                }
-              }
-            }
-            has_country_flag = wet_rei_claim_E31
-          }
-          random_other_country = {
-            limit = {
-              exists = yes
-              is_subject = no
-              has_country_flag = wet_everchosen_leader
-              NOT = {
-                tag = ROOT
-              }
-              NOT = {
-                has_war_with = ROOT
-              }
-              NOT = {
-                is_in_faction_with = ROOT
-              }
-              NOT = {
-                ROOT = {
-                  is_subject_of = PREV
-                }
-              }
-            }
-            ROOT = {
-              create_wargoal = {
-                type = annex_everything
-                target = PREV
-                expire = 180
-              }
-            }
-          }
-          clr_country_flag = wet_rei_claim_E31
-          set_country_flag = wet_rei_claim_E31_done
-        }
-      }
-    }
-    days_re_enable = 0
-    ai_will_do = {
-      factor = 5
+  icon = generic_political_discourse
+  allowed = {
+    tag = A01
+  }
+  cost = 0
+  visible = {
+    has_completed_focus = WET_REI_E31
+    has_country_flag = wet_rei_claim_E31
+    NOT = {
+      has_country_flag = wet_rei_claim_E31_done
     }
   }
+  available = {
+    OR = {
+      AND = {
+        NOT = {
+          has_war_support
+          <
+          0.60
+        }
+        NOT = {
+          threat
+          <
+          0.80
+        }
+        custom_trigger_tooltip = {
+          tooltip = WET_REI_E31_target_tt
+          any_other_country = {
+            exists = yes
+            is_subject = no
+            has_country_flag = wet_everchosen_leader
+            NOT = {
+              tag = ROOT
+            }
+            NOT = {
+              has_war_with = ROOT
+            }
+            NOT = {
+              is_in_faction_with = ROOT
+            }
+            NOT = {
+              ROOT = {
+                is_subject_of = PREV
+              }
+            }
+          }
+        }
+      }
+      any_other_country = {
+        exists = yes
+        is_subject = no
+        has_country_flag = wet_everchosen_leader
+        NOT = {
+          tag = ROOT
+        }
+        NOT = {
+          is_in_faction_with = ROOT
+        }
+        NOT = {
+          ROOT = {
+            is_subject_of = PREV
+          }
+        }
+        has_war_with = ROOT
+      }
+    }
+  }
+  complete_effect = {
+    custom_effect_tooltip = WET_REI_E31_special_tt
+    hidden_effect = {
+      if = {
+        limit = {
+          NOT = {
+            has_war_support
+            <
+            0.60
+          }
+          NOT = {
+            threat
+            <
+            0.80
+          }
+          any_other_country = {
+            exists = yes
+            is_subject = no
+            has_country_flag = wet_everchosen_leader
+            NOT = {
+              tag = ROOT
+            }
+            NOT = {
+              has_war_with = ROOT
+            }
+            NOT = {
+              is_in_faction_with = ROOT
+            }
+            NOT = {
+              ROOT = {
+                is_subject_of = PREV
+              }
+            }
+          }
+          has_country_flag = wet_rei_claim_E31
+        }
+        random_other_country = {
+          limit = {
+            exists = yes
+            is_subject = no
+            has_country_flag = wet_everchosen_leader
+            NOT = {
+              tag = ROOT
+            }
+            NOT = {
+              has_war_with = ROOT
+            }
+            NOT = {
+              is_in_faction_with = ROOT
+            }
+            NOT = {
+              ROOT = {
+                is_subject_of = PREV
+              }
+            }
+          }
+          ROOT = {
+            create_wargoal = {
+              type = annex_everything
+              target = PREV
+              expire = 365
+            }
+          }
+        }
+        clr_country_flag = wet_rei_claim_E31
+        set_country_flag = wet_rei_claim_E31_done
+      }
+      else_if = {
+        limit = {
+          any_other_country = {
+            exists = yes
+            is_subject = no
+            has_country_flag = wet_everchosen_leader
+            NOT = {
+              tag = ROOT
+            }
+            NOT = {
+              is_in_faction_with = ROOT
+            }
+            NOT = {
+              ROOT = {
+                is_subject_of = PREV
+              }
+            }
+            has_war_with = ROOT
+          }
+        }
+        clr_country_flag = wet_rei_claim_E31
+        set_country_flag = wet_rei_claim_E31_done
+      }
+    }
+  }
+  days_re_enable = 0
+  ai_will_do = {
+    factor = 5
+  }
+}
 }
 wet_rei_constitution = {
   wet_rei_constitution = {

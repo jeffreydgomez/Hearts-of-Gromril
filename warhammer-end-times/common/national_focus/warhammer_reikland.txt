@@ -58,16 +58,16 @@ focus_tree = {
     available_if_capitulated = no
     complete_tooltip = {
       army_experience = 10
-      add_stability = 0.03
+      add_stability = 0.05
     }
     completion_reward = {
       effect_tooltip = {
         army_experience = 10
-        add_stability = 0.03
+        add_stability = 0.05
       }
       hidden_effect = {
         army_experience = 10
-        add_stability = 0.03
+        add_stability = 0.05
       }
       wet_nd_queue_relationships = yes
     }
@@ -18411,10 +18411,10 @@ focus_tree = {
             include_locked = yes
           }
         }
-        add_extra_state_shared_building_slots = 1
+        add_extra_state_shared_building_slots = 2
         add_building_construction = {
           type = industrial_complex
-          level = 1
+          level = 2
           instant_build = yes
         }
       }
@@ -19295,18 +19295,16 @@ focus_tree = {
               include_locked = yes
             }
           }
-          add_extra_state_shared_building_slots = 1
+          add_extra_state_shared_building_slots = 2
           add_building_construction = {
             type = industrial_complex
-            level = 1
+            level = 2
             instant_build = yes
           }
         }
       }
       hidden_effect = {
-        set_variable = {
-          wet_rei_industrial_complex_credits = 1
-        }
+        add_to_variable = { wet_rei_industrial_complex_credits = 2 }
         wet_rei_place_industrial_complex = yes
       }
       wet_nd_queue_relationships = yes
@@ -34571,10 +34569,10 @@ focus_tree = {
     cancel_if_invalid = yes
     continue_if_invalid = no
     available_if_capitulated = no
-    complete_tooltip = { create_wargoal = { type = annex_everything target = B71 expire = 180 } }
+    complete_tooltip = { create_wargoal = { type = annex_everything target = B71 expire = 365 } }
     completion_reward = {
-      effect_tooltip = { create_wargoal = { type = annex_everything target = B71 expire = 180 } }
-      hidden_effect = { create_wargoal = { type = annex_everything target = B71 expire = 180 } }
+      effect_tooltip = { create_wargoal = { type = annex_everything target = B71 expire = 365 } }
+      hidden_effect = { create_wargoal = { type = annex_everything target = B71 expire = 365 } }
       wet_nd_queue_relationships = yes
     }
     ai_will_do = { factor = 20 modifier = { factor = 0 is_historical_focus_on = yes } }
@@ -34631,10 +34629,10 @@ focus_tree = {
     cancel_if_invalid = yes
     continue_if_invalid = no
     available_if_capitulated = no
-    complete_tooltip = { create_wargoal = { type = annex_everything target = X16 expire = 180 } }
+    complete_tooltip = { create_wargoal = { type = annex_everything target = X16 expire = 365 } }
     completion_reward = {
-      effect_tooltip = { create_wargoal = { type = annex_everything target = X16 expire = 180 } }
-      hidden_effect = { create_wargoal = { type = annex_everything target = X16 expire = 180 } }
+      effect_tooltip = { create_wargoal = { type = annex_everything target = X16 expire = 365 } }
+      hidden_effect = { create_wargoal = { type = annex_everything target = X16 expire = 365 } }
       wet_nd_queue_relationships = yes
     }
     ai_will_do = { factor = 100 }
@@ -34691,10 +34689,10 @@ focus_tree = {
     cancel_if_invalid = yes
     continue_if_invalid = no
     available_if_capitulated = no
-    complete_tooltip = { create_wargoal = { type = annex_everything target = A13 expire = 180 } }
+    complete_tooltip = { create_wargoal = { type = annex_everything target = A13 expire = 365 } }
     completion_reward = {
-      effect_tooltip = { create_wargoal = { type = annex_everything target = A13 expire = 180 } }
-      hidden_effect = { create_wargoal = { type = annex_everything target = A13 expire = 180 } }
+      effect_tooltip = { create_wargoal = { type = annex_everything target = A13 expire = 365 } }
+      hidden_effect = { create_wargoal = { type = annex_everything target = A13 expire = 365 } }
       wet_nd_queue_relationships = yes
     }
     ai_will_do = { factor = 40 modifier = { factor = 0 is_ai = yes has_war = yes } }
@@ -38781,7 +38779,7 @@ focus_tree = {
       }
       add_equipment_to_stockpile = {
         type = support_equipment_1
-        amount = 625
+        amount = 1000
         producer = A01
       }
     }
@@ -38794,7 +38792,7 @@ focus_tree = {
         }
         add_equipment_to_stockpile = {
           type = support_equipment_1
-          amount = 625
+          amount = 1000
           producer = A01
         }
       }
@@ -38806,7 +38804,7 @@ focus_tree = {
         }
         add_equipment_to_stockpile = {
           type = support_equipment_1
-          amount = 625
+          amount = 1000
           producer = A01
         }
       }
@@ -39016,7 +39014,7 @@ focus_tree = {
       }
       add_equipment_to_stockpile = {
         type = support_equipment_1
-        amount = 625
+        amount = 1000
         producer = A01
       }
     }
@@ -39030,7 +39028,7 @@ focus_tree = {
         }
         add_equipment_to_stockpile = {
           type = support_equipment_1
-          amount = 625
+          amount = 1000
           producer = A01
         }
       }
@@ -39043,7 +39041,7 @@ focus_tree = {
         }
         add_equipment_to_stockpile = {
           type = support_equipment_1
-          amount = 625
+          amount = 1000
           producer = A01
         }
       }
@@ -40611,71 +40609,123 @@ focus_tree = {
     }
   }
   focus = {
-    id = WET_REI_E31
-    icon = GFX_goal_generic_major_war
-    x = 30
-    y = 8
-    cost = 5
-    prerequisite = {
-      focus = WET_REI_E17
+  id = WET_REI_E31
+  icon = GFX_goal_generic_major_war
+  x = 30
+  y = 8
+  cost = 5
+  prerequisite = {
+    focus = WET_REI_E17
+  }
+  available = {
+    NOT = {
+      has_war_support
+      <
+      0.60
     }
-    available = {
-      NOT = {
-        has_war_support
-        <
-        0.60
-      }
-      NOT = {
-        threat
-        <
-        0.80
-      }
-      custom_trigger_tooltip = {
-        tooltip = WET_REI_E31_target_tt
-        any_other_country = {
-          exists = yes
-          is_subject = no
-          has_country_flag = wet_everchosen_leader
-          NOT = {
-            tag = ROOT
-          }
-          NOT = {
-            has_war_with = ROOT
-          }
-          NOT = {
-            is_in_faction_with = ROOT
-          }
-          NOT = {
-            ROOT = {
-              is_subject_of = PREV
-            }
+    NOT = {
+      threat
+      <
+      0.80
+    }
+    custom_trigger_tooltip = {
+      tooltip = WET_REI_E31_target_tt
+      any_other_country = {
+        exists = yes
+        is_subject = no
+        has_country_flag = wet_everchosen_leader
+        NOT = {
+          tag = ROOT
+        }
+        NOT = {
+          has_war_with = ROOT
+        }
+        NOT = {
+          is_in_faction_with = ROOT
+        }
+        NOT = {
+          ROOT = {
+            is_subject_of = PREV
           }
         }
       }
     }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
+  }
+  cancel_if_invalid = no
+  continue_if_invalid = yes
+  available_if_capitulated = no
+  complete_tooltip = {
+    custom_effect_tooltip = WET_REI_E31_special_tt
+  }
+  completion_reward = {
+    effect_tooltip = {
       custom_effect_tooltip = WET_REI_E31_special_tt
     }
-    completion_reward = {
-      effect_tooltip = {
-        custom_effect_tooltip = WET_REI_E31_special_tt
-      }
-      hidden_effect = {
-        if = {
+    hidden_effect = {
+      if = {
+        limit = {
+          NOT = {
+            has_war_support
+            <
+            0.60
+          }
+          NOT = {
+            threat
+            <
+            0.80
+          }
+          any_other_country = {
+            exists = yes
+            is_subject = no
+            has_country_flag = wet_everchosen_leader
+            NOT = {
+              tag = ROOT
+            }
+            NOT = {
+              has_war_with = ROOT
+            }
+            NOT = {
+              is_in_faction_with = ROOT
+            }
+            NOT = {
+              ROOT = {
+                is_subject_of = PREV
+              }
+            }
+          }
+        }
+        random_other_country = {
           limit = {
+            exists = yes
+            is_subject = no
+            has_country_flag = wet_everchosen_leader
             NOT = {
-              has_war_support
-              <
-              0.60
+              tag = ROOT
             }
             NOT = {
-              threat
-              <
-              0.80
+              has_war_with = ROOT
             }
+            NOT = {
+              is_in_faction_with = ROOT
+            }
+            NOT = {
+              ROOT = {
+                is_subject_of = PREV
+              }
+            }
+          }
+          ROOT = {
+            create_wargoal = {
+              type = annex_everything
+              target = PREV
+              expire = 365
+            }
+          }
+        }
+      }
+      else_if = {
+        limit = {
+          NOT = {
             any_other_country = {
               exists = yes
               is_subject = no
@@ -40684,9 +40734,6 @@ focus_tree = {
                 tag = ROOT
               }
               NOT = {
-                has_war_with = ROOT
-              }
-              NOT = {
                 is_in_faction_with = ROOT
               }
               NOT = {
@@ -40694,49 +40741,42 @@ focus_tree = {
                   is_subject_of = PREV
                 }
               }
-            }
-          }
-          random_other_country = {
-            limit = {
-              exists = yes
-              is_subject = no
-              has_country_flag = wet_everchosen_leader
-              NOT = {
-                tag = ROOT
-              }
-              NOT = {
-                has_war_with = ROOT
-              }
-              NOT = {
-                is_in_faction_with = ROOT
-              }
-              NOT = {
-                ROOT = {
-                  is_subject_of = PREV
-                }
-              }
-            }
-            ROOT = {
-              create_wargoal = {
-                type = annex_everything
-                target = PREV
-                expire = 180
-              }
+              has_war_with = ROOT
             }
           }
         }
-        else = {
-          set_country_flag = wet_rei_claim_E31
+        set_country_flag = wet_rei_claim_E31
+      }
+    }
+    wet_nd_queue_relationships = yes
+  }
+  ai_will_do = {
+    factor = 1000
+  }
+  search_filters = {
+    FOCUS_FILTER_POLITICAL
+    FOCUS_FILTER_ANNEXATION
+  }
+  bypass = {
+    any_other_country = {
+      exists = yes
+      is_subject = no
+      has_country_flag = wet_everchosen_leader
+      NOT = {
+        tag = ROOT
+      }
+      NOT = {
+        is_in_faction_with = ROOT
+      }
+      NOT = {
+        ROOT = {
+          is_subject_of = PREV
         }
       }
-      wet_nd_queue_relationships = yes
-    }
-    ai_will_do = { factor = 1000 }
-    search_filters = {
-      FOCUS_FILTER_POLITICAL
-      FOCUS_FILTER_ANNEXATION
+      has_war_with = ROOT
     }
   }
+}
   focus = {
     id = WET_REI_P42
     icon = GFX_focus_generic_full_employment

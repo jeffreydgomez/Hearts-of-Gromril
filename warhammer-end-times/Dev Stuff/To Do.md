@@ -1,37 +1,45 @@
 # To Do
 
-#### URGENT / QUICK #####
-
 #### To DO #####
+
+	Review Big E's suggestions: https://docs.google.com/document/d/14vtTOuyRV9RZ_M5aq2RvqWeIS0WcX6kPxB13eY7dJJ0/edit?tab=t.0
+
+	Make the southern wastes into a beastman nation, take away from Calith
+
+	Different image for high elf council. Different image for Tyrion. More different ruler images in general.
 
 	Strengthen the backup ongoing focuses, make them cost more
 
+	Add somethign in the Kislev Tree to join the Grand Alliance
+
+	Do people get rid of Karak Azul?
+
+	Better railway connecting the bastion
+
+	Look at Asur Dominion after Big E implements.
+
+	Have Grimgor declare on the border princes more.
+
+	AI Zharr Naggrund should aggressively pursue the Everchosen Alliance focus in most games.
+
 	Give more focuses worldwide or regional news events
 
-	Those skaven focuses need fixing.
-
-	Allow Hexoatl to Join Factions
+	Allow Hexoatl to Join Factions After a focus they usually take.
 
 	Different AI templates/focuses per race?
+
+	Make people are making ships
 
 	Change Undead's supply consumption, make it normal?
 		And other undead notes: https://discord.com/channels/1569469815310127106/1569469816077815850/1585057936303067337
 
 	Is AI not recruiting/designing new templates?
 
-	"Squeak to the Northern Warren" and similar missions appear to do nothing.
-
 	Give Sylvania an early mission for claims on neighboring states
-
-	Make all focuses a little stronger - minimum pp, two factories, stability, etc…
 
 	Simplify mountains
 
-	More advisors and design companies
-
-	Different images for blueprints
-
-	Start off with them as very loose electors puppets that break when declared on?
+	Start off with Electors as very loose electors puppets that break when declared on?
 
 	In my Naggarond game I seem to have stumbled into befriending a bunch of the order factions, so I decided to try out the Ulthuan reconciliation focus path. I’m stuck right now on the requirement to have “no chaos government.” The ruling party is unaligned, I took the path to kick out the pleasure cult, and Morathi is in house arrest. Do I need to reduce the chaos faction in the government to 0% popularity, or is there some other step I missed?
 
@@ -95,6 +103,24 @@
 	- Support land, air and naval production. Let actual equipment demand, available industry and resources guide allocation. Favor the latest usable researched models while allowing sensible production transitions.
 	- Use a small shared set of progressive, fantasy-compatible division roles. Advance templates when relevant technology is available and allow appropriate in-field upgrades. Avoid overlapping targets for the same role and unnecessary template churn.
 	- Check behavior in game and in saves where possible. Review recruitment, template changes and production across countries, including smaller countries and coastal nations.
+
+	Sea Zones are way too large.
+
+	- AI Naggaroth should follow the smaller conquest tree more aggressively when at peace.
+
+	When nations use the national referendum decision to flip ideologies, they should keep their existing ruler.
+
+- In general, set the minimum war goal time that focuses give to last 1 year days and non aggression pacts to last 3 years.
+
+	AI Naggaroth should more aggressively conquer its own continent
+
+	"Squeak to the Northern Warren" and similar missions appear to do nothing.
+
+	Fix the World Waagh focuses, they are kind of odd.
+
+	We still need to make sure that any focus that just gives one buliding slot and a factory instead gives two of each.
+
+	Fix the starting air equipment for everybody.
 
 	## Companies, organizations and DLC compatibility
 

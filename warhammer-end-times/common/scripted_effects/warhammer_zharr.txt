@@ -628,6 +628,27 @@ wet_zhr_build_W07_B17_arms_factory_redeem = {
         >
         0
       }
+
+      any_owned_state = {
+        is_owned_by = B17
+        is_fully_controlled_by = B17
+        impassable = no
+        NOT = {
+          OR = {
+            arms_factory
+            >
+            19
+          }
+        }
+        state = 73
+        free_building_slots = {
+          building = arms_factory
+          size
+          >
+          0
+          include_locked = yes
+        }
+       }
     }
     random_owned_controlled_state = {
       prioritize = {
@@ -664,7 +685,6 @@ wet_zhr_build_W07_B17_arms_factory_redeem = {
       wet_zhr_build_W07_B17_arms_factory_pending = 1
     }
   }
-  clear_variable = wet_zhr_build_W07_B17_arms_factory_pending
 }
 wet_zhr_send_chaos = {
   if = {
@@ -3910,9 +3930,7 @@ wet_zhr_award_W07 = {
       }
     }
     set_country_flag = wet_zhr_reward_W07
-    set_variable = {
-      wet_zhr_build_W07_B17_arms_factory_pending = 1
-    }
+    add_to_variable = { wet_zhr_build_W07_B17_arms_factory_pending = 2 }
     wet_zhr_build_W07_B17_arms_factory_redeem = yes
   }
   if = {
@@ -5082,9 +5100,16 @@ wet_zhr_award_O06 = {
       }
     }
     set_country_flag = wet_zhr_reward_O06
-    create_wargoal = {
-      type = annex_everything
-      target = B99
+    if = {
+      limit = {
+        NOT = {
+          has_war_with = B99
+        }
+      }
+      create_wargoal = {
+        type = annex_everything
+        target = B99
+      }
     }
     add_timed_idea = {
       idea = wet_zhr_northern_campaign

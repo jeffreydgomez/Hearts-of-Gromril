@@ -4963,6 +4963,24 @@ wet_nag_place_N01 = {
         >
         0
       }
+
+      any_owned_state = {
+        is_owned_by = H12
+        is_fully_controlled_by = H12
+        impassable = no
+        NOT = {
+          industrial_complex
+          >
+          9
+        }
+        free_building_slots = {
+          building = industrial_complex
+          size
+          >
+          0
+          include_locked = yes
+        }
+       }
     }
     random_owned_controlled_state = {
       prioritize = {
@@ -4996,12 +5014,9 @@ wet_nag_place_N01 = {
       wet_nag_claim_N01 = 1
     }
   }
-  clear_variable = wet_nag_claim_N01
 }
 wet_nag_grant_N01 = {
-  set_variable = {
-    wet_nag_claim_N01 = 1
-  }
+  add_to_variable = { wet_nag_claim_N01 = 2 }
   wet_nag_place_N01 = yes
 }
 wet_nag_place_N02 = {
@@ -5012,6 +5027,24 @@ wet_nag_place_N02 = {
         >
         0
       }
+
+      any_owned_state = {
+        is_owned_by = H12
+        is_fully_controlled_by = H12
+        impassable = no
+        NOT = {
+          arms_factory
+          >
+          9
+        }
+        free_building_slots = {
+          building = arms_factory
+          size
+          >
+          0
+          include_locked = yes
+        }
+       }
     }
     random_owned_controlled_state = {
       prioritize = {
@@ -5045,12 +5078,9 @@ wet_nag_place_N02 = {
       wet_nag_claim_N02 = 1
     }
   }
-  clear_variable = wet_nag_claim_N02
 }
 wet_nag_grant_N02 = {
-  set_variable = {
-    wet_nag_claim_N02 = 1
-  }
+  add_to_variable = { wet_nag_claim_N02 = 2 }
   wet_nag_place_N02 = yes
 }
 wet_nag_place_N04 = {
@@ -5061,6 +5091,25 @@ wet_nag_place_N04 = {
         >
         0
       }
+
+      any_owned_state = {
+        is_owned_by = H12
+        is_fully_controlled_by = H12
+        impassable = no
+        NOT = {
+          dockyard
+          >
+          9
+        }
+        free_building_slots = {
+          building = dockyard
+          size
+          >
+          0
+          include_locked = yes
+        }
+        is_coastal = yes
+       }
     }
     random_owned_controlled_state = {
       prioritize = {
@@ -5095,12 +5144,9 @@ wet_nag_place_N04 = {
       wet_nag_claim_N04 = 1
     }
   }
-  clear_variable = wet_nag_claim_N04
 }
 wet_nag_grant_N04 = {
-  set_variable = {
-    wet_nag_claim_N04 = 1
-  }
+  add_to_variable = { wet_nag_claim_N04 = 2 }
   wet_nag_place_N04 = yes
 }
 wet_nag_place_N10 = {
@@ -6044,7 +6090,7 @@ wet_nag_issue_claims = {
         type = wet_nag_conquest
         target = PREV
         generator = PREV.wet_nag_claim_states
-        expire = 180
+        expire = 365
       }
       if = {
         limit = {
@@ -10978,7 +11024,7 @@ wet_nag_ratify_compact = {
       country = H06
       relation = non_aggression_pact
       active = yes
-    }
+    } hidden_effect = { wet_start_timed_pact_to_H06 = yes }
     H06 = {
       save_event_target_as = wet_review_pact_partner
     }

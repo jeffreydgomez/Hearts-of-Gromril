@@ -1,0 +1,36 @@
+add_namespace = wet_timed_pact
+country_event = {
+  id = wet_timed_pact.1
+  hidden = yes
+  is_triggered_only = yes
+  immediate = {
+    if = {
+      limit = { exists = event_target:wet_timed_pact_partner }
+      if = {
+        limit = {
+        OR = {
+          AND = { event_target:wet_timed_pact_partner = { tag = A13 } has_country_flag = wet_timed_pact_to_A13 }
+          AND = { event_target:wet_timed_pact_partner = { tag = A15 } has_country_flag = wet_timed_pact_to_A15 }
+          AND = { event_target:wet_timed_pact_partner = { tag = B35 } has_country_flag = wet_timed_pact_to_B35 }
+          AND = { event_target:wet_timed_pact_partner = { tag = B99 } has_country_flag = wet_timed_pact_to_B99 }
+          AND = { event_target:wet_timed_pact_partner = { tag = H06 } has_country_flag = wet_timed_pact_to_H06 }
+          AND = { event_target:wet_timed_pact_partner = { tag = I25 } has_country_flag = wet_timed_pact_to_I25 }
+          AND = { event_target:wet_timed_pact_partner = { tag = R04 } has_country_flag = wet_timed_pact_to_R04 }
+          AND = { event_target:wet_timed_pact_partner = { tag = U24 } has_country_flag = wet_timed_pact_to_U24 }
+          AND = { event_target:wet_timed_pact_partner = { tag = U25 } has_country_flag = wet_timed_pact_to_U25 }
+          AND = { event_target:wet_timed_pact_partner = { tag = V04 } has_country_flag = wet_timed_pact_to_V04 }
+        }
+        }
+        country_event = { id = wet_timed_pact.1 days = 1 }
+      }
+      else_if = {
+        limit = { has_non_aggression_pact_with = event_target:wet_timed_pact_partner }
+        diplomatic_relation = {
+          country = event_target:wet_timed_pact_partner
+          relation = non_aggression_pact
+          active = no
+        }
+      }
+    }
+  }
+}

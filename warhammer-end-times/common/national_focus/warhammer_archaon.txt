@@ -3151,93 +3151,101 @@ focus_tree = {
     }
   }
   focus = {
-    id = WET_ARC_KU02
-    will_lead_to_war_with = H06
-    icon = GFX_goal_generic_build_navy
-    x = 4
-    y = 3
-    cost = 2
-    prerequisite = {
-      focus = WET_ARC_KU01
-    }
-    cancel_if_invalid = no
-    continue_if_invalid = yes
-    available_if_capitulated = no
-    complete_tooltip = {
+  id = WET_ARC_KU02
+  will_lead_to_war_with = H06
+  icon = GFX_goal_generic_build_navy
+  x = 4
+  y = 3
+  cost = 2
+  prerequisite = {
+    focus = WET_ARC_KU01
+  }
+  cancel_if_invalid = no
+  continue_if_invalid = yes
+  available_if_capitulated = no
+  complete_tooltip = {
+    navy_experience = 15
+    custom_effect_tooltip = WET_ARC_KU02_special_tt
+  }
+  completion_reward = {
+    effect_tooltip = {
       navy_experience = 15
       custom_effect_tooltip = WET_ARC_KU02_special_tt
     }
-    completion_reward = {
-      effect_tooltip = {
-        navy_experience = 15
-        custom_effect_tooltip = WET_ARC_KU02_special_tt
+    hidden_effect = {
+      if = {
+        limit = {
+          any_enemy_country = {
+            wet_arc_owns_ulthuan = yes
+          }
+        }
+        navy_experience = 0
       }
-      hidden_effect = {
-        if = {
-          limit = {
-            any_enemy_country = {
-              wet_arc_owns_ulthuan = yes
-            }
+      else_if = {
+        limit = {
+          H06 = {
+            wet_arc_target = yes
+            wet_arc_owns_ulthuan = yes
           }
-          navy_experience = 0
+          can_declare_war_on = H06
         }
-        else_if = {
-          limit = {
-            H06 = {
-              wet_arc_target = yes
-              wet_arc_owns_ulthuan = yes
-            }
-            can_declare_war_on = H06
-          }
-          declare_war_on = {
-            target = H06
-            type = annex_everything
-          }
+        declare_war_on = {
+          target = H06
+          type = annex_everything
         }
-        else_if = {
-          limit = {
-            any_other_country = {
-              wet_arc_target = yes
-              wet_arc_owns_ulthuan = yes
-              B99 = {
-                can_declare_war_on = PREV
-              }
-            }
-          }
-          random_other_country = {
-            limit = {
-              wet_arc_target = yes
-              wet_arc_owns_ulthuan = yes
-              B99 = {
-                can_declare_war_on = PREV
-              }
-            }
+      }
+      else_if = {
+        limit = {
+          any_other_country = {
+            wet_arc_target = yes
+            wet_arc_owns_ulthuan = yes
             B99 = {
-              declare_war_on = {
-                target = PREV
-                type = annex_everything
-              }
+              can_declare_war_on = PREV
             }
           }
         }
-        navy_experience = 15
-      }
-    }
-    search_filters = {
-      FOCUS_FILTER_ARMY
-      FOCUS_FILTER_NAVY
-      FOCUS_FILTER_ANNEXATION
-    }
-    ai_will_do = {
-      factor = 10
-      modifier = {
-        factor = 0.05
-        any_neighbor_country = {
-          has_war_with = PREV
+        random_other_country = {
+          limit = {
+            wet_arc_target = yes
+            wet_arc_owns_ulthuan = yes
+            B99 = {
+              can_declare_war_on = PREV
+            }
+          }
+          B99 = {
+            declare_war_on = {
+              target = PREV
+              type = annex_everything
+            }
+          }
         }
+      }
+      navy_experience = 15
+    }
+  }
+  search_filters = {
+    FOCUS_FILTER_ARMY
+    FOCUS_FILTER_NAVY
+    FOCUS_FILTER_ANNEXATION
+  }
+  ai_will_do = {
+    factor = 10
+    modifier = {
+      factor = 0.05
+      any_neighbor_country = {
+        has_war_with = PREV
       }
     }
   }
+  bypass = {
+    any_enemy_country = {
+      wet_arc_owns_ulthuan = yes
+    }
+  }
+  bypass_effect = {
+    navy_experience = 15
+  }
+}
   focus = {
     id = WET_ARC_KU05
     icon = GFX_goal_generic_amphibious_assault
@@ -30509,7 +30517,7 @@ focus_tree = {
     complete_tooltip = {
       add_equipment_to_stockpile = {
         type = support_equipment
-        amount = 625
+        amount = 1000
         producer = B99
       }
       random_owned_controlled_state = {
@@ -32263,7 +32271,7 @@ focus_tree = {
       effect_tooltip = {
         add_equipment_to_stockpile = {
           type = support_equipment
-          amount = 625
+          amount = 1000
           producer = B99
         }
         random_owned_controlled_state = {
@@ -34020,7 +34028,7 @@ focus_tree = {
         wet_arc_place_infrastructure = yes
         add_equipment_to_stockpile = {
           type = support_equipment
-          amount = 625
+          amount = 1000
           producer = B99
         }
       }
@@ -43254,10 +43262,10 @@ focus_tree = {
             include_locked = yes
           }
         }
-        add_extra_state_shared_building_slots = 1
+        add_extra_state_shared_building_slots = 2
         add_building_construction = {
           type = industrial_complex
-          level = 1
+          level = 2
           instant_build = yes
         }
       }
@@ -44138,18 +44146,16 @@ focus_tree = {
               include_locked = yes
             }
           }
-          add_extra_state_shared_building_slots = 1
+          add_extra_state_shared_building_slots = 2
           add_building_construction = {
             type = industrial_complex
-            level = 1
+            level = 2
             instant_build = yes
           }
         }
       }
       hidden_effect = {
-        set_variable = {
-          wet_arc_industrial_complex_credits = 1
-        }
+        add_to_variable = { wet_arc_industrial_complex_credits = 2 }
         wet_arc_place_industrial_complex = yes
       }
     }
@@ -64863,17 +64869,17 @@ focus_tree = {
     available_if_capitulated = no
     complete_tooltip = {
       custom_effect_tooltip = WET_ARC_S05_spirit_upgrade_tt
-      add_stability = 0.03
+      add_stability = 0.05
     }
     completion_reward = {
       effect_tooltip = {
         custom_effect_tooltip = WET_ARC_S05_spirit_upgrade_tt
-        add_stability = 0.03
+        add_stability = 0.05
       }
       hidden_effect = {
         remove_ideas = wet_arc_household_authority
         add_ideas = wet_arc_household_authority_2
-        add_stability = 0.03
+        add_stability = 0.05
       }
     }
     ai_will_do = {
@@ -67823,7 +67829,7 @@ focus_tree = {
         uses = 1
         category = industry
       }
-      add_war_support = 0.03
+      add_war_support = 0.05
     }
     completion_reward = {
       effect_tooltip = {
@@ -67833,7 +67839,7 @@ focus_tree = {
           uses = 1
           category = industry
         }
-        add_war_support = 0.03
+        add_war_support = 0.05
       }
       hidden_effect = {
         add_tech_bonus = {
@@ -67842,7 +67848,7 @@ focus_tree = {
           uses = 1
           category = industry
         }
-        add_war_support = 0.03
+        add_war_support = 0.05
       }
     }
     ai_will_do = {

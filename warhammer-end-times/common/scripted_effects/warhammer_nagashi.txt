@@ -1807,7 +1807,7 @@ wet_ngs_issue_goal_N00 = {
         type = take_state_focus
         target = PREV
         generator = PREV.wet_ngs_goal_states
-        expire = 180
+        expire = 365
       }
       if = {
         limit = {
@@ -1879,7 +1879,7 @@ wet_ngs_issue_goal_N05 = {
         type = take_state_focus
         target = PREV
         generator = PREV.wet_ngs_goal_states
-        expire = 180
+        expire = 365
       }
       if = {
         limit = {
@@ -1972,7 +1972,7 @@ wet_ngs_issue_goal_N07 = {
         type = take_state_focus
         target = PREV
         generator = PREV.wet_ngs_goal_states
-        expire = 180
+        expire = 365
       }
       if = {
         limit = {
@@ -2050,7 +2050,7 @@ wet_ngs_issue_goal_N08 = {
         type = take_state_focus
         target = PREV
         generator = PREV.wet_ngs_goal_states
-        expire = 180
+        expire = 365
       }
       if = {
         limit = {
@@ -2121,7 +2121,7 @@ wet_ngs_issue_goal_E04 = {
         type = take_state_focus
         target = PREV
         generator = PREV.wet_ngs_goal_states
-        expire = 180
+        expire = 365
       }
       if = {
         limit = {
@@ -3042,6 +3042,24 @@ wet_ngs_spend_H01_arms_factory = {
         >
         0
       }
+
+      any_owned_state = {
+        is_owned_by = U24
+        is_fully_controlled_by = U24
+        impassable = no
+        NOT = {
+          arms_factory
+          >
+          9
+        }
+        free_building_slots = {
+          building = arms_factory
+          size
+          >
+          0
+          include_locked = yes
+        }
+       }
     }
     random_owned_controlled_state = {
       prioritize = {
@@ -3075,7 +3093,6 @@ wet_ngs_spend_H01_arms_factory = {
       wet_ngs_claim_H01_arms_factory = 1
     }
   }
-  clear_variable = wet_ngs_claim_H01_arms_factory
 }
 wet_ngs_spend_H02_infrastructure_287 = {
   set_variable = {
@@ -4491,9 +4508,7 @@ wet_ngs_award_H01 = {
       }
     }
     set_country_flag = wet_ngs_reward_H01
-    set_variable = {
-      wet_ngs_claim_H01_arms_factory = 1
-    }
+    add_to_variable = { wet_ngs_claim_H01_arms_factory = 2 }
     wet_ngs_spend_H01_arms_factory = yes
   }
 }
@@ -4754,9 +4769,7 @@ wet_ngs_award_H08 = {
       }
     }
     set_country_flag = wet_ngs_reward_H08
-    set_variable = {
-      wet_ngs_claim_H08_arms_factory = 1
-    }
+    add_to_variable = { wet_ngs_claim_H08_arms_factory = 2 }
     wet_ngs_spend_H08_arms_factory = yes
   }
 }
@@ -5610,7 +5623,7 @@ wet_ngs_award_P04 = {
       create_wargoal = {
         type = annex_everything
         target = U22
-        expire = 180
+        expire = 365
       }
     }
   }
@@ -9527,6 +9540,24 @@ wet_ngs_spend_H08_arms_factory = {
         >
         0
       }
+
+      any_owned_state = {
+        is_owned_by = U24
+        is_fully_controlled_by = U24
+        impassable = no
+        NOT = {
+          arms_factory
+          >
+          9
+        }
+        free_building_slots = {
+          building = arms_factory
+          size
+          >
+          0
+          include_locked = yes
+        }
+       }
     }
     random_owned_controlled_state = {
       prioritize = {
@@ -9561,7 +9592,6 @@ wet_ngs_spend_H08_arms_factory = {
       wet_ngs_claim_H08_arms_factory = 1
     }
   }
-  clear_variable = wet_ngs_claim_H08_arms_factory
 }
 wet_ngs_spend_H06_infrastructure_at_site = {
   if = {
@@ -11560,7 +11590,7 @@ wet_ngs_issue_goal_E00 = {
         type = take_state_focus
         target = PREV
         generator = PREV.wet_ngs_goal_states
-        expire = 180
+        expire = 365
       }
       if = {
         limit = {
@@ -11886,7 +11916,7 @@ wet_ngs_settra_accept_mortarch = {
       country = U24
       relation = non_aggression_pact
       active = yes
-    }
+    } hidden_effect = { wet_start_timed_pact_to_U24 = yes }
     U24 = {
       save_event_target_as = wet_review_pact_partner
     }
